@@ -1,0 +1,126 @@
+{
+  "audit_passed": true,
+  "q23_histogram": {
+    "identical": true,
+    "reference_histogram": {
+      "1": 1,
+      "11": 1,
+      "7": 1129,
+      "8": 700
+    },
+    "reference_transfer_count": 46,
+    "shadow_histogram": {
+      "1": 1,
+      "11": 1,
+      "7": 1129,
+      "8": 700
+    },
+    "shadow_transfer_count": 46,
+    "transfer_count_identical": true
+  },
+  "q24_assignments": {
+    "anchor_assignment_identical": true,
+    "day_membership_identical": true,
+    "day_ordering_identical": true,
+    "differing_week_ids": [],
+    "identical": true,
+    "verdict": "ASSIGNMENTS_IDENTICAL",
+    "week_count_identical": true
+  },
+  "q25_anchors": {
+    "anchor_week_count_reference": 1830,
+    "anchor_week_count_shadow": 1830,
+    "identical": true,
+    "phase_counts_reference": {
+      "first_quarter": 457,
+      "full_moon": 458,
+      "last_quarter": 458,
+      "new_moon": 458
+    },
+    "phase_counts_shadow": {
+      "first_quarter": 457,
+      "full_moon": 458,
+      "last_quarter": 458,
+      "new_moon": 458
+    },
+    "placement_identical": true,
+    "verdict": "ANCHORS_IDENTICAL"
+  },
+  "q26_projection": {
+    "differing_zodiac_windows": [],
+    "identical": true,
+    "verdict": "PROJECTION_IDENTICAL",
+    "zodiac_windows_compared": 445
+  },
+  "q27_synthesis": {
+    "identical": true,
+    "panel_projection_identical": true,
+    "row_counts_identical": true,
+    "verdict": "SYNTHESIS_IDENTICAL"
+  },
+  "q28_ui": {
+    "empty_cells_reference": 3586,
+    "empty_cells_shadow": 3586,
+    "identical": true,
+    "occupied_cells_reference": 16403,
+    "occupied_cells_shadow": 16403,
+    "verdict": "UI_IDENTICAL"
+  },
+  "q29_hashes": {
+    "all_match": true,
+    "hashes": {
+      "month_projections": {
+        "reference": "d2f3971316fefa860a7cffd76ea776fb92a5c02a8cf4bfb36731fc5d29be3859",
+        "shadow": "d2f3971316fefa860a7cffd76ea776fb92a5c02a8cf4bfb36731fc5d29be3859"
+      },
+      "shadow_noop": {
+        "reference": "5499eb191b319944a4822f20a54ef4748ed57c93d6d6902ba2f86bb16ae06d82",
+        "shadow": "5499eb191b319944a4822f20a54ef4748ed57c93d6d6902ba2f86bb16ae06d82"
+      },
+      "swas_assignments": {
+        "reference": "9a484da10ba6eea0f597ada550926714ab1c620c87f5e4282cf7fa0a03695404",
+        "shadow": "9a484da10ba6eea0f597ada550926714ab1c620c87f5e4282cf7fa0a03695404"
+      },
+      "synthesized_structures": {
+        "reference": "11cff6e3a458e2aaf55a7325459802eafb53dd60c38551010cbb3358ec8166dc",
+        "shadow": "11cff6e3a458e2aaf55a7325459802eafb53dd60c38551010cbb3358ec8166dc"
+      },
+      "ui_structures": {
+        "reference": "d56451e7f75d596d9495b8b257cda767ebb2803165fd966aef116b2dffcf32c0",
+        "shadow": "d56451e7f75d596d9495b8b257cda767ebb2803165fd966aef116b2dffcf32c0"
+      }
+    },
+    "month_projections": "MATCH",
+    "swas_assignments": "MATCH",
+    "synthesized_structures": "MATCH",
+    "ui_structures": "MATCH"
+  },
+  "q30_classification": "SAFE_TO_PATCH",
+  "verdict": {
+    "Q23_histogram_identical": true,
+    "Q24_assignments": "ASSIGNMENTS_IDENTICAL",
+    "Q25_anchors": "ANCHORS_IDENTICAL",
+    "Q26_projection": "PROJECTION_IDENTICAL",
+    "Q27_synthesis": "SYNTHESIS_IDENTICAL",
+    "Q28_ui": "UI_IDENTICAL",
+    "Q29_hash_match": true,
+    "Q30_classification": "SAFE_TO_PATCH",
+    "answer": "yes",
+    "key_question": "Does a production-style Rule C exhaustion implementation produce a calendar state that is bit-for-bit equivalent to the Phase 11.16 audited exhaustion state?",
+    "production_histogram": {
+      "1": 1,
+      "11": 1,
+      "7": 1129,
+      "8": 700
+    },
+    "production_rule_c_transfers": 46,
+    "reference_histogram": {
+      "1": 1,
+      "11": 1,
+      "7": 1129,
+      "8": 700
+    },
+    "reference_transfers": 46,
+    "shadow_additional_transfers": 0
+  }
+}

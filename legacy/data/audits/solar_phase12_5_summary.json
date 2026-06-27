@@ -1,0 +1,50 @@
+{
+  "generated_utc": "2026-06-26T03:51:49.184750+00:00",
+  "phase": "phase12.5",
+  "mission": "Solar accuracy decomposition \u2014 measurement only, no production changes",
+  "measured_baseline": {
+    "sun_rms_delta_lambda_deg_historical": {
+      "mean": 0.13518311589311338,
+      "rms": 0.6688066038829511,
+      "max": 1.569633013844964,
+      "max_abs": 1.569633013844964,
+      "n": 8
+    },
+    "sun_rms_delta_lambda_deg_full_grid": {
+      "mean": 0.13424953642657655,
+      "rms": 0.5544947063105574,
+      "max": 1.569633013844964,
+      "max_abs": 1.569633013844964,
+      "n": 12
+    },
+    "moon_rms_delta_lambda_deg_reference": 0.0055,
+    "planets_status": "99%+ validated on drift grid (Phase 11)"
+  },
+  "question_1_percentage_breakdown": {
+    "earth_model_pct": 88.2175669399962,
+    "aberration_pct": 4.924298264363768,
+    "precession_pct": 3.4290673978200243,
+    "nutation_pct": 3.4290673978200243,
+    "production_rms_delta_lambda_deg": 0.5544947063105574
+  },
+  "question_2_largest_single_improvement_for_rms_below_0_03_deg": "Improve VSOP87 Earth heliocentric ephemeris",
+  "question_3_primary_limit": {
+    "choice": "A",
+    "label": "Earth model limited",
+    "evidence": {
+      "earth_model_pct": 88.2175669399962,
+      "earth_sun_correlation": 0.9997147790044034,
+      "aberration_mean_contribution_deg": 0.004157348111563171,
+      "precession_mean_contribution_deg": 0.0016389154735219809,
+      "frame_determination": "Cosmology_v1 stores Sun in ECLIPTIC_J2000 with Meeus aberration on longitude. Observatory comparison converts to apparent ecliptic of date via IAU 2006 precession + IAU 2000B nutation in longitude. Horizons reference is apparent ecliptic of date \u2014 not raw J2000."
+    }
+  },
+  "artifacts": [
+    "solar_accuracy_report.json",
+    "solar_error_decomposition.json",
+    "solar_earth_dependency.json",
+    "solar_frame_audit.json",
+    "solar_apparent_pipeline.json",
+    "solar_accuracy_history.json"
+  ]
+}

@@ -1,0 +1,18 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.10.11, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\Omar\Code\Oracle_LLM\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Omar\Code\Oracle_LLM
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collecting ... collected 8 items
+
+tests/test_calendar_swas_v1_assignment.py::test_every_si_day_assigned_exactly_once PASSED [ 12%]
+tests/test_calendar_swas_v1_assignment.py::test_nearest_anchor_assignment_rule PASSED [ 25%]
+tests/test_calendar_swas_v1_assignment.py::test_deterministic_rerun PASSED [ 37%]
+tests/test_calendar_swas_v1_assignment.py::test_no_double_assignment_in_weeks PASSED [ 50%]
+tests/test_calendar_swas_v1_assignment.py::test_reconstruct_from_midpoint_and_anchors_only PASSED [ 62%]
+tests/test_calendar_swas_v1_assignment.py::test_diagnostics_histogram PASSED [ 75%]
+tests/test_calendar_swas_v1_assignment.py::test_no_forbidden_synthesizer_patterns PASSED [ 87%]
+tests/test_calendar_swas_v1_assignment.py::test_swas_reduces_extreme_week_artifacts_vs_indexer PASSED [100%]
+
+============================= 8 passed in 23.50s ==============================

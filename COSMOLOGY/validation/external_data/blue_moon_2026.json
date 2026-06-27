@@ -1,0 +1,50 @@
+{
+  "id": "blue_moon_2026",
+  "label": "Blue Moon Validation Event",
+  "utc_iso": "2026-05-31T08:45:00+00:00",
+  "description": "Full Moon (Blue Moon / micromoon). External reference from NASA/JPL Horizons DE441. Used to verify Cosmology_v1 engine output — never used to calibrate orbital constants.",
+  "sources": [
+    {
+      "name": "NASA/JPL Horizons On-Line Ephemeris System",
+      "ephemeris": "DE441",
+      "url": "https://ssd.jpl.nasa.gov/horizons/",
+      "api": "https://ssd.jpl.nasa.gov/api/horizons.api",
+      "quantities": "31 (observer ecliptic lon/lat), 20 (range AU)",
+      "reference_plane": "ECLIPTIC (ecliptic-of-date, apparent)",
+      "center": "geocentric (500@399)",
+      "retrieved_utc": "2026-06-01"
+    },
+    {
+      "name": "AstroPixels — Fred Espenak",
+      "url": "http://astropixels.com/ephemeris/moon/moon2026.html",
+      "notes": "Lists FULL moon 2026-05-31 at 08:46 UTC"
+    },
+    {
+      "name": "EarthSky",
+      "url": "https://earthsky.org/astronomy-essentials/when-is-the-next-blue-moon/",
+      "notes": "Full Moon peak 08:45 UTC on 2026-05-31"
+    }
+  ],
+  "phase_constraint": {
+    "moon_sun_separation_deg": 180.0,
+    "definition": "At Full Moon, geocentric apparent ecliptic longitude of Moon minus Sun equals 180 degrees.",
+    "tolerance_deg": 1.0
+  },
+  "bodies": {
+    "sun": {
+      "ecliptic_longitude_deg": 69.9293055,
+      "ecliptic_latitude_deg": -0.00017,
+      "distance_au": 1.01378426409745
+    },
+    "moon": {
+      "ecliptic_longitude_deg": 249.9277281,
+      "ecliptic_latitude_deg": -4.9621965,
+      "distance_au": 0.00271484561019
+    }
+  },
+  "derived_from_external": {
+    "moon_sun_separation_deg": 179.9984226,
+    "phase_name": "Full Moon",
+    "note": "Separation computed from JPL Horizons Sun/Moon ecliptic longitudes at snapshot UTC."
+  }
+}

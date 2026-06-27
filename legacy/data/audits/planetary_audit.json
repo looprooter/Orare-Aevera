@@ -1,0 +1,182 @@
+{
+  "generated_utc": "2026-06-06T17:39:24.491321+00:00",
+  "note": "pre_phase7 documents state before Phase 7; bodies reflects current engine",
+  "pre_phase7": {
+    "mercury": {
+      "longitude_source": "VSOP87D L0 truncated",
+      "latitude_source": "placeholder 0.0",
+      "radius_source": "placeholder 1.0 AU",
+      "position_source": "spherical L,B,R with placeholder B/R",
+      "velocity_source": "none",
+      "known_placeholders": [
+        "latitude",
+        "radius",
+        "velocity"
+      ]
+    },
+    "venus": {
+      "longitude_source": "VSOP87D L0 truncated",
+      "latitude_source": "placeholder 0.0",
+      "radius_source": "placeholder 1.0 AU",
+      "position_source": "spherical L,B,R with placeholder B/R",
+      "velocity_source": "none",
+      "known_placeholders": [
+        "latitude",
+        "radius",
+        "velocity"
+      ]
+    },
+    "earth": {
+      "longitude_source": "VSOP87D L0-L2 full",
+      "latitude_source": "VSOP87D B0",
+      "radius_source": "VSOP87D R0-R1",
+      "position_source": "spherical L,B,R heliocentric",
+      "velocity_source": "none",
+      "known_placeholders": [
+        "velocity"
+      ]
+    },
+    "mars": {
+      "longitude_source": "VSOP87D L0 truncated",
+      "latitude_source": "placeholder 0.0",
+      "radius_source": "placeholder 1.0 AU",
+      "position_source": "spherical L,B,R with placeholder B/R",
+      "velocity_source": "none",
+      "known_placeholders": [
+        "latitude",
+        "radius",
+        "velocity"
+      ]
+    },
+    "jupiter": {
+      "longitude_source": "VSOP87D L0 truncated",
+      "latitude_source": "placeholder 0.0",
+      "radius_source": "placeholder 1.0 AU",
+      "position_source": "spherical L,B,R with placeholder B/R",
+      "velocity_source": "none",
+      "known_placeholders": [
+        "latitude",
+        "radius",
+        "velocity"
+      ]
+    },
+    "saturn": {
+      "longitude_source": "VSOP87D L0 truncated",
+      "latitude_source": "placeholder 0.0",
+      "radius_source": "placeholder 1.0 AU",
+      "position_source": "spherical L,B,R with placeholder B/R",
+      "velocity_source": "none",
+      "known_placeholders": [
+        "latitude",
+        "radius",
+        "velocity"
+      ]
+    },
+    "uranus": {
+      "longitude_source": "VSOP87D L0 truncated",
+      "latitude_source": "placeholder 0.0",
+      "radius_source": "placeholder 1.0 AU",
+      "position_source": "spherical L,B,R with placeholder B/R",
+      "velocity_source": "none",
+      "known_placeholders": [
+        "latitude",
+        "radius",
+        "velocity"
+      ]
+    },
+    "neptune": {
+      "longitude_source": "VSOP87D L0 truncated",
+      "latitude_source": "placeholder 0.0",
+      "radius_source": "placeholder 1.0 AU",
+      "position_source": "spherical L,B,R with placeholder B/R",
+      "velocity_source": "none",
+      "known_placeholders": [
+        "latitude",
+        "radius",
+        "velocity"
+      ]
+    }
+  },
+  "bodies": {
+    "mercury": {
+      "longitude_source": "VSOP87B L0 truncated (IMCCE)",
+      "latitude_source": "VSOP87B B0/B1 truncated (IMCCE)",
+      "radius_source": "VSOP87B R0/R1 truncated (IMCCE)",
+      "position_source": "planet_pipeline: L,B,R \u2192 Cartesian AU (ECLIPTIC_J2000)",
+      "velocity_source": "planet_pipeline: central FD \u0394t=60s, AU/day",
+      "pipeline_entry": "CosmicEngine.compute_planet_state \u2192 compute_vsop87b_planet_state",
+      "source_tag": "VSOP87B_FULL",
+      "known_placeholders": []
+    },
+    "venus": {
+      "longitude_source": "VSOP87B L0 truncated (IMCCE)",
+      "latitude_source": "VSOP87B B0/B1 truncated (IMCCE)",
+      "radius_source": "VSOP87B R0/R1 truncated (IMCCE)",
+      "position_source": "planet_pipeline: L,B,R \u2192 Cartesian AU (ECLIPTIC_J2000)",
+      "velocity_source": "planet_pipeline: central FD \u0394t=60s, AU/day",
+      "pipeline_entry": "CosmicEngine.compute_planet_state \u2192 compute_vsop87b_planet_state",
+      "source_tag": "VSOP87B_FULL",
+      "known_placeholders": []
+    },
+    "earth": {
+      "longitude_source": "VSOP87B L0 truncated (IMCCE)",
+      "latitude_source": "VSOP87B B0/B1 truncated (IMCCE)",
+      "radius_source": "VSOP87B R0/R1 truncated (IMCCE)",
+      "position_source": "planet_pipeline: L,B,R \u2192 Cartesian AU (ECLIPTIC_J2000)",
+      "velocity_source": "planet_pipeline: central FD \u0394t=60s, AU/day",
+      "pipeline_entry": "CosmicEngine.compute_planet_state \u2192 compute_vsop87b_planet_state",
+      "source_tag": "VSOP87B_FULL",
+      "known_placeholders": []
+    },
+    "mars": {
+      "longitude_source": "VSOP87B L0 truncated (IMCCE)",
+      "latitude_source": "VSOP87B B0/B1 truncated (IMCCE)",
+      "radius_source": "VSOP87B R0/R1 truncated (IMCCE)",
+      "position_source": "planet_pipeline: L,B,R \u2192 Cartesian AU (ECLIPTIC_J2000)",
+      "velocity_source": "planet_pipeline: central FD \u0394t=60s, AU/day",
+      "pipeline_entry": "CosmicEngine.compute_planet_state \u2192 compute_vsop87b_planet_state",
+      "source_tag": "VSOP87B_FULL",
+      "known_placeholders": []
+    },
+    "jupiter": {
+      "longitude_source": "VSOP87B L0 truncated (IMCCE)",
+      "latitude_source": "VSOP87B B0/B1 truncated (IMCCE)",
+      "radius_source": "VSOP87B R0/R1 truncated (IMCCE)",
+      "position_source": "planet_pipeline: L,B,R \u2192 Cartesian AU (ECLIPTIC_J2000)",
+      "velocity_source": "planet_pipeline: central FD \u0394t=60s, AU/day",
+      "pipeline_entry": "CosmicEngine.compute_planet_state \u2192 compute_vsop87b_planet_state",
+      "source_tag": "VSOP87B_FULL",
+      "known_placeholders": []
+    },
+    "saturn": {
+      "longitude_source": "VSOP87B L0 truncated (IMCCE)",
+      "latitude_source": "VSOP87B B0/B1 truncated (IMCCE)",
+      "radius_source": "VSOP87B R0/R1 truncated (IMCCE)",
+      "position_source": "planet_pipeline: L,B,R \u2192 Cartesian AU (ECLIPTIC_J2000)",
+      "velocity_source": "planet_pipeline: central FD \u0394t=60s, AU/day",
+      "pipeline_entry": "CosmicEngine.compute_planet_state \u2192 compute_vsop87b_planet_state",
+      "source_tag": "VSOP87B_FULL",
+      "known_placeholders": []
+    },
+    "uranus": {
+      "longitude_source": "VSOP87B L0 truncated (IMCCE)",
+      "latitude_source": "VSOP87B B0/B1 truncated (IMCCE)",
+      "radius_source": "VSOP87B R0/R1 truncated (IMCCE)",
+      "position_source": "planet_pipeline: L,B,R \u2192 Cartesian AU (ECLIPTIC_J2000)",
+      "velocity_source": "planet_pipeline: central FD \u0394t=60s, AU/day",
+      "pipeline_entry": "CosmicEngine.compute_planet_state \u2192 compute_vsop87b_planet_state",
+      "source_tag": "VSOP87B_FULL",
+      "known_placeholders": []
+    },
+    "neptune": {
+      "longitude_source": "VSOP87B L0 truncated (IMCCE)",
+      "latitude_source": "VSOP87B B0/B1 truncated (IMCCE)",
+      "radius_source": "VSOP87B R0/R1 truncated (IMCCE)",
+      "position_source": "planet_pipeline: L,B,R \u2192 Cartesian AU (ECLIPTIC_J2000)",
+      "velocity_source": "planet_pipeline: central FD \u0394t=60s, AU/day",
+      "pipeline_entry": "CosmicEngine.compute_planet_state \u2192 compute_vsop87b_planet_state",
+      "source_tag": "VSOP87B_FULL",
+      "known_placeholders": []
+    }
+  }
+}

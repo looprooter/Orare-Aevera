@@ -1,0 +1,498 @@
+{
+  "count_bug_possible": 0,
+  "count_policy_rejection": 0,
+  "count_projection_defect": 0,
+  "count_unavoidable": 0,
+  "ranked_opportunities": [],
+  "remaining_six_day_weeks": [],
+  "swas_v1_histogram": {
+    "1": 1,
+    "11": 1,
+    "6": 46,
+    "7": 1037,
+    "8": 746
+  },
+  "swas_v2_histogram": {
+    "1": 1,
+    "11": 1,
+    "7": 1129,
+    "8": 700
+  },
+  "v2_passes_run": 0,
+  "v2_transfers": [
+    {
+      "cost": 170.20038723945618,
+      "rule": "C",
+      "si_day_key": [
+        384,
+        10
+      ],
+      "source_week_id": 1583,
+      "target_week_id": 1584
+    },
+    {
+      "cost": 584.4554560184479,
+      "rule": "C",
+      "si_day_key": [
+        427,
+        7
+      ],
+      "source_week_id": 1761,
+      "target_week_id": 1760
+    },
+    {
+      "cost": 978.372670352459,
+      "rule": "C",
+      "si_day_key": [
+        181,
+        25
+      ],
+      "source_week_id": 749,
+      "target_week_id": 748
+    },
+    {
+      "cost": 1044.6148543953896,
+      "rule": "C",
+      "si_day_key": [
+        169,
+        6
+      ],
+      "source_week_id": 697,
+      "target_week_id": 696
+    },
+    {
+      "cost": 1497.567184329033,
+      "rule": "C",
+      "si_day_key": [
+        386,
+        10
+      ],
+      "source_week_id": 1591,
+      "target_week_id": 1592
+    },
+    {
+      "cost": 1673.0406248867512,
+      "rule": "C",
+      "si_day_key": [
+        18,
+        18
+      ],
+      "source_week_id": 75,
+      "target_week_id": 76
+    },
+    {
+      "cost": 1837.6050782203674,
+      "rule": "C",
+      "si_day_key": [
+        406,
+        10
+      ],
+      "source_week_id": 1675,
+      "target_week_id": 1674
+    },
+    {
+      "cost": 2359.65546785295,
+      "rule": "C",
+      "si_day_key": [
+        46,
+        27
+      ],
+      "source_week_id": 193,
+      "target_week_id": 192
+    },
+    {
+      "cost": 2748.926179289818,
+      "rule": "C",
+      "si_day_key": [
+        302,
+        5
+      ],
+      "source_week_id": 1245,
+      "target_week_id": 1244
+    },
+    {
+      "cost": 3576.91131734848,
+      "rule": "C",
+      "si_day_key": [
+        262,
+        1
+      ],
+      "source_week_id": 1079,
+      "target_week_id": 1080
+    },
+    {
+      "cost": 3924.61874628067,
+      "rule": "C",
+      "si_day_key": [
+        134,
+        18
+      ],
+      "source_week_id": 553,
+      "target_week_id": 554
+    },
+    {
+      "cost": 4315.289053320885,
+      "rule": "C",
+      "si_day_key": [
+        282,
+        30
+      ],
+      "source_week_id": 1165,
+      "target_week_id": 1166
+    },
+    {
+      "cost": 5034.484362125397,
+      "rule": "C",
+      "si_day_key": [
+        431,
+        18
+      ],
+      "source_week_id": 1779,
+      "target_week_id": 1778
+    },
+    {
+      "cost": 5427.956250056624,
+      "rule": "C",
+      "si_day_key": [
+        14,
+        15
+      ],
+      "source_week_id": 59,
+      "target_week_id": 58
+    },
+    {
+      "cost": 5595.267177820206,
+      "rule": "C",
+      "si_day_key": [
+        316,
+        15
+      ],
+      "source_week_id": 1303,
+      "target_week_id": 1304
+    },
+    {
+      "cost": 5879.071094512939,
+      "rule": "C",
+      "si_day_key": [
+        411,
+        18
+      ],
+      "source_week_id": 1695,
+      "target_week_id": 1696
+    },
+    {
+      "cost": 7395.602343715727,
+      "rule": "C",
+      "si_day_key": [
+        12,
+        8
+      ],
+      "source_week_id": 49,
+      "target_week_id": 50
+    },
+    {
+      "cost": 8739.488682329655,
+      "rule": "C",
+      "si_day_key": [
+        167,
+        6
+      ],
+      "source_week_id": 689,
+      "target_week_id": 688
+    },
+    {
+      "cost": 8766.836327910423,
+      "rule": "C",
+      "si_day_key": [
+        80,
+        4
+      ],
+      "source_week_id": 329,
+      "target_week_id": 330
+    },
+    {
+      "cost": 9090.463678836823,
+      "rule": "C",
+      "si_day_key": [
+        291,
+        15
+      ],
+      "source_week_id": 1201,
+      "target_week_id": 1200
+    },
+    {
+      "cost": 9212.582822680473,
+      "rule": "C",
+      "si_day_key": [
+        162,
+        27
+      ],
+      "source_week_id": 671,
+      "target_week_id": 670
+    },
+    {
+      "cost": 9272.615233302116,
+      "rule": "C",
+      "si_day_key": [
+        398,
+        29
+      ],
+      "source_week_id": 1643,
+      "target_week_id": 1644
+    },
+    {
+      "cost": 9598.546869039536,
+      "rule": "C",
+      "si_day_key": [
+        418,
+        29
+      ],
+      "source_week_id": 1727,
+      "target_week_id": 1726
+    },
+    {
+      "cost": 10140.791005015373,
+      "rule": "C",
+      "si_day_key": [
+        264,
+        1
+      ],
+      "source_week_id": 1087,
+      "target_week_id": 1088
+    },
+    {
+      "cost": 10144.96795618534,
+      "rule": "C",
+      "si_day_key": [
+        344,
+        16
+      ],
+      "source_week_id": 1419,
+      "target_week_id": 1420
+    },
+    {
+      "cost": 10972.08361005783,
+      "rule": "C",
+      "si_day_key": [
+        439,
+        19
+      ],
+      "source_week_id": 1811,
+      "target_week_id": 1812
+    },
+    {
+      "cost": 11071.481265604496,
+      "rule": "C",
+      "si_day_key": [
+        196,
+        13
+      ],
+      "source_week_id": 809,
+      "target_week_id": 808
+    },
+    {
+      "cost": 11371.513680696487,
+      "rule": "C",
+      "si_day_key": [
+        365,
+        21
+      ],
+      "source_week_id": 1507,
+      "target_week_id": 1506
+    },
+    {
+      "cost": 12148.69374704361,
+      "rule": "C",
+      "si_day_key": [
+        378,
+        2
+      ],
+      "source_week_id": 1557,
+      "target_week_id": 1558
+    },
+    {
+      "cost": 12294.248044848442,
+      "rule": "C",
+      "si_day_key": [
+        113,
+        22
+      ],
+      "source_week_id": 467,
+      "target_week_id": 468
+    },
+    {
+      "cost": 12559.923839330673,
+      "rule": "C",
+      "si_day_key": [
+        332,
+        4
+      ],
+      "source_week_id": 1369,
+      "target_week_id": 1368
+    },
+    {
+      "cost": 13076.129284441471,
+      "rule": "C",
+      "si_day_key": [
+        175,
+        8
+      ],
+      "source_week_id": 721,
+      "target_week_id": 722
+    },
+    {
+      "cost": 13226.384375557303,
+      "rule": "C",
+      "si_day_key": [
+        39,
+        16
+      ],
+      "source_week_id": 161,
+      "target_week_id": 162
+    },
+    {
+      "cost": 13892.148442804813,
+      "rule": "C",
+      "si_day_key": [
+        141,
+        29
+      ],
+      "source_week_id": 585,
+      "target_week_id": 584
+    },
+    {
+      "cost": 13953.024598121643,
+      "rule": "C",
+      "si_day_key": [
+        249,
+        13
+      ],
+      "source_week_id": 1027,
+      "target_week_id": 1028
+    },
+    {
+      "cost": 14661.850789427757,
+      "rule": "C",
+      "si_day_key": [
+        289,
+        16
+      ],
+      "source_week_id": 1193,
+      "target_week_id": 1192
+    },
+    {
+      "cost": 16047.117187440395,
+      "rule": "C",
+      "si_day_key": [
+        26,
+        27
+      ],
+      "source_week_id": 109,
+      "target_week_id": 110
+    },
+    {
+      "cost": 16482.79609450698,
+      "rule": "C",
+      "si_day_key": [
+        101,
+        10
+      ],
+      "source_week_id": 417,
+      "target_week_id": 416
+    },
+    {
+      "cost": 16612.664851784706,
+      "rule": "C",
+      "si_day_key": [
+        154,
+        18
+      ],
+      "source_week_id": 637,
+      "target_week_id": 636
+    },
+    {
+      "cost": 17195.642958402634,
+      "rule": "C",
+      "si_day_key": [
+        236,
+        25
+      ],
+      "source_week_id": 975,
+      "target_week_id": 976
+    },
+    {
+      "cost": 17326.717180490494,
+      "rule": "C",
+      "si_day_key": [
+        303,
+        27
+      ],
+      "source_week_id": 1251,
+      "target_week_id": 1252
+    },
+    {
+      "cost": 18001.75076496601,
+      "rule": "C",
+      "si_day_key": [
+        208,
+        25
+      ],
+      "source_week_id": 859,
+      "target_week_id": 860
+    },
+    {
+      "cost": 18049.674989938736,
+      "rule": "C",
+      "si_day_key": [
+        270,
+        11
+      ],
+      "source_week_id": 1113,
+      "target_week_id": 1114
+    },
+    {
+      "cost": 18649.521864771843,
+      "rule": "C",
+      "si_day_key": [
+        276,
+        20
+      ],
+      "source_week_id": 1139,
+      "target_week_id": 1140
+    },
+    {
+      "cost": 18716.18085974455,
+      "rule": "C",
+      "si_day_key": [
+        67,
+        17
+      ],
+      "source_week_id": 277,
+      "target_week_id": 278
+    },
+    {
+      "cost": 21811.657812481746,
+      "rule": "C",
+      "si_day_key": [
+        5,
+        31
+      ],
+      "source_week_id": 23,
+      "target_week_id": 24
+    }
+  ],
+  "verdict": {
+    "additional_swas_logic_required": false,
+    "all_weeks_classified": true,
+    "count_bug_possible": 0,
+    "count_policy_rejection": 0,
+    "count_projection_defect": 0,
+    "count_unavoidable": 0,
+    "key_question": "Why do 6-day weeks remain after SWAS v2 reconciliation?",
+    "remaining_six_day_weeks": 0,
+    "six_day_weeks_reconciled": 46,
+    "summary": "0 unavoidable under Rule C donor policy, 0 policy-blocked, 0 with legal donors at final state, 0 projection/UI defects.",
+    "swas_v1_six_day_count": 46,
+    "swas_v2_six_day_count": 0
+  }
+}

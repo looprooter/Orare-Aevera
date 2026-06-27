@@ -1,0 +1,1303 @@
+{
+  "generated_utc": "2026-06-26T03:51:35.490673+00:00",
+  "phase": "phase12.1",
+  "reference_source": "IMCCE ELP 2000-82B algorithm port (Chapront VI/79); Poisson main-problem mode per elp82b_2 Fortran family; no Cosmology_v1 eccentricity/latitude hacks",
+  "conclusion": "Fundamental-argument polynomials match between Cosmology_v1 and independent IMCCE reference recompute at all audit epochs.",
+  "per_epoch": [
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "t_atomic_s": -409360297.0,
+      "jd_tt": 2451545.0007428704,
+      "julian_century_tt": 2.033868262736786e-08,
+      "scales": {
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "tai_iso": "2000-01-01T12:00:32+00:00",
+        "tt_iso": "2000-01-01T12:01:04.184000+00:00",
+        "tdb_iso": "2000-01-01T12:01:04.183927+00:00",
+        "jd_utc": 2451545.0,
+        "jd_tt": 2451545.0007428704,
+        "jd_tdb": 2451545.0007428695
+      },
+      "arguments": [
+        {
+          "name": "D",
+          "oracle_value_arcsec": 1072293.337247276,
+          "reference_value_arcsec": 1072293.337247276,
+          "oracle_value_deg": 297.85926034646553,
+          "reference_value_deg": 297.85926034646553,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "LP_l_prime_sun",
+          "oracle_value_arcsec": -8892.571116268518,
+          "reference_value_arcsec": -8892.571116268518,
+          "oracle_value_deg": -2.4701586434079217,
+          "reference_value_deg": -2.4701586434079217,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "L_l_moon",
+          "oracle_value_arcsec": 485903.221106748,
+          "reference_value_arcsec": 485903.221106748,
+          "oracle_value_deg": 134.97311697409665,
+          "reference_value_deg": 134.97311697409665,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "F",
+          "oracle_value_arcsec": 335814.9372429258,
+          "reference_value_arcsec": 335814.9372429258,
+          "oracle_value_deg": 93.28192701192384,
+          "reference_value_deg": 93.28192701192384,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W1",
+          "oracle_value_arcsec": 785975.1936846253,
+          "reference_value_arcsec": 785975.1936846253,
+          "oracle_value_deg": 218.3264426901737,
+          "reference_value_deg": 218.3264426901737,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W2",
+          "oracle_value_arcsec": 300071.97257787734,
+          "reference_value_arcsec": 300071.97257787734,
+          "oracle_value_deg": 83.35332571607704,
+          "reference_value_deg": 83.35332571607704,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W3",
+          "oracle_value_arcsec": 450160.2564416995,
+          "reference_value_arcsec": 450160.2564416995,
+          "oracle_value_deg": 125.04451567824987,
+          "reference_value_deg": 125.04451567824987,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "T",
+          "oracle_value_arcsec": 361681.85643734934,
+          "reference_value_arcsec": 361681.85643734934,
+          "oracle_value_deg": 100.46718234370815,
+          "reference_value_deg": 100.46718234370815,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "OBP",
+          "oracle_value_arcsec": 370574.42755361786,
+          "reference_value_arcsec": 370574.42755361786,
+          "oracle_value_deg": 102.93734098711607,
+          "reference_value_deg": 102.93734098711607,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_0",
+          "oracle_value_arcsec": 908114.2041382472,
+          "reference_value_arcsec": 908114.2041382472,
+          "oracle_value_deg": 252.25394559395755,
+          "reference_value_deg": 252.25394559395755,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_1",
+          "oracle_value_arcsec": 655131.5676810119,
+          "reference_value_arcsec": 655131.5676810119,
+          "oracle_value_deg": 181.9809910225033,
+          "reference_value_deg": 181.9809910225033,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_2",
+          "oracle_value_arcsec": 361681.85643734934,
+          "reference_value_arcsec": 361681.85643734934,
+          "oracle_value_deg": 100.46718234370815,
+          "reference_value_deg": 100.46718234370815,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_3",
+          "oracle_value_arcsec": 1279561.1900985048,
+          "reference_value_arcsec": 1279561.1900985048,
+          "oracle_value_deg": 355.4336639162513,
+          "reference_value_deg": 355.4336639162513,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_4",
+          "oracle_value_arcsec": 123665.56433353995,
+          "reference_value_arcsec": 123665.56433353995,
+          "oracle_value_deg": 34.351545648205544,
+          "reference_value_deg": 34.351545648205544,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_5",
+          "oracle_value_arcsec": 180278.98642226454,
+          "reference_value_arcsec": 180278.98642226454,
+          "oracle_value_deg": 50.077496228406815,
+          "reference_value_deg": 50.077496228406815,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_6",
+          "oracle_value_arcsec": 1130598.0497820354,
+          "reference_value_arcsec": 1130598.0497820354,
+          "oracle_value_deg": 314.0550138283432,
+          "reference_value_deg": 314.0550138283432,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_7",
+          "oracle_value_arcsec": 1095655.2117473972,
+          "reference_value_arcsec": 1095655.2117473972,
+          "oracle_value_deg": 304.34866992983257,
+          "reference_value_deg": 304.34866992983257,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        }
+      ],
+      "meeus_crosscheck": {
+        "Meeus_M_deg": 357.52984137325876,
+        "ELP_LP_deg": -2.4701586434079217,
+        "M_minus_LP_deg": 360.00000001666666,
+        "Meeus_Mp_deg": 134.97310199631633,
+        "ELP_L_deg": 134.97311697409665,
+        "Mp_minus_L_deg": -1.4977780324443302e-05,
+        "Meeus_D_deg": 297.85924824646327,
+        "ELP_D_deg": 297.85926034646553,
+        "Meeus_F_deg": 93.2819226924793,
+        "ELP_F_deg": 93.28192701192384
+      },
+      "max_oracle_reference_difference_arcsec": 0.0,
+      "arguments_match_reference": true
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "t_atomic_s": 0.0,
+      "jd_tt": 2456282.9671780556,
+      "julian_century_tt": 0.12971847167845452,
+      "scales": {
+        "utc_iso": "2012-12-21T11:11:37+00:00",
+        "tai_iso": "2012-12-21T11:12:12+00:00",
+        "tt_iso": "2012-12-21T11:12:44.184000+00:00",
+        "tdb_iso": "2012-12-21T11:12:44.183629+00:00",
+        "jd_utc": 2456282.966400463,
+        "jd_tt": 2456282.9671780556,
+        "jd_tdb": 2456282.9671780514
+      },
+      "arguments": [
+        {
+          "name": "D",
+          "oracle_value_arcsec": 209005989.73706284,
+          "reference_value_arcsec": 209005989.73706284,
+          "oracle_value_deg": 58057.21937140635,
+          "reference_value_deg": 58057.21937140635,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "LP_l_prime_sun",
+          "oracle_value_arcsec": 16802175.2119914,
+          "reference_value_arcsec": 16802175.2119914,
+          "oracle_value_deg": 4667.2708922198335,
+          "reference_value_deg": 4667.2708922198335,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "L_l_moon",
+          "oracle_value_arcsec": 223331296.89106125,
+          "reference_value_arcsec": 223331296.89106125,
+          "oracle_value_deg": 62036.47135862812,
+          "reference_value_deg": 62036.47135862812,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "F",
+          "oracle_value_arcsec": 225984597.36351863,
+          "reference_value_arcsec": 225984597.36351863,
+          "oracle_value_deg": 62773.49926764406,
+          "reference_value_deg": 62773.49926764406,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W1",
+          "oracle_value_arcsec": 225530890.01830795,
+          "reference_value_arcsec": 225530890.01830795,
+          "oracle_value_deg": 62647.469449529985,
+          "reference_value_deg": 62647.469449529985,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W2",
+          "oracle_value_arcsec": 2199593.1272466956,
+          "reference_value_arcsec": 2199593.1272466956,
+          "oracle_value_deg": 610.9980909018599,
+          "reference_value_deg": 610.9980909018599,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W3",
+          "oracle_value_arcsec": -453707.34521067416,
+          "reference_value_arcsec": -453707.34521067416,
+          "oracle_value_deg": -126.02981811407615,
+          "reference_value_deg": -126.02981811407615,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "T",
+          "oracle_value_arcsec": 17172900.281245124,
+          "reference_value_arcsec": 17172900.281245124,
+          "oracle_value_deg": 4770.250078123646,
+          "reference_value_deg": 4770.250078123646,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "OBP",
+          "oracle_value_arcsec": 370725.06925372453,
+          "reference_value_arcsec": 370725.06925372453,
+          "oracle_value_deg": 102.97918590381236,
+          "reference_value_deg": 102.97918590381236,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_0",
+          "oracle_value_arcsec": 70709824.14108169,
+          "reference_value_arcsec": 70709824.14108169,
+          "oracle_value_deg": 19641.617816967137,
+          "reference_value_deg": 19641.617816967137,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_1",
+          "oracle_value_arcsec": 27982157.098671533,
+          "reference_value_arcsec": 27982157.098671533,
+          "oracle_value_deg": 7772.821416297648,
+          "reference_value_deg": 7772.821416297648,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_2",
+          "oracle_value_arcsec": 17172900.281585008,
+          "reference_value_arcsec": 17172900.281585008,
+          "oracle_value_deg": 4770.250078218058,
+          "reference_value_deg": 4770.250078218058,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_3",
+          "oracle_value_arcsec": 10217821.144888528,
+          "reference_value_arcsec": 10217821.144888528,
+          "oracle_value_deg": 2838.2836513579246,
+          "reference_value_deg": 2838.2836513579246,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_4",
+          "oracle_value_arcsec": 1540925.3149970577,
+          "reference_value_arcsec": 1540925.3149970577,
+          "oracle_value_deg": 428.0348097214049,
+          "reference_value_deg": 428.0348097214049,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_5",
+          "oracle_value_arcsec": 750989.5379287563,
+          "reference_value_arcsec": 750989.5379287563,
+          "oracle_value_deg": 208.6082049802101,
+          "reference_value_deg": 208.6082049802101,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_6",
+          "oracle_value_arcsec": 1330686.3214793573,
+          "reference_value_arcsec": 1330686.3214793573,
+          "oracle_value_deg": 369.63508929982146,
+          "reference_value_deg": 369.63508929982146,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_7",
+          "oracle_value_arcsec": 1197685.301254591,
+          "reference_value_arcsec": 1197685.301254591,
+          "oracle_value_deg": 332.6903614596086,
+          "reference_value_deg": 332.6903614596086,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        }
+      ],
+      "meeus_crosscheck": {
+        "Meeus_M_deg": 347.2708922268512,
+        "ELP_LP_deg": 4667.2708922198335,
+        "M_minus_LP_deg": -4319.999999992982,
+        "Meeus_Mp_deg": 116.47132302456885,
+        "ELP_L_deg": 62036.47135862812,
+        "Mp_minus_L_deg": -61920.00003560355,
+        "Meeus_D_deg": 97.21934036673338,
+        "ELP_D_deg": 58057.21937140635,
+        "Meeus_F_deg": 133.4992585839209,
+        "ELP_F_deg": 62773.49926764406
+      },
+      "max_oracle_reference_difference_arcsec": 0.0,
+      "arguments_match_reference": true
+    },
+    {
+      "epoch_id": "winter_solstice_2012",
+      "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+      "t_atomic_s": 0.627,
+      "jd_tt": 2456282.9671853124,
+      "julian_century_tt": 0.12971847187713667,
+      "scales": {
+        "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+        "tai_iso": "2012-12-21T11:12:12.627000+00:00",
+        "tt_iso": "2012-12-21T11:12:44.811000+00:00",
+        "tdb_iso": "2012-12-21T11:12:44.810629+00:00",
+        "jd_utc": 2456282.96640772,
+        "jd_tt": 2456282.9671853124,
+        "jd_tdb": 2456282.967185308
+      },
+      "arguments": [
+        {
+          "name": "D",
+          "oracle_value_arcsec": 209005990.0555427,
+          "reference_value_arcsec": 209005990.0555427,
+          "oracle_value_deg": 58057.21945987298,
+          "reference_value_deg": 58057.21945987298,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "LP_l_prime_sun",
+          "oracle_value_arcsec": 16802175.237739928,
+          "reference_value_arcsec": 16802175.237739928,
+          "oracle_value_deg": 4667.270899372203,
+          "reference_value_deg": 4667.270899372203,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "L_l_moon",
+          "oracle_value_arcsec": 223331297.2323805,
+          "reference_value_arcsec": 223331297.2323805,
+          "oracle_value_deg": 62036.47145343903,
+          "reference_value_deg": 62036.47145343903,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "F",
+          "oracle_value_arcsec": 225984597.70913166,
+          "reference_value_arcsec": 225984597.70913166,
+          "oracle_value_deg": 62773.49936364768,
+          "reference_value_deg": 62773.49936364768,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W1",
+          "oracle_value_arcsec": 225530890.36253658,
+          "reference_value_arcsec": 225530890.36253658,
+          "oracle_value_deg": 62647.46954514905,
+          "reference_value_deg": 62647.46954514905,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W2",
+          "oracle_value_arcsec": 2199593.1301560802,
+          "reference_value_arcsec": 2199593.1301560802,
+          "oracle_value_deg": 610.9980917100223,
+          "reference_value_deg": 610.9980917100223,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W3",
+          "oracle_value_arcsec": -453707.34659507504,
+          "reference_value_arcsec": -453707.34659507504,
+          "oracle_value_deg": -126.02981849863195,
+          "reference_value_deg": -126.02981849863195,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "T",
+          "oracle_value_arcsec": 17172900.306993883,
+          "reference_value_arcsec": 17172900.306993883,
+          "oracle_value_deg": 4770.250085276079,
+          "reference_value_deg": 4770.250085276079,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "OBP",
+          "oracle_value_arcsec": 370725.06925395527,
+          "reference_value_arcsec": 370725.06925395527,
+          "oracle_value_deg": 102.97918590387647,
+          "reference_value_deg": 102.97918590387647,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_0",
+          "oracle_value_arcsec": 70709824.24799289,
+          "reference_value_arcsec": 70709824.24799289,
+          "oracle_value_deg": 19641.617846664692,
+          "reference_value_deg": 19641.617846664692,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_1",
+          "oracle_value_arcsec": 27982157.140526738,
+          "reference_value_arcsec": 27982157.140526738,
+          "oracle_value_deg": 7772.821427924094,
+          "reference_value_deg": 7772.821427924094,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_2",
+          "oracle_value_arcsec": 17172900.307333767,
+          "reference_value_arcsec": 17172900.307333767,
+          "oracle_value_deg": 4770.2500853704905,
+          "reference_value_deg": 4770.2500853704905,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_3",
+          "oracle_value_arcsec": 10217821.158578735,
+          "reference_value_arcsec": 10217821.158578735,
+          "oracle_value_deg": 2838.2836551607597,
+          "reference_value_deg": 2838.2836551607597,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_4",
+          "oracle_value_arcsec": 1540925.3171677913,
+          "reference_value_arcsec": 1540925.3171677913,
+          "oracle_value_deg": 428.03481032438646,
+          "reference_value_deg": 428.03481032438646,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_5",
+          "oracle_value_arcsec": 750989.5388028802,
+          "reference_value_arcsec": 750989.5388028802,
+          "oracle_value_deg": 208.60820522302228,
+          "reference_value_deg": 208.60820522302228,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_6",
+          "oracle_value_arcsec": 1330686.3217858209,
+          "reference_value_arcsec": 1330686.3217858209,
+          "oracle_value_deg": 369.6350893849502,
+          "reference_value_deg": 369.6350893849502,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_7",
+          "oracle_value_arcsec": 1197685.3014108646,
+          "reference_value_arcsec": 1197685.3014108646,
+          "oracle_value_deg": 332.6903615030179,
+          "reference_value_deg": 332.6903615030179,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        }
+      ],
+      "meeus_crosscheck": {
+        "Meeus_M_deg": 347.2708993792194,
+        "ELP_LP_deg": 4667.270899372203,
+        "M_minus_LP_deg": -4319.999999992983,
+        "Meeus_Mp_deg": 116.47141783546977,
+        "ELP_L_deg": 62036.47145343903,
+        "Mp_minus_L_deg": -61920.00003560356,
+        "Meeus_D_deg": 97.21942883336305,
+        "ELP_D_deg": 58057.21945987298,
+        "Meeus_F_deg": 133.49935458753316,
+        "ELP_F_deg": 62773.49936364768
+      },
+      "max_oracle_reference_difference_arcsec": 0.0,
+      "arguments_match_reference": true
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "t_atomic_s": 424128815.463,
+      "jd_tt": 2461191.8655283223,
+      "julian_century_tt": 0.26411678380074716,
+      "scales": {
+        "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+        "tai_iso": "2026-05-31T08:45:49.463000+00:00",
+        "tt_iso": "2026-05-31T08:46:21.647000+00:00",
+        "tdb_iso": "2026-05-31T08:46:21.647926+00:00",
+        "jd_utc": 2461191.8647275814,
+        "jd_tt": 2461191.8655283223,
+        "jd_tdb": 2461191.865528333
+      },
+      "arguments": [
+        {
+          "name": "D",
+          "oracle_value_arcsec": 424441323.0596699,
+          "reference_value_arcsec": 424441323.0596699,
+          "oracle_value_deg": 117900.36751657497,
+          "reference_value_deg": 117900.36751657497,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "LP_l_prime_sun",
+          "oracle_value_arcsec": 34219736.932332255,
+          "reference_value_arcsec": 34219736.932332255,
+          "oracle_value_deg": 9505.482481203404,
+          "reference_value_deg": 9505.482481203404,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "L_l_moon",
+          "oracle_value_arcsec": 454216299.08904964,
+          "reference_value_arcsec": 454216299.08904964,
+          "oracle_value_deg": 126171.19419140268,
+          "reference_value_deg": 126171.19419140268,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "F",
+          "oracle_value_arcsec": 459774124.766188,
+          "reference_value_arcsec": 459774124.766188,
+          "oracle_value_deg": 127715.03465727445,
+          "reference_value_deg": 127715.03465727445,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W1",
+          "oracle_value_arcsec": 458383941.1565734,
+          "reference_value_arcsec": 458383941.1565734,
+          "oracle_value_deg": 127328.87254349262,
+          "reference_value_deg": 127328.87254349262,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W2",
+          "oracle_value_arcsec": 4167642.0675237584,
+          "reference_value_arcsec": 4167642.0675237584,
+          "oracle_value_deg": 1157.6783520899328,
+          "reference_value_deg": 1157.6783520899328,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W3",
+          "oracle_value_arcsec": -1390183.6096146246,
+          "reference_value_arcsec": -1390183.6096146246,
+          "oracle_value_deg": -386.16211378184016,
+          "reference_value_deg": -386.16211378184016,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "T",
+          "oracle_value_arcsec": 34590618.09690348,
+          "reference_value_arcsec": 34590618.09690348,
+          "oracle_value_deg": 9608.505026917634,
+          "reference_value_deg": 9608.505026917634,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "OBP",
+          "oracle_value_arcsec": 370881.16457122564,
+          "reference_value_arcsec": 370881.16457122564,
+          "oracle_value_deg": 103.02254571422935,
+          "reference_value_deg": 103.02254571422935,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_0",
+          "oracle_value_arcsec": 143029774.78713727,
+          "reference_value_arcsec": 143029774.78713727,
+          "oracle_value_deg": 39730.49299642702,
+          "reference_value_deg": 39730.49299642702,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_1",
+          "oracle_value_arcsec": 56295061.46004103,
+          "reference_value_arcsec": 56295061.46004103,
+          "oracle_value_deg": 15637.51707223362,
+          "reference_value_deg": 15637.51707223362,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_2",
+          "oracle_value_arcsec": 34590618.09831242,
+          "reference_value_arcsec": 34590618.09831242,
+          "oracle_value_deg": 9608.505027309006,
+          "reference_value_deg": 9608.505027309006,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_3",
+          "oracle_value_arcsec": 19478547.27002183,
+          "reference_value_arcsec": 19478547.27002183,
+          "oracle_value_deg": 5410.707575006064,
+          "reference_value_deg": 5410.707575006064,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_4",
+          "oracle_value_arcsec": 3009315.635423566,
+          "reference_value_arcsec": 3009315.635423566,
+          "oracle_value_deg": 835.9210098398795,
+          "reference_value_deg": 835.9210098398795,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_5",
+          "oracle_value_arcsec": 1342289.650138299,
+          "reference_value_arcsec": 1342289.650138299,
+          "oracle_value_deg": 372.8582361495275,
+          "reference_value_deg": 372.8582361495275,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_6",
+          "oracle_value_arcsec": 1537993.1904239282,
+          "reference_value_arcsec": 1537993.1904239282,
+          "oracle_value_deg": 427.2203306733134,
+          "reference_value_deg": 427.2203306733134,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_7",
+          "oracle_value_arcsec": 1303396.3367612949,
+          "reference_value_arcsec": 1303396.3367612949,
+          "oracle_value_deg": 362.05453798924856,
+          "reference_value_deg": 362.05453798924856,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        }
+      ],
+      "meeus_crosscheck": {
+        "Meeus_M_deg": 145.48248119983327,
+        "ELP_LP_deg": 9505.482481203404,
+        "M_minus_LP_deg": -9360.00000000357,
+        "Meeus_Mp_deg": 171.194125355265,
+        "ELP_L_deg": 126171.19419140268,
+        "Mp_minus_L_deg": -126000.00006604742,
+        "Meeus_D_deg": 180.36745697213337,
+        "ELP_D_deg": 117900.36751657497,
+        "Meeus_F_deg": 275.0346343934798,
+        "ELP_F_deg": 127715.03465727445
+      },
+      "max_oracle_reference_difference_arcsec": 0.0,
+      "arguments_match_reference": true
+    },
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "t_atomic_s": -13032141097.0,
+      "jd_tt": 2305448.0004882407,
+      "julian_century_tt": -3.999917851109083,
+      "scales": {
+        "utc_iso": "1600-01-01T12:00:00+00:00",
+        "tai_iso": "1600-01-01T12:00:10+00:00",
+        "tt_iso": "1600-01-01T12:00:42.184000+00:00",
+        "tdb_iso": "1600-01-01T12:00:42.184126+00:00",
+        "jd_utc": 2305448.0,
+        "jd_tt": 2305448.0004882407,
+        "jd_tdb": 2305448.000488242
+      },
+      "arguments": [
+        {
+          "name": "D",
+          "oracle_value_arcsec": -6410642557.904046,
+          "reference_value_arcsec": -6410642557.904046,
+          "oracle_value_deg": -1780734.043862235,
+          "reference_value_deg": -1780734.043862235,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "LP_l_prime_sun",
+          "oracle_value_arcsec": -518384582.036946,
+          "reference_value_arcsec": -518384582.036946,
+          "oracle_value_deg": -143995.717232485,
+          "reference_value_deg": -143995.717232485,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "L_l_moon",
+          "oracle_value_arcsec": -6871036185.883183,
+          "reference_value_arcsec": -6871036185.883183,
+          "oracle_value_deg": -1908621.1627453284,
+          "reference_value_deg": -1908621.1627453284,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "F",
+          "oracle_value_arcsec": -6957630568.533569,
+          "reference_value_arcsec": -6957630568.533569,
+          "oracle_value_deg": -1932675.1579259916,
+          "reference_value_deg": -1932675.1579259916,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W1",
+          "oracle_value_arcsec": -6929309201.799587,
+          "reference_value_arcsec": -6929309201.799587,
+          "oracle_value_deg": -1924808.1116109965,
+          "reference_value_deg": -1924808.1116109965,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W2",
+          "oracle_value_arcsec": -58273015.916404255,
+          "reference_value_arcsec": -58273015.916404255,
+          "oracle_value_deg": -16186.948865667848,
+          "reference_value_deg": -16186.948865667848,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W3",
+          "oracle_value_arcsec": 28321366.73398192,
+          "reference_value_arcsec": 28321366.73398192,
+          "oracle_value_deg": 7867.046314994977,
+          "reference_value_deg": 7867.046314994977,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "T",
+          "oracle_value_arcsec": -518018643.895541,
+          "reference_value_arcsec": -518018643.895541,
+          "oracle_value_deg": -143894.0677487614,
+          "reference_value_deg": -143894.0677487614,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "OBP",
+          "oracle_value_arcsec": 365938.14140499063,
+          "reference_value_arcsec": 365938.14140499063,
+          "oracle_value_deg": 101.64948372360851,
+          "reference_value_deg": 101.64948372360851,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_0",
+          "oracle_value_arcsec": -2151454207.0440626,
+          "reference_value_arcsec": -2151454207.0440626,
+          "oracle_value_deg": -597626.1686233507,
+          "reference_value_deg": -597626.1686233507,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_1",
+          "oracle_value_arcsec": -841984112.6259861,
+          "reference_value_arcsec": -841984112.6259861,
+          "oracle_value_deg": -233884.47572944057,
+          "reference_value_deg": -233884.47572944057,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_2",
+          "oracle_value_arcsec": -518018643.57181674,
+          "reference_value_arcsec": -518018643.57181674,
+          "oracle_value_deg": -143894.06765883797,
+          "reference_value_deg": -143894.06765883797,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_3",
+          "oracle_value_arcsec": -274335090.10699725,
+          "reference_value_arcsec": -274335090.10699725,
+          "oracle_value_deg": -76204.19169638812,
+          "reference_value_deg": -76204.19169638812,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_4",
+          "oracle_value_arcsec": -43578078.84143326,
+          "reference_value_arcsec": -43578078.84143326,
+          "oracle_value_deg": -12105.021900398127,
+          "reference_value_deg": -12105.021900398127,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_5",
+          "oracle_value_arcsec": -17417798.31728602,
+          "reference_value_arcsec": -17417798.31728602,
+          "oracle_value_deg": -4838.277310357227,
+          "reference_value_deg": -4838.277310357227,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_6",
+          "oracle_value_arcsec": -5039200.044190659,
+          "reference_value_arcsec": -5039200.044190659,
+          "oracle_value_deg": -1399.7777900529609,
+          "reference_value_deg": -1399.7777900529609,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_7",
+          "oracle_value_arcsec": -2050481.4729735008,
+          "reference_value_arcsec": -2050481.4729735008,
+          "oracle_value_deg": -569.5781869370836,
+          "reference_value_deg": -569.5781869370836,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        }
+      ],
+      "meeus_crosscheck": {
+        "Meeus_M_deg": 4.282767543249065,
+        "ELP_LP_deg": -143995.717232485,
+        "M_minus_LP_deg": 144000.00000002826,
+        "Meeus_Mp_deg": 98.83365319063887,
+        "ELP_L_deg": -1908621.1627453284,
+        "Mp_minus_L_deg": 1908719.996398519,
+        "Meeus_D_deg": 185.952545711305,
+        "ELP_D_deg": -1780734.043862235,
+        "Meeus_F_deg": 164.8380700754933,
+        "ELP_F_deg": -1932675.1579259916
+      },
+      "max_oracle_reference_difference_arcsec": 0.0,
+      "arguments_match_reference": true
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "t_atomic_s": -3565033897.0,
+      "jd_tt": 2415021.0004882407,
+      "julian_century_tt": -0.9999726081248258,
+      "scales": {
+        "utc_iso": "1900-01-01T12:00:00+00:00",
+        "tai_iso": "1900-01-01T12:00:10+00:00",
+        "tt_iso": "1900-01-01T12:00:42.184000+00:00",
+        "tdb_iso": "1900-01-01T12:00:42.183984+00:00",
+        "jd_utc": 2415021.0,
+        "jd_tt": 2415021.0004882407,
+        "jd_tdb": 2415021.0004882407
+      },
+      "arguments": [
+        {
+          "name": "D",
+          "oracle_value_arcsec": -1601845438.4754288,
+          "reference_value_arcsec": -1601845438.4754288,
+          "oracle_value_deg": -444957.06624317466,
+          "reference_value_deg": -444957.06624317466,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "LP_l_prime_sun",
+          "oracle_value_arcsec": -129601926.9140855,
+          "reference_value_arcsec": -129601926.9140855,
+          "oracle_value_deg": -36000.53525391264,
+          "reference_value_deg": -36000.53525391264,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "L_l_moon",
+          "oracle_value_arcsec": -1717382965.9177105,
+          "reference_value_arcsec": -1717382965.9177105,
+          "oracle_value_deg": -477050.8238660307,
+          "reference_value_deg": -477050.8238660307,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "F",
+          "oracle_value_arcsec": -1739143846.8758411,
+          "reference_value_arcsec": -1739143846.8758411,
+          "oracle_value_deg": -483095.51302106696,
+          "reference_value_deg": -483095.51302106696,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W1",
+          "oracle_value_arcsec": -1731725951.6256673,
+          "reference_value_arcsec": -1731725951.6256673,
+          "oracle_value_deg": -481034.98656268534,
+          "reference_value_deg": -481034.98656268534,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W2",
+          "oracle_value_arcsec": -14342985.70795678,
+          "reference_value_arcsec": -14342985.70795678,
+          "oracle_value_deg": -3984.162696654661,
+          "reference_value_deg": -3984.162696654661,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W3",
+          "oracle_value_arcsec": 7417895.250173837,
+          "reference_value_arcsec": 7417895.250173837,
+          "oracle_value_deg": 2060.5264583816215,
+          "reference_value_deg": 2060.5264583816215,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "T",
+          "oracle_value_arcsec": -129232513.15023848,
+          "reference_value_arcsec": -129232513.15023848,
+          "oracle_value_deg": -35897.92031951069,
+          "reference_value_deg": -35897.92031951069,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "OBP",
+          "oracle_value_arcsec": 369413.7638470264,
+          "reference_value_arcsec": 369413.7638470264,
+          "oracle_value_deg": 102.61493440195177,
+          "reference_value_deg": 102.61493440195177,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_0",
+          "oracle_value_arcsec": -537178785.8164759,
+          "reference_value_arcsec": -537178785.8164759,
+          "oracle_value_deg": -149216.3293934655,
+          "reference_value_deg": -149216.3293934655,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_1",
+          "oracle_value_arcsec": -210003238.66477114,
+          "reference_value_arcsec": -210003238.66477114,
+          "oracle_value_deg": -58334.23296243643,
+          "reference_value_deg": -58334.23296243643,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_2",
+          "oracle_value_arcsec": -129232513.13003074,
+          "reference_value_arcsec": -129232513.13003074,
+          "oracle_value_deg": -35897.920313897426,
+          "reference_value_deg": -35897.920313897426,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_3",
+          "oracle_value_arcsec": -67623630.3648957,
+          "reference_value_arcsec": -67623630.3648957,
+          "oracle_value_deg": -18784.341768026585,
+          "reference_value_deg": -18784.341768026585,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_4",
+          "oracle_value_arcsec": -10801695.812163346,
+          "reference_value_arcsec": -10801695.812163346,
+          "oracle_value_deg": -3000.4710589342626,
+          "reference_value_deg": -3000.4710589342626,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_5",
+          "oracle_value_arcsec": -4219210.248821396,
+          "reference_value_arcsec": -4219210.248821396,
+          "oracle_value_deg": -1172.0028468948324,
+          "reference_value_deg": -1172.0028468948324,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_6",
+          "oracle_value_arcsec": -411840.92406767746,
+          "reference_value_arcsec": -411840.92406767746,
+          "oracle_value_deg": -114.40025668546596,
+          "reference_value_deg": -114.40025668546596,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_7",
+          "oracle_value_arcsec": 309126.42009820393,
+          "reference_value_arcsec": 309126.42009820393,
+          "oracle_value_deg": 85.86845002727887,
+          "reference_value_deg": 85.86845002727887,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        }
+      ],
+      "meeus_crosscheck": {
+        "Meeus_M_deg": 359.46474615953775,
+        "ELP_LP_deg": -36000.53525391264,
+        "M_minus_LP_deg": 36360.00000007218,
+        "Meeus_Mp_deg": 309.1759892188711,
+        "ELP_L_deg": -477050.8238660307,
+        "Mp_minus_L_deg": 477359.9998552496,
+        "Meeus_D_deg": 2.933606165635865,
+        "ELP_D_deg": -444957.06624317466,
+        "Meeus_F_deg": 24.486727632873226,
+        "ELP_F_deg": -483095.51302106696
+      },
+      "max_oracle_reference_difference_arcsec": 0.0,
+      "arguments_match_reference": true
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "t_atomic_s": 537410903.0,
+      "jd_tt": 2462503.000800741,
+      "julian_century_tt": 0.30001371117702685,
+      "scales": {
+        "utc_iso": "2030-01-01T12:00:00+00:00",
+        "tai_iso": "2030-01-01T12:00:37+00:00",
+        "tt_iso": "2030-01-01T12:01:09.184000+00:00",
+        "tdb_iso": "2030-01-01T12:01:09.183933+00:00",
+        "jd_utc": 2462503.0,
+        "jd_tt": 2462503.000800741,
+        "jd_tdb": 2462503.00080074
+      },
+      "arguments": [
+        {
+          "name": "D",
+          "oracle_value_arcsec": 481982719.1354775,
+          "reference_value_arcsec": 481982719.1354775,
+          "oracle_value_deg": 133884.08864874375,
+          "reference_value_deg": 133884.08864874375,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "LP_l_prime_sun",
+          "oracle_value_arcsec": 38871855.979213245,
+          "reference_value_arcsec": 38871855.979213245,
+          "oracle_value_deg": 10797.737772003678,
+          "reference_value_deg": 10797.737772003678,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "L_l_moon",
+          "oracle_value_arcsec": 515884202.8888523,
+          "reference_value_arcsec": 515884202.8888523,
+          "oracle_value_deg": 143301.16746912565,
+          "reference_value_deg": 143301.16746912565,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "F",
+          "oracle_value_arcsec": 522217808.35059613,
+          "reference_value_arcsec": 522217808.35059613,
+          "oracle_value_deg": 145060.50231961004,
+          "reference_value_deg": 145060.50231961004,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W1",
+          "oracle_value_arcsec": 520577497.9745762,
+          "reference_value_arcsec": 520577497.9745762,
+          "oracle_value_deg": 144604.8605484934,
+          "reference_value_deg": 144604.8605484934,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W2",
+          "oracle_value_arcsec": 4693295.085723892,
+          "reference_value_arcsec": 4693295.085723892,
+          "oracle_value_deg": 1303.6930793677477,
+          "reference_value_deg": 1303.6930793677477,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "W3",
+          "oracle_value_arcsec": -1640310.3760199302,
+          "reference_value_arcsec": -1640310.3760199302,
+          "oracle_value_deg": -455.6417711166473,
+          "reference_value_deg": -455.6417711166473,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "T",
+          "oracle_value_arcsec": 39242778.83909871,
+          "reference_value_arcsec": 39242778.83909871,
+          "oracle_value_deg": 10900.771899749641,
+          "reference_value_deg": 10900.771899749641,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "OBP",
+          "oracle_value_arcsec": 370922.8598854627,
+          "reference_value_arcsec": 370922.8598854627,
+          "oracle_value_deg": 103.03412774596185,
+          "reference_value_deg": 103.03412774596185,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_0",
+          "oracle_value_arcsec": 162345969.8732434,
+          "reference_value_arcsec": 162345969.8732434,
+          "oracle_value_deg": 45096.10274256761,
+          "reference_value_deg": 45096.10274256761,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_1",
+          "oracle_value_arcsec": 63857256.66638285,
+          "reference_value_arcsec": 63857256.66638285,
+          "oracle_value_deg": 17738.126851773013,
+          "reference_value_deg": 17738.126851773013,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_2",
+          "oracle_value_arcsec": 39242778.840916626,
+          "reference_value_arcsec": 39242778.840916626,
+          "oracle_value_deg": 10900.771900254618,
+          "reference_value_deg": 10900.771900254618,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_3",
+          "oracle_value_arcsec": 21952027.836228926,
+          "reference_value_arcsec": 21952027.836228926,
+          "oracle_value_deg": 6097.785510063591,
+          "reference_value_deg": 6097.785510063591,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_4",
+          "oracle_value_arcsec": 3401513.2743672724,
+          "reference_value_arcsec": 3401513.2743672724,
+          "oracle_value_deg": 944.8647984353535,
+          "reference_value_deg": 944.8647984353535,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_5",
+          "oracle_value_arcsec": 1500222.118562888,
+          "reference_value_arcsec": 1500222.118562888,
+          "oracle_value_deg": 416.72836626746886,
+          "reference_value_deg": 416.72836626746886,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_6",
+          "oracle_value_arcsec": 1593363.5258217105,
+          "reference_value_arcsec": 1593363.5258217105,
+          "oracle_value_deg": 442.6009793949196,
+          "reference_value_deg": 442.6009793949196,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        },
+        {
+          "name": "planetary_7",
+          "oracle_value_arcsec": 1331631.0765026882,
+          "reference_value_arcsec": 1331631.0765026882,
+          "oracle_value_deg": 369.8975212507467,
+          "reference_value_deg": 369.8975212507467,
+          "difference_arcsec": 0.0,
+          "difference_deg": 0.0
+        }
+      ],
+      "meeus_crosscheck": {
+        "Meeus_M_deg": 357.7377719971755,
+        "ELP_LP_deg": 10797.737772003678,
+        "M_minus_LP_deg": -10440.000000006503,
+        "Meeus_Mp_deg": 21.167393384152092,
+        "ELP_L_deg": 143301.16746912565,
+        "Mp_minus_L_deg": -143280.0000757415,
+        "Meeus_D_deg": 324.0885799722164,
+        "ELP_D_deg": 133884.08864874375,
+        "Meeus_F_deg": 340.50229150327505,
+        "ELP_F_deg": 145060.50231961004
+      },
+      "max_oracle_reference_difference_arcsec": 0.0,
+      "arguments_match_reference": true
+    }
+  ]
+}

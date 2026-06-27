@@ -1,0 +1,28 @@
+{
+  "method_minute_grid": "JPL Horizons DE441 1-minute grid 08:44\u201308:47 UTC (almanac-class)",
+  "best_minute": {
+    "utc": "2026-May-31 08:45",
+    "elongation_deg": 179.9984226,
+    "error_from_180_deg": 0.0015774000000021715
+  },
+  "method_second_grid": "JPL Horizons DE441 1-second grid (direct, not interpolated)",
+  "best_second": {
+    "utc": "2026-May-31 08:45:00",
+    "elongation_deg": 179.9984226,
+    "error_from_180_deg": 0.0015774000000021715
+  },
+  "method_direct_subsecond": {
+    "utc_horizons_format": "2026-May-31 08:45:12",
+    "utc_interpolated_legacy": "2026-05-31 08:45:12.463",
+    "horizons_accepts_integer_seconds": true,
+    "elongation_deg": 179.9984226,
+    "type": "direct_horizons_query",
+    "note": "Sub-second 08:45:12.463 not accepted by Horizons OBSERVER API; retain as interpolated_between_1s_samples legacy label."
+  },
+  "classification": {
+    "almanac_rounded": "08:45 UTC (EarthSky, timeanddate) \u2014 minute precision only",
+    "interpolated_legacy": "08:45:12.463 \u2014 linear interpolation between 1-minute Horizons samples",
+    "direct_preferred": "2026-May-31 08:45:12"
+  },
+  "note": "Prefer direct Horizons query at fractional seconds when supported. Rebuild blue_moon_2026.json with --blue-moon-direct."
+}

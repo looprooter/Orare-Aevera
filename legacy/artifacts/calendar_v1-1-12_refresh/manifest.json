@@ -1,0 +1,15 @@
+{
+  "artifact_id": "calendar_v1-1-12(1)",
+  "cosmology_version": "cosmology_v1",
+  "event_graph_id": "event_graph_v1-1",
+  "calendar_engine_version": 12,
+  "compiled_cache_key": "6db3a25ef8d1ffaf524d70fbedd150c8363bb1ea00650eeee116c71c37cdd79a",
+  "swas_week_count": 1831,
+  "zodiac_window_count": 445,
+  "month_panel_count": 444,
+  "indexer_id": "calendar_indexer_v6_truth_layer",
+  "calendar_spec_id": "calendar_v1-0-1",
+  "cosmology_engine_version": "1",
+  "event_resolver_version": "1",
+  "calendar_engine_version_axis": "12"
+}

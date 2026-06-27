@@ -1,0 +1,70 @@
+{
+  "generated_utc": "2026-06-26T03:51:48.967701+00:00",
+  "phase": "phase12.3",
+  "purpose": "Production readiness assessment for lunar backends",
+  "categories_documented": {
+    "PRODUCTION": "Approved for compute_state() and user-facing ephemeris",
+    "EXPERIMENTAL": "Implemented parallel backend under active validation",
+    "RESEARCH_ONLY": "Validated for science/audit; not production candidate",
+    "ARCHIVED": "Retained for history; not recommended for use"
+  },
+  "models": {
+    "MEEUS_CH47": {
+      "category": "PRODUCTION",
+      "implementation_status": "COMPLETE",
+      "validation_status": "VALIDATED",
+      "validation_phases": [
+        "phase11",
+        "phase12"
+      ],
+      "horizons_agreement": {
+        "reference": "JPL Horizons DE441 drift-validation grid",
+        "epochs_compared": 12,
+        "delta_lambda_deg_rms": 0.005472979060349888,
+        "delta_lambda_deg_max": 0.014056544321249476,
+        "assessment": "Sub-arcminute RMS; suitable for Cosmology_v1 production"
+      },
+      "historical_stability": {
+        "assessment": "Stable within Meeus validity range on drift grid",
+        "note": "Residual nutation/aberration vs Horizons apparent documented"
+      },
+      "production_suitability": true,
+      "rationale": "Default production lunar model via compute_state(); best measured Horizons agreement on Cosmology_v1 drift-validation epochs"
+    },
+    "ELP2000_FULL": {
+      "category": "RESEARCH_ONLY",
+      "implementation_status": "COMPLETE",
+      "validation_status": "VALIDATED_VS_IMCCE",
+      "validation_phases": [
+        "phase12",
+        "phase12.1",
+        "phase12.2",
+        "phase12.25"
+      ],
+      "horizons_agreement": {
+        "reference": "JPL Horizons DE441 drift-validation grid",
+        "epochs_compared": 12,
+        "delta_lambda_deg_rms": 83.79092117410731,
+        "delta_lambda_deg_max": 166.3314837450202,
+        "j2000_raw_delta_lambda_deg": 1.8194750805580213,
+        "assessment": "Not Horizons-competitive; frame/theory gap not implementation bug"
+      },
+      "historical_stability": {
+        "assessment": "Catastrophic beyond |T| \u2273 1 cy (Poisson series validity)",
+        "imcce_parity_tiers": {
+          "RECOMMENDED": 3,
+          "ACCEPTABLE": 1,
+          "UNSUPPORTED": 8
+        }
+      },
+      "production_suitability": false,
+      "rationale": "Scientifically valid IMCCE-parity implementation retained for audit and research; does not outperform Meeus vs Horizons for Cosmology_v1 production use case"
+    }
+  },
+  "summary": {
+    "production_model": "MEEUS_CH47",
+    "research_model": "ELP2000_FULL",
+    "archived_models": [],
+    "experimental_models": []
+  }
+}

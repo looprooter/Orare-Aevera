@@ -1,0 +1,16 @@
+poetry : SWAS v2 flagged unresolvable horizon cluster week_id=0 (len>9)
+At C:\Users\Omar\AppData\Local\Temp\ps-script-86e00442-b8b7-4885-a279-f9e525ab596e.ps1:106 char:1
++ poetry run python scripts/build_calendar_artifact.py --artifact-id ca ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (SWAS v2 flagged...ek_id=0 (len>9):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Compiling calendar_v1-1-12(1) à
+Traceback (most recent call last):
+  File "C:\Users\Omar\Code\Oracle_LLM\scripts\build_calendar_artifact.py", line 67, in <module>
+    main()
+  File "C:\Users\Omar\Code\Oracle_LLM\scripts\build_calendar_artifact.py", line 60, in main
+    register_artifact(target_id, artifacts_base=base_root)
+  File "C:\Users\Omar\Code\Oracle_LLM\CALENDAR\models\artifacts\registry.py", line 76, in register_artifact
+    raise ValueError(f"artifact folder not found: {artifact_id!r}")
+ValueError: artifact folder not found: 'calendar_v1-1-12(1)'

@@ -1,0 +1,294 @@
+{
+  "generated_utc": "2026-06-26T03:51:35.991786+00:00",
+  "phase": "phase12.1",
+  "conclusion": "ELP receives T from TT via julian_century_tt; UTC/TAI are not passed directly to the series evaluator.",
+  "per_epoch": [
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "t_atomic_s": -409360297.0,
+      "jd_tt": 2451545.0007428704,
+      "julian_century_tt": 2.033868262736786e-08,
+      "scales": {
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "tai_iso": "2000-01-01T12:00:32+00:00",
+        "tt_iso": "2000-01-01T12:01:04.184000+00:00",
+        "tdb_iso": "2000-01-01T12:01:04.183927+00:00",
+        "jd_utc": 2451545.0,
+        "jd_tt": 2451545.0007428704,
+        "jd_tdb": 2451545.0007428695
+      },
+      "input": "Mayan atomic seconds since J2000 (t_atomic)",
+      "not_used_directly_by_elp": [
+        "UTC",
+        "TAI",
+        "atomic seconds as T"
+      ],
+      "elp_time_variable": {
+        "name": "T",
+        "definition": "Julian centuries since J2000.0 TT",
+        "formula": "(jd_tt - 2451545.0) / 36525",
+        "value": 2.033868262736786e-08
+      },
+      "timescales": {
+        "utc": "2000-01-01T12:00:00+00:00",
+        "tai": "2000-01-01T12:00:32+00:00",
+        "tt": "2000-01-01T12:01:04.184000+00:00",
+        "tdb": "2000-01-01T12:01:04.183927+00:00",
+        "jd_utc": 2451545.0,
+        "jd_tt": 2451545.0007428704,
+        "jd_tdb": 2451545.0007428695,
+        "jd_tt_recompute": 2451545.0007428704,
+        "tt_minus_tai_seconds": 32.184,
+        "tdb_minus_tt_seconds": -7.263768452061009e-05
+      },
+      "time_scale_correct": true
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "t_atomic_s": 0.0,
+      "jd_tt": 2456282.9671780556,
+      "julian_century_tt": 0.12971847167845452,
+      "scales": {
+        "utc_iso": "2012-12-21T11:11:37+00:00",
+        "tai_iso": "2012-12-21T11:12:12+00:00",
+        "tt_iso": "2012-12-21T11:12:44.184000+00:00",
+        "tdb_iso": "2012-12-21T11:12:44.183629+00:00",
+        "jd_utc": 2456282.966400463,
+        "jd_tt": 2456282.9671780556,
+        "jd_tdb": 2456282.9671780514
+      },
+      "input": "Mayan atomic seconds since J2000 (t_atomic)",
+      "not_used_directly_by_elp": [
+        "UTC",
+        "TAI",
+        "atomic seconds as T"
+      ],
+      "elp_time_variable": {
+        "name": "T",
+        "definition": "Julian centuries since J2000.0 TT",
+        "formula": "(jd_tt - 2451545.0) / 36525",
+        "value": 0.12971847167845452
+      },
+      "timescales": {
+        "utc": "2012-12-21T11:11:37+00:00",
+        "tai": "2012-12-21T11:12:12+00:00",
+        "tt": "2012-12-21T11:12:44.184000+00:00",
+        "tdb": "2012-12-21T11:12:44.183629+00:00",
+        "jd_utc": 2456282.966400463,
+        "jd_tt": 2456282.9671780556,
+        "jd_tdb": 2456282.9671780514,
+        "jd_tt_recompute": 2456282.9671780556,
+        "tt_minus_tai_seconds": 32.184,
+        "tdb_minus_tt_seconds": -0.0003713200692242213
+      },
+      "time_scale_correct": true
+    },
+    {
+      "epoch_id": "winter_solstice_2012",
+      "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+      "t_atomic_s": 0.627,
+      "jd_tt": 2456282.9671853124,
+      "julian_century_tt": 0.12971847187713667,
+      "scales": {
+        "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+        "tai_iso": "2012-12-21T11:12:12.627000+00:00",
+        "tt_iso": "2012-12-21T11:12:44.811000+00:00",
+        "tdb_iso": "2012-12-21T11:12:44.810629+00:00",
+        "jd_utc": 2456282.96640772,
+        "jd_tt": 2456282.9671853124,
+        "jd_tdb": 2456282.967185308
+      },
+      "input": "Mayan atomic seconds since J2000 (t_atomic)",
+      "not_used_directly_by_elp": [
+        "UTC",
+        "TAI",
+        "atomic seconds as T"
+      ],
+      "elp_time_variable": {
+        "name": "T",
+        "definition": "Julian centuries since J2000.0 TT",
+        "formula": "(jd_tt - 2451545.0) / 36525",
+        "value": 0.12971847187713667
+      },
+      "timescales": {
+        "utc": "2012-12-21T11:11:37.627000+00:00",
+        "tai": "2012-12-21T11:12:12.627000+00:00",
+        "tt": "2012-12-21T11:12:44.811000+00:00",
+        "tdb": "2012-12-21T11:12:44.810629+00:00",
+        "jd_utc": 2456282.96640772,
+        "jd_tt": 2456282.9671853124,
+        "jd_tdb": 2456282.967185308,
+        "jd_tt_recompute": 2456282.9671853124,
+        "tt_minus_tai_seconds": 32.184,
+        "tdb_minus_tt_seconds": -0.00037131986418227847
+      },
+      "time_scale_correct": true
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "t_atomic_s": 424128815.463,
+      "jd_tt": 2461191.8655283223,
+      "julian_century_tt": 0.26411678380074716,
+      "scales": {
+        "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+        "tai_iso": "2026-05-31T08:45:49.463000+00:00",
+        "tt_iso": "2026-05-31T08:46:21.647000+00:00",
+        "tdb_iso": "2026-05-31T08:46:21.647926+00:00",
+        "jd_utc": 2461191.8647275814,
+        "jd_tt": 2461191.8655283223,
+        "jd_tdb": 2461191.865528333
+      },
+      "input": "Mayan atomic seconds since J2000 (t_atomic)",
+      "not_used_directly_by_elp": [
+        "UTC",
+        "TAI",
+        "atomic seconds as T"
+      ],
+      "elp_time_variable": {
+        "name": "T",
+        "definition": "Julian centuries since J2000.0 TT",
+        "formula": "(jd_tt - 2451545.0) / 36525",
+        "value": 0.26411678380074716
+      },
+      "timescales": {
+        "utc": "2026-05-31T08:45:12.463000+00:00",
+        "tai": "2026-05-31T08:45:49.463000+00:00",
+        "tt": "2026-05-31T08:46:21.647000+00:00",
+        "tdb": "2026-05-31T08:46:21.647926+00:00",
+        "jd_utc": 2461191.8647275814,
+        "jd_tt": 2461191.8655283223,
+        "jd_tdb": 2461191.865528333,
+        "jd_tt_recompute": 2461191.8655283223,
+        "tt_minus_tai_seconds": 32.184,
+        "tdb_minus_tt_seconds": 0.0009264265781952519
+      },
+      "time_scale_correct": true
+    },
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "t_atomic_s": -13032141097.0,
+      "jd_tt": 2305448.0004882407,
+      "julian_century_tt": -3.999917851109083,
+      "scales": {
+        "utc_iso": "1600-01-01T12:00:00+00:00",
+        "tai_iso": "1600-01-01T12:00:10+00:00",
+        "tt_iso": "1600-01-01T12:00:42.184000+00:00",
+        "tdb_iso": "1600-01-01T12:00:42.184126+00:00",
+        "jd_utc": 2305448.0,
+        "jd_tt": 2305448.0004882407,
+        "jd_tdb": 2305448.000488242
+      },
+      "input": "Mayan atomic seconds since J2000 (t_atomic)",
+      "not_used_directly_by_elp": [
+        "UTC",
+        "TAI",
+        "atomic seconds as T"
+      ],
+      "elp_time_variable": {
+        "name": "T",
+        "definition": "Julian centuries since J2000.0 TT",
+        "formula": "(jd_tt - 2451545.0) / 36525",
+        "value": -3.999917851109083
+      },
+      "timescales": {
+        "utc": "1600-01-01T12:00:00+00:00",
+        "tai": "1600-01-01T12:00:10+00:00",
+        "tt": "1600-01-01T12:00:42.184000+00:00",
+        "tdb": "1600-01-01T12:00:42.184126+00:00",
+        "jd_utc": 2305448.0,
+        "jd_tt": 2305448.0004882407,
+        "jd_tdb": 2305448.000488242,
+        "jd_tt_recompute": 2305448.0004882407,
+        "tt_minus_tai_seconds": 32.184,
+        "tdb_minus_tt_seconds": 0.0001260350843146393
+      },
+      "time_scale_correct": true
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "t_atomic_s": -3565033897.0,
+      "jd_tt": 2415021.0004882407,
+      "julian_century_tt": -0.9999726081248258,
+      "scales": {
+        "utc_iso": "1900-01-01T12:00:00+00:00",
+        "tai_iso": "1900-01-01T12:00:10+00:00",
+        "tt_iso": "1900-01-01T12:00:42.184000+00:00",
+        "tdb_iso": "1900-01-01T12:00:42.183984+00:00",
+        "jd_utc": 2415021.0,
+        "jd_tt": 2415021.0004882407,
+        "jd_tdb": 2415021.0004882407
+      },
+      "input": "Mayan atomic seconds since J2000 (t_atomic)",
+      "not_used_directly_by_elp": [
+        "UTC",
+        "TAI",
+        "atomic seconds as T"
+      ],
+      "elp_time_variable": {
+        "name": "T",
+        "definition": "Julian centuries since J2000.0 TT",
+        "formula": "(jd_tt - 2451545.0) / 36525",
+        "value": -0.9999726081248258
+      },
+      "timescales": {
+        "utc": "1900-01-01T12:00:00+00:00",
+        "tai": "1900-01-01T12:00:10+00:00",
+        "tt": "1900-01-01T12:00:42.184000+00:00",
+        "tdb": "1900-01-01T12:00:42.183984+00:00",
+        "jd_utc": 2415021.0,
+        "jd_tt": 2415021.0004882407,
+        "jd_tdb": 2415021.0004882407,
+        "jd_tt_recompute": 2415021.0004882407,
+        "tt_minus_tai_seconds": 32.184,
+        "tdb_minus_tt_seconds": -1.5710981652956795e-05
+      },
+      "time_scale_correct": true
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "t_atomic_s": 537410903.0,
+      "jd_tt": 2462503.000800741,
+      "julian_century_tt": 0.30001371117702685,
+      "scales": {
+        "utc_iso": "2030-01-01T12:00:00+00:00",
+        "tai_iso": "2030-01-01T12:00:37+00:00",
+        "tt_iso": "2030-01-01T12:01:09.184000+00:00",
+        "tdb_iso": "2030-01-01T12:01:09.183933+00:00",
+        "jd_utc": 2462503.0,
+        "jd_tt": 2462503.000800741,
+        "jd_tdb": 2462503.00080074
+      },
+      "input": "Mayan atomic seconds since J2000 (t_atomic)",
+      "not_used_directly_by_elp": [
+        "UTC",
+        "TAI",
+        "atomic seconds as T"
+      ],
+      "elp_time_variable": {
+        "name": "T",
+        "definition": "Julian centuries since J2000.0 TT",
+        "formula": "(jd_tt - 2451545.0) / 36525",
+        "value": 0.30001371117702685
+      },
+      "timescales": {
+        "utc": "2030-01-01T12:00:00+00:00",
+        "tai": "2030-01-01T12:00:37+00:00",
+        "tt": "2030-01-01T12:01:09.184000+00:00",
+        "tdb": "2030-01-01T12:01:09.183933+00:00",
+        "jd_utc": 2462503.0,
+        "jd_tt": 2462503.000800741,
+        "jd_tdb": 2462503.00080074,
+        "jd_tt_recompute": 2462503.000800741,
+        "tt_minus_tai_seconds": 32.184,
+        "tdb_minus_tt_seconds": -6.652670146017944e-05
+      },
+      "time_scale_correct": true
+    }
+  ]
+}

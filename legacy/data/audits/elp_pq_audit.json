@@ -1,0 +1,1644 @@
+{
+  "generated_utc": "2026-06-26T03:51:48.770657+00:00",
+  "phase": "phase12.25",
+  "purpose": "Determine whether Laskar p,q is required, inverted, embedded, duplicated, or misapplied for Horizons comparison",
+  "variants_tested": [
+    {
+      "id": "none",
+      "label": "A \u2014 No p,q (raw ELP internal reference)"
+    },
+    {
+      "id": "forward_full",
+      "label": "B \u2014 Forward p,q (IMCCE elp82b_2 Laskar rotation)"
+    },
+    {
+      "id": "inverse_full",
+      "label": "C \u2014 Inverse p,q applied to raw coordinates (wrong-direction test)"
+    },
+    {
+      "id": "partial_p_only",
+      "label": "D1 \u2014 Partial: p terms only (q=0)"
+    },
+    {
+      "id": "partial_q_only",
+      "label": "D2 \u2014 Partial: q terms only (p=0)"
+    },
+    {
+      "id": "partial_no_tw",
+      "label": "D3 \u2014 Partial: p,q with tw=0 (degenerate rotation test)"
+    }
+  ],
+  "per_epoch": [
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "t_atomic_s": -409360297.0,
+      "jd_tt": 2451545.0007428704,
+      "julian_century_tt": 2.033868262736786e-08,
+      "scales": {
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "tai_iso": "2000-01-01T12:00:32+00:00",
+        "tt_iso": "2000-01-01T12:01:04.184000+00:00",
+        "tdb_iso": "2000-01-01T12:01:04.183927+00:00",
+        "jd_utc": 2451545.0,
+        "jd_tt": 2451545.0007428704,
+        "jd_tdb": 2451545.0007428695
+      },
+      "pq_polynomials_at_epoch": {
+        "p": 2.070557417660178e-13,
+        "q": -2.307810019670988e-12,
+        "tw": 2.0
+      },
+      "variants": [
+        {
+          "variant_id": "none",
+          "label": "A \u2014 No p,q (raw ELP internal reference)",
+          "oracle": {
+            "longitude_deg": 225.14312198055802,
+            "latitude_deg": -4.392495839619067,
+            "distance_au": 0.0024848275402342937,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "imcce": {
+            "longitude_deg": 225.14312198056308,
+            "latitude_deg": -4.39249583961886,
+            "distance_au": 0.002484827540234274,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 0.0,
+            "delta_beta_deg": 0.0,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": 0.0,
+            "delta_beta_arcsec": 0.0
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -1.8212631403002888e-08,
+            "delta_beta_arcsec": -7.45004058444465e-10,
+            "delta_distance_au": 1.951563910473908e-17
+          },
+          "horizons": {
+            "delta_lambda_deg": 1.8194750805580213,
+            "delta_beta_deg": -9.563240039619068,
+            "delta_distance_au": -0.00020516149918570637,
+            "delta_lambda_arcsec": 6550.110290008877,
+            "delta_beta_arcsec": -34427.664142628644
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": 0.0
+        },
+        {
+          "variant_id": "forward_full",
+          "label": "B \u2014 Forward p,q (IMCCE elp82b_2 Laskar rotation)",
+          "oracle": {
+            "longitude_deg": 347.30797802032714,
+            "latitude_deg": -13.799432660636032,
+            "distance_au": 0.002484827540234294,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "imcce": {
+            "longitude_deg": 347.307978020343,
+            "latitude_deg": -13.799432660635386,
+            "distance_au": 0.002484827540234274,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 122.16485603976912,
+            "delta_beta_deg": -9.406936821016966,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": 439793.48174316884,
+            "delta_beta_arcsec": -33864.97255566108
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -5.709352990379557e-08,
+            "delta_beta_arcsec": -2.3277380023500882e-09,
+            "delta_distance_au": 1.9949319973733282e-17
+          },
+          "horizons": {
+            "delta_lambda_deg": 123.98433112032714,
+            "delta_beta_deg": -18.97017686063603,
+            "delta_distance_au": -0.00020516149918570594,
+            "delta_lambda_arcsec": 446343.59203317773,
+            "delta_beta_arcsec": -68292.63669828972
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -122.16485603976912
+        },
+        {
+          "variant_id": "inverse_full",
+          "label": "C \u2014 Inverse p,q applied to raw coordinates (wrong-direction test)",
+          "oracle": {
+            "longitude_deg": 347.3079780204564,
+            "latitude_deg": -13.799432660705943,
+            "distance_au": 0.002484827540234294,
+            "frame": "ELP_INTERNAL_INVERSE_PQ_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 347.3079780204723,
+            "latitude_deg": -13.799432660705298,
+            "distance_au": 0.002484827540234274,
+            "frame": "ELP_INTERNAL_INVERSE_PQ_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 122.16485603989838,
+            "delta_beta_deg": -9.406936821086877,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": 439793.48174363415,
+            "delta_beta_arcsec": -33864.972555912755
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -5.729816621169448e-08,
+            "delta_beta_arcsec": -2.3213431177282473e-09,
+            "delta_distance_au": 1.9949319973733282e-17
+          },
+          "horizons": {
+            "delta_lambda_deg": 123.9843311204564,
+            "delta_beta_deg": -18.97017686070594,
+            "delta_distance_au": -0.00020516149918570594,
+            "delta_lambda_arcsec": 446343.59203364304,
+            "delta_beta_arcsec": -68292.63669854139
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -122.16485603989838
+        },
+        {
+          "variant_id": "partial_p_only",
+          "label": "D1 \u2014 Partial: p terms only (q=0)",
+          "oracle": {
+            "longitude_deg": 347.3079780203905,
+            "latitude_deg": -13.799432660694135,
+            "distance_au": 0.002484827540234294,
+            "frame": "PARTIAL_P_ONLY_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 347.3079780204064,
+            "latitude_deg": -13.799432660693487,
+            "distance_au": 0.002484827540234274,
+            "frame": "PARTIAL_P_ONLY_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 122.1648560398325,
+            "delta_beta_deg": -9.406936821075067,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": 439793.481743397,
+            "delta_beta_arcsec": -33864.97255587024
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -5.709352990379557e-08,
+            "delta_beta_arcsec": -2.334132886971929e-09,
+            "delta_distance_au": 1.9949319973733282e-17
+          },
+          "horizons": {
+            "delta_lambda_deg": 123.98433112039052,
+            "delta_beta_deg": -18.970176860694135,
+            "delta_distance_au": -0.00020516149918570594,
+            "delta_lambda_arcsec": 446343.5920334059,
+            "delta_beta_arcsec": -68292.63669849889
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -122.1648560398325
+        },
+        {
+          "variant_id": "partial_q_only",
+          "label": "D2 \u2014 Partial: q terms only (p=0)",
+          "oracle": {
+            "longitude_deg": 347.3079780203284,
+            "latitude_deg": -13.799432660612885,
+            "distance_au": 0.002484827540234294,
+            "frame": "PARTIAL_Q_ONLY_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 347.3079780203443,
+            "latitude_deg": -13.799432660612238,
+            "distance_au": 0.002484827540234274,
+            "frame": "PARTIAL_Q_ONLY_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 122.16485603977037,
+            "delta_beta_deg": -9.406936820993817,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": 439793.4817431733,
+            "delta_beta_arcsec": -33864.97255557774
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -5.729816621169448e-08,
+            "delta_beta_arcsec": -2.3277380023500882e-09,
+            "delta_distance_au": 1.9949319973733282e-17
+          },
+          "horizons": {
+            "delta_lambda_deg": 123.98433112032839,
+            "delta_beta_deg": -18.970176860612884,
+            "delta_distance_au": -0.00020516149918570594,
+            "delta_lambda_arcsec": 446343.5920331822,
+            "delta_beta_arcsec": -68292.63669820638
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -122.16485603977037
+        },
+        {
+          "variant_id": "partial_no_tw",
+          "label": "D3 \u2014 Partial: p,q with tw=0 (degenerate rotation test)",
+          "oracle": {
+            "longitude_deg": 347.3079780203918,
+            "latitude_deg": -13.79943266067099,
+            "distance_au": 0.002484827540234294,
+            "frame": "PARTIAL_NO_TW_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 347.30797802040763,
+            "latitude_deg": -13.79943266067034,
+            "distance_au": 0.002484827540234274,
+            "frame": "PARTIAL_NO_TW_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 122.16485603983375,
+            "delta_beta_deg": -9.406936821051922,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": 439793.4817434015,
+            "delta_beta_arcsec": -33864.97255578692
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -5.709352990379557e-08,
+            "delta_beta_arcsec": -2.34052777159377e-09,
+            "delta_distance_au": 1.9949319973733282e-17
+          },
+          "horizons": {
+            "delta_lambda_deg": 123.98433112039177,
+            "delta_beta_deg": -18.97017686067099,
+            "delta_distance_au": -0.00020516149918570594,
+            "delta_lambda_arcsec": 446343.5920334104,
+            "delta_beta_arcsec": -68292.63669841556
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -122.16485603983375
+        }
+      ]
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "t_atomic_s": 0.0,
+      "jd_tt": 2456282.9671780556,
+      "julian_century_tt": 0.12971847167845452,
+      "scales": {
+        "utc_iso": "2012-12-21T11:11:37+00:00",
+        "tai_iso": "2012-12-21T11:12:12+00:00",
+        "tt_iso": "2012-12-21T11:12:44.184000+00:00",
+        "tdb_iso": "2012-12-21T11:12:44.183629+00:00",
+        "jd_utc": 2456282.966400463,
+        "jd_tt": 2456282.9671780556,
+        "jd_tdb": 2456282.9671780514
+      },
+      "pq_polynomials_at_epoch": {
+        "p": 1.3284956521562108e-06,
+        "q": -1.4716940825368527e-05,
+        "tw": 1.9999999997816467
+      },
+      "variants": [
+        {
+          "variant_id": "none",
+          "label": "A \u2014 No p,q (raw ELP internal reference)",
+          "oracle": {
+            "longitude_deg": 13.051214887178503,
+            "latitude_deg": -6.525492484358853,
+            "distance_au": 0.0026217241358073417,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "imcce": {
+            "longitude_deg": 13.05128732472076,
+            "latitude_deg": -6.525504042384283,
+            "distance_au": 0.002621727413624957,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 0.0,
+            "delta_beta_deg": 0.0,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": 0.0,
+            "delta_beta_arcsec": 0.0
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.2607751521281898,
+            "delta_beta_arcsec": 0.041608891548250426,
+            "delta_distance_au": -3.277817615422729e-09
+          }
+        },
+        {
+          "variant_id": "forward_full",
+          "label": "B \u2014 Forward p,q (IMCCE elp82b_2 Laskar rotation)",
+          "oracle": {
+            "longitude_deg": 270.3653607379081,
+            "latitude_deg": -20.498753817851846,
+            "distance_au": 0.002621724135807342,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "imcce": {
+            "longitude_deg": 270.3655883045258,
+            "latitude_deg": -20.498790129106993,
+            "distance_au": 0.002621727413624957,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": -102.68585414927043,
+            "delta_beta_deg": -13.973261333492992,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": -369669.0749373735,
+            "delta_beta_arcsec": -50303.74080057477
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.8192398237042653,
+            "delta_beta_arcsec": 0.13072051853129096,
+            "delta_distance_au": -3.277817614989048e-09
+          }
+        },
+        {
+          "variant_id": "inverse_full",
+          "label": "C \u2014 Inverse p,q applied to raw coordinates (wrong-direction test)",
+          "oracle": {
+            "longitude_deg": 270.36548261743894,
+            "latitude_deg": -20.502124681809153,
+            "distance_au": 0.002621724135807342,
+            "frame": "ELP_INTERNAL_INVERSE_PQ_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 270.365710189298,
+            "latitude_deg": -20.502160991769564,
+            "distance_au": 0.0026217274136249575,
+            "frame": "ELP_INTERNAL_INVERSE_PQ_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": -102.68573226973956,
+            "delta_beta_deg": -13.9766321974503,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": -369668.6361710624,
+            "delta_beta_arcsec": -50315.87591082108
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.8192586926043077,
+            "delta_beta_arcsec": 0.13071585747894687,
+            "delta_distance_au": -3.277817615422729e-09
+          }
+        },
+        {
+          "variant_id": "partial_p_only",
+          "label": "D1 \u2014 Partial: p terms only (q=0)",
+          "oracle": {
+            "longitude_deg": 270.3653647563264,
+            "latitude_deg": -20.50044022075719,
+            "distance_au": 0.002621724135807342,
+            "frame": "PARTIAL_P_ONLY_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 270.3655923254562,
+            "latitude_deg": -20.500476531969614,
+            "distance_au": 0.002621727413624957,
+            "frame": "PARTIAL_P_ONLY_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": -102.68585013085209,
+            "delta_beta_deg": -13.974947736398338,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": -369669.0604710675,
+            "delta_beta_arcsec": -50309.811851034014
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.8192488671966203,
+            "delta_beta_arcsec": 0.13072036472152604,
+            "delta_distance_au": -3.277817614989048e-09
+          }
+        },
+        {
+          "variant_id": "partial_q_only",
+          "label": "D2 \u2014 Partial: q terms only (p=0)",
+          "oracle": {
+            "longitude_deg": 270.36541765332106,
+            "latitude_deg": -20.49875284702251,
+            "distance_au": 0.002621724135807342,
+            "frame": "PARTIAL_Q_ONLY_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 270.3656452200473,
+            "latitude_deg": -20.49878915767303,
+            "distance_au": 0.002621727413624957,
+            "frame": "PARTIAL_Q_ONLY_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": -102.68579723385744,
+            "delta_beta_deg": -13.973260362663655,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": -369668.8700418868,
+            "delta_beta_arcsec": -50303.73730558916
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.8192402145596134,
+            "delta_beta_arcsec": 0.1307183418788327,
+            "delta_distance_au": -3.277817614989048e-09
+          }
+        },
+        {
+          "variant_id": "partial_no_tw",
+          "label": "D3 \u2014 Partial: p,q with tw=0 (degenerate rotation test)",
+          "oracle": {
+            "longitude_deg": 270.36542167700327,
+            "latitude_deg": -20.500439249841133,
+            "distance_au": 0.002621724134671725,
+            "frame": "PARTIAL_NO_TW_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 270.3656492462416,
+            "latitude_deg": -20.500475560448912,
+            "distance_au": 0.002621727412489339,
+            "frame": "PARTIAL_NO_TW_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": -102.68579321017523,
+            "delta_beta_deg": -13.97494676548228,
+            "delta_distance_au": -1.135616774228243e-12,
+            "delta_lambda_arcsec": -369668.8555566308,
+            "delta_beta_arcsec": -50309.808355736204
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.8192492580519684,
+            "delta_beta_arcsec": 0.13071818800511892,
+            "delta_distance_au": -3.2778176141216864e-09
+          }
+        }
+      ]
+    },
+    {
+      "epoch_id": "winter_solstice_2012",
+      "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+      "t_atomic_s": 0.627,
+      "jd_tt": 2456282.9671853124,
+      "julian_century_tt": 0.12971847187713667,
+      "scales": {
+        "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+        "tai_iso": "2012-12-21T11:12:12.627000+00:00",
+        "tt_iso": "2012-12-21T11:12:44.811000+00:00",
+        "tdb_iso": "2012-12-21T11:12:44.810629+00:00",
+        "jd_utc": 2456282.96640772,
+        "jd_tt": 2456282.9671853124,
+        "jd_tdb": 2456282.967185308
+      },
+      "pq_polynomials_at_epoch": {
+        "p": 1.328495654203104e-06,
+        "q": -1.4716940847906403e-05,
+        "tw": 1.9999999997816467
+      },
+      "variants": [
+        {
+          "variant_id": "none",
+          "label": "A \u2014 No p,q (raw ELP internal reference)",
+          "oracle": {
+            "longitude_deg": 13.051294664721354,
+            "latitude_deg": -6.525480208808101,
+            "distance_au": 0.0026217252493380525,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "imcce": {
+            "longitude_deg": 13.051367101405049,
+            "latitude_deg": -6.525491766879734,
+            "distance_au": 0.002621728527140855,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 0.0,
+            "delta_beta_deg": 0.0,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": 0.0,
+            "delta_beta_arcsec": 0.0
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.2607720613013953,
+            "delta_beta_arcsec": 0.041609057876002,
+            "delta_distance_au": -3.2778028026189676e-09
+          }
+        },
+        {
+          "variant_id": "forward_full",
+          "label": "B \u2014 Forward p,q (IMCCE elp82b_2 Laskar rotation)",
+          "oracle": {
+            "longitude_deg": 270.365611363829,
+            "latitude_deg": -20.49871525378217,
+            "distance_au": 0.0026217252493380525,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "imcce": {
+            "longitude_deg": 270.36583892773706,
+            "latitude_deg": -20.49875156518248,
+            "distance_au": 0.0026217285271408547,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": -102.68568330089238,
+            "delta_beta_deg": -13.973235044974068,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -369668.4598832126,
+            "delta_beta_arcsec": -50303.64616190665
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.8192300691007404,
+            "delta_beta_arcsec": 0.13072104112126226,
+            "delta_distance_au": -3.2778028021852867e-09
+          }
+        },
+        {
+          "variant_id": "inverse_full",
+          "label": "C \u2014 Inverse p,q applied to raw coordinates (wrong-direction test)",
+          "oracle": {
+            "longitude_deg": 270.3657332486231,
+            "latitude_deg": -20.502086116318704,
+            "distance_au": 0.0026217252493380525,
+            "frame": "ELP_INTERNAL_INVERSE_PQ_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 270.3659608177724,
+            "latitude_deg": -20.50212242642423,
+            "distance_au": 0.002621728527140855,
+            "frame": "ELP_INTERNAL_INVERSE_PQ_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": -102.68556141609827,
+            "delta_beta_deg": -13.976605907510603,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -369668.0210979538,
+            "delta_beta_arcsec": -50315.78126703817
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.8192489375915102,
+            "delta_beta_arcsec": 0.1307163798898614,
+            "delta_distance_au": -3.2778028026189676e-09
+          }
+        },
+        {
+          "variant_id": "partial_p_only",
+          "label": "D1 \u2014 Partial: p terms only (q=0)",
+          "oracle": {
+            "longitude_deg": 270.3656153849971,
+            "latitude_deg": -20.500401656643042,
+            "distance_au": 0.0026217252493380525,
+            "frame": "PARTIAL_P_ONLY_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 270.36584295141716,
+            "latitude_deg": -20.5004379680006,
+            "distance_au": 0.0026217285271408547,
+            "frame": "PARTIAL_P_ONLY_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": -102.68567927972424,
+            "delta_beta_deg": -13.97492144783494,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -369668.44540700724,
+            "delta_beta_arcsec": -50309.71721220579
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.8192391121838227,
+            "delta_beta_arcsec": 0.13072088720917918,
+            "delta_distance_au": -3.2778028021852867e-09
+          }
+        },
+        {
+          "variant_id": "partial_q_only",
+          "label": "D2 \u2014 Partial: q terms only (p=0)",
+          "oracle": {
+            "longitude_deg": 270.3656682791238,
+            "latitude_deg": -20.498714282286933,
+            "distance_au": 0.002621725249338053,
+            "frame": "PARTIAL_Q_ONLY_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 270.3658958431403,
+            "latitude_deg": -20.498750593082626,
+            "distance_au": 0.0026217285271408542,
+            "frame": "PARTIAL_Q_ONLY_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": -102.68562638559757,
+            "delta_beta_deg": -13.973234073478832,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": -369668.25498815125,
+            "delta_beta_arcsec": -50303.642664523795
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.8192304595468158,
+            "delta_beta_arcsec": 0.13071886449438352,
+            "delta_distance_au": -3.277802801317925e-09
+          }
+        },
+        {
+          "variant_id": "partial_no_tw",
+          "label": "D3 \u2014 Partial: p,q with tw=0 (degenerate rotation test)",
+          "oracle": {
+            "longitude_deg": 270.3656723055558,
+            "latitude_deg": -20.500400685061063,
+            "distance_au": 0.0026217252482024357,
+            "frame": "PARTIAL_NO_TW_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 270.3658998720844,
+            "latitude_deg": -20.500436995813995,
+            "distance_au": 0.002621728526005237,
+            "frame": "PARTIAL_NO_TW_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": -102.68562235916556,
+            "delta_beta_deg": -13.974920476252962,
+            "delta_distance_au": -1.135616774228243e-12,
+            "delta_lambda_arcsec": -369668.240492996,
+            "delta_beta_arcsec": -50309.71371451066
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.8192395030391708,
+            "delta_beta_arcsec": 0.1307187105567209,
+            "delta_distance_au": -3.277802801317925e-09
+          }
+        }
+      ]
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "t_atomic_s": 424128815.463,
+      "jd_tt": 2461191.8655283223,
+      "julian_century_tt": 0.26411678380074716,
+      "scales": {
+        "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+        "tai_iso": "2026-05-31T08:45:49.463000+00:00",
+        "tt_iso": "2026-05-31T08:46:21.647000+00:00",
+        "tdb_iso": "2026-05-31T08:46:21.647926+00:00",
+        "jd_utc": 2461191.8647275814,
+        "jd_tt": 2461191.8655283223,
+        "jd_tdb": 2461191.865528333
+      },
+      "pq_polynomials_at_epoch": {
+        "p": 2.7216025007547556e-06,
+        "q": -2.99604136719607e-05,
+        "tw": 1.9999999990949664
+      },
+      "variants": [
+        {
+          "variant_id": "none",
+          "label": "A \u2014 No p,q (raw ELP internal reference)",
+          "oracle": {
+            "longitude_deg": 237.08865727402736,
+            "latitude_deg": -0.07225473225123379,
+            "distance_au": 0.002434961795689836,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "imcce": {
+            "longitude_deg": 237.08830386462796,
+            "latitude_deg": -0.07219027449797386,
+            "distance_au": 0.002434959386810268,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 0.0,
+            "delta_beta_deg": 0.0,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": 0.0,
+            "delta_beta_arcsec": 0.0
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 1.2722738378215581,
+            "delta_beta_arcsec": -0.2320479117357499,
+            "delta_distance_au": 2.408879568038813e-09
+          },
+          "horizons": {
+            "delta_lambda_deg": -12.840585125972638,
+            "delta_beta_deg": 4.889927667748766,
+            "delta_distance_au": -0.0002798817348301642,
+            "delta_lambda_arcsec": -46226.106453501496,
+            "delta_beta_arcsec": 17603.739603895556
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": 0.0
+        },
+        {
+          "variant_id": "forward_full",
+          "label": "B \u2014 Forward p,q (IMCCE elp82b_2 Laskar rotation)",
+          "oracle": {
+            "longitude_deg": 18.430389580896776,
+            "latitude_deg": -0.2283762299303135,
+            "distance_au": 0.0024349617956898363,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "imcce": {
+            "longitude_deg": 18.429279323580428,
+            "latitude_deg": -0.22817366872102846,
+            "distance_au": 0.0024349593868102674,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 141.34173230686943,
+            "delta_beta_deg": -0.15612149767907973,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": 508830.23630472994,
+            "delta_beta_arcsec": -562.0373916446871
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 3.996926338854223,
+            "delta_beta_arcsec": -0.7292203534261854,
+            "delta_distance_au": 2.408879568906175e-09
+          },
+          "horizons": {
+            "delta_lambda_deg": 128.5011471808968,
+            "delta_beta_deg": 4.733806170069686,
+            "delta_distance_au": -0.0002798817348301638,
+            "delta_lambda_arcsec": 462604.12985122844,
+            "delta_beta_arcsec": 17041.702212250868
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -115.66056205492416
+        },
+        {
+          "variant_id": "inverse_full",
+          "label": "C \u2014 Inverse p,q applied to raw coordinates (wrong-direction test)",
+          "oracle": {
+            "longitude_deg": 18.430414607904403,
+            "latitude_deg": -0.22561364143500787,
+            "distance_au": 0.002434961795689836,
+            "frame": "ELP_INTERNAL_INVERSE_PQ_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 18.429304328473364,
+            "latitude_deg": -0.22541120263668005,
+            "distance_au": 0.002434959386810268,
+            "frame": "ELP_INTERNAL_INVERSE_PQ_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 141.34175733387704,
+            "delta_beta_deg": -0.1533589091837741,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": 508830.32640195737,
+            "delta_beta_arcsec": -552.0920730615867
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 3.997005951740107,
+            "delta_beta_arcsec": -0.7287796739801511,
+            "delta_distance_au": 2.408879568038813e-09
+          },
+          "horizons": {
+            "delta_lambda_deg": 128.5011722079044,
+            "delta_beta_deg": 4.736568758564991,
+            "delta_distance_au": -0.0002798817348301642,
+            "delta_lambda_arcsec": 462604.21994845587,
+            "delta_beta_arcsec": 17051.64753083397
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -115.66058708193177
+        },
+        {
+          "variant_id": "partial_p_only",
+          "label": "D1 \u2014 Partial: p terms only (q=0)",
+          "oracle": {
+            "longitude_deg": 18.43040252336306,
+            "latitude_deg": -0.2272908122490636,
+            "distance_au": 0.0024349617956898363,
+            "frame": "PARTIAL_P_ONLY_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 18.429292254616808,
+            "latitude_deg": -0.22708831415554193,
+            "distance_au": 0.0024349593868102674,
+            "frame": "PARTIAL_P_ONLY_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 141.3417452493357,
+            "delta_beta_deg": -0.1550360799978298,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": 508830.28289760853,
+            "delta_beta_arcsec": -558.1298879921874
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 3.9969674865091065,
+            "delta_beta_arcsec": -0.7289931366780689,
+            "delta_distance_au": 2.408879568906175e-09
+          },
+          "horizons": {
+            "delta_lambda_deg": 128.50116012336306,
+            "delta_beta_deg": 4.734891587750936,
+            "delta_distance_au": -0.0002798817348301638,
+            "delta_lambda_arcsec": 462604.176444107,
+            "delta_beta_arcsec": 17045.60971590337
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -115.66057499739043
+        },
+        {
+          "variant_id": "partial_q_only",
+          "label": "D2 \u2014 Partial: q terms only (p=0)",
+          "oracle": {
+            "longitude_deg": 18.43038919748466,
+            "latitude_deg": -0.22808035368668628,
+            "distance_au": 0.002434961795689836,
+            "frame": "PARTIAL_Q_ONLY_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 18.429278940539714,
+            "latitude_deg": -0.2278777905668355,
+            "distance_au": 0.002434959386810268,
+            "frame": "PARTIAL_Q_ONLY_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 141.3417319234573,
+            "delta_beta_deg": -0.15582562143545248,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": 508830.23492444627,
+            "delta_beta_arcsec": -560.9722371676289
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 3.9969250018117464,
+            "delta_beta_arcsec": -0.7292272314628256,
+            "delta_distance_au": 2.408879568038813e-09
+          },
+          "horizons": {
+            "delta_lambda_deg": 128.50114679748467,
+            "delta_beta_deg": 4.734102046313313,
+            "delta_distance_au": -0.0002798817348301642,
+            "delta_lambda_arcsec": 462604.1284709448,
+            "delta_beta_arcsec": 17042.767366727927
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -115.66056167151203
+        },
+        {
+          "variant_id": "partial_no_tw",
+          "label": "D3 \u2014 Partial: p,q with tw=0 (degenerate rotation test)",
+          "oracle": {
+            "longitude_deg": 18.43040209440179,
+            "latitude_deg": -0.22699493568266613,
+            "distance_au": 0.0024349617949821754,
+            "frame": "PARTIAL_NO_TW_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 18.429291826028088,
+            "latitude_deg": -0.22679243567885968,
+            "distance_au": 0.0024349593861026702,
+            "frame": "PARTIAL_NO_TW_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 141.34174482037443,
+            "delta_beta_deg": -0.15474020343143235,
+            "delta_distance_au": -7.076604927047647e-13,
+            "delta_lambda_arcsec": 508830.28135334793,
+            "delta_beta_arcsec": -557.0647323531565
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 3.9969661453227445,
+            "delta_beta_arcsec": -0.7290000137032182,
+            "delta_distance_au": 2.408879505155087e-09
+          },
+          "horizons": {
+            "delta_lambda_deg": 128.5011596944018,
+            "delta_beta_deg": 4.735187464317334,
+            "delta_distance_au": -0.0002798817355378247,
+            "delta_lambda_arcsec": 462604.17489984643,
+            "delta_beta_arcsec": 17046.6748715424
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -115.66057456842915
+        }
+      ]
+    },
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "t_atomic_s": -13032141097.0,
+      "jd_tt": 2305448.0004882407,
+      "julian_century_tt": -3.999917851109083,
+      "scales": {
+        "utc_iso": "1600-01-01T12:00:00+00:00",
+        "tai_iso": "1600-01-01T12:00:10+00:00",
+        "tt_iso": "1600-01-01T12:00:42.184000+00:00",
+        "tdb_iso": "1600-01-01T12:00:42.184126+00:00",
+        "jd_utc": 2305448.0,
+        "jd_tt": 2305448.0004882407,
+        "jd_tdb": 2305448.000488242
+      },
+      "pq_polynomials_at_epoch": {
+        "p": -3.3163744178010184e-05,
+        "q": 0.0004557649036035577,
+        "tw": 1.999999791178508
+      },
+      "variants": [
+        {
+          "variant_id": "none",
+          "label": "A \u2014 No p,q (raw ELP internal reference)",
+          "oracle": {
+            "longitude_deg": 354.0667940780986,
+            "latitude_deg": 1872.7129886896125,
+            "distance_au": -0.09680654435180865,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "imcce": {
+            "longitude_deg": 14.605695029720664,
+            "latitude_deg": 1873.4834780717688,
+            "distance_au": -0.0960996439338415,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 0.0,
+            "delta_beta_deg": 0.0,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": 0.0,
+            "delta_beta_arcsec": 0.0
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -73940.0434258394,
+            "delta_beta_arcsec": -2773.761775762523,
+            "delta_distance_au": -0.0007069004179671434
+          },
+          "horizons": {
+            "delta_lambda_deg": -117.31612612190139,
+            "delta_beta_deg": 1871.8886915896126,
+            "delta_distance_au": -0.09938143223799864,
+            "delta_lambda_arcsec": -422338.054038845,
+            "delta_beta_arcsec": 6738799.289722606
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": 0.0
+        },
+        {
+          "variant_id": "forward_full",
+          "label": "B \u2014 Forward p,q (IMCCE elp82b_2 Laskar rotation)",
+          "oracle": {
+            "longitude_deg": 96.54827913471577,
+            "latitude_deg": -56.64718100315432,
+            "distance_au": 0.09680654435180862,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "imcce": {
+            "longitude_deg": 161.01756276525455,
+            "latitude_deg": -54.264705131348805,
+            "distance_au": 0.09609964393384149,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 102.48148505661715,
+            "delta_beta_deg": -1929.360169692767,
+            "delta_distance_au": 0.19361308870361726,
+            "delta_lambda_arcsec": 368933.3462038217,
+            "delta_beta_arcsec": -6945696.610893961
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -232089.42106993962,
+            "delta_beta_arcsec": -8576.913138499864,
+            "delta_distance_au": 0.0007069004179671295
+          },
+          "horizons": {
+            "delta_lambda_deg": -14.83464106528423,
+            "delta_beta_deg": -57.471478103154325,
+            "delta_distance_au": 0.09423165646561862,
+            "delta_lambda_arcsec": -53404.70783502323,
+            "delta_beta_arcsec": -206897.32117135558
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": 102.48148505661716
+        },
+        {
+          "variant_id": "inverse_full",
+          "label": "C \u2014 Inverse p,q applied to raw coordinates (wrong-direction test)",
+          "oracle": {
+            "longitude_deg": 96.57794761719673,
+            "latitude_deg": -56.7500813749222,
+            "distance_au": 0.09680654435180863,
+            "frame": "ELP_INTERNAL_INVERSE_PQ_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 161.15839271519883,
+            "latitude_deg": -54.29136997017869,
+            "distance_au": 0.09609964393384149,
+            "frame": "ELP_INTERNAL_INVERSE_PQ_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 102.51115353909813,
+            "delta_beta_deg": -1929.4630700645348,
+            "delta_distance_au": 0.19361308870361726,
+            "delta_lambda_arcsec": 369040.15274075326,
+            "delta_beta_arcsec": -6946067.052232325
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -232489.60235280756,
+            "delta_beta_arcsec": -8851.36105707664,
+            "delta_distance_au": 0.0007069004179671434
+          },
+          "horizons": {
+            "delta_lambda_deg": -14.804972582803273,
+            "delta_beta_deg": -57.574378474922206,
+            "delta_distance_au": 0.09423165646561864,
+            "delta_lambda_arcsec": -53297.90129809178,
+            "delta_beta_arcsec": -207267.76250971993
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": 102.51115353909812
+        },
+        {
+          "variant_id": "partial_p_only",
+          "label": "D1 \u2014 Partial: p terms only (q=0)",
+          "oracle": {
+            "longitude_deg": 96.55734147377336,
+            "latitude_deg": -56.69906662302519,
+            "distance_au": 0.09680654435180863,
+            "frame": "PARTIAL_P_ONLY_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 161.08623611997308,
+            "latitude_deg": -54.28166378461458,
+            "distance_au": 0.09609964393384149,
+            "frame": "PARTIAL_P_ONLY_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 102.49054739567475,
+            "delta_beta_deg": -1929.4120553126377,
+            "delta_distance_au": 0.19361308870361726,
+            "delta_lambda_arcsec": 368965.9706244291,
+            "delta_beta_arcsec": -6945883.399125496
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -232304.020726319,
+            "delta_beta_arcsec": -8702.650218278193,
+            "delta_distance_au": 0.0007069004179671434
+          },
+          "horizons": {
+            "delta_lambda_deg": -14.825578726226638,
+            "delta_beta_deg": -57.52336372302519,
+            "delta_distance_au": 0.09423165646561864,
+            "delta_lambda_arcsec": -53372.083414415894,
+            "delta_beta_arcsec": -207084.1094028907
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": 102.49054739567475
+        },
+        {
+          "variant_id": "partial_q_only",
+          "label": "D2 \u2014 Partial: q terms only (p=0)",
+          "oracle": {
+            "longitude_deg": 96.55401689340444,
+            "latitude_deg": -56.64674742819522,
+            "distance_au": 0.09680654435180865,
+            "frame": "PARTIAL_Q_ONLY_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 161.01928235946866,
+            "latitude_deg": -54.26111149389645,
+            "distance_au": 0.0960996439338415,
+            "frame": "PARTIAL_Q_ONLY_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 102.48722281530581,
+            "delta_beta_deg": -1929.3597361178076,
+            "delta_distance_au": 0.1936130887036173,
+            "delta_lambda_arcsec": 368954.00213510095,
+            "delta_beta_arcsec": -6945695.050024107
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -232074.9556778312,
+            "delta_beta_arcsec": -8588.289363475567,
+            "delta_distance_au": 0.0007069004179671434
+          },
+          "horizons": {
+            "delta_lambda_deg": -14.828903306595564,
+            "delta_beta_deg": -57.47104452819522,
+            "delta_distance_au": 0.09423165646561865,
+            "delta_lambda_arcsec": -53384.05190374403,
+            "delta_beta_arcsec": -206895.7603015028
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": 102.48722281530583
+        },
+        {
+          "variant_id": "partial_no_tw",
+          "label": "D3 \u2014 Partial: p,q with tw=0 (degenerate rotation test)",
+          "oracle": {
+            "longitude_deg": 96.56309309805673,
+            "latitude_deg": -56.69863207025513,
+            "distance_au": 0.09680650434330612,
+            "frame": "PARTIAL_NO_TW_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 161.08795495625088,
+            "latitude_deg": -54.278058060571134,
+            "distance_au": 0.09609961659307333,
+            "frame": "PARTIAL_NO_TW_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 102.49629901995809,
+            "delta_beta_deg": -1929.4116207598677,
+            "delta_distance_au": 0.19361304869511475,
+            "delta_lambda_arcsec": 368986.6764718491,
+            "delta_beta_arcsec": -6945881.834735524
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -232289.50268949897,
+            "delta_beta_arcsec": -8714.066434862385,
+            "delta_distance_au": 0.0007068877502327958
+          },
+          "horizons": {
+            "delta_lambda_deg": -14.819827101943275,
+            "delta_beta_deg": -57.52292917025513,
+            "delta_distance_au": 0.09423161645711613,
+            "delta_lambda_arcsec": -53351.37756699579,
+            "delta_beta_arcsec": -207082.54501291848
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": 102.49629901995812
+        }
+      ]
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "t_atomic_s": -3565033897.0,
+      "jd_tt": 2415021.0004882407,
+      "julian_century_tt": -0.9999726081248258,
+      "scales": {
+        "utc_iso": "1900-01-01T12:00:00+00:00",
+        "tai_iso": "1900-01-01T12:00:10+00:00",
+        "tt_iso": "1900-01-01T12:00:42.184000+00:00",
+        "tdb_iso": "1900-01-01T12:00:42.183984+00:00",
+        "jd_utc": 2415021.0,
+        "jd_tt": 2415021.0004882407,
+        "jd_tdb": 2415021.0004882407
+      },
+      "pq_polynomials_at_epoch": {
+        "p": -9.709394329331398e-06,
+        "q": 0.00011358834715166786,
+        "tw": 1.9999999870034149
+      },
+      "variants": [
+        {
+          "variant_id": "none",
+          "label": "A \u2014 No p,q (raw ELP internal reference)",
+          "oracle": {
+            "longitude_deg": 306.06478581536794,
+            "latitude_deg": 111.45168177268165,
+            "distance_au": 0.005877028237602834,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "imcce": {
+            "longitude_deg": 306.0276806548354,
+            "latitude_deg": 111.4501280281293,
+            "distance_au": 0.005876948915088608,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 0.0,
+            "delta_beta_deg": 0.0,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": 0.0,
+            "delta_beta_arcsec": 0.0
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 133.5785779170692,
+            "delta_beta_arcsec": 5.5934803884724715,
+            "delta_distance_au": 7.932251422631403e-08
+          },
+          "horizons": {
+            "delta_lambda_deg": 26.448634415367962,
+            "delta_beta_deg": 109.70741997268165,
+            "delta_distance_au": 0.0034265093872128346,
+            "delta_lambda_arcsec": 95215.08389532467,
+            "delta_beta_arcsec": 394946.7119016539
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": 0.0
+        },
+        {
+          "variant_id": "forward_full",
+          "label": "B \u2014 Forward p,q (IMCCE elp82b_2 Laskar rotation)",
+          "oracle": {
+            "longitude_deg": 130.15325020469317,
+            "latitude_deg": -9.85498427044575,
+            "distance_au": 0.005877028237602834,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "imcce": {
+            "longitude_deg": 130.03668336434222,
+            "latitude_deg": -9.859846715432635,
+            "distance_au": 0.005876948915088608,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": -175.91153561067478,
+            "delta_beta_deg": -121.30666604312741,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -633281.5281984292,
+            "delta_beta_arcsec": -436703.9977552587
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 419.6406252633892,
+            "delta_beta_arcsec": 17.50480195278854,
+            "delta_distance_au": 7.932251422631403e-08
+          },
+          "horizons": {
+            "delta_lambda_deg": -149.4629011953068,
+            "delta_beta_deg": -11.59924607044575,
+            "delta_distance_au": 0.0034265093872128346,
+            "delta_lambda_arcsec": -538066.4443031045,
+            "delta_beta_arcsec": -41757.2858536047
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -123.01426677993885
+        },
+        {
+          "variant_id": "inverse_full",
+          "label": "C \u2014 Inverse p,q applied to raw coordinates (wrong-direction test)",
+          "oracle": {
+            "longitude_deg": 130.15646497627608,
+            "latitude_deg": -9.873446095653486,
+            "distance_au": 0.005877028237602834,
+            "frame": "ELP_INTERNAL_INVERSE_PQ_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 130.0398932174221,
+            "latitude_deg": -9.878346116532384,
+            "distance_au": 0.005876948915088608,
+            "frame": "ELP_INTERNAL_INVERSE_PQ_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": -175.90832083909186,
+            "delta_beta_deg": -121.32512786833514,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -633269.9550207307,
+            "delta_beta_arcsec": -436770.4603260065
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 419.6583318743251,
+            "delta_beta_arcsec": 17.640075164032254,
+            "delta_distance_au": 7.932251422631403e-08
+          },
+          "horizons": {
+            "delta_lambda_deg": -149.4596864237239,
+            "delta_beta_deg": -11.617707895653487,
+            "delta_distance_au": 0.0034265093872128346,
+            "delta_lambda_arcsec": -538054.871125406,
+            "delta_beta_arcsec": -41823.748424352554
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -123.01105200835593
+        },
+        {
+          "variant_id": "partial_p_only",
+          "label": "D1 \u2014 Partial: p terms only (q=0)",
+          "oracle": {
+            "longitude_deg": 130.15470892798362,
+            "latitude_deg": -9.864932787500656,
+            "distance_au": 0.0058770282376028335,
+            "frame": "PARTIAL_P_ONLY_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 130.0381393000592,
+            "latitude_deg": -9.869812288378062,
+            "distance_au": 0.005876948915088608,
+            "frame": "PARTIAL_P_ONLY_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": -175.91007688738432,
+            "delta_beta_deg": -121.3166145601823,
+            "delta_distance_au": -8.673617379884035e-19,
+            "delta_lambda_arcsec": -633276.2767945835,
+            "delta_beta_arcsec": -436739.8124166563
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 419.6506605278614,
+            "delta_beta_arcsec": 17.566203158661864,
+            "delta_distance_au": 7.932251422544667e-08
+          },
+          "horizons": {
+            "delta_lambda_deg": -149.46144247201636,
+            "delta_beta_deg": -11.609194587500657,
+            "delta_distance_au": 0.0034265093872128337,
+            "delta_lambda_arcsec": -538061.1928992589,
+            "delta_beta_arcsec": -41793.10051500236
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -123.0128080566484
+        },
+        {
+          "variant_id": "partial_q_only",
+          "label": "D2 \u2014 Partial: q terms only (p=0)",
+          "oracle": {
+            "longitude_deg": 130.15339805495287,
+            "latitude_deg": -9.854266817316654,
+            "distance_au": 0.005877028237602834,
+            "frame": "PARTIAL_Q_ONLY_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 130.03683154234173,
+            "latitude_deg": -9.859130993893,
+            "distance_au": 0.005876948915088608,
+            "frame": "PARTIAL_Q_ONLY_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": -175.91138776041507,
+            "delta_beta_deg": -121.30594858999831,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -633280.9959374942,
+            "delta_beta_arcsec": -436701.4149239939
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 419.63944540011653,
+            "delta_beta_arcsec": 17.511035674845488,
+            "delta_distance_au": 7.932251422631403e-08
+          },
+          "horizons": {
+            "delta_lambda_deg": -149.4627533450471,
+            "delta_beta_deg": -11.598528617316655,
+            "delta_distance_au": 0.0034265093872128346,
+            "delta_lambda_arcsec": -538065.9120421696,
+            "delta_beta_arcsec": -41754.703022339956
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -123.01411892967914
+        },
+        {
+          "variant_id": "partial_no_tw",
+          "label": "D3 \u2014 Partial: p,q with tw=0 (degenerate rotation test)",
+          "oracle": {
+            "longitude_deg": 130.15485754545452,
+            "latitude_deg": -9.86421518685512,
+            "distance_au": 0.005877028159084821,
+            "frame": "PARTIAL_NO_TW_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 130.0382882458067,
+            "latitude_deg": -9.869096419778177,
+            "distance_au": 0.00587694883626779,
+            "frame": "PARTIAL_NO_TW_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": -175.90992826991342,
+            "delta_beta_deg": -121.31589695953677,
+            "delta_distance_au": -7.851801327174446e-11,
+            "delta_lambda_arcsec": -633275.7417716883,
+            "delta_beta_arcsec": -436737.22905433236
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 419.64947873210576,
+            "delta_beta_arcsec": 17.572438523008316,
+            "delta_distance_au": 7.932281703097038e-08
+          },
+          "horizons": {
+            "delta_lambda_deg": -149.46129385454546,
+            "delta_beta_deg": -11.60847698685512,
+            "delta_distance_au": 0.0034265093086948213,
+            "delta_lambda_arcsec": -538060.6578763636,
+            "delta_beta_arcsec": -41790.51715267843
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -123.0126594391775
+        }
+      ]
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "t_atomic_s": 537410903.0,
+      "jd_tt": 2462503.000800741,
+      "julian_century_tt": 0.30001371117702685,
+      "scales": {
+        "utc_iso": "2030-01-01T12:00:00+00:00",
+        "tai_iso": "2030-01-01T12:00:37+00:00",
+        "tt_iso": "2030-01-01T12:01:09.184000+00:00",
+        "tdb_iso": "2030-01-01T12:01:09.183933+00:00",
+        "jd_utc": 2462503.0,
+        "jd_tt": 2462503.000800741,
+        "jd_tdb": 2462503.00080074
+      },
+      "pq_polynomials_at_epoch": {
+        "p": 3.0965644993616405e-06,
+        "q": -3.403108580926433e-05,
+        "tw": 1.9999999988322965
+      },
+      "variants": [
+        {
+          "variant_id": "none",
+          "label": "A \u2014 No p,q (raw ELP internal reference)",
+          "oracle": {
+            "longitude_deg": 244.8659752139356,
+            "latitude_deg": -10.803942472973665,
+            "distance_au": 0.002716133190008844,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "imcce": {
+            "longitude_deg": 244.86584771730122,
+            "latitude_deg": -10.803936666625905,
+            "distance_au": 0.0027161434820949714,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 0.0,
+            "delta_beta_deg": 0.0,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": 0.0,
+            "delta_beta_arcsec": 0.0
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 0.45898788375779986,
+            "delta_beta_arcsec": -0.020902851935744593,
+            "delta_distance_au": -1.0292086127360739e-08
+          },
+          "horizons": {
+            "delta_lambda_deg": -0.8634009860643914,
+            "delta_beta_deg": -9.012850872973665,
+            "delta_distance_au": 0.0002813085972888439,
+            "delta_lambda_arcsec": -3108.243549831809,
+            "delta_beta_arcsec": -32446.263142705193
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": 0.0
+        },
+        {
+          "variant_id": "forward_full",
+          "label": "B \u2014 Forward p,q (IMCCE elp82b_2 Laskar rotation)",
+          "oracle": {
+            "longitude_deg": 329.58223687978034,
+            "latitude_deg": -33.93991796541577,
+            "distance_au": 0.0027161331900088436,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "imcce": {
+            "longitude_deg": 329.58183634686606,
+            "latitude_deg": -33.93989969947107,
+            "distance_au": 0.0027161434820949714,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 84.71626166584474,
+            "delta_beta_deg": -23.135975492442107,
+            "delta_distance_au": -4.336808689942018e-19,
+            "delta_lambda_arcsec": 304978.5419970411,
+            "delta_beta_arcsec": -83289.51177279158
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 1.4419184914231664,
+            "delta_beta_arcsec": -0.06575740093239801,
+            "delta_distance_au": -1.029208612779442e-08
+          },
+          "horizons": {
+            "delta_lambda_deg": 83.85286067978035,
+            "delta_beta_deg": -32.14882636541577,
+            "delta_distance_au": 0.00028130859728884346,
+            "delta_lambda_arcsec": 301870.29844720924,
+            "delta_beta_arcsec": -115735.77491549678
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -82.98945969371596
+        },
+        {
+          "variant_id": "inverse_full",
+          "label": "C \u2014 Inverse p,q applied to raw coordinates (wrong-direction test)",
+          "oracle": {
+            "longitude_deg": 329.5870054541625,
+            "latitude_deg": -33.94325449296375,
+            "distance_au": 0.0027161331900088436,
+            "frame": "ELP_INTERNAL_INVERSE_PQ_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 329.58660490227237,
+            "latitude_deg": -33.943236276550586,
+            "distance_au": 0.0027161434820949714,
+            "frame": "ELP_INTERNAL_INVERSE_PQ_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 84.72103024022692,
+            "delta_beta_deg": -23.139312019990086,
+            "delta_distance_au": -4.336808689942018e-19,
+            "delta_lambda_arcsec": 304995.70886481693,
+            "delta_beta_arcsec": -83301.52327196431
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 1.4419868045479234,
+            "delta_beta_arcsec": -0.06557908740205676,
+            "delta_distance_au": -1.029208612779442e-08
+          },
+          "horizons": {
+            "delta_lambda_deg": 83.85762925416253,
+            "delta_beta_deg": -32.15216289296375,
+            "delta_distance_au": 0.00028130859728884346,
+            "delta_lambda_arcsec": 301887.46531498514,
+            "delta_beta_arcsec": -115747.7864146695
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -82.99422826809814
+        },
+        {
+          "variant_id": "partial_p_only",
+          "label": "D1 \u2014 Partial: p terms only (q=0)",
+          "oracle": {
+            "longitude_deg": 329.5845001631536,
+            "latitude_deg": -33.94189230898658,
+            "distance_au": 0.0027161331900088436,
+            "frame": "PARTIAL_P_ONLY_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 329.58409961939367,
+            "latitude_deg": -33.94187406655125,
+            "distance_au": 0.0027161434820949714,
+            "frame": "PARTIAL_P_ONLY_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 84.71852494921802,
+            "delta_beta_deg": -23.137949836012915,
+            "delta_distance_au": -4.336808689942018e-19,
+            "delta_lambda_arcsec": 304986.6898171849,
+            "delta_beta_arcsec": -83296.61940964649
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 1.4419575358260772,
+            "delta_beta_arcsec": -0.0656727671923818,
+            "delta_distance_au": -1.029208612779442e-08
+          },
+          "horizons": {
+            "delta_lambda_deg": 83.85512396315363,
+            "delta_beta_deg": -32.15080070898658,
+            "delta_distance_au": 0.00028130859728884346,
+            "delta_lambda_arcsec": 301878.4462673531,
+            "delta_beta_arcsec": -115742.88255235169
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -82.99172297708924
+        },
+        {
+          "variant_id": "partial_q_only",
+          "label": "D2 \u2014 Partial: q terms only (p=0)",
+          "oracle": {
+            "longitude_deg": 329.5823577965162,
+            "latitude_deg": -33.93961196642665,
+            "distance_au": 0.0027161331900088436,
+            "frame": "PARTIAL_Q_ONLY_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 329.58195726495825,
+            "latitude_deg": -33.93959370173786,
+            "distance_au": 0.0027161434820949714,
+            "frame": "PARTIAL_Q_ONLY_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 84.7163825825806,
+            "delta_beta_deg": -23.13566949345298,
+            "delta_distance_au": -4.336808689942018e-19,
+            "delta_lambda_arcsec": 304978.9772972901,
+            "delta_beta_arcsec": -83288.41017643073
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 1.4419136085962236,
+            "delta_beta_arcsec": -0.06575287962107268,
+            "delta_distance_au": -1.029208612779442e-08
+          },
+          "horizons": {
+            "delta_lambda_deg": 83.8529815965162,
+            "delta_beta_deg": -32.148520366426645,
+            "delta_distance_au": 0.00028130859728884346,
+            "delta_lambda_arcsec": 301870.7337474583,
+            "delta_beta_arcsec": -115734.67331913592
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -82.98958061045181
+        },
+        {
+          "variant_id": "partial_no_tw",
+          "label": "D3 \u2014 Partial: p,q with tw=0 (degenerate rotation test)",
+          "oracle": {
+            "longitude_deg": 329.58462112024824,
+            "latitude_deg": -33.94158625216931,
+            "distance_au": 0.0027161331872389053,
+            "frame": "PARTIAL_NO_TW_TEST"
+          },
+          "imcce": {
+            "longitude_deg": 329.58422057784554,
+            "latitude_deg": -33.941568010990196,
+            "distance_au": 0.0027161434793250006,
+            "frame": "PARTIAL_NO_TW_TEST"
+          },
+          "coordinate_change_from_raw": {
+            "delta_lambda_deg": 84.71864590631264,
+            "delta_beta_deg": -23.137643779195642,
+            "delta_distance_au": -2.7699387922242025e-12,
+            "delta_lambda_arcsec": 304987.1252627255,
+            "delta_beta_arcsec": -83295.51760510431
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 1.4419526497249535,
+            "delta_beta_arcsec": -0.06566824480671585,
+            "delta_distance_au": -1.0292086095268355e-08
+          },
+          "horizons": {
+            "delta_lambda_deg": 83.85524492024825,
+            "delta_beta_deg": -32.15049465216931,
+            "delta_distance_au": 0.0002813085945189051,
+            "delta_lambda_arcsec": 301878.8817128937,
+            "delta_beta_arcsec": -115741.7807478095
+          },
+          "horizons_delta_lambda_improvement_vs_raw_deg": -82.99184393418386
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "none": {
+      "mean_horizons_delta_lambda_improvement_vs_raw_deg": 0.0,
+      "epochs_measured": 5
+    },
+    "forward_full": {
+      "mean_horizons_delta_lambda_improvement_vs_raw_deg": -68.26953190234619,
+      "epochs_measured": 5
+    },
+    "inverse_full": {
+      "mean_horizons_delta_lambda_improvement_vs_raw_deg": -68.26391397183723,
+      "epochs_measured": 5
+    },
+    "partial_p_only": {
+      "mean_horizons_delta_lambda_improvement_vs_raw_deg": -68.26788293505716,
+      "epochs_measured": 5
+    },
+    "partial_q_only": {
+      "mean_horizons_delta_lambda_improvement_vs_raw_deg": -68.26837888722152,
+      "epochs_measured": 5
+    },
+    "partial_no_tw": {
+      "mean_horizons_delta_lambda_improvement_vs_raw_deg": -68.26672699233322,
+      "epochs_measured": 5
+    }
+  },
+  "diagnosis": {
+    "best_horizons_longitude_variant": "none",
+    "raw_no_pq_is_best": true,
+    "forward_pq_degrades_horizons": true,
+    "inverse_pq_improves_vs_forward": true,
+    "oracle_imcce_parity_preserved_all_variants": true,
+    "interpretation": "Measured: no p,q (raw ELP frame) is closest to Horizons in longitude; forward p,q is required for IMCCE J2000 dynamical output but is NOT embedded in Cosmology_v1 production and must NOT be applied before Horizons compare without full DE441-compatible apparent pipeline. Inverse/partial variants do not recover Horizons agreement."
+  }
+}

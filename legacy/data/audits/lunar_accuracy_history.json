@@ -1,0 +1,41 @@
+{
+  "generated_utc": "2026-06-06T17:39:31.101824+00:00",
+  "phases": [
+    {
+      "phase": "phase11",
+      "model": "MEEUS_CH47",
+      "delta_lambda_deg": {
+        "mean": 0.004298085239976619,
+        "rms": 0.005472979060349888,
+        "max": 0.014056544321249476,
+        "n": 12
+      },
+      "source": "lunar_error_budget.json / drift_audit"
+    },
+    {
+      "phase": "phase12",
+      "models": {
+        "MEEUS_CH47": {
+          "mean": -0.001218347521909043,
+          "rms": 0.005472979060349888,
+          "max": 0.014056544321249476,
+          "n": 12
+        },
+        "ELP2000_FULL": {
+          "mean": -28.940271593417435,
+          "rms": 83.79092117410731,
+          "max": 166.3314837450202,
+          "n": 12
+        }
+      },
+      "improvement_elp_vs_meeus_rms_pct": -1530892.9062427396,
+      "source": "lunar_comparison_report.json"
+    }
+  ],
+  "summary": {
+    "phase11_meeus_rms_deg": 0.005472979060349888,
+    "phase12_meeus_rms_deg": 0.005472979060349888,
+    "phase12_elp_rms_deg": 83.79092117410731,
+    "elp_improvement_pct": -1530892.9062427396
+  }
+}

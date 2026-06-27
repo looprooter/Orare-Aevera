@@ -1,0 +1,71 @@
+{
+  "epoch_id": "epoch_3000",
+  "utc_iso": "3000-01-01T12:00:00+00:00",
+  "target_jd_tdb": 2816788.000800741,
+  "source": "NASA/JPL Horizons DE441",
+  "provenance": {
+    "source_system": "NASA/JPL Horizons On-Line Ephemeris System",
+    "api_url": "https://ssd.jpl.nasa.gov/api/horizons.api",
+    "ephemeris": "DE441",
+    "query_parameters": {
+      "EPHEM_TYPE": "VECTORS",
+      "CENTER": "500@10",
+      "REF_SYSTEM": "J2000",
+      "phase": "phase11_drift_validation"
+    },
+    "units": {
+      "position": "AU",
+      "velocity": "AU/day",
+      "ecliptic_angles": "degrees"
+    },
+    "extraction_date_utc": "2026-06-05T02:13:13Z",
+    "horizons_api_version": "1.2 (from response header when present)"
+  },
+  "bodies": {
+    "mercury": {
+      "position": {
+        "x": -0.2336834983319382,
+        "y": -0.3959658263406203,
+        "z": -0.01201310045141646
+      },
+      "velocity": {
+        "vx": 0.01852308496077654,
+        "vy": -0.01310364921206788,
+        "vz": -0.002739395474570355
+      },
+      "jd_tdb": 2816787.999988426,
+      "frame": "J2000 ecliptic heliocentric",
+      "origin": "SUN"
+    },
+    "venus": {
+      "position": {
+        "x": 0.7110976184228358,
+        "y": -0.1447276272666781,
+        "z": -0.04275651126843548
+      },
+      "velocity": {
+        "vx": 0.003944514961756289,
+        "vy": 0.01973501024834821,
+        "vz": 9.97958845756186e-05
+      },
+      "jd_tdb": 2816787.999988426,
+      "frame": "J2000 ecliptic heliocentric",
+      "origin": "SUN"
+    },
+    "earth": {
+      "position": {
+        "x": 0.05700228143361853,
+        "y": 0.9830049615326639,
+        "z": -0.002224302933929923
+      },
+      "velocity": {
+        "vx": -0.01744979797586422,
+        "vy": 0.0009138346768899907,
+        "vz": 3.183170988621382e-06
+      },
+      "jd_tdb": 2816787.999988426,
+      "frame": "J2000 ecliptic heliocentric",
+      "origin": "SUN"
+    }
+  }
+}

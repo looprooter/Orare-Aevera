@@ -1,0 +1,8 @@
+﻿artifact_id=calendar_v1-1-1
+registry_current=calendar_v1-1-1
+mode=artifact
+panel_zw=0
+registry_mode=artifact
+ast={'day': 4, 'month': 4, 'year': 14}
+ast_resolver={'day': 4, 'month': 4, 'year': 14}
+STARTUP_VERIFICATION_PASS

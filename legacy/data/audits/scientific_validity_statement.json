@@ -1,0 +1,741 @@
+{
+  "generated_utc": "2026-06-06T17:39:27.494004+00:00",
+  "phase": "phase11",
+  "disclaimer": "Measured validation results against frozen Horizons DE441 exports. No calibration was applied.",
+  "tested_time_span": {
+    "drift_epochs_utc": [
+      "1600-01-01T12:00:00+00:00",
+      "1700-01-01T12:00:00+00:00",
+      "1800-01-01T12:00:00+00:00",
+      "1900-01-01T12:00:00+00:00",
+      "2000-01-01T12:00:00+00:00",
+      "2012-12-21T11:11:37+00:00",
+      "2026-05-31T08:45:12.463000+00:00",
+      "2030-01-01T12:00:00+00:00",
+      "2100-01-01T12:00:00+00:00",
+      "2200-01-01T12:00:00+00:00",
+      "2500-01-01T12:00:00+00:00",
+      "3000-01-01T12:00:00+00:00"
+    ],
+    "year_range": "1600\u20133000",
+    "stability_years": [
+      1000,
+      1500,
+      1600,
+      1700,
+      1800,
+      1900,
+      2000,
+      2500,
+      5000,
+      10000
+    ]
+  },
+  "planetary_accuracy": {
+    "source": "drift_audit.json heliocentric position_error_km",
+    "max_position_error_km": 7044874.618249939,
+    "min_max_position_error_km": {
+      "min": 190.9022429492925,
+      "max": 7044874.618249939
+    },
+    "accuracy_envelope": {
+      "mercury": {
+        "position_errors_by_epoch": [
+          [
+            "epoch_1600",
+            "1600-01-01T12:00:00+00:00",
+            96.81218901991559
+          ],
+          [
+            "epoch_1700",
+            "1700-01-01T12:00:00+00:00",
+            89.3392003281631
+          ],
+          [
+            "epoch_1800",
+            "1800-01-01T12:00:00+00:00",
+            37.39853896081553
+          ],
+          [
+            "epoch_1900",
+            "1900-01-01T12:00:00+00:00",
+            66.73589415527995
+          ],
+          [
+            "j2000",
+            "2000-01-01T12:00:00+00:00",
+            70.56625985313335
+          ],
+          [
+            "oracle_epoch",
+            "2012-12-21T11:11:37+00:00",
+            48.73520291356633
+          ],
+          [
+            "blue_moon_2026",
+            "2026-05-31T08:45:12.463000+00:00",
+            105.13743842488233
+          ],
+          [
+            "epoch_2030",
+            "2030-01-01T12:00:00+00:00",
+            37.53276243238063
+          ],
+          [
+            "epoch_2100",
+            "2100-01-01T12:00:00+00:00",
+            35.006740049347655
+          ],
+          [
+            "epoch_2200",
+            "2200-01-01T12:00:00+00:00",
+            66.73623264133052
+          ],
+          [
+            "epoch_2500",
+            "2500-01-01T12:00:00+00:00",
+            86.04719978630243
+          ],
+          [
+            "epoch_3000",
+            "3000-01-01T12:00:00+00:00",
+            190.9022429492925
+          ]
+        ],
+        "max_error_km": 190.9022429492925,
+        "max_epoch_id": "epoch_3000",
+        "threshold_100_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "blue_moon_2026",
+          "utc_iso_at_crossing": "2026-05-31T08:45:12.463000+00:00",
+          "error_km_at_crossing": 105.13743842488233,
+          "last_epoch_below_km": "epoch_2500"
+        },
+        "threshold_1000_km": {
+          "never_exceeded": true,
+          "max_epoch_tested": "epoch_3000",
+          "max_error_km": 190.9022429492925
+        },
+        "threshold_10000_km": {
+          "never_exceeded": true,
+          "max_epoch_tested": "epoch_3000",
+          "max_error_km": 190.9022429492925
+        },
+        "threshold_100000_km": {
+          "never_exceeded": true,
+          "max_epoch_tested": "epoch_3000",
+          "max_error_km": 190.9022429492925
+        }
+      },
+      "venus": {
+        "position_errors_by_epoch": [
+          [
+            "epoch_1600",
+            "1600-01-01T12:00:00+00:00",
+            708.8225007831568
+          ],
+          [
+            "epoch_1700",
+            "1700-01-01T12:00:00+00:00",
+            1429.7511935564814
+          ],
+          [
+            "epoch_1800",
+            "1800-01-01T12:00:00+00:00",
+            1374.2523121201764
+          ],
+          [
+            "epoch_1900",
+            "1900-01-01T12:00:00+00:00",
+            1330.031340262584
+          ],
+          [
+            "j2000",
+            "2000-01-01T12:00:00+00:00",
+            555.5878797343449
+          ],
+          [
+            "oracle_epoch",
+            "2012-12-21T11:11:37+00:00",
+            955.5869038273041
+          ],
+          [
+            "blue_moon_2026",
+            "2026-05-31T08:45:12.463000+00:00",
+            1208.394652870833
+          ],
+          [
+            "epoch_2030",
+            "2030-01-01T12:00:00+00:00",
+            1241.1450173112942
+          ],
+          [
+            "epoch_2100",
+            "2100-01-01T12:00:00+00:00",
+            64.00000459948716
+          ],
+          [
+            "epoch_2200",
+            "2200-01-01T12:00:00+00:00",
+            850.1757592827529
+          ],
+          [
+            "epoch_2500",
+            "2500-01-01T12:00:00+00:00",
+            1066.353760311286
+          ],
+          [
+            "epoch_3000",
+            "3000-01-01T12:00:00+00:00",
+            1178.0081733119014
+          ]
+        ],
+        "max_error_km": 1429.7511935564814,
+        "max_epoch_id": "epoch_1700",
+        "threshold_100_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1600",
+          "utc_iso_at_crossing": "1600-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 708.8225007831568,
+          "last_epoch_below_km": "epoch_2100"
+        },
+        "threshold_1000_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1700",
+          "utc_iso_at_crossing": "1700-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 1429.7511935564814,
+          "last_epoch_below_km": "epoch_2200"
+        },
+        "threshold_10000_km": {
+          "never_exceeded": true,
+          "max_epoch_tested": "epoch_3000",
+          "max_error_km": 1429.7511935564814
+        },
+        "threshold_100000_km": {
+          "never_exceeded": true,
+          "max_epoch_tested": "epoch_3000",
+          "max_error_km": 1429.7511935564814
+        }
+      },
+      "earth": {
+        "position_errors_by_epoch": [
+          [
+            "epoch_1600",
+            "1600-01-01T12:00:00+00:00",
+            2557011.261771285
+          ],
+          [
+            "epoch_1700",
+            "1700-01-01T12:00:00+00:00",
+            1860855.5640100306
+          ],
+          [
+            "epoch_1800",
+            "1800-01-01T12:00:00+00:00",
+            1302065.350104447
+          ],
+          [
+            "epoch_1900",
+            "1900-01-01T12:00:00+00:00",
+            631402.4076261665
+          ],
+          [
+            "j2000",
+            "2000-01-01T12:00:00+00:00",
+            960.7567145213584
+          ],
+          [
+            "oracle_epoch",
+            "2012-12-21T11:11:37+00:00",
+            86121.82790383894
+          ],
+          [
+            "blue_moon_2026",
+            "2026-05-31T08:45:12.463000+00:00",
+            270174.72592489375
+          ],
+          [
+            "epoch_2030",
+            "2030-01-01T12:00:00+00:00",
+            196494.6777141878
+          ],
+          [
+            "epoch_2100",
+            "2100-01-01T12:00:00+00:00",
+            668562.346301829
+          ],
+          [
+            "epoch_2200",
+            "2200-01-01T12:00:00+00:00",
+            1336929.2813745106
+          ],
+          [
+            "epoch_2500",
+            "2500-01-01T12:00:00+00:00",
+            3487742.9676339263
+          ],
+          [
+            "epoch_3000",
+            "3000-01-01T12:00:00+00:00",
+            7044874.618249939
+          ]
+        ],
+        "max_error_km": 7044874.618249939,
+        "max_epoch_id": "epoch_3000",
+        "threshold_100_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1600",
+          "utc_iso_at_crossing": "1600-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 2557011.261771285
+        },
+        "threshold_1000_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1600",
+          "utc_iso_at_crossing": "1600-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 2557011.261771285,
+          "last_epoch_below_km": "j2000"
+        },
+        "threshold_10000_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1600",
+          "utc_iso_at_crossing": "1600-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 2557011.261771285,
+          "last_epoch_below_km": "j2000"
+        },
+        "threshold_100000_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1600",
+          "utc_iso_at_crossing": "1600-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 2557011.261771285,
+          "last_epoch_below_km": "oracle_epoch"
+        }
+      },
+      "mars": {
+        "position_errors_by_epoch": [
+          [
+            "epoch_1700",
+            "1700-01-01T12:00:00+00:00",
+            6844.279013698983
+          ],
+          [
+            "epoch_1800",
+            "1800-01-01T12:00:00+00:00",
+            4580.498935541724
+          ],
+          [
+            "epoch_1900",
+            "1900-01-01T12:00:00+00:00",
+            6329.930545768757
+          ],
+          [
+            "j2000",
+            "2000-01-01T12:00:00+00:00",
+            5516.437965036304
+          ],
+          [
+            "oracle_epoch",
+            "2012-12-21T11:11:37+00:00",
+            7682.1862163569085
+          ],
+          [
+            "blue_moon_2026",
+            "2026-05-31T08:45:12.463000+00:00",
+            6384.350352413134
+          ],
+          [
+            "epoch_2030",
+            "2030-01-01T12:00:00+00:00",
+            5745.533865314478
+          ],
+          [
+            "epoch_2100",
+            "2100-01-01T12:00:00+00:00",
+            7291.999869492197
+          ],
+          [
+            "epoch_2200",
+            "2200-01-01T12:00:00+00:00",
+            4287.387628956818
+          ],
+          [
+            "epoch_2500",
+            "2500-01-01T12:00:00+00:00",
+            10014.776849500511
+          ]
+        ],
+        "max_error_km": 10014.776849500511,
+        "max_epoch_id": "epoch_2500",
+        "threshold_100_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1700",
+          "utc_iso_at_crossing": "1700-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 6844.279013698983
+        },
+        "threshold_1000_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1700",
+          "utc_iso_at_crossing": "1700-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 6844.279013698983
+        },
+        "threshold_10000_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_2500",
+          "utc_iso_at_crossing": "2500-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 10014.776849500511,
+          "last_epoch_below_km": "epoch_2200"
+        },
+        "threshold_100000_km": {
+          "never_exceeded": true,
+          "max_epoch_tested": "epoch_2500",
+          "max_error_km": 10014.776849500511
+        }
+      },
+      "jupiter": {
+        "position_errors_by_epoch": [
+          [
+            "epoch_1700",
+            "1700-01-01T12:00:00+00:00",
+            13468.875633064501
+          ],
+          [
+            "epoch_1800",
+            "1800-01-01T12:00:00+00:00",
+            31402.44923493315
+          ],
+          [
+            "epoch_1900",
+            "1900-01-01T12:00:00+00:00",
+            45901.512023477575
+          ],
+          [
+            "j2000",
+            "2000-01-01T12:00:00+00:00",
+            5871.381672748477
+          ],
+          [
+            "oracle_epoch",
+            "2012-12-21T11:11:37+00:00",
+            4409.094672459099
+          ],
+          [
+            "blue_moon_2026",
+            "2026-05-31T08:45:12.463000+00:00",
+            5767.836602054281
+          ],
+          [
+            "epoch_2030",
+            "2030-01-01T12:00:00+00:00",
+            13990.562234688072
+          ],
+          [
+            "epoch_2100",
+            "2100-01-01T12:00:00+00:00",
+            33099.42447640432
+          ],
+          [
+            "epoch_2200",
+            "2200-01-01T12:00:00+00:00",
+            17177.40389946444
+          ]
+        ],
+        "max_error_km": 45901.512023477575,
+        "max_epoch_id": "epoch_1900",
+        "threshold_100_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1700",
+          "utc_iso_at_crossing": "1700-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 13468.875633064501
+        },
+        "threshold_1000_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1700",
+          "utc_iso_at_crossing": "1700-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 13468.875633064501
+        },
+        "threshold_10000_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1700",
+          "utc_iso_at_crossing": "1700-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 13468.875633064501,
+          "last_epoch_below_km": "blue_moon_2026"
+        },
+        "threshold_100000_km": {
+          "never_exceeded": true,
+          "max_epoch_tested": "epoch_2200",
+          "max_error_km": 45901.512023477575
+        }
+      },
+      "saturn": {
+        "position_errors_by_epoch": [
+          [
+            "epoch_1800",
+            "1800-01-01T12:00:00+00:00",
+            113964.74751595155
+          ],
+          [
+            "epoch_1900",
+            "1900-01-01T12:00:00+00:00",
+            234363.7847401364
+          ],
+          [
+            "j2000",
+            "2000-01-01T12:00:00+00:00",
+            99969.18681162636
+          ],
+          [
+            "oracle_epoch",
+            "2012-12-21T11:11:37+00:00",
+            51445.300369297736
+          ],
+          [
+            "blue_moon_2026",
+            "2026-05-31T08:45:12.463000+00:00",
+            27694.018604371417
+          ],
+          [
+            "epoch_2030",
+            "2030-01-01T12:00:00+00:00",
+            18297.45859694288
+          ],
+          [
+            "epoch_2100",
+            "2100-01-01T12:00:00+00:00",
+            145878.09134378936
+          ],
+          [
+            "epoch_2200",
+            "2200-01-01T12:00:00+00:00",
+            126730.21056218141
+          ]
+        ],
+        "max_error_km": 234363.7847401364,
+        "max_epoch_id": "epoch_1900",
+        "threshold_100_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1800",
+          "utc_iso_at_crossing": "1800-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 113964.74751595155
+        },
+        "threshold_1000_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1800",
+          "utc_iso_at_crossing": "1800-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 113964.74751595155
+        },
+        "threshold_10000_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1800",
+          "utc_iso_at_crossing": "1800-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 113964.74751595155
+        },
+        "threshold_100000_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1800",
+          "utc_iso_at_crossing": "1800-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 113964.74751595155,
+          "last_epoch_below_km": "epoch_2030"
+        }
+      },
+      "uranus": {
+        "position_errors_by_epoch": [
+          [
+            "epoch_1700",
+            "1700-01-01T12:00:00+00:00",
+            5807.637485945397
+          ],
+          [
+            "epoch_1800",
+            "1800-01-01T12:00:00+00:00",
+            15787.963539638073
+          ],
+          [
+            "epoch_1900",
+            "1900-01-01T12:00:00+00:00",
+            26174.20855195618
+          ],
+          [
+            "j2000",
+            "2000-01-01T12:00:00+00:00",
+            25469.085203076098
+          ],
+          [
+            "oracle_epoch",
+            "2012-12-21T11:11:37+00:00",
+            33940.34189785306
+          ],
+          [
+            "blue_moon_2026",
+            "2026-05-31T08:45:12.463000+00:00",
+            39482.73427260749
+          ],
+          [
+            "epoch_2030",
+            "2030-01-01T12:00:00+00:00",
+            40743.09875879399
+          ],
+          [
+            "epoch_2100",
+            "2100-01-01T12:00:00+00:00",
+            25325.0165766335
+          ],
+          [
+            "epoch_2200",
+            "2200-01-01T12:00:00+00:00",
+            39177.64726976701
+          ]
+        ],
+        "max_error_km": 40743.09875879399,
+        "max_epoch_id": "epoch_2030",
+        "threshold_100_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1700",
+          "utc_iso_at_crossing": "1700-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 5807.637485945397
+        },
+        "threshold_1000_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1700",
+          "utc_iso_at_crossing": "1700-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 5807.637485945397
+        },
+        "threshold_10000_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1800",
+          "utc_iso_at_crossing": "1800-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 15787.963539638073,
+          "last_epoch_below_km": "epoch_1700"
+        },
+        "threshold_100000_km": {
+          "never_exceeded": true,
+          "max_epoch_tested": "epoch_2200",
+          "max_error_km": 40743.09875879399
+        }
+      },
+      "neptune": {
+        "position_errors_by_epoch": [
+          [
+            "epoch_1700",
+            "1700-01-01T12:00:00+00:00",
+            75610.71451451605
+          ],
+          [
+            "epoch_1800",
+            "1800-01-01T12:00:00+00:00",
+            48709.58696966426
+          ],
+          [
+            "epoch_1900",
+            "1900-01-01T12:00:00+00:00",
+            6411.968402105714
+          ],
+          [
+            "j2000",
+            "2000-01-01T12:00:00+00:00",
+            15261.131943991655
+          ],
+          [
+            "oracle_epoch",
+            "2012-12-21T11:11:37+00:00",
+            23172.04719460063
+          ],
+          [
+            "blue_moon_2026",
+            "2026-05-31T08:45:12.463000+00:00",
+            30342.675683008118
+          ],
+          [
+            "epoch_2030",
+            "2030-01-01T12:00:00+00:00",
+            32671.456432660078
+          ],
+          [
+            "epoch_2100",
+            "2100-01-01T12:00:00+00:00",
+            47782.475155098306
+          ],
+          [
+            "epoch_2200",
+            "2200-01-01T12:00:00+00:00",
+            81674.78682784057
+          ]
+        ],
+        "max_error_km": 81674.78682784057,
+        "max_epoch_id": "epoch_2200",
+        "threshold_100_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1700",
+          "utc_iso_at_crossing": "1700-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 75610.71451451605
+        },
+        "threshold_1000_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1700",
+          "utc_iso_at_crossing": "1700-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 75610.71451451605
+        },
+        "threshold_10000_km": {
+          "never_exceeded": false,
+          "first_exceeded_at": "epoch_1700",
+          "utc_iso_at_crossing": "1700-01-01T12:00:00+00:00",
+          "error_km_at_crossing": 75610.71451451605,
+          "last_epoch_below_km": "epoch_1900"
+        },
+        "threshold_100000_km": {
+          "never_exceeded": true,
+          "max_epoch_tested": "epoch_2200",
+          "max_error_km": 81674.78682784057
+        }
+      }
+    }
+  },
+  "lunar_accuracy": {
+    "source": "drift_audit.json geocentric angles",
+    "measured_delta_lambda_deg": {
+      "mean": 0.004298085239976619,
+      "rms": 0.005472979060349888,
+      "max": 0.014056544321249476,
+      "n": 12
+    },
+    "max_measured_delta_lambda_deg": 0.014056544321249476
+  },
+  "solar_accuracy": {
+    "source": "drift_audit.json",
+    "delta_lambda_deg": {
+      "mean": 0.13424953642657655,
+      "rms": 0.5544947063105574,
+      "max": 1.569633013844964,
+      "max_abs": 1.569633013844964,
+      "epoch_of_max": "epoch_3000",
+      "n": 12
+    }
+  },
+  "barycentric_accuracy": {
+    "source": "barycentric_validation_report.json",
+    "sun_position_error_km": {
+      "min": 116.31057780567377,
+      "max": 131.77417024461138
+    },
+    "stability_finite": true
+  },
+  "emb_gap": {
+    "source": "emb_error_audit.json",
+    "summary": {
+      "mean_position_km": 4700.0,
+      "max_position_km": 4700.0,
+      "epochs_measured": 12
+    }
+  },
+  "known_limitations": [
+    "VSOP87B truncated to published IMCCE series \u2014 drift grows at extreme epochs",
+    "Lunar model: Meeus Ch.47 (not full ELP2000)",
+    "Earth heliocentric used as EMB proxy in SSB and Sun geometry",
+    "No DE441/SPICE dynamical backend",
+    "Horizons validation only \u2014 never used to modify coefficients"
+  ],
+  "subsystem_dominance": {
+    "planets": "VSOP87 truncation vs DE441 at outer epochs",
+    "moon": "Meeus lunar \u2014 likely dominant remaining geocentric error",
+    "barycentric": "Mass-weighted SSB from VSOP87 states \u2014 ~100\u2013200 km Sun@SSB",
+    "emb": "Earth vs EMB offset measurable \u2014 Phase 12 target"
+  }
+}

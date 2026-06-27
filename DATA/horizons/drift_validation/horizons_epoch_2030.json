@@ -1,0 +1,97 @@
+{
+  "id": "horizons_epoch_2030",
+  "label": "Near-future validation 2030",
+  "utc_iso": "2030-01-01T12:00:00+00:00",
+  "utc_stamp_horizons": "2030-01-01 12:00",
+  "description": "JPL Horizons DE441 geocentric apparent ecliptic snapshot (epoch_2030)",
+  "sources": [
+    {
+      "name": "NASA/JPL Horizons On-Line Ephemeris System",
+      "ephemeris": "DE441",
+      "url": "https://ssd.jpl.nasa.gov/horizons/"
+    }
+  ],
+  "provenance": {
+    "source_system": "NASA/JPL Horizons On-Line Ephemeris System",
+    "api_url": "https://ssd.jpl.nasa.gov/api/horizons.api",
+    "ephemeris": "DE441",
+    "query_parameters": {
+      "EPHEM_TYPE": "OBSERVER",
+      "CENTER": "500@399",
+      "QUANTITIES": "31,20",
+      "REF_PLANE": "ECLIPTIC",
+      "APPARENT": "AIRLESS",
+      "TIME_DIGITS": "SECONDS",
+      "utc": "2030-01-01 12:00"
+    },
+    "units": {
+      "position": "AU",
+      "velocity": "AU/day",
+      "ecliptic_angles": "degrees"
+    },
+    "extraction_date_utc": "2026-06-04T03:48:43Z",
+    "horizons_api_version": "1.2 (from response header when present)"
+  },
+  "bodies": {
+    "sun": {
+      "ecliptic_longitude_deg": 281.1121064,
+      "ecliptic_latitude_deg": -4.44e-05,
+      "distance_au": 0.98334851978659,
+      "frame": "ECLIPTIC_OF_DATE"
+    },
+    "moon": {
+      "ecliptic_longitude_deg": 245.7293762,
+      "ecliptic_latitude_deg": -1.7910916,
+      "distance_au": 0.00243482459272,
+      "frame": "ECLIPTIC_OF_DATE"
+    },
+    "mercury": {
+      "ecliptic_longitude_deg": 278.7782932,
+      "ecliptic_latitude_deg": 2.7525025,
+      "distance_au": 0.67361444809292,
+      "frame": "ECLIPTIC_OF_DATE"
+    },
+    "venus": {
+      "ecliptic_longitude_deg": 289.2694244,
+      "ecliptic_latitude_deg": 3.2846017,
+      "distance_au": 0.26840231265977,
+      "frame": "ECLIPTIC_OF_DATE"
+    },
+    "mars": {
+      "ecliptic_longitude_deg": 315.0944036,
+      "ecliptic_latitude_deg": -1.1618118,
+      "distance_au": 2.0825582638251,
+      "frame": "ECLIPTIC_OF_DATE"
+    },
+    "jupiter": {
+      "ecliptic_longitude_deg": 230.6623307,
+      "ecliptic_latitude_deg": 1.0007646,
+      "distance_au": 5.99446843769991,
+      "frame": "ECLIPTIC_OF_DATE"
+    },
+    "saturn": {
+      "ecliptic_longitude_deg": 48.3812866,
+      "ecliptic_latitude_deg": -2.3279872,
+      "distance_au": 8.4948656127223,
+      "frame": "ECLIPTIC_OF_DATE"
+    },
+    "uranus": {
+      "ecliptic_longitude_deg": 75.5390439,
+      "ecliptic_latitude_deg": 0.0374104,
+      "distance_au": 18.3283534049732,
+      "frame": "ECLIPTIC_OF_DATE"
+    },
+    "neptune": {
+      "ecliptic_longitude_deg": 8.3818899,
+      "ecliptic_latitude_deg": -1.5000825,
+      "distance_au": 29.8865602350005,
+      "frame": "ECLIPTIC_OF_DATE"
+    },
+    "pluto": {
+      "ecliptic_longitude_deg": 309.1788761,
+      "ecliptic_latitude_deg": -5.6580657,
+      "distance_au": 37.3054046110287,
+      "frame": "ECLIPTIC_OF_DATE"
+    }
+  }
+}

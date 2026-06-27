@@ -1,0 +1,76 @@
+{
+  "generated_utc": "2026-06-26T03:51:35.493674+00:00",
+  "phase": "phase12.1",
+  "pipeline": [
+    {
+      "stage": "coefficient_files",
+      "documented_units": "longitude/latitude: arcsec; distance: km (IMCCE README)",
+      "oracle_assumption": "same"
+    },
+    {
+      "stage": "serie_A_argument",
+      "documented_units": "arguments in arcseconds \u2192 radians via \u03c0/648000",
+      "oracle_implementation": "ARCSEC_PER_RAD = 648000/\u03c0 in elp2000_series._arg_rad",
+      "status": "consistent"
+    },
+    {
+      "stage": "serie_A_amplitude",
+      "documented_units": "arcsec (longitude/latitude); km (distance, cosine series)",
+      "oracle_implementation": "Poisson sum in native units; sin/cos applied",
+      "status": "consistent"
+    },
+    {
+      "stage": "serie_B_C_D_amplitude",
+      "documented_units": "arcsec or km; phase in arcsec added to argument",
+      "oracle_implementation": "amplitude * sin(arg); 99999.999 \u2192 \u00d7 ELP_MEAN_DISTANCE_KM for distance",
+      "status": "implemented"
+    },
+    {
+      "stage": "accumulated_longitude",
+      "documented_units": "arcseconds (sum of series + W1)",
+      "oracle_implementation": "lon arcsec sum",
+      "status": "consistent"
+    },
+    {
+      "stage": "precession_to_date",
+      "documented_units": "arcseconds added to longitude",
+      "oracle_implementation": "accumulated_precession_arcsec(T) added before /3600",
+      "status": "implemented"
+    },
+    {
+      "stage": "final_longitude",
+      "documented_units": "degrees",
+      "oracle_conversion": "lon_arcsec / 3600.0 \u2192 normalize_degrees",
+      "status": "consistent"
+    },
+    {
+      "stage": "final_latitude",
+      "documented_units": "degrees (ELP native positive)",
+      "oracle_conversion": "lat_arcsec / 3600.0 then NEGATED (Cosmology_v1-specific)",
+      "status": "oracle_deviation",
+      "note": "IMCCE reference does not negate latitude; sign flip is non-standard"
+    },
+    {
+      "stage": "final_distance",
+      "documented_units": "km internally \u2192 AU via KM_PER_AU",
+      "oracle_conversion": "dist_km / KM_PER_AU",
+      "status": "consistent"
+    },
+    {
+      "stage": "time_variable_T",
+      "documented_units": "Julian centuries since J2000 TT",
+      "oracle_conversion": "julian_century_tt(t_atomic) = (jd_tt - 2451545)/36525",
+      "status": "consistent"
+    }
+  ],
+  "suspected_unit_issues": [
+    {
+      "stage": "final_latitude",
+      "documented_units": "degrees (ELP native positive)",
+      "oracle_conversion": "lat_arcsec / 3600.0 then NEGATED (Cosmology_v1-specific)",
+      "status": "oracle_deviation",
+      "note": "IMCCE reference does not negate latitude; sign flip is non-standard"
+    }
+  ],
+  "conclusion": "No rad/deg/arcsec scaling error detected in the main pipeline; Cosmology_v1 applies a non-IMCCE latitude sign inversion at final conversion."
+}

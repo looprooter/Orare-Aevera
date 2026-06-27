@@ -1,0 +1,104 @@
+{
+  "generated_utc": "2026-06-26T03:51:23.568995+00:00",
+  "phase": "phase13",
+  "package": "COSMOLOGY",
+  "production_capabilities": [
+    {
+      "id": "compute_state",
+      "module": "COSMOLOGY.core.engine.CosmicEngine",
+      "description": "Full solar-system snapshot at atomic time t",
+      "bodies": [
+        "sun",
+        "moon",
+        "earth",
+        "mercury",
+        "venus",
+        "mars",
+        "jupiter",
+        "saturn",
+        "uranus",
+        "neptune"
+      ]
+    },
+    {
+      "id": "compute_planet_state",
+      "module": "COSMOLOGY.core.engine.CosmicEngine",
+      "description": "Canonical VSOP87B heliocentric pipeline per body"
+    },
+    {
+      "id": "sun_position",
+      "module": "COSMOLOGY.ephemeris.vsop87.VSOP87Backend",
+      "description": "Geocentric Sun derived from Earth heliocentric state"
+    },
+    {
+      "id": "moon_position",
+      "module": "COSMOLOGY.ephemeris.vsop87.VSOP87Backend",
+      "description": "Geocentric Moon via Meeus Ch. 47"
+    },
+    {
+      "id": "compute_ssb",
+      "module": "COSMOLOGY.core.engine.CosmicEngine",
+      "description": "Solar System Barycenter mass-weighted state (Phase 10)"
+    },
+    {
+      "id": "compute_body_reference_states",
+      "module": "COSMOLOGY.core.engine.CosmicEngine",
+      "description": "Heliocentric and barycentric views for one body"
+    },
+    {
+      "id": "compute_emb_state",
+      "module": "COSMOLOGY.core.engine.CosmicEngine",
+      "description": "Earth\u2013Moon barycenter heliocentric state (additive Phase 12)"
+    },
+    {
+      "id": "compute_earth_reference_states",
+      "module": "COSMOLOGY.core.engine.CosmicEngine",
+      "description": "Geocenter + EMB dual-reference Earth states (additive Phase 12)"
+    },
+    {
+      "id": "orientation",
+      "module": "COSMOLOGY.orientation",
+      "description": "IAU 2006 precession + IAU 2000B nutation in EarthOrientation"
+    },
+    {
+      "id": "finite_difference_velocity",
+      "module": "COSMOLOGY.ephemeris.planet_velocity",
+      "description": "Central FD heliocentric velocity (60 s step)"
+    }
+  ],
+  "research_only_capabilities": [
+    {
+      "id": "ELP2000_FULL",
+      "module": "COSMOLOGY.ephemeris.elp2000_full",
+      "description": "Full ELP2000-82B lunar backend \u2014 IMCCE-validated, not production"
+    },
+    {
+      "id": "elp_observatory_audits",
+      "module": "COSMOLOGY.observatory",
+      "description": "Phase 12.x ELP parity and frame audit generators"
+    },
+    {
+      "id": "solar_decomposition_audits",
+      "module": "COSMOLOGY.observatory.solar_accuracy_audit",
+      "description": "Phase 12.5 solar pipeline decomposition (measurement only)"
+    }
+  ],
+  "observatory_capabilities": [
+    {
+      "id": "crosscheck",
+      "module": "COSMOLOGY.observatory.crosscheck",
+      "description": "Compare engine output vs frozen Horizons with frame harmonization"
+    },
+    {
+      "id": "drift_validation",
+      "module": "DATA/horizons/drift_validation",
+      "description": "1600\u20133000 CE frozen DE441 comparison grid"
+    }
+  ],
+  "explicitly_not_production": [
+    "Horizons DE441 import or calibration",
+    "SPICE kernel backend",
+    "ELP2000_FULL in compute_state()",
+    "EMB as default Earth reference in compute_state()"
+  ]
+}

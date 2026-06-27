@@ -1,0 +1,145 @@
+{
+  "generated_utc": "2026-06-26T03:51:35.990786+00:00",
+  "phase": "phase12.1",
+  "corrections": [
+    {
+      "stage": "main_problem_serie_A",
+      "imcce": "ELP1/2/3 Poisson trigonometric series",
+      "oracle": "implemented",
+      "reference": "implemented",
+      "oracle_deviations": [
+        "Earth eccentricity E,E\u00b2 on serie-A l\u2032 multipliers (non-IMCCE)"
+      ]
+    },
+    {
+      "stage": "earth_figure_B",
+      "imcce": "ELP4-9 serie B with \u03b6 precession argument",
+      "oracle": "implemented",
+      "reference": "implemented",
+      "oracle_deviations": [
+        "E factors on serie-B l\u2032 terms"
+      ]
+    },
+    {
+      "stage": "planetary_1_C",
+      "imcce": "ELP10-15",
+      "oracle": "implemented",
+      "reference": "implemented",
+      "oracle_deviations": []
+    },
+    {
+      "stage": "planetary_2_D",
+      "imcce": "ELP16-21",
+      "oracle": "implemented",
+      "reference": "implemented",
+      "oracle_deviations": []
+    },
+    {
+      "stage": "tidal_moon_figure_relativistic",
+      "imcce": "ELP22-33",
+      "oracle": "implemented",
+      "reference": "implemented",
+      "oracle_deviations": []
+    },
+    {
+      "stage": "solar_eccentricity_t2",
+      "imcce": "ELP34-36 \u00d7 t\u00b2",
+      "oracle": "implemented",
+      "reference": "implemented",
+      "oracle_deviations": []
+    },
+    {
+      "stage": "W1_mean_longitude",
+      "imcce": "add W1 to longitude after series",
+      "oracle": "implemented",
+      "reference": "implemented",
+      "oracle_deviations": []
+    },
+    {
+      "stage": "precession_of_date",
+      "imcce": "polynomial p(T) arcsec added to longitude",
+      "oracle": "implemented via accumulated_precession_arcsec",
+      "reference": "implemented",
+      "oracle_deviations": []
+    },
+    {
+      "stage": "latitude_sign",
+      "imcce": "native ELP latitude sign",
+      "oracle": "negated at final conversion",
+      "reference": "not negated",
+      "oracle_deviations": [
+        "explicit sign inversion in elp2000_geocentric_moon"
+      ]
+    },
+    {
+      "stage": "pq_j2000_rotation",
+      "imcce": "Laskar p,q matrix to J2000 dynamical ecliptic",
+      "oracle": "missing from production output path",
+      "reference": "implemented in imcce_j2000_cartesian_km",
+      "oracle_deviations": [
+        "not applied before spherical output"
+      ]
+    },
+    {
+      "stage": "fk5_transform",
+      "imcce": "optional FK5 equator rotation",
+      "oracle": "missing",
+      "reference": "documented only",
+      "oracle_deviations": []
+    },
+    {
+      "stage": "mean_distance_sentinel",
+      "imcce": "99999.999 scales distance terms",
+      "oracle": "implemented",
+      "reference": "implemented",
+      "oracle_deviations": []
+    }
+  ],
+  "missing_in_oracle": [
+    {
+      "stage": "fk5_transform",
+      "imcce": "optional FK5 equator rotation",
+      "oracle": "missing",
+      "reference": "documented only",
+      "oracle_deviations": []
+    }
+  ],
+  "oracle_specific_deviations": [
+    {
+      "stage": "main_problem_serie_A",
+      "imcce": "ELP1/2/3 Poisson trigonometric series",
+      "oracle": "implemented",
+      "reference": "implemented",
+      "oracle_deviations": [
+        "Earth eccentricity E,E\u00b2 on serie-A l\u2032 multipliers (non-IMCCE)"
+      ]
+    },
+    {
+      "stage": "earth_figure_B",
+      "imcce": "ELP4-9 serie B with \u03b6 precession argument",
+      "oracle": "implemented",
+      "reference": "implemented",
+      "oracle_deviations": [
+        "E factors on serie-B l\u2032 terms"
+      ]
+    },
+    {
+      "stage": "latitude_sign",
+      "imcce": "native ELP latitude sign",
+      "oracle": "negated at final conversion",
+      "reference": "not negated",
+      "oracle_deviations": [
+        "explicit sign inversion in elp2000_geocentric_moon"
+      ]
+    },
+    {
+      "stage": "pq_j2000_rotation",
+      "imcce": "Laskar p,q matrix to J2000 dynamical ecliptic",
+      "oracle": "missing from production output path",
+      "reference": "implemented in imcce_j2000_cartesian_km",
+      "oracle_deviations": [
+        "not applied before spherical output"
+      ]
+    }
+  ]
+}

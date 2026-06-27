@@ -1,0 +1,18 @@
+{
+  "generated_utc": "2026-06-06T17:39:26.865861+00:00",
+  "phase": "phase11",
+  "data": [
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "sun_position_error_km": 116.31057780567377,
+      "earth_barycentric_error_km": 1000.7068787567946
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "sun_position_error_km": 131.77417024461138,
+      "earth_barycentric_error_km": 270299.57025876915
+    }
+  ]
+}

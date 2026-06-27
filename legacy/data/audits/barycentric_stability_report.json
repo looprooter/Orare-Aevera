@@ -1,0 +1,280 @@
+{
+  "generated_utc": "2026-06-06T17:39:25.899641+00:00",
+  "phase": "phase11",
+  "years_tested": [
+    1000,
+    1500,
+    1600,
+    1700,
+    1800,
+    1900,
+    2000,
+    2500,
+    5000,
+    10000
+  ],
+  "epochs": {
+    "1000": {
+      "utc_iso": "1000-01-01T12:00:00+00:00",
+      "t_atomic": -31966269097.0,
+      "sun_ssb_distance_km": 778624.9953227995,
+      "sun_ssb_distance_au": 0.005204786616811115,
+      "ssb_velocity_au_per_day": 6.12960173613137e-06,
+      "ssb_offset_au": {
+        "x": 0.003064647128046376,
+        "y": -0.004206205425426168,
+        "z": -7.468350693868457e-05
+      },
+      "dominant_mass_contributor": "jupiter",
+      "planetary_mass_contributions_pct": {
+        "mercury": 0.012372470294804113,
+        "venus": 0.18243126400322118,
+        "earth": 0.22384228988189664,
+        "mars": 0.02404714276154839,
+        "jupiter": 71.15815678358743,
+        "saturn": 21.30579487705145,
+        "uranus": 3.2541505798579666,
+        "neptune": 3.839204592561678
+      },
+      "total_mass_ratio": 1.0013417866312415,
+      "finite": true,
+      "issues": []
+    },
+    "1500": {
+      "utc_iso": "1500-01-01T12:00:00+00:00",
+      "t_atomic": -16187814697.0,
+      "sun_ssb_distance_km": 1097416.822467318,
+      "sun_ssb_distance_au": 0.007335778359225791,
+      "ssb_velocity_au_per_day": 8.191342937442775e-06,
+      "ssb_offset_au": {
+        "x": 0.0071662601217293296,
+        "y": -0.0015572436349270762,
+        "z": -0.00018262602464184582
+      },
+      "dominant_mass_contributor": "jupiter",
+      "planetary_mass_contributions_pct": {
+        "mercury": 0.012372470294804113,
+        "venus": 0.18243126400322118,
+        "earth": 0.22384228988189664,
+        "mars": 0.02404714276154839,
+        "jupiter": 71.15815678358743,
+        "saturn": 21.30579487705145,
+        "uranus": 3.2541505798579666,
+        "neptune": 3.839204592561678
+      },
+      "total_mass_ratio": 1.0013417866312415,
+      "finite": true,
+      "issues": []
+    },
+    "1600": {
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "t_atomic": -13032141097.0,
+      "sun_ssb_distance_km": 1157722.6154325332,
+      "sun_ssb_distance_au": 0.007738897686279256,
+      "ssb_velocity_au_per_day": 7.928170402451472e-06,
+      "ssb_offset_au": {
+        "x": -0.00701797181731426,
+        "y": 0.0032552774853302877,
+        "z": 0.0002043953609623438
+      },
+      "dominant_mass_contributor": "jupiter",
+      "planetary_mass_contributions_pct": {
+        "mercury": 0.012372470294804113,
+        "venus": 0.18243126400322118,
+        "earth": 0.22384228988189664,
+        "mars": 0.02404714276154839,
+        "jupiter": 71.15815678358743,
+        "saturn": 21.30579487705145,
+        "uranus": 3.2541505798579666,
+        "neptune": 3.839204592561678
+      },
+      "total_mass_ratio": 1.0013417866312415,
+      "finite": true,
+      "issues": []
+    },
+    "1700": {
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "t_atomic": -9876381097.0,
+      "sun_ssb_distance_km": 1055663.423056904,
+      "sun_ssb_distance_au": 0.007056674123216007,
+      "ssb_velocity_au_per_day": 8.120333244244291e-06,
+      "ssb_offset_au": {
+        "x": 0.005145068501061978,
+        "y": -0.004827953680513353,
+        "z": -0.00012563064699269044
+      },
+      "dominant_mass_contributor": "jupiter",
+      "planetary_mass_contributions_pct": {
+        "mercury": 0.012372470294804113,
+        "venus": 0.18243126400322118,
+        "earth": 0.22384228988189664,
+        "mars": 0.02404714276154839,
+        "jupiter": 71.15815678358743,
+        "saturn": 21.30579487705145,
+        "uranus": 3.2541505798579666,
+        "neptune": 3.839204592561678
+      },
+      "total_mass_ratio": 1.0013417866312415,
+      "finite": true,
+      "issues": []
+    },
+    "1800": {
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "t_atomic": -6720707497.0,
+      "sun_ssb_distance_km": 1014972.5023744592,
+      "sun_ssb_distance_au": 0.00678467211882889,
+      "ssb_velocity_au_per_day": 8.656015286412333e-06,
+      "ssb_offset_au": {
+        "x": -0.0034998663733297065,
+        "y": 0.005811893684636422,
+        "z": 6.784487698665502e-05
+      },
+      "dominant_mass_contributor": "jupiter",
+      "planetary_mass_contributions_pct": {
+        "mercury": 0.012372470294804113,
+        "venus": 0.18243126400322118,
+        "earth": 0.22384228988189664,
+        "mars": 0.02404714276154839,
+        "jupiter": 71.15815678358743,
+        "saturn": 21.30579487705145,
+        "uranus": 3.2541505798579666,
+        "neptune": 3.839204592561678
+      },
+      "total_mass_ratio": 1.0013417866312415,
+      "finite": true,
+      "issues": []
+    },
+    "1900": {
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "t_atomic": -3565033897.0,
+      "sun_ssb_distance_km": 1064982.8525243043,
+      "sun_ssb_distance_au": 0.00711897066142068,
+      "ssb_velocity_au_per_day": 8.27028481168128e-06,
+      "ssb_offset_au": {
+        "x": -0.0031800928195317235,
+        "y": -0.006368359432908974,
+        "z": 0.00010368736958018217
+      },
+      "dominant_mass_contributor": "jupiter",
+      "planetary_mass_contributions_pct": {
+        "mercury": 0.012372470294804113,
+        "venus": 0.18243126400322118,
+        "earth": 0.22384228988189664,
+        "mars": 0.02404714276154839,
+        "jupiter": 71.15815678358743,
+        "saturn": 21.30579487705145,
+        "uranus": 3.2541505798579666,
+        "neptune": 3.839204592561678
+      },
+      "total_mass_ratio": 1.0013417866312415,
+      "finite": true,
+      "issues": []
+    },
+    "2000": {
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "t_atomic": -409360297.0,
+      "sun_ssb_distance_km": 1147019.2625888186,
+      "sun_ssb_distance_au": 0.007667350191695066,
+      "ssb_velocity_au_per_day": 9.153846661710522e-06,
+      "ssb_offset_au": {
+        "x": 0.007136415461416139,
+        "y": 0.0027959490258564097,
+        "z": -0.00020616102677187116
+      },
+      "dominant_mass_contributor": "jupiter",
+      "planetary_mass_contributions_pct": {
+        "mercury": 0.012372470294804113,
+        "venus": 0.18243126400322118,
+        "earth": 0.22384228988189664,
+        "mars": 0.02404714276154839,
+        "jupiter": 71.15815678358743,
+        "saturn": 21.30579487705145,
+        "uranus": 3.2541505798579666,
+        "neptune": 3.839204592561678
+      },
+      "total_mass_ratio": 1.0013417866312415,
+      "finite": true,
+      "issues": []
+    },
+    "2500": {
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "t_atomic": 15369180503.0,
+      "sun_ssb_distance_km": 851616.8160967267,
+      "sun_ssb_distance_au": 0.005692706801987434,
+      "ssb_velocity_au_per_day": 8.219484145240976e-06,
+      "ssb_offset_au": {
+        "x": 0.003355320457378299,
+        "y": 0.0045966934649290135,
+        "z": -0.00013836383621300825
+      },
+      "dominant_mass_contributor": "jupiter",
+      "planetary_mass_contributions_pct": {
+        "mercury": 0.012372470294804113,
+        "venus": 0.18243126400322118,
+        "earth": 0.22384228988189664,
+        "mars": 0.02404714276154839,
+        "jupiter": 71.15815678358743,
+        "saturn": 21.30579487705145,
+        "uranus": 3.2541505798579666,
+        "neptune": 3.839204592561678
+      },
+      "total_mass_ratio": 1.0013417866312415,
+      "finite": true,
+      "issues": []
+    },
+    "5000": {
+      "utc_iso": "5000-01-01T12:00:00+00:00",
+      "t_atomic": 94261538903.0,
+      "sun_ssb_distance_km": 1232701.8823027185,
+      "sun_ssb_distance_au": 0.008240103128036826,
+      "ssb_velocity_au_per_day": 9.164514246321237e-06,
+      "ssb_offset_au": {
+        "x": 0.008206252981311907,
+        "y": -0.000704818195114583,
+        "z": -0.00024483234922519597
+      },
+      "dominant_mass_contributor": "jupiter",
+      "planetary_mass_contributions_pct": {
+        "mercury": 0.012372470294804113,
+        "venus": 0.18243126400322118,
+        "earth": 0.22384228988189664,
+        "mars": 0.02404714276154839,
+        "jupiter": 71.15815678358743,
+        "saturn": 21.30579487705145,
+        "uranus": 3.2541505798579666,
+        "neptune": 3.839204592561678
+      },
+      "total_mass_ratio": 1.0013417866312415,
+      "finite": true,
+      "issues": []
+    },
+    "10000": {
+      "utc_iso": "10000-01-01T12:00:00+00:00",
+      "t_atomic": 252046255703.0,
+      "sun_ssb_distance_km": 945919.679189809,
+      "sun_ssb_distance_au": 0.006323082506212497,
+      "ssb_velocity_au_per_day": 7.190377559468422e-06,
+      "ssb_offset_au": {
+        "x": -0.006051173238375654,
+        "y": -0.0018289998755138428,
+        "z": 0.00013940686822090615
+      },
+      "dominant_mass_contributor": "jupiter",
+      "planetary_mass_contributions_pct": {
+        "mercury": 0.012372470294804113,
+        "venus": 0.18243126400322118,
+        "earth": 0.22384228988189664,
+        "mars": 0.02404714276154839,
+        "jupiter": 71.15815678358743,
+        "saturn": 21.30579487705145,
+        "uranus": 3.2541505798579666,
+        "neptune": 3.839204592561678
+      },
+      "total_mass_ratio": 1.0013417866312415,
+      "finite": true,
+      "issues": []
+    }
+  },
+  "overall_finite": true,
+  "issues": []
+}

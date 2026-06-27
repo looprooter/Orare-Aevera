@@ -1,0 +1,190 @@
+{
+  "generated_utc": "2026-06-06T17:39:26.393754+00:00",
+  "phase": "phase11",
+  "reference": "Measured Moon errors from drift_audit vs Horizons DE441",
+  "measured_errors": {
+    "delta_lambda_deg": {
+      "mean": 0.004298085239976619,
+      "rms": 0.005472979060349888,
+      "max": 0.014056544321249476,
+      "n": 12
+    },
+    "delta_beta_deg": {
+      "mean": 0.0003203747774540346,
+      "rms": 0.0004042662774861659,
+      "max": 0.0008181845205734728,
+      "n": 12
+    },
+    "delta_distance_au": {
+      "mean": 1.300025588523501e-07,
+      "rms": 1.6878245339228847e-07,
+      "max": 2.7608484249501755e-07,
+      "n": 12
+    }
+  },
+  "per_epoch": [
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "year": "1600",
+      "body": "moon",
+      "t_atomic": -13032141097.0,
+      "delta_lambda_deg": -0.014056544321249476,
+      "delta_beta_deg": 0.0006130338820553582,
+      "delta_distance_au": 2.1426167551557435e-08,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "year": "1700",
+      "body": "moon",
+      "t_atomic": -9876381097.0,
+      "delta_lambda_deg": 0.0047578615240126965,
+      "delta_beta_deg": -0.0001785920696324439,
+      "delta_distance_au": -1.7434313632916712e-07,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "year": "1800",
+      "body": "moon",
+      "t_atomic": -6720707497.0,
+      "delta_lambda_deg": 0.006604659913762134,
+      "delta_beta_deg": -6.861715945660762e-05,
+      "delta_distance_au": -2.7608484249501755e-07,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "year": "1900",
+      "body": "moon",
+      "t_atomic": -3565033897.0,
+      "delta_lambda_deg": 0.0031216313272466323,
+      "delta_beta_deg": 0.0008181845205734728,
+      "delta_distance_au": 1.2977244461323534e-08,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "year": "2000",
+      "body": "moon",
+      "t_atomic": -409360297.0,
+      "delta_lambda_deg": 0.003994273543383997,
+      "delta_beta_deg": 0.00040359548690016567,
+      "delta_distance_au": 2.021510439086452e-07,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "year": "2012",
+      "body": "moon",
+      "t_atomic": 0.0,
+      "delta_lambda_deg": -0.003267294951577071,
+      "delta_beta_deg": 8.665456669687543e-05,
+      "delta_distance_au": -2.737482544014347e-07,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "year": "2026",
+      "body": "moon",
+      "t_atomic": 424128815.463,
+      "delta_lambda_deg": -0.0023851438607778164,
+      "delta_beta_deg": -0.00010091438717552137,
+      "delta_distance_au": -1.9000143828065696e-09,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "year": "2030",
+      "body": "moon",
+      "t_atomic": 537410903.0,
+      "delta_lambda_deg": -0.004949156438129876,
+      "delta_beta_deg": -7.97271028525337e-05,
+      "delta_distance_au": 1.4698144776845515e-07,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_2100",
+      "utc_iso": "2100-01-01T12:00:00+00:00",
+      "year": "2100",
+      "body": "moon",
+      "t_atomic": 2746399703.0,
+      "delta_lambda_deg": -0.0004350808906963266,
+      "delta_beta_deg": -0.0005552844964395454,
+      "delta_distance_au": 2.4924484825442766e-07,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_2200",
+      "utc_iso": "2200-01-01T12:00:00+00:00",
+      "year": "2200",
+      "body": "moon",
+      "t_atomic": 5902073303.0,
+      "delta_lambda_deg": -0.0033929419421951934,
+      "delta_beta_deg": -0.00015947795526738417,
+      "delta_distance_au": 5.872929490814693e-10,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "year": "2500",
+      "body": "moon",
+      "t_atomic": 15369180503.0,
+      "delta_lambda_deg": -0.0004757696950719037,
+      "delta_beta_deg": -0.000554673509115311,
+      "delta_distance_au": 1.3825760552480665e-08,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "year": "3000",
+      "body": "moon",
+      "t_atomic": 31147634903.0,
+      "delta_lambda_deg": -0.004136664471616314,
+      "delta_beta_deg": 0.000225742193283196,
+      "delta_distance_au": -1.8676065317380433e-07,
+      "status": "compared"
+    }
+  ],
+  "decomposition": {
+    "meeus_truncation": {
+      "type": "estimated",
+      "basis": "Meeus Ch.47 full tables vs higher-order ELP2000 literature",
+      "estimated_longitude_contribution_deg": 0.0032837874362099326,
+      "note": "Primary implemented lunar model"
+    },
+    "missing_elp2000": {
+      "type": "estimated",
+      "basis": "ELP2000 not implemented; scaffold delegates to Meeus",
+      "estimated_gain_if_implemented_deg": 0.002,
+      "note": "Expected improvement order-of-magnitude from literature"
+    },
+    "frame_transform": {
+      "type": "estimated",
+      "basis": "Precession/nutation/aberration harmonization in Observatory",
+      "estimated_longitude_contribution_deg": 0.0008209468590524831
+    },
+    "emb_earth_proxy": {
+      "type": "estimated",
+      "basis": "VSOP87 Earth heliocentric used as EMB proxy in Sun/Moon geometry",
+      "estimated_longitude_contribution_deg": 0.0002736489530174944,
+      "see_also": "DATA/audits/emb_error_audit.json"
+    }
+  },
+  "phase12_assessment": {
+    "measured_max_delta_lambda_deg": 0.014056544321249476,
+    "measured_rms_delta_lambda_deg": 0.005472979060349888,
+    "meaningful_improvement_likely": true,
+    "recommendation": "Phase 12 ELP2000 + EMB recommended if measured Moon RMS exceeds ~0.003\u00b0 across drift epochs (current campaign establishes baseline)."
+  }
+}

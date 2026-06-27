@@ -1,0 +1,113 @@
+{
+  "generated_utc": "2026-06-26T03:51:49.123736+00:00",
+  "phase": "phase12.5",
+  "purpose": "Determine what frame Cosmology_v1 Sun output represents vs Horizons",
+  "oracle_production_output": {
+    "internal_frame_tag": "ECLIPTIC_J2000",
+    "aberration_applied_in": "VSOP87Backend._sun_geocentric_body (longitude only)",
+    "nutation_applied_in": "Observatory harmonize_longitude_for_comparison at compare time",
+    "precession_applied_in": "Observatory harmonize at compare time (IAU 2006)",
+    "frame_metadata_documented": {
+      "input_frame": "J2000",
+      "internal_frame": "ECLIPTIC_J2000",
+      "output_frame": "ECLIPTIC_J2000",
+      "conversion_note": "VSOP87 geocentric ecliptic J2000 + aberration + light-time"
+    }
+  },
+  "horizons_reference_frame": "ECLIPTIC_OF_DATE (apparent, AIRLESS)",
+  "frame_candidates": [
+    {
+      "category": "ECLIPTIC_J2000",
+      "description": "Geocentric ecliptic J2000 of date position with aberration applied to longitude; tagged on BodyPosition.frame",
+      "oracle_production_tag": "ECLIPTIC_J2000",
+      "matches_stage": "stage_2_aberration"
+    },
+    {
+      "category": "MEAN_ECLIPTIC_OF_DATE",
+      "description": "Longitude after IAU 2006 precession from J2000+aberration",
+      "matches_stage": "stage_3_mean_ecliptic_of_date"
+    },
+    {
+      "category": "TRUE_ECLIPTIC_OF_DATE",
+      "description": "Mean ecliptic + nutation in longitude (IAU 2000B)",
+      "matches_stage": "stage_4_true_apparent_ecliptic"
+    },
+    {
+      "category": "APPARENT_ECLIPTIC_OF_DATE",
+      "description": "Horizons OBSERVER export: AIRLESS apparent ecliptic of date (ECLIPTIC_OF_DATE)",
+      "horizons_reference": true
+    }
+  ],
+  "measured_j2000_horizons_delta_by_stage": {
+    "stage_0_geometric_j2000": {
+      "frame": "ECLIPTIC_J2000",
+      "delta_lambda_deg": 0.004997476384403399,
+      "harmonization_applied": true
+    },
+    "stage_1_light_time": {
+      "frame": "ECLIPTIC_J2000",
+      "delta_lambda_deg": 0.004997476384403399,
+      "harmonization_applied": true
+    },
+    "stage_2_aberration": {
+      "frame": "ECLIPTIC_J2000",
+      "delta_lambda_deg": -0.004606155368833242,
+      "harmonization_applied": true
+    },
+    "stage_3_mean_ecliptic_of_date": {
+      "frame": "MEAN_ECLIPTIC_OF_DATE",
+      "delta_lambda_deg": -0.0007398631322530491,
+      "harmonization_applied": false
+    },
+    "stage_4_true_apparent_ecliptic": {
+      "frame": "ECLIPTIC_OF_DATE",
+      "delta_lambda_deg": -0.004606155368833242,
+      "harmonization_applied": false
+    },
+    "stage_5_production_harmonized": {
+      "frame": "ECLIPTIC_J2000",
+      "delta_lambda_deg": -0.004606155368833242,
+      "harmonization_applied": true
+    }
+  },
+  "production_compare_j2000": {
+    "body": "sun",
+    "source": "NASA/JPL Horizons DE441",
+    "reference_frame": "ECLIPTIC_OF_DATE",
+    "engine_frame": "ECLIPTIC_J2000",
+    "external_frame": "ECLIPTIC_OF_DATE",
+    "conversion_applied": true,
+    "reference_longitude_deg": 280.3688974,
+    "reference_latitude_deg": 0.0002381,
+    "reference_distance_au": 0.98332762661209,
+    "reference_ra_deg": 0.0,
+    "reference_dec_deg": 0.0,
+    "computed_longitude_deg": 280.3681575368677,
+    "computed_longitude_harmonized_deg": 280.36429124463115,
+    "computed_latitude_deg": 0.00018923467812786653,
+    "computed_distance_au": 0.9833213691117185,
+    "computed_ra_deg": 0.0,
+    "computed_dec_deg": 0.0,
+    "delta_lambda": -0.004606155368833242,
+    "delta_beta": -4.886532187213345e-05,
+    "delta_distance": -6.257500371531499e-06,
+    "delta_ra": 0.0,
+    "delta_dec": 0.0,
+    "error_longitude_deg": -0.004606155368833242,
+    "frame_comparison": {
+      "engine_frame": "ECLIPTIC_J2000",
+      "external_frame": "ECLIPTIC_OF_DATE",
+      "conversion_applied": true,
+      "engine_longitude_deg": 280.3681575368677,
+      "engine_longitude_harmonized_deg": 280.36429124463115,
+      "external_longitude_deg": 280.3688974,
+      "conversion_note": "J2000 \u2192 mean ecliptic of date (IAU 2006) + nutation in longitude (apparent vs JPL Horizons)",
+      "error_longitude_deg": -0.004606155368833242
+    },
+    "error_latitude_deg": -4.886532187213345e-05,
+    "error_distance_au": -6.257500371531499e-06,
+    "error_ra_deg": 0.0,
+    "error_dec_deg": 0.0
+  },
+  "scientific_determination": "Cosmology_v1 stores Sun in ECLIPTIC_J2000 with Meeus aberration on longitude. Observatory comparison converts to apparent ecliptic of date via IAU 2006 precession + IAU 2000B nutation in longitude. Horizons reference is apparent ecliptic of date \u2014 not raw J2000."
+}

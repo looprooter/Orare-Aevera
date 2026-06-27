@@ -1,0 +1,65 @@
+{
+  "id": "horizons_epoch_2500",
+  "label": "Future 2500",
+  "utc_iso": "2500-01-01T12:00:00+00:00",
+  "utc_stamp_horizons": "2500-01-01 12:00",
+  "description": "Phase 11 drift validation (epoch_2500)",
+  "sources": [
+    {
+      "name": "NASA/JPL Horizons On-Line Ephemeris System",
+      "ephemeris": "DE441",
+      "url": "https://ssd.jpl.nasa.gov/horizons/"
+    }
+  ],
+  "provenance": {
+    "source_system": "NASA/JPL Horizons On-Line Ephemeris System",
+    "api_url": "https://ssd.jpl.nasa.gov/api/horizons.api",
+    "ephemeris": "DE441",
+    "query_parameters": {
+      "EPHEM_TYPE": "OBSERVER",
+      "CENTER": "500@399",
+      "REF_PLANE": "ECLIPTIC",
+      "utc": "2500-01-01 12:00",
+      "phase": "phase11_drift_validation"
+    },
+    "units": {
+      "position": "AU",
+      "velocity": "AU/day",
+      "ecliptic_angles": "degrees"
+    },
+    "extraction_date_utc": "2026-06-05T02:13:03Z",
+    "horizons_api_version": "1.2 (from response header when present)"
+  },
+  "bodies": {
+    "sun": {
+      "ecliptic_longitude_deg": 281.0181236,
+      "ecliptic_latitude_deg": 0.0001227,
+      "distance_au": 0.9838185921218,
+      "frame": "ECLIPTIC_OF_DATE"
+    },
+    "moon": {
+      "ecliptic_longitude_deg": 279.0293682,
+      "ecliptic_latitude_deg": 4.8452617,
+      "distance_au": 0.00238706964003,
+      "frame": "ECLIPTIC_OF_DATE"
+    },
+    "mercury": {
+      "ecliptic_longitude_deg": 272.7507283,
+      "ecliptic_latitude_deg": -0.8192213,
+      "distance_au": 1.41610767062561,
+      "frame": "ECLIPTIC_OF_DATE"
+    },
+    "venus": {
+      "ecliptic_longitude_deg": 302.0462618,
+      "ecliptic_latitude_deg": 1.6790456,
+      "distance_au": 0.29093100313469,
+      "frame": "ECLIPTIC_OF_DATE"
+    },
+    "mars": {
+      "ecliptic_longitude_deg": 288.9149474,
+      "ecliptic_latitude_deg": -0.9616115,
+      "distance_au": 2.39356820845204,
+      "frame": "ECLIPTIC_OF_DATE"
+    }
+  }
+}

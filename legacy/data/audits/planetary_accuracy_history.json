@@ -1,0 +1,1219 @@
+{
+  "artifact": "planetary_accuracy_history",
+  "note": "Append-only phase baselines; prior phases are never removed",
+  "entries": [
+    {
+      "generated_utc": "2026-06-06T17:39:23.793162+00:00",
+      "phase": "phase9",
+      "reference": "NASA/JPL Horizons DE441 frozen DATA/horizons",
+      "note": "Geocentric delta_lambda; heliocentric vector errors from vector_validation",
+      "epochs": [
+        "j2000",
+        "oracle_epoch",
+        "winter_solstice_2012",
+        "blue_moon_2026",
+        "epoch_1900",
+        "epoch_2030"
+      ],
+      "records": [
+        {
+          "phase": "phase9",
+          "epoch_id": "j2000",
+          "epoch_label": "J2000.0",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": 0.011532025608971708,
+          "position_error_km": 70.56625985313335,
+          "velocity_error_km_per_s": 3.9244823110975225e-05
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "j2000",
+          "epoch_label": "J2000.0",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "body": "venus",
+          "delta_lambda_deg": 0.006725856166411859,
+          "position_error_km": 555.5878797343449,
+          "velocity_error_km_per_s": 0.00017581345320772033
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "j2000",
+          "epoch_label": "J2000.0",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "body": "mars",
+          "delta_lambda_deg": 0.006839999962494403,
+          "position_error_km": 5516.437965036304,
+          "velocity_error_km_per_s": 0.0005783523547584561
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "j2000",
+          "epoch_label": "J2000.0",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": 0.0007616884421146608,
+          "position_error_km": 5871.381672748477,
+          "velocity_error_km_per_s": 0.0002460295179849157
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "j2000",
+          "epoch_label": "J2000.0",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": 0.0034926577664933234,
+          "position_error_km": 99969.18681162636,
+          "velocity_error_km_per_s": 0.001926800156812068
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "j2000",
+          "epoch_label": "J2000.0",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": 0.005542327858165663,
+          "position_error_km": 25469.085203076098,
+          "velocity_error_km_per_s": 0.0001991628424996581
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "j2000",
+          "epoch_label": "J2000.0",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": 0.006527770900845553,
+          "position_error_km": 15261.131943991655,
+          "velocity_error_km_per_s": 0.000920823229849869
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "oracle_epoch",
+          "epoch_label": "Mayan Epoch",
+          "utc_iso": "2012-12-21T11:11:37+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": 0.01939954301408875,
+          "position_error_km": 48.73520291356633,
+          "velocity_error_km_per_s": 2.940443950664457e-05
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "oracle_epoch",
+          "epoch_label": "Mayan Epoch",
+          "utc_iso": "2012-12-21T11:11:37+00:00",
+          "body": "venus",
+          "delta_lambda_deg": 0.014797860251348993,
+          "position_error_km": 955.5869038273041,
+          "velocity_error_km_per_s": 0.00031085349549455656
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "oracle_epoch",
+          "epoch_label": "Mayan Epoch",
+          "utc_iso": "2012-12-21T11:11:37+00:00",
+          "body": "mars",
+          "delta_lambda_deg": 0.006398262129096111,
+          "position_error_km": 7682.1862163569085,
+          "velocity_error_km_per_s": 0.0008680051968441596
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "oracle_epoch",
+          "epoch_label": "Mayan Epoch",
+          "utc_iso": "2012-12-21T11:11:37+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": -0.025314340659164714,
+          "position_error_km": 4409.094672459099,
+          "velocity_error_km_per_s": 0.001328736605469171
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "oracle_epoch",
+          "epoch_label": "Mayan Epoch",
+          "utc_iso": "2012-12-21T11:11:37+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": -0.005925023340239477,
+          "position_error_km": 51445.300369297736,
+          "velocity_error_km_per_s": 0.0012074645194744145
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "oracle_epoch",
+          "epoch_label": "Mayan Epoch",
+          "utc_iso": "2012-12-21T11:11:37+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": -0.015017258470839678,
+          "position_error_km": 33940.34189785306,
+          "velocity_error_km_per_s": 0.00023213346772967767
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "oracle_epoch",
+          "epoch_label": "Mayan Epoch",
+          "utc_iso": "2012-12-21T11:11:37+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": -0.010375879195805737,
+          "position_error_km": 23172.04719460063,
+          "velocity_error_km_per_s": 0.0008950592771257418
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "winter_solstice_2012",
+          "epoch_label": "Winter Solstice 2012",
+          "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": 0.019410279285949628,
+          "position_error_km": 74.8102653453117,
+          "velocity_error_km_per_s": 4.704454314624198e-05
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "winter_solstice_2012",
+          "epoch_label": "Winter Solstice 2012",
+          "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+          "body": "venus",
+          "delta_lambda_deg": 0.01480692895367497,
+          "position_error_km": 933.6101588675343,
+          "velocity_error_km_per_s": 0.0003037370231943252
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "winter_solstice_2012",
+          "epoch_label": "Winter Solstice 2012",
+          "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+          "body": "mars",
+          "delta_lambda_deg": 0.006403929604630321,
+          "position_error_km": 7665.6660990045,
+          "velocity_error_km_per_s": 0.0008660988865165591
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "winter_solstice_2012",
+          "epoch_label": "Winter Solstice 2012",
+          "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": -0.025315199247046394,
+          "position_error_km": 4406.7253381847,
+          "velocity_error_km_per_s": 0.0013285890131090115
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "winter_solstice_2012",
+          "epoch_label": "Winter Solstice 2012",
+          "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": -0.005924371784203686,
+          "position_error_km": 51451.088659321504,
+          "velocity_error_km_per_s": 0.0012074456362356585
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "winter_solstice_2012",
+          "epoch_label": "Winter Solstice 2012",
+          "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": -0.015017207935883903,
+          "position_error_km": 33936.32455102775,
+          "velocity_error_km_per_s": 0.00023215917491672836
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "winter_solstice_2012",
+          "epoch_label": "Winter Solstice 2012",
+          "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": -0.010375718789362054,
+          "position_error_km": 23175.204704664277,
+          "velocity_error_km_per_s": 0.0008950975509829148
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "blue_moon_2026",
+          "epoch_label": "Blue Moon 2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": 0.06750328142928197,
+          "position_error_km": 105.13743842488233,
+          "velocity_error_km_per_s": 8.742566157525025e-05
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "blue_moon_2026",
+          "epoch_label": "Blue Moon 2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "body": "venus",
+          "delta_lambda_deg": 0.04419880851411051,
+          "position_error_km": 1208.394652870833,
+          "velocity_error_km_per_s": 0.00038972653103802525
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "blue_moon_2026",
+          "epoch_label": "Blue Moon 2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "body": "mars",
+          "delta_lambda_deg": 0.01797617840625776,
+          "position_error_km": 6384.350352413134,
+          "velocity_error_km_per_s": 0.0007068955546706349
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "blue_moon_2026",
+          "epoch_label": "Blue Moon 2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": -0.011788217436404125,
+          "position_error_km": 5767.836602054281,
+          "velocity_error_km_per_s": 0.0018383201722336658
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "blue_moon_2026",
+          "epoch_label": "Blue Moon 2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": -0.019386443571230316,
+          "position_error_km": 27694.018604371417,
+          "velocity_error_km_per_s": 0.0013874872827502266
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "blue_moon_2026",
+          "epoch_label": "Blue Moon 2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": -0.019464981186267494,
+          "position_error_km": 39482.73427260749,
+          "velocity_error_km_per_s": 7.918740167766602e-05
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "blue_moon_2026",
+          "epoch_label": "Blue Moon 2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": -0.025482498355277272,
+          "position_error_km": 30342.675683008118,
+          "velocity_error_km_per_s": 0.0009279218715383242
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "epoch_1900",
+          "epoch_label": "Historical 1900",
+          "utc_iso": "1900-01-01T12:00:00+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": -0.07134286974752513,
+          "position_error_km": 66.73589415527995,
+          "velocity_error_km_per_s": 3.643899130836511e-05
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "epoch_1900",
+          "epoch_label": "Historical 1900",
+          "utc_iso": "1900-01-01T12:00:00+00:00",
+          "body": "venus",
+          "delta_lambda_deg": -0.02114830393304601,
+          "position_error_km": 1330.031340262584,
+          "velocity_error_km_per_s": 0.0004167699099857256
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "epoch_1900",
+          "epoch_label": "Historical 1900",
+          "utc_iso": "1900-01-01T12:00:00+00:00",
+          "body": "mars",
+          "delta_lambda_deg": 0.025229403947093942,
+          "position_error_km": 6329.930545768757,
+          "velocity_error_km_per_s": 0.0007623600496424447
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "epoch_1900",
+          "epoch_label": "Historical 1900",
+          "utc_iso": "1900-01-01T12:00:00+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": 0.08943604171986408,
+          "position_error_km": 45901.512023477575,
+          "velocity_error_km_per_s": 0.0013759054740710983
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "epoch_1900",
+          "epoch_label": "Historical 1900",
+          "utc_iso": "1900-01-01T12:00:00+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": 0.11003482856483515,
+          "position_error_km": 234363.7847401364,
+          "velocity_error_km_per_s": 0.0023679840309363473
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "epoch_1900",
+          "epoch_label": "Historical 1900",
+          "utc_iso": "1900-01-01T12:00:00+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": 0.11118522680797582,
+          "position_error_km": 26174.20855195618,
+          "velocity_error_km_per_s": 0.00019841531099159287
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "epoch_1900",
+          "epoch_label": "Historical 1900",
+          "utc_iso": "1900-01-01T12:00:00+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": 0.11933025374457884,
+          "position_error_km": 6411.968402105714,
+          "velocity_error_km_per_s": 0.0009145288321030972
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "epoch_2030",
+          "epoch_label": "Near future 2030",
+          "utc_iso": "2030-01-01T12:00:00+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": 0.07277076784248493,
+          "position_error_km": 37.53276243238063,
+          "velocity_error_km_per_s": 6.43350122826672e-05
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "epoch_2030",
+          "epoch_label": "Near future 2030",
+          "utc_iso": "2030-01-01T12:00:00+00:00",
+          "body": "venus",
+          "delta_lambda_deg": 0.24428665144034767,
+          "position_error_km": 1241.1450173112942,
+          "velocity_error_km_per_s": 0.00043196237257050546
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "epoch_2030",
+          "epoch_label": "Near future 2030",
+          "utc_iso": "2030-01-01T12:00:00+00:00",
+          "body": "mars",
+          "delta_lambda_deg": 0.0030734676073507217,
+          "position_error_km": 5745.533865314478,
+          "velocity_error_km_per_s": 0.0006206311651167543
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "epoch_2030",
+          "epoch_label": "Near future 2030",
+          "utc_iso": "2030-01-01T12:00:00+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": -0.021717319147825265,
+          "position_error_km": 13990.562234688072,
+          "velocity_error_km_per_s": 0.00129126222547342
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "epoch_2030",
+          "epoch_label": "Near future 2030",
+          "utc_iso": "2030-01-01T12:00:00+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": -0.04115145722068547,
+          "position_error_km": 18297.45859694288,
+          "velocity_error_km_per_s": 0.0013323558843089441
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "epoch_2030",
+          "epoch_label": "Near future 2030",
+          "utc_iso": "2030-01-01T12:00:00+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": -0.043142620840256996,
+          "position_error_km": 40743.09875879399,
+          "velocity_error_km_per_s": 9.425767626215901e-05
+        },
+        {
+          "phase": "phase9",
+          "epoch_id": "epoch_2030",
+          "epoch_label": "Near future 2030",
+          "utc_iso": "2030-01-01T12:00:00+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": -0.03295970064751508,
+          "position_error_km": 32671.456432660078,
+          "velocity_error_km_per_s": 0.0009391984532849147
+        }
+      ]
+    },
+    {
+      "phase": "phase11",
+      "generated_utc": "2026-06-06T17:39:28.525238+00:00",
+      "reference": "NASA/JPL Horizons DE441 frozen DATA/horizons/drift_validation",
+      "epochs": [
+        "epoch_1600",
+        "epoch_1700",
+        "epoch_1800",
+        "epoch_1900",
+        "j2000",
+        "oracle_epoch",
+        "blue_moon_2026",
+        "epoch_2030",
+        "epoch_2100",
+        "epoch_2200",
+        "epoch_2500",
+        "epoch_3000"
+      ],
+      "records": [
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1600",
+          "utc_iso": "1600-01-01T12:00:00+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": -0.23095557648042586,
+          "position_error_km": 96.81218901991559,
+          "velocity_error_km_per_s": 6.126859907808091e-05
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1600",
+          "utc_iso": "1600-01-01T12:00:00+00:00",
+          "body": "venus",
+          "delta_lambda_deg": -2.5147727447522357,
+          "position_error_km": 708.8225007831568,
+          "velocity_error_km_per_s": 0.0002035587333002808
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1600",
+          "utc_iso": "1600-01-01T12:00:00+00:00",
+          "body": "mars",
+          "delta_lambda_deg": null,
+          "position_error_km": null,
+          "velocity_error_km_per_s": null
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1600",
+          "utc_iso": "1600-01-01T12:00:00+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": null,
+          "position_error_km": null,
+          "velocity_error_km_per_s": null
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1600",
+          "utc_iso": "1600-01-01T12:00:00+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": null,
+          "position_error_km": null,
+          "velocity_error_km_per_s": null
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1600",
+          "utc_iso": "1600-01-01T12:00:00+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": null,
+          "position_error_km": null,
+          "velocity_error_km_per_s": null
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1600",
+          "utc_iso": "1600-01-01T12:00:00+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": null,
+          "position_error_km": null,
+          "velocity_error_km_per_s": null
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1700",
+          "utc_iso": "1700-01-01T12:00:00+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": -0.3582845910842707,
+          "position_error_km": 89.3392003281631,
+          "velocity_error_km_per_s": 8.94625412063269e-05
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1700",
+          "utc_iso": "1700-01-01T12:00:00+00:00",
+          "body": "venus",
+          "delta_lambda_deg": -0.058110177052526524,
+          "position_error_km": 1429.7511935564814,
+          "velocity_error_km_per_s": 0.0004573295183422113
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1700",
+          "utc_iso": "1700-01-01T12:00:00+00:00",
+          "body": "mars",
+          "delta_lambda_deg": 0.2513998546339167,
+          "position_error_km": 6844.279013698983,
+          "velocity_error_km_per_s": 0.0006100407617766156
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1700",
+          "utc_iso": "1700-01-01T12:00:00+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": 0.2425488043784867,
+          "position_error_km": 13468.875633064501,
+          "velocity_error_km_per_s": 0.0017581960742912247
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1700",
+          "utc_iso": "1700-01-01T12:00:00+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": null,
+          "position_error_km": null,
+          "velocity_error_km_per_s": null
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1700",
+          "utc_iso": "1700-01-01T12:00:00+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": 0.3843493345628275,
+          "position_error_km": 5807.637485945397,
+          "velocity_error_km_per_s": 5.8921931262555826e-05
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1700",
+          "utc_iso": "1700-01-01T12:00:00+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": 0.34728062428811546,
+          "position_error_km": 75610.71451451605,
+          "velocity_error_km_per_s": 0.0009500099084561448
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1800",
+          "utc_iso": "1800-01-01T12:00:00+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": -0.4500655198247614,
+          "position_error_km": 37.39853896081553,
+          "velocity_error_km_per_s": 4.844017440896025e-05
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1800",
+          "utc_iso": "1800-01-01T12:00:00+00:00",
+          "body": "venus",
+          "delta_lambda_deg": -0.24224606911323576,
+          "position_error_km": 1374.2523121201764,
+          "velocity_error_km_per_s": 0.00043963778337662024
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1800",
+          "utc_iso": "1800-01-01T12:00:00+00:00",
+          "body": "mars",
+          "delta_lambda_deg": 0.06074126993775053,
+          "position_error_km": 4580.498935541724,
+          "velocity_error_km_per_s": 0.00047272490545305335
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1800",
+          "utc_iso": "1800-01-01T12:00:00+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": 0.3406278713102182,
+          "position_error_km": 31402.44923493315,
+          "velocity_error_km_per_s": 0.0006891215724845312
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1800",
+          "utc_iso": "1800-01-01T12:00:00+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": 0.2878478660302335,
+          "position_error_km": 113964.74751595155,
+          "velocity_error_km_per_s": 0.0011086434610268106
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1800",
+          "utc_iso": "1800-01-01T12:00:00+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": 0.2385906555742281,
+          "position_error_km": 15787.963539638073,
+          "velocity_error_km_per_s": 0.00018256427536327962
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1800",
+          "utc_iso": "1800-01-01T12:00:00+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": 0.22689228939847794,
+          "position_error_km": 48709.58696966426,
+          "velocity_error_km_per_s": 0.0009175448861198951
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1900",
+          "utc_iso": "1900-01-01T12:00:00+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": -0.07134286974752513,
+          "position_error_km": 66.73589415527995,
+          "velocity_error_km_per_s": 3.643899130836511e-05
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1900",
+          "utc_iso": "1900-01-01T12:00:00+00:00",
+          "body": "venus",
+          "delta_lambda_deg": -0.02114830393304601,
+          "position_error_km": 1330.031340262584,
+          "velocity_error_km_per_s": 0.0004167699099857256
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1900",
+          "utc_iso": "1900-01-01T12:00:00+00:00",
+          "body": "mars",
+          "delta_lambda_deg": 0.025229403947093942,
+          "position_error_km": 6329.930545768757,
+          "velocity_error_km_per_s": 0.0007623600496424447
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1900",
+          "utc_iso": "1900-01-01T12:00:00+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": 0.08943604171986408,
+          "position_error_km": 45901.512023477575,
+          "velocity_error_km_per_s": 0.0013759054740710983
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1900",
+          "utc_iso": "1900-01-01T12:00:00+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": 0.11003482856483515,
+          "position_error_km": 234363.7847401364,
+          "velocity_error_km_per_s": 0.0023679840309363473
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1900",
+          "utc_iso": "1900-01-01T12:00:00+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": 0.11118522680797582,
+          "position_error_km": 26174.20855195618,
+          "velocity_error_km_per_s": 0.00019841531099159287
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_1900",
+          "utc_iso": "1900-01-01T12:00:00+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": 0.11933025374457884,
+          "position_error_km": 6411.968402105714,
+          "velocity_error_km_per_s": 0.0009145288321030972
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "j2000",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": 0.011532025608971708,
+          "position_error_km": 70.56625985313335,
+          "velocity_error_km_per_s": 3.9244823110975225e-05
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "j2000",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "body": "venus",
+          "delta_lambda_deg": 0.006725856166411859,
+          "position_error_km": 555.5878797343449,
+          "velocity_error_km_per_s": 0.00017581345320772033
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "j2000",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "body": "mars",
+          "delta_lambda_deg": 0.006839999962494403,
+          "position_error_km": 5516.437965036304,
+          "velocity_error_km_per_s": 0.0005783523547584561
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "j2000",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": 0.0007616884421146608,
+          "position_error_km": 5871.381672748477,
+          "velocity_error_km_per_s": 0.0002460295179849157
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "j2000",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": 0.0034926577664933234,
+          "position_error_km": 99969.18681162636,
+          "velocity_error_km_per_s": 0.001926800156812068
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "j2000",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": 0.005542327858165663,
+          "position_error_km": 25469.085203076098,
+          "velocity_error_km_per_s": 0.0001991628424996581
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "j2000",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": 0.006527770900845553,
+          "position_error_km": 15261.131943991655,
+          "velocity_error_km_per_s": 0.000920823229849869
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "oracle_epoch",
+          "utc_iso": "2012-12-21T11:11:37+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": 0.01939954301408875,
+          "position_error_km": 48.73520291356633,
+          "velocity_error_km_per_s": 2.940443950664457e-05
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "oracle_epoch",
+          "utc_iso": "2012-12-21T11:11:37+00:00",
+          "body": "venus",
+          "delta_lambda_deg": 0.014797860251348993,
+          "position_error_km": 955.5869038273041,
+          "velocity_error_km_per_s": 0.00031085349549455656
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "oracle_epoch",
+          "utc_iso": "2012-12-21T11:11:37+00:00",
+          "body": "mars",
+          "delta_lambda_deg": 0.006398262129096111,
+          "position_error_km": 7682.1862163569085,
+          "velocity_error_km_per_s": 0.0008680051968441596
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "oracle_epoch",
+          "utc_iso": "2012-12-21T11:11:37+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": -0.025314340659164714,
+          "position_error_km": 4409.094672459099,
+          "velocity_error_km_per_s": 0.001328736605469171
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "oracle_epoch",
+          "utc_iso": "2012-12-21T11:11:37+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": -0.005925023340239477,
+          "position_error_km": 51445.300369297736,
+          "velocity_error_km_per_s": 0.0012074645194744145
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "oracle_epoch",
+          "utc_iso": "2012-12-21T11:11:37+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": -0.015017258470839678,
+          "position_error_km": 33940.34189785306,
+          "velocity_error_km_per_s": 0.00023213346772967767
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "oracle_epoch",
+          "utc_iso": "2012-12-21T11:11:37+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": -0.010375879195805737,
+          "position_error_km": 23172.04719460063,
+          "velocity_error_km_per_s": 0.0008950592771257418
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "blue_moon_2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": 0.06750328142928197,
+          "position_error_km": 105.13743842488233,
+          "velocity_error_km_per_s": 8.742566157525025e-05
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "blue_moon_2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "body": "venus",
+          "delta_lambda_deg": 0.04419880851411051,
+          "position_error_km": 1208.394652870833,
+          "velocity_error_km_per_s": 0.00038972653103802525
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "blue_moon_2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "body": "mars",
+          "delta_lambda_deg": 0.01797617840625776,
+          "position_error_km": 6384.350352413134,
+          "velocity_error_km_per_s": 0.0007068955546706349
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "blue_moon_2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": -0.011788217436404125,
+          "position_error_km": 5767.836602054281,
+          "velocity_error_km_per_s": 0.0018383201722336658
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "blue_moon_2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": -0.019386443571230316,
+          "position_error_km": 27694.018604371417,
+          "velocity_error_km_per_s": 0.0013874872827502266
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "blue_moon_2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": -0.019464981186267494,
+          "position_error_km": 39482.73427260749,
+          "velocity_error_km_per_s": 7.918740167766602e-05
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "blue_moon_2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": -0.025482498355277272,
+          "position_error_km": 30342.675683008118,
+          "velocity_error_km_per_s": 0.0009279218715383242
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2030",
+          "utc_iso": "2030-01-01T12:00:00+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": 0.07277076784248493,
+          "position_error_km": 37.53276243238063,
+          "velocity_error_km_per_s": 6.43350122826672e-05
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2030",
+          "utc_iso": "2030-01-01T12:00:00+00:00",
+          "body": "venus",
+          "delta_lambda_deg": 0.24428665144034767,
+          "position_error_km": 1241.1450173112942,
+          "velocity_error_km_per_s": 0.00043196237257050546
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2030",
+          "utc_iso": "2030-01-01T12:00:00+00:00",
+          "body": "mars",
+          "delta_lambda_deg": 0.0030734676073507217,
+          "position_error_km": 5745.533865314478,
+          "velocity_error_km_per_s": 0.0006206311651167543
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2030",
+          "utc_iso": "2030-01-01T12:00:00+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": -0.021717319147825265,
+          "position_error_km": 13990.562234688072,
+          "velocity_error_km_per_s": 0.00129126222547342
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2030",
+          "utc_iso": "2030-01-01T12:00:00+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": -0.04115145722068547,
+          "position_error_km": 18297.45859694288,
+          "velocity_error_km_per_s": 0.0013323558843089441
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2030",
+          "utc_iso": "2030-01-01T12:00:00+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": -0.043142620840256996,
+          "position_error_km": 40743.09875879399,
+          "velocity_error_km_per_s": 9.425767626215901e-05
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2030",
+          "utc_iso": "2030-01-01T12:00:00+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": -0.03295970064751508,
+          "position_error_km": 32671.456432660078,
+          "velocity_error_km_per_s": 0.0009391984532849147
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2100",
+          "utc_iso": "2100-01-01T12:00:00+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": 0.07931734149582326,
+          "position_error_km": 35.006740049347655,
+          "velocity_error_km_per_s": 2.9844750819613697e-05
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2100",
+          "utc_iso": "2100-01-01T12:00:00+00:00",
+          "body": "venus",
+          "delta_lambda_deg": 0.06642301763707792,
+          "position_error_km": 64.00000459948716,
+          "velocity_error_km_per_s": 1.3277115460315232e-05
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2100",
+          "utc_iso": "2100-01-01T12:00:00+00:00",
+          "body": "mars",
+          "delta_lambda_deg": -0.208792462931239,
+          "position_error_km": 7291.999869492197,
+          "velocity_error_km_per_s": 0.0008023600259686432
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2100",
+          "utc_iso": "2100-01-01T12:00:00+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": -0.10253075450310689,
+          "position_error_km": 33099.42447640432,
+          "velocity_error_km_per_s": 0.0027537170020458645
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2100",
+          "utc_iso": "2100-01-01T12:00:00+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": -0.11217310227749522,
+          "position_error_km": 145878.09134378936,
+          "velocity_error_km_per_s": 0.0014547975891954007
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2100",
+          "utc_iso": "2100-01-01T12:00:00+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": -0.1172095760033649,
+          "position_error_km": 25325.0165766335,
+          "velocity_error_km_per_s": 0.0002542418202872064
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2100",
+          "utc_iso": "2100-01-01T12:00:00+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": -0.12011487562668322,
+          "position_error_km": 47782.475155098306,
+          "velocity_error_km_per_s": 0.000942008965254395
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2200",
+          "utc_iso": "2200-01-01T12:00:00+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": 0.25167152472789667,
+          "position_error_km": 66.73623264133052,
+          "velocity_error_km_per_s": 8.031813379909963e-05
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2200",
+          "utc_iso": "2200-01-01T12:00:00+00:00",
+          "body": "venus",
+          "delta_lambda_deg": 0.0917423077272872,
+          "position_error_km": 850.1757592827529,
+          "velocity_error_km_per_s": 0.0002711626167235592
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2200",
+          "utc_iso": "2200-01-01T12:00:00+00:00",
+          "body": "mars",
+          "delta_lambda_deg": -0.6117051316462891,
+          "position_error_km": 4287.387628956818,
+          "velocity_error_km_per_s": 0.0004259371424409445
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2200",
+          "utc_iso": "2200-01-01T12:00:00+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": -0.16946982812697797,
+          "position_error_km": 17177.40389946444,
+          "velocity_error_km_per_s": 0.0010600883181120227
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2200",
+          "utc_iso": "2200-01-01T12:00:00+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": -0.19766136961294478,
+          "position_error_km": 126730.21056218141,
+          "velocity_error_km_per_s": 0.001971349496720978
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2200",
+          "utc_iso": "2200-01-01T12:00:00+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": -0.2638977318492408,
+          "position_error_km": 39177.64726976701,
+          "velocity_error_km_per_s": 0.0002572640303539319
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2200",
+          "utc_iso": "2200-01-01T12:00:00+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": -0.23452573434392932,
+          "position_error_km": 81674.78682784057,
+          "velocity_error_km_per_s": 0.0008754824614280698
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2500",
+          "utc_iso": "2500-01-01T12:00:00+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": 0.36495279007993986,
+          "position_error_km": 86.04719978630243,
+          "velocity_error_km_per_s": 6.015276350153603e-05
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2500",
+          "utc_iso": "2500-01-01T12:00:00+00:00",
+          "body": "venus",
+          "delta_lambda_deg": 3.6009873261127154,
+          "position_error_km": 1066.353760311286,
+          "velocity_error_km_per_s": 0.0003854756245380785
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2500",
+          "utc_iso": "2500-01-01T12:00:00+00:00",
+          "body": "mars",
+          "delta_lambda_deg": -0.019131690025744774,
+          "position_error_km": 10014.776849500511,
+          "velocity_error_km_per_s": 0.0010855309568631438
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2500",
+          "utc_iso": "2500-01-01T12:00:00+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": null,
+          "position_error_km": null,
+          "velocity_error_km_per_s": null
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2500",
+          "utc_iso": "2500-01-01T12:00:00+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": null,
+          "position_error_km": null,
+          "velocity_error_km_per_s": null
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2500",
+          "utc_iso": "2500-01-01T12:00:00+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": null,
+          "position_error_km": null,
+          "velocity_error_km_per_s": null
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_2500",
+          "utc_iso": "2500-01-01T12:00:00+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": null,
+          "position_error_km": null,
+          "velocity_error_km_per_s": null
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_3000",
+          "utc_iso": "3000-01-01T12:00:00+00:00",
+          "body": "mercury",
+          "delta_lambda_deg": 0.734773271858046,
+          "position_error_km": 190.9022429492925,
+          "velocity_error_km_per_s": 0.00015003718597638338
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_3000",
+          "utc_iso": "3000-01-01T12:00:00+00:00",
+          "body": "venus",
+          "delta_lambda_deg": 0.5543093100261558,
+          "position_error_km": 1178.0081733119014,
+          "velocity_error_km_per_s": 0.0003770796373727499
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_3000",
+          "utc_iso": "3000-01-01T12:00:00+00:00",
+          "body": "mars",
+          "delta_lambda_deg": null,
+          "position_error_km": null,
+          "velocity_error_km_per_s": null
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_3000",
+          "utc_iso": "3000-01-01T12:00:00+00:00",
+          "body": "jupiter",
+          "delta_lambda_deg": null,
+          "position_error_km": null,
+          "velocity_error_km_per_s": null
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_3000",
+          "utc_iso": "3000-01-01T12:00:00+00:00",
+          "body": "saturn",
+          "delta_lambda_deg": null,
+          "position_error_km": null,
+          "velocity_error_km_per_s": null
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_3000",
+          "utc_iso": "3000-01-01T12:00:00+00:00",
+          "body": "uranus",
+          "delta_lambda_deg": null,
+          "position_error_km": null,
+          "velocity_error_km_per_s": null
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "epoch_3000",
+          "utc_iso": "3000-01-01T12:00:00+00:00",
+          "body": "neptune",
+          "delta_lambda_deg": null,
+          "position_error_km": null,
+          "velocity_error_km_per_s": null
+        }
+      ]
+    }
+  ]
+}

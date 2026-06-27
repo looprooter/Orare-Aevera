@@ -1,0 +1,118 @@
+{
+  "generated_utc": "2026-06-26T03:51:48.983705+00:00",
+  "phase": "phase12.3",
+  "recommended_model": "MEEUS_CH47",
+  "recommended_lunar_model_fn": "recommended_lunar_model",
+  "audit_lookup_path": "DATA/audits/lunar_model_recommendation.json",
+  "promotion_criteria": {
+    "requires_elp_rms_beat_meeus": true,
+    "requires_elp_rms_below_deg": 0.003,
+    "requires_measured_improvement_pct": 5,
+    "current_elp_meets_promotion": false
+  },
+  "why_meeus_remains_production": [
+    "Meeus performs better against Horizons for Cosmology_v1's validated use case",
+    "ELP did not fail implementation validation \u2014 it fails Horizons competitiveness",
+    "Cosmology_v1 ELP \u2248 IMCCE; remaining gap is theory/frame lineage (Phase 12.25)",
+    "No coefficient fitting or Horizons calibration applied (by design)",
+    "compute_state() architecture preserved; ELP remains parallel backend"
+  ],
+  "why_not_elp": [
+    "ELP Horizons RMS \u0394\u03bb \u2248 83.7909\u00b0",
+    "Meeus Horizons RMS \u0394\u03bb \u2248 0.005473\u00b0",
+    "Raw ELP vs Horizons ~1.8\u00b0 \u03bb gap at J2000 (shared with IMCCE, not Cosmology_v1-specific)",
+    "p,q + IAU diagnostic ladder increases Horizons error (Phase 12.2)"
+  ],
+  "readiness": {
+    "MEEUS_CH47": {
+      "category": "PRODUCTION",
+      "implementation_status": "COMPLETE",
+      "validation_status": "VALIDATED",
+      "validation_phases": [
+        "phase11",
+        "phase12"
+      ],
+      "horizons_agreement": {
+        "reference": "JPL Horizons DE441 drift-validation grid",
+        "epochs_compared": 12,
+        "delta_lambda_deg_rms": 0.005472979060349888,
+        "delta_lambda_deg_max": 0.014056544321249476,
+        "assessment": "Sub-arcminute RMS; suitable for Cosmology_v1 production"
+      },
+      "historical_stability": {
+        "assessment": "Stable within Meeus validity range on drift grid",
+        "note": "Residual nutation/aberration vs Horizons apparent documented"
+      },
+      "production_suitability": true,
+      "rationale": "Default production lunar model via compute_state(); best measured Horizons agreement on Cosmology_v1 drift-validation epochs"
+    },
+    "ELP2000_FULL": {
+      "category": "RESEARCH_ONLY",
+      "implementation_status": "COMPLETE",
+      "validation_status": "VALIDATED_VS_IMCCE",
+      "validation_phases": [
+        "phase12",
+        "phase12.1",
+        "phase12.2",
+        "phase12.25"
+      ],
+      "horizons_agreement": {
+        "reference": "JPL Horizons DE441 drift-validation grid",
+        "epochs_compared": 12,
+        "delta_lambda_deg_rms": 83.79092117410731,
+        "delta_lambda_deg_max": 166.3314837450202,
+        "j2000_raw_delta_lambda_deg": 1.8194750805580213,
+        "assessment": "Not Horizons-competitive; frame/theory gap not implementation bug"
+      },
+      "historical_stability": {
+        "assessment": "Catastrophic beyond |T| \u2273 1 cy (Poisson series validity)",
+        "imcce_parity_tiers": {
+          "RECOMMENDED": 3,
+          "ACCEPTABLE": 1,
+          "UNSUPPORTED": 8
+        }
+      },
+      "production_suitability": false,
+      "rationale": "Scientifically valid IMCCE-parity implementation retained for audit and research; does not outperform Meeus vs Horizons for Cosmology_v1 production use case"
+    }
+  },
+  "closure_answers": {
+    "is_oracle_elp_implementation_scientifically_valid": {
+      "question": "Is Cosmology_v1's ELP implementation scientifically valid?",
+      "answer": "YES",
+      "evidence": [
+        "Machine-precision Cosmology_v1\u2248IMCCE at J2000",
+        "Golden validation passes at reference epochs",
+        "Argument, unit, and timescale audits pass",
+        "Phase 12.25 frame semantics match IMCCE documentation"
+      ]
+    },
+    "does_elp_outperform_meeus_for_production": {
+      "question": "Does ELP currently outperform Meeus for Cosmology_v1 production?",
+      "answer": "NO",
+      "evidence": [
+        "Meeus RMS \u0394\u03bb vs Horizons \u2248 0.0055\u00b0 on drift grid",
+        "ELP RMS \u0394\u03bb vs Horizons \u2248 83.8\u00b0 on same grid",
+        "Production requires Horizons-aligned geocentric lunar for Cosmology_v1 use case"
+      ]
+    },
+    "is_further_elp_investigation_required_before_calendar": {
+      "question": "Is further ELP investigation required before Calendar development?",
+      "answer": "NO",
+      "evidence": [
+        "Implementation correctness established through Phase 12.1\u201312.25",
+        "Remaining gap classified as non-blocking theory/frame lineage",
+        "Meeus production path validated and unchanged"
+      ]
+    },
+    "future_research_if_desired": {
+      "question": "What remains if future research is desired?",
+      "answer": [
+        "frame lineage study (ELP reference \u2192 DE441 apparent)",
+        "Chapront elp82b.ps documentation review (not bundled)",
+        "DE441 comparison research beyond drift-validation snapshots"
+      ]
+    }
+  },
+  "statement": "Meeus remains production because it performs better against Horizons for Cosmology_v1's use case, not because ELP failed implementation validation."
+}

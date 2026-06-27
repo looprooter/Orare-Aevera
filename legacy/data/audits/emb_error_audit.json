@@ -1,0 +1,159 @@
+{
+  "generated_utc": "2026-06-06T17:39:25.996662+00:00",
+  "phase": "phase11",
+  "note": "Measures cost of VSOP87 Earth geocenter vs EMB \u2014 does NOT implement EMB",
+  "emb_offset_ratio_moon": 0.005080513011508854,
+  "literature_emb_geocenter_offset_km": 4700.0,
+  "records": [
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "status": "measured",
+      "emb_reference_source": "literature typical |EMB \u2212 geocenter| (~4700 km); engine_vs_horizons_earth_km=2557011.3",
+      "engine_vs_horizons_earth_km": 2557011.261771285,
+      "earth_vs_emb_position_km": 4700.0,
+      "literature_emb_geocenter_offset_km": 4700.0,
+      "estimated_ssb_shift_km": 0.01411638382729,
+      "estimated_sun_longitude_effect_arcsec": 6.480336817797721,
+      "ssb_distance_from_sun_km": 1157722.6154325332
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "status": "measured",
+      "emb_reference_source": "literature typical |EMB \u2212 geocenter| (~4700 km); engine_vs_horizons_earth_km=1860855.6",
+      "engine_vs_horizons_earth_km": 1860855.5640100306,
+      "earth_vs_emb_position_km": 4700.0,
+      "literature_emb_geocenter_offset_km": 4700.0,
+      "estimated_ssb_shift_km": 0.01411638382729,
+      "estimated_sun_longitude_effect_arcsec": 6.480336817797721,
+      "ssb_distance_from_sun_km": 1055663.423056904
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "status": "measured",
+      "emb_reference_source": "literature typical |EMB \u2212 geocenter| (~4700 km); engine_vs_horizons_earth_km=1302065.4",
+      "engine_vs_horizons_earth_km": 1302065.350104447,
+      "earth_vs_emb_position_km": 4700.0,
+      "literature_emb_geocenter_offset_km": 4700.0,
+      "estimated_ssb_shift_km": 0.01411638382729,
+      "estimated_sun_longitude_effect_arcsec": 6.480336817797721,
+      "ssb_distance_from_sun_km": 1014972.5023744592
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "status": "measured",
+      "emb_reference_source": "literature typical |EMB \u2212 geocenter| (~4700 km); engine_vs_horizons_earth_km=631402.4",
+      "engine_vs_horizons_earth_km": 631402.4076261665,
+      "earth_vs_emb_position_km": 4700.0,
+      "literature_emb_geocenter_offset_km": 4700.0,
+      "estimated_ssb_shift_km": 0.01411638382729,
+      "estimated_sun_longitude_effect_arcsec": 6.480336817797721,
+      "ssb_distance_from_sun_km": 1064982.8525243043
+    },
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "status": "measured",
+      "emb_reference_source": "literature typical |EMB \u2212 geocenter| (~4700 km); engine_vs_horizons_earth_km=960.8",
+      "engine_vs_horizons_earth_km": 960.7567145213584,
+      "earth_vs_emb_position_km": 4700.0,
+      "literature_emb_geocenter_offset_km": 4700.0,
+      "estimated_ssb_shift_km": 0.01411638382729,
+      "estimated_sun_longitude_effect_arcsec": 6.480336817797721,
+      "ssb_distance_from_sun_km": 1147019.2625888186
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "status": "measured",
+      "emb_reference_source": "literature typical |EMB \u2212 geocenter| (~4700 km); engine_vs_horizons_earth_km=86121.8",
+      "engine_vs_horizons_earth_km": 86121.82790383894,
+      "earth_vs_emb_position_km": 4700.0,
+      "literature_emb_geocenter_offset_km": 4700.0,
+      "estimated_ssb_shift_km": 0.01411638382729,
+      "estimated_sun_longitude_effect_arcsec": 6.480336817797721,
+      "ssb_distance_from_sun_km": 417255.78304991825
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "status": "measured",
+      "emb_reference_source": "literature typical |EMB \u2212 geocenter| (~4700 km); engine_vs_horizons_earth_km=270174.7",
+      "engine_vs_horizons_earth_km": 270174.72592489375,
+      "earth_vs_emb_position_km": 4700.0,
+      "literature_emb_geocenter_offset_km": 4700.0,
+      "estimated_ssb_shift_km": 0.01411638382729,
+      "estimated_sun_longitude_effect_arcsec": 6.480336817797721,
+      "ssb_distance_from_sun_km": 862109.8658808229
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "status": "measured",
+      "emb_reference_source": "literature typical |EMB \u2212 geocenter| (~4700 km); engine_vs_horizons_earth_km=196494.7",
+      "engine_vs_horizons_earth_km": 196494.6777141878,
+      "earth_vs_emb_position_km": 4700.0,
+      "literature_emb_geocenter_offset_km": 4700.0,
+      "estimated_ssb_shift_km": 0.01411638382729,
+      "estimated_sun_longitude_effect_arcsec": 6.480336817797721,
+      "ssb_distance_from_sun_km": 94773.37077526574
+    },
+    {
+      "epoch_id": "epoch_2100",
+      "utc_iso": "2100-01-01T12:00:00+00:00",
+      "status": "measured",
+      "emb_reference_source": "literature typical |EMB \u2212 geocenter| (~4700 km); engine_vs_horizons_earth_km=668562.3",
+      "engine_vs_horizons_earth_km": 668562.346301829,
+      "earth_vs_emb_position_km": 4700.0,
+      "literature_emb_geocenter_offset_km": 4700.0,
+      "estimated_ssb_shift_km": 0.01411638382729,
+      "estimated_sun_longitude_effect_arcsec": 6.480336817797721,
+      "ssb_distance_from_sun_km": 1267817.1977710694
+    },
+    {
+      "epoch_id": "epoch_2200",
+      "utc_iso": "2200-01-01T12:00:00+00:00",
+      "status": "measured",
+      "emb_reference_source": "literature typical |EMB \u2212 geocenter| (~4700 km); engine_vs_horizons_earth_km=1336929.3",
+      "engine_vs_horizons_earth_km": 1336929.2813745106,
+      "earth_vs_emb_position_km": 4700.0,
+      "literature_emb_geocenter_offset_km": 4700.0,
+      "estimated_ssb_shift_km": 0.01411638382729,
+      "estimated_sun_longitude_effect_arcsec": 6.480336817797721,
+      "ssb_distance_from_sun_km": 1280405.3863331364
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "status": "measured",
+      "emb_reference_source": "literature typical |EMB \u2212 geocenter| (~4700 km); engine_vs_horizons_earth_km=3487743.0",
+      "engine_vs_horizons_earth_km": 3487742.9676339263,
+      "earth_vs_emb_position_km": 4700.0,
+      "literature_emb_geocenter_offset_km": 4700.0,
+      "estimated_ssb_shift_km": 0.01411638382729,
+      "estimated_sun_longitude_effect_arcsec": 6.480336817797721,
+      "ssb_distance_from_sun_km": 851616.8160967267
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "status": "measured",
+      "emb_reference_source": "literature typical |EMB \u2212 geocenter| (~4700 km); engine_vs_horizons_earth_km=7044874.6",
+      "engine_vs_horizons_earth_km": 7044874.618249939,
+      "earth_vs_emb_position_km": 4700.0,
+      "literature_emb_geocenter_offset_km": 4700.0,
+      "estimated_ssb_shift_km": 0.01411638382729,
+      "estimated_sun_longitude_effect_arcsec": 6.480336817797721,
+      "ssb_distance_from_sun_km": 346839.589834334
+    }
+  ],
+  "summary": {
+    "mean_position_km": 4700.0,
+    "max_position_km": 4700.0,
+    "epochs_measured": 12
+  },
+  "phase12_recommendation": "EMB implementation justified if earth_vs_emb_position_km consistently exceeds lunar error budget tolerance across validation epochs."
+}

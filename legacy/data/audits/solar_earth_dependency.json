@@ -1,0 +1,132 @@
+{
+  "generated_utc": "2026-06-26T03:51:49.120735+00:00",
+  "phase": "phase12.5",
+  "purpose": "Determine whether solar error tracks Earth heliocentric error",
+  "correlation_earth_lon_vs_sun_lon": 0.9997147790044034,
+  "earth_longitude_error_stats": {
+    "mean": 0.21789201520866777,
+    "rms": 0.9797850905642785,
+    "max": 2.7374731362536835,
+    "max_abs": 2.7374731362536835,
+    "n": 12
+  },
+  "sun_longitude_error_stats": {
+    "mean": 0.13424953642657655,
+    "rms": 0.5544947063105574,
+    "max": 1.569633013844964,
+    "max_abs": 1.569633013844964,
+    "n": 12
+  },
+  "earth_position_error_km_stats": {
+    "mean": 1620266.3154441314,
+    "rms": 2520633.5272085844,
+    "max": 7044874.618249939,
+    "max_abs": 7044874.618249939,
+    "n": 12
+  },
+  "worst_epoch": {
+    "epoch_id": "epoch_3000",
+    "sun_delta_lambda_deg": 1.569633013844964,
+    "earth_position_error_km": 7044874.618249939
+  },
+  "improving_earth_alone_would_help": true,
+  "per_epoch": [
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "year": "1600",
+      "earth_heliocentric_longitude_error_deg": -0.9949089673986435,
+      "earth_heliocentric_position_error_km": 2557011.261771285,
+      "sun_production_longitude_error_deg": -0.5262599181687619
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "year": "1700",
+      "earth_heliocentric_longitude_error_deg": -0.7239791674947043,
+      "earth_heliocentric_position_error_km": 1860855.5640100306,
+      "sun_production_longitude_error_deg": -0.376435570144281
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "year": "1800",
+      "earth_heliocentric_longitude_error_deg": -0.5065951401633839,
+      "earth_heliocentric_position_error_km": 1302065.350104447,
+      "sun_production_longitude_error_deg": -0.27724638198333196
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "year": "1900",
+      "earth_heliocentric_longitude_error_deg": -0.24562391973100262,
+      "earth_heliocentric_position_error_km": 631402.4076261665,
+      "sun_production_longitude_error_deg": -0.12492101906912012
+    },
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "year": "2000",
+      "earth_heliocentric_longitude_error_deg": -4.980098302098668e-05,
+      "earth_heliocentric_position_error_km": 960.7567145213584,
+      "sun_production_longitude_error_deg": -0.004606155368833242
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "year": "2012",
+      "earth_heliocentric_longitude_error_deg": 0.03348610740134461,
+      "earth_heliocentric_position_error_km": 86121.82790383894,
+      "sun_production_longitude_error_deg": 0.02165621090921377
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "year": "2026",
+      "earth_heliocentric_longitude_error_deg": 0.10201413410058535,
+      "earth_heliocentric_position_error_km": 270174.72592489375,
+      "sun_production_longitude_error_deg": 0.07270122104792165
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "year": "2030",
+      "earth_heliocentric_longitude_error_deg": 0.07643793199225968,
+      "earth_heliocentric_position_error_km": 196494.6777141878,
+      "sun_production_longitude_error_deg": 0.04578236362658572
+    },
+    {
+      "epoch_id": "epoch_2100",
+      "utc_iso": "2100-01-01T12:00:00+00:00",
+      "year": "2100",
+      "earth_heliocentric_longitude_error_deg": 0.26008795461274303,
+      "earth_heliocentric_position_error_km": 668562.346301829,
+      "sun_production_longitude_error_deg": 0.14439950683879488
+    },
+    {
+      "epoch_id": "epoch_2200",
+      "utc_iso": "2200-01-01T12:00:00+00:00",
+      "year": "2200",
+      "earth_heliocentric_longitude_error_deg": 0.5200640144426103,
+      "earth_heliocentric_position_error_km": 1336929.2813745106,
+      "sun_production_longitude_error_deg": 0.2907725711780813
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "year": "2500",
+      "earth_heliocentric_longitude_error_deg": 1.3562978994715422,
+      "earth_heliocentric_position_error_km": 3487742.9676339263,
+      "sun_production_longitude_error_deg": 0.7755185944076857
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "year": "3000",
+      "earth_heliocentric_longitude_error_deg": 2.7374731362536835,
+      "earth_heliocentric_position_error_km": 7044874.618249939,
+      "sun_production_longitude_error_deg": 1.569633013844964
+    }
+  ],
+  "conclusion": "Solar geocentric longitude error is strongly coupled to Earth heliocentric orbital error (antipodal geometry) when VSOP87 Earth is the error source."
+}

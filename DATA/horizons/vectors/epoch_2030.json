@@ -1,0 +1,147 @@
+{
+  "epoch_id": "epoch_2030",
+  "utc_iso": "2030-01-01T12:00:00+00:00",
+  "target_jd_tdb": 2462503.000800741,
+  "source": "NASA/JPL Horizons DE441",
+  "provenance": {
+    "source_system": "NASA/JPL Horizons On-Line Ephemeris System",
+    "api_url": "https://ssd.jpl.nasa.gov/api/horizons.api",
+    "ephemeris": "DE441",
+    "query_parameters": {
+      "EPHEM_TYPE": "VECTORS",
+      "CENTER": "500@10",
+      "REF_SYSTEM": "J2000",
+      "OUT_UNITS": "AU-D",
+      "utc": "2030-01-01 12:00"
+    },
+    "units": {
+      "position": "AU",
+      "velocity": "AU/day",
+      "ecliptic_angles": "degrees"
+    },
+    "extraction_date_utc": "2026-06-04T03:49:10Z",
+    "horizons_api_version": "1.2 (from response header when present)"
+  },
+  "bodies": {
+    "mercury": {
+      "position": {
+        "x": -0.08474674845593502,
+        "y": 0.300564423143802,
+        "z": 0.03233671246076066
+      },
+      "velocity": {
+        "vx": -0.03272591327691348,
+        "vy": -0.006602205291661964,
+        "vz": 0.002461674637051008
+      },
+      "jd_tdb": 2462502.999988426,
+      "frame": "J2000 ecliptic heliocentric",
+      "origin": "SUN"
+    },
+    "venus": {
+      "position": {
+        "x": -0.09590614593237776,
+        "y": 0.7126809048746863,
+        "z": 0.0153317649330651
+      },
+      "velocity": {
+        "vx": -0.02011429387470973,
+        "vy": -0.002807702404048,
+        "vz": 0.001121974634228154
+      },
+      "jd_tdb": 2462502.999988426,
+      "frame": "J2000 ecliptic heliocentric",
+      "origin": "SUN"
+    },
+    "earth": {
+      "position": {
+        "x": -0.1824587902254028,
+        "y": 0.966272766579807,
+        "z": -6.388612537816727e-05
+      },
+      "velocity": {
+        "vx": -0.01719234671954029,
+        "vy": -0.003253561222619155,
+        "vz": -3.455119364610052e-07
+      },
+      "jd_tdb": 2462502.999988426,
+      "frame": "J2000 ecliptic heliocentric",
+      "origin": "SUN"
+    },
+    "mars": {
+      "position": {
+        "x": 1.281511127152648,
+        "y": -0.5141833513145201,
+        "z": -0.04219406826145664
+      },
+      "velocity": {
+        "vx": 0.005742281180834728,
+        "vy": 0.01418419505648708,
+        "vz": 0.0001565091886790544
+      },
+      "jd_tdb": 2462502.999988426,
+      "frame": "J2000 ecliptic heliocentric",
+      "origin": "SUN"
+    },
+    "jupiter": {
+      "position": {
+        "x": -4.015454995603541,
+        "y": -3.641463042107584,
+        "z": 0.104976507649262
+      },
+      "velocity": {
+        "vx": 0.00498378219061067,
+        "vy": -0.005244110926218831,
+        "vz": -8.971255170615641e-05
+      },
+      "jd_tdb": 2462502.999988426,
+      "frame": "J2000 ecliptic heliocentric",
+      "origin": "SUN"
+    },
+    "saturn": {
+      "position": {
+        "x": 5.501863631707253,
+        "y": 7.269533832249349,
+        "z": -0.3455543496878029
+      },
+      "velocity": {
+        "vx": -0.00474616677872646,
+        "vy": 0.003353756645603996,
+        "vz": 0.0001304087848894029
+      },
+      "jd_tdb": 2462502.999988426,
+      "frame": "J2000 ecliptic heliocentric",
+      "origin": "SUN"
+    },
+    "uranus": {
+      "position": {
+        "x": 4.526897436276958,
+        "y": 18.67923749565508,
+        "z": 0.01067351957978063
+      },
+      "velocity": {
+        "vx": -0.003848216766504802,
+        "vy": 0.0007390551968530235,
+        "vz": 5.261399566562124e-05
+      },
+      "jd_tdb": 2462502.999988426,
+      "frame": "J2000 ecliptic heliocentric",
+      "origin": "SUN"
+    },
+    "neptune": {
+      "position": {
+        "x": 29.40601832328388,
+        "y": 5.103144276601674,
+        "z": -0.7828403355134326
+      },
+      "velocity": {
+        "vx": -0.0005536791111316686,
+        "vy": 0.003107907394471759,
+        "vz": -5.147406002219643e-05
+      },
+      "jd_tdb": 2462502.999988426,
+      "frame": "J2000 ecliptic heliocentric",
+      "origin": "SUN"
+    }
+  }
+}

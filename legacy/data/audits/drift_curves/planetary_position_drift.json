@@ -1,0 +1,427 @@
+{
+  "generated_utc": "2026-06-06T17:39:26.862860+00:00",
+  "phase": "phase11",
+  "data": {
+    "mercury": [
+      {
+        "epoch_id": "epoch_1600",
+        "utc_iso": "1600-01-01T12:00:00+00:00",
+        "position_error_km": 96.81218901991559
+      },
+      {
+        "epoch_id": "epoch_1700",
+        "utc_iso": "1700-01-01T12:00:00+00:00",
+        "position_error_km": 89.3392003281631
+      },
+      {
+        "epoch_id": "epoch_1800",
+        "utc_iso": "1800-01-01T12:00:00+00:00",
+        "position_error_km": 37.39853896081553
+      },
+      {
+        "epoch_id": "epoch_1900",
+        "utc_iso": "1900-01-01T12:00:00+00:00",
+        "position_error_km": 66.73589415527995
+      },
+      {
+        "epoch_id": "j2000",
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "position_error_km": 70.56625985313335
+      },
+      {
+        "epoch_id": "oracle_epoch",
+        "utc_iso": "2012-12-21T11:11:37+00:00",
+        "position_error_km": 48.73520291356633
+      },
+      {
+        "epoch_id": "blue_moon_2026",
+        "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+        "position_error_km": 105.13743842488233
+      },
+      {
+        "epoch_id": "epoch_2030",
+        "utc_iso": "2030-01-01T12:00:00+00:00",
+        "position_error_km": 37.53276243238063
+      },
+      {
+        "epoch_id": "epoch_2100",
+        "utc_iso": "2100-01-01T12:00:00+00:00",
+        "position_error_km": 35.006740049347655
+      },
+      {
+        "epoch_id": "epoch_2200",
+        "utc_iso": "2200-01-01T12:00:00+00:00",
+        "position_error_km": 66.73623264133052
+      },
+      {
+        "epoch_id": "epoch_2500",
+        "utc_iso": "2500-01-01T12:00:00+00:00",
+        "position_error_km": 86.04719978630243
+      },
+      {
+        "epoch_id": "epoch_3000",
+        "utc_iso": "3000-01-01T12:00:00+00:00",
+        "position_error_km": 190.9022429492925
+      }
+    ],
+    "venus": [
+      {
+        "epoch_id": "epoch_1600",
+        "utc_iso": "1600-01-01T12:00:00+00:00",
+        "position_error_km": 708.8225007831568
+      },
+      {
+        "epoch_id": "epoch_1700",
+        "utc_iso": "1700-01-01T12:00:00+00:00",
+        "position_error_km": 1429.7511935564814
+      },
+      {
+        "epoch_id": "epoch_1800",
+        "utc_iso": "1800-01-01T12:00:00+00:00",
+        "position_error_km": 1374.2523121201764
+      },
+      {
+        "epoch_id": "epoch_1900",
+        "utc_iso": "1900-01-01T12:00:00+00:00",
+        "position_error_km": 1330.031340262584
+      },
+      {
+        "epoch_id": "j2000",
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "position_error_km": 555.5878797343449
+      },
+      {
+        "epoch_id": "oracle_epoch",
+        "utc_iso": "2012-12-21T11:11:37+00:00",
+        "position_error_km": 955.5869038273041
+      },
+      {
+        "epoch_id": "blue_moon_2026",
+        "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+        "position_error_km": 1208.394652870833
+      },
+      {
+        "epoch_id": "epoch_2030",
+        "utc_iso": "2030-01-01T12:00:00+00:00",
+        "position_error_km": 1241.1450173112942
+      },
+      {
+        "epoch_id": "epoch_2100",
+        "utc_iso": "2100-01-01T12:00:00+00:00",
+        "position_error_km": 64.00000459948716
+      },
+      {
+        "epoch_id": "epoch_2200",
+        "utc_iso": "2200-01-01T12:00:00+00:00",
+        "position_error_km": 850.1757592827529
+      },
+      {
+        "epoch_id": "epoch_2500",
+        "utc_iso": "2500-01-01T12:00:00+00:00",
+        "position_error_km": 1066.353760311286
+      },
+      {
+        "epoch_id": "epoch_3000",
+        "utc_iso": "3000-01-01T12:00:00+00:00",
+        "position_error_km": 1178.0081733119014
+      }
+    ],
+    "earth": [
+      {
+        "epoch_id": "epoch_1600",
+        "utc_iso": "1600-01-01T12:00:00+00:00",
+        "position_error_km": 2557011.261771285
+      },
+      {
+        "epoch_id": "epoch_1700",
+        "utc_iso": "1700-01-01T12:00:00+00:00",
+        "position_error_km": 1860855.5640100306
+      },
+      {
+        "epoch_id": "epoch_1800",
+        "utc_iso": "1800-01-01T12:00:00+00:00",
+        "position_error_km": 1302065.350104447
+      },
+      {
+        "epoch_id": "epoch_1900",
+        "utc_iso": "1900-01-01T12:00:00+00:00",
+        "position_error_km": 631402.4076261665
+      },
+      {
+        "epoch_id": "j2000",
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "position_error_km": 960.7567145213584
+      },
+      {
+        "epoch_id": "oracle_epoch",
+        "utc_iso": "2012-12-21T11:11:37+00:00",
+        "position_error_km": 86121.82790383894
+      },
+      {
+        "epoch_id": "blue_moon_2026",
+        "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+        "position_error_km": 270174.72592489375
+      },
+      {
+        "epoch_id": "epoch_2030",
+        "utc_iso": "2030-01-01T12:00:00+00:00",
+        "position_error_km": 196494.6777141878
+      },
+      {
+        "epoch_id": "epoch_2100",
+        "utc_iso": "2100-01-01T12:00:00+00:00",
+        "position_error_km": 668562.346301829
+      },
+      {
+        "epoch_id": "epoch_2200",
+        "utc_iso": "2200-01-01T12:00:00+00:00",
+        "position_error_km": 1336929.2813745106
+      },
+      {
+        "epoch_id": "epoch_2500",
+        "utc_iso": "2500-01-01T12:00:00+00:00",
+        "position_error_km": 3487742.9676339263
+      },
+      {
+        "epoch_id": "epoch_3000",
+        "utc_iso": "3000-01-01T12:00:00+00:00",
+        "position_error_km": 7044874.618249939
+      }
+    ],
+    "mars": [
+      {
+        "epoch_id": "epoch_1700",
+        "utc_iso": "1700-01-01T12:00:00+00:00",
+        "position_error_km": 6844.279013698983
+      },
+      {
+        "epoch_id": "epoch_1800",
+        "utc_iso": "1800-01-01T12:00:00+00:00",
+        "position_error_km": 4580.498935541724
+      },
+      {
+        "epoch_id": "epoch_1900",
+        "utc_iso": "1900-01-01T12:00:00+00:00",
+        "position_error_km": 6329.930545768757
+      },
+      {
+        "epoch_id": "j2000",
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "position_error_km": 5516.437965036304
+      },
+      {
+        "epoch_id": "oracle_epoch",
+        "utc_iso": "2012-12-21T11:11:37+00:00",
+        "position_error_km": 7682.1862163569085
+      },
+      {
+        "epoch_id": "blue_moon_2026",
+        "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+        "position_error_km": 6384.350352413134
+      },
+      {
+        "epoch_id": "epoch_2030",
+        "utc_iso": "2030-01-01T12:00:00+00:00",
+        "position_error_km": 5745.533865314478
+      },
+      {
+        "epoch_id": "epoch_2100",
+        "utc_iso": "2100-01-01T12:00:00+00:00",
+        "position_error_km": 7291.999869492197
+      },
+      {
+        "epoch_id": "epoch_2200",
+        "utc_iso": "2200-01-01T12:00:00+00:00",
+        "position_error_km": 4287.387628956818
+      },
+      {
+        "epoch_id": "epoch_2500",
+        "utc_iso": "2500-01-01T12:00:00+00:00",
+        "position_error_km": 10014.776849500511
+      }
+    ],
+    "jupiter": [
+      {
+        "epoch_id": "epoch_1700",
+        "utc_iso": "1700-01-01T12:00:00+00:00",
+        "position_error_km": 13468.875633064501
+      },
+      {
+        "epoch_id": "epoch_1800",
+        "utc_iso": "1800-01-01T12:00:00+00:00",
+        "position_error_km": 31402.44923493315
+      },
+      {
+        "epoch_id": "epoch_1900",
+        "utc_iso": "1900-01-01T12:00:00+00:00",
+        "position_error_km": 45901.512023477575
+      },
+      {
+        "epoch_id": "j2000",
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "position_error_km": 5871.381672748477
+      },
+      {
+        "epoch_id": "oracle_epoch",
+        "utc_iso": "2012-12-21T11:11:37+00:00",
+        "position_error_km": 4409.094672459099
+      },
+      {
+        "epoch_id": "blue_moon_2026",
+        "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+        "position_error_km": 5767.836602054281
+      },
+      {
+        "epoch_id": "epoch_2030",
+        "utc_iso": "2030-01-01T12:00:00+00:00",
+        "position_error_km": 13990.562234688072
+      },
+      {
+        "epoch_id": "epoch_2100",
+        "utc_iso": "2100-01-01T12:00:00+00:00",
+        "position_error_km": 33099.42447640432
+      },
+      {
+        "epoch_id": "epoch_2200",
+        "utc_iso": "2200-01-01T12:00:00+00:00",
+        "position_error_km": 17177.40389946444
+      }
+    ],
+    "saturn": [
+      {
+        "epoch_id": "epoch_1800",
+        "utc_iso": "1800-01-01T12:00:00+00:00",
+        "position_error_km": 113964.74751595155
+      },
+      {
+        "epoch_id": "epoch_1900",
+        "utc_iso": "1900-01-01T12:00:00+00:00",
+        "position_error_km": 234363.7847401364
+      },
+      {
+        "epoch_id": "j2000",
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "position_error_km": 99969.18681162636
+      },
+      {
+        "epoch_id": "oracle_epoch",
+        "utc_iso": "2012-12-21T11:11:37+00:00",
+        "position_error_km": 51445.300369297736
+      },
+      {
+        "epoch_id": "blue_moon_2026",
+        "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+        "position_error_km": 27694.018604371417
+      },
+      {
+        "epoch_id": "epoch_2030",
+        "utc_iso": "2030-01-01T12:00:00+00:00",
+        "position_error_km": 18297.45859694288
+      },
+      {
+        "epoch_id": "epoch_2100",
+        "utc_iso": "2100-01-01T12:00:00+00:00",
+        "position_error_km": 145878.09134378936
+      },
+      {
+        "epoch_id": "epoch_2200",
+        "utc_iso": "2200-01-01T12:00:00+00:00",
+        "position_error_km": 126730.21056218141
+      }
+    ],
+    "uranus": [
+      {
+        "epoch_id": "epoch_1700",
+        "utc_iso": "1700-01-01T12:00:00+00:00",
+        "position_error_km": 5807.637485945397
+      },
+      {
+        "epoch_id": "epoch_1800",
+        "utc_iso": "1800-01-01T12:00:00+00:00",
+        "position_error_km": 15787.963539638073
+      },
+      {
+        "epoch_id": "epoch_1900",
+        "utc_iso": "1900-01-01T12:00:00+00:00",
+        "position_error_km": 26174.20855195618
+      },
+      {
+        "epoch_id": "j2000",
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "position_error_km": 25469.085203076098
+      },
+      {
+        "epoch_id": "oracle_epoch",
+        "utc_iso": "2012-12-21T11:11:37+00:00",
+        "position_error_km": 33940.34189785306
+      },
+      {
+        "epoch_id": "blue_moon_2026",
+        "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+        "position_error_km": 39482.73427260749
+      },
+      {
+        "epoch_id": "epoch_2030",
+        "utc_iso": "2030-01-01T12:00:00+00:00",
+        "position_error_km": 40743.09875879399
+      },
+      {
+        "epoch_id": "epoch_2100",
+        "utc_iso": "2100-01-01T12:00:00+00:00",
+        "position_error_km": 25325.0165766335
+      },
+      {
+        "epoch_id": "epoch_2200",
+        "utc_iso": "2200-01-01T12:00:00+00:00",
+        "position_error_km": 39177.64726976701
+      }
+    ],
+    "neptune": [
+      {
+        "epoch_id": "epoch_1700",
+        "utc_iso": "1700-01-01T12:00:00+00:00",
+        "position_error_km": 75610.71451451605
+      },
+      {
+        "epoch_id": "epoch_1800",
+        "utc_iso": "1800-01-01T12:00:00+00:00",
+        "position_error_km": 48709.58696966426
+      },
+      {
+        "epoch_id": "epoch_1900",
+        "utc_iso": "1900-01-01T12:00:00+00:00",
+        "position_error_km": 6411.968402105714
+      },
+      {
+        "epoch_id": "j2000",
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "position_error_km": 15261.131943991655
+      },
+      {
+        "epoch_id": "oracle_epoch",
+        "utc_iso": "2012-12-21T11:11:37+00:00",
+        "position_error_km": 23172.04719460063
+      },
+      {
+        "epoch_id": "blue_moon_2026",
+        "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+        "position_error_km": 30342.675683008118
+      },
+      {
+        "epoch_id": "epoch_2030",
+        "utc_iso": "2030-01-01T12:00:00+00:00",
+        "position_error_km": 32671.456432660078
+      },
+      {
+        "epoch_id": "epoch_2100",
+        "utc_iso": "2100-01-01T12:00:00+00:00",
+        "position_error_km": 47782.475155098306
+      },
+      {
+        "epoch_id": "epoch_2200",
+        "utc_iso": "2200-01-01T12:00:00+00:00",
+        "position_error_km": 81674.78682784057
+      }
+    ]
+  }
+}

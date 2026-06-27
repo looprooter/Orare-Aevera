@@ -1,0 +1,72 @@
+{
+  "epoch_id": "blue_moon_2026",
+  "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+  "source": "NASA/JPL Horizons DE441",
+  "provenance": {
+    "CENTER": "500@0 (Solar System Barycenter)",
+    "REF_SYSTEM": "J2000",
+    "REF_PLANE": "ECLIPTIC"
+  },
+  "bodies": {
+    "sun": {
+      "position": {
+        "x": -0.002020332679241497,
+        "y": -0.005396254830064827,
+        "z": 0.0001107471240262533
+      },
+      "velocity": {
+        "vx": 6.645171461140401e-06,
+        "vy": 1.650889207372417e-06,
+        "vz": -1.366889368029019e-07
+      },
+      "frame": "J2000 ecliptic barycentric",
+      "origin": "SOLAR_SYSTEM_BARYCENTER",
+      "jd_tdb": 2461191.864710648
+    },
+    "earth": {
+      "position": {
+        "x": -0.3560018307823818,
+        "y": -0.9553726954730887,
+        "z": 0.0001726108327216515
+      },
+      "velocity": {
+        "vx": 0.0158427125023548,
+        "vy": -0.006067523686751625,
+        "vz": 7.815044111939508e-08
+      },
+      "frame": "J2000 ecliptic barycentric",
+      "origin": "SOLAR_SYSTEM_BARYCENTER",
+      "jd_tdb": 2461191.864710648
+    },
+    "jupiter": {
+      "position": {
+        "x": -2.735341981120439,
+        "y": 4.495004554874012,
+        "z": 0.04257026912957305
+      },
+      "velocity": {
+        "vx": -0.006536422602845253,
+        "vy": -0.003567429562179195,
+        "vz": 0.0001610442095930221
+      },
+      "frame": "J2000 ecliptic barycentric",
+      "origin": "SOLAR_SYSTEM_BARYCENTER",
+      "jd_tdb": 2461191.864710648
+    },
+    "saturn": {
+      "position": {
+        "x": 9.39876103903617,
+        "y": 1.086875398446562,
+        "z": -0.3931179950470798
+      },
+      "velocity": {
+        "vx": -0.0009473323569418491,
+        "vy": 0.005530229478264381,
+        "vz": -5.871032166990377e-05
+      },
+      "frame": "J2000 ecliptic barycentric",
+      "origin": "SOLAR_SYSTEM_BARYCENTER",
+      "jd_tdb": 2461191.864710648
+    }
+  }
+}

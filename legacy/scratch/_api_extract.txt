@@ -1,0 +1,926 @@
+﻿LINE 917 PATH c:\Users\Omar\Code\Oracle_LLM\CALENDAR\API\month_grid.py
+"""Month grid layout from zodiac windows ΓÇö graph-backed, presentation only."""
+
+from __future__ import annotations
+
+from COSMOLOGY.time.atomic_time import mayan_epoch_to_datetime
+from COSMOLOGY.utils.constants import SECONDS_PER_DAY
+
+from CALENDAR.DYNAMIC_CYCLE_INDEXER.instances import DynamicCycleRegistry
+from CALENDAR.DYNAMIC_CYCLE_INDEXER.lookup import (
+    calendar_solar_year_index_at,
+    graph_lookup_snapshot,
+)
+from CALENDAR.EVENT_RESOLVER.event_definition import BoundaryEvent
+
+WEEKDAY_LABELS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+
+
+def _split_window_days(
+    registry: DynamicCycleRegistry,
+    event_graphs: dict[str, tuple[BoundaryEvent, ...]],
+    start_s: float,
+    end_s: float,
+    *,
+    zodiac_window_index: int,
+    in_month: bool,
+    is_overflow: bool,
+) -> list[dict]:
+    days: list[dict] = []
+    t = start_s
+    day_idx = 1
+    while t < end_s:
+        day_end = min(t + SECONDS_PER_DAY, end_s)
+        mid = (t + day_end) * 0.5
+        snap = graph_lookup_snapshot(registry, event_graphs, mid)
+        days.append(
+            {
+                "day_index": day_idx,
+                "start_mayan_atomic_s": t,
+                "end_mayan_atomic_s": day_end,
+                "lunar_phase_label": snap["lunar_phase_label"],
+                "calendar_solar_year_index": snap["calendar_solar_year_index"],
+                "zodiac_sign": snap["zodiac_sign"],
+                "zodiac_window_index": zodiac_window_index,
+                "in_month": in_month,
+                "is_overflow": is_overflow,
+            }
+        )
+        t = day_end
+        day_idx += 1
+    return days
+
+
+def _week_size_for_window(
+    registry: DynamicCycleRegistry,
+    window_start: float,
+    window_end: float,
+    in_month_day_count: int,
+) -> int:
+    """
+    UI-only week row size. Default 7; use 8 when a lunar month boundary
+    would leave a single-day trailing week under 7-day grouping.
+    """
+    if in_month_day_count <= 7:
+        return 7
+    boundaries = [
+        m.start_mayan_atomic_s
+        for m in registry.lunar_months
+        if window_start < m.start_mayan_atomic_s < window_end
+    ]
+    if not boundaries:
+        return 7
+    for boundary in boundaries:
+        day_offset = int((boundary - window_start) // SECONDS_PER_DAY)
+        remainder = (in_month_day_count - day_offset) % 7
+        if remainder == 1:
+            return 8
+    return 7
+
+
+def zodiac_window_index_at(
+    registry: DynamicCycleRegistry,
+    mayan_atomic_s: float,
+) -> int | None:
+    for i, window in enumerate(registry.zodiac_windows):
+        if window.start.mayan_atomic_s <= mayan_atomic_s < window.end.mayan_atomic_s:
+            return i
+    return None
+
+
+def first_zodiac_window_in_year(
+    registry: DynamicCycleRegistry,
+    calendar_solar_year_index: int,
+) -> int | None:
+    for i, window in enumerate(registry.zodiac_windows):
+        mid = (window.start.mayan_atomic_s + window.end.mayan_atomic_s) * 0.5
+        if calendar_solar_year_index_at(registry, mid) == calendar_solar_year_index:
+            return i
+    return None
+
+
+def build_month_panel(
+    registry: DynamicCycleRegistry,
+    event_graphs: dict[str, tuple[BoundaryEvent, ...]],
+    zodiac_window_index: int,
+) -> dict:
+    windows = registry.zodiac_windows
+    if zodiac_window_index < 0 or zodiac_window_index >= len(windows):
+        raise IndexError(f"zodiac_window_index out of range: {zodiac_window_index}")
+
+    window = windows[zodiac_window_index]
+    start_s = window.start.mayan_atomic_s
+    end_s = window.end.mayan_atomic_s
+    mid = (start_s + end_s) * 0.5
+    year_index = calendar_solar_year_index_at(registry, mid)
+    sign = window.sign
+
+    in_month = _split_window_days(
+        registry,
+        event_graphs,
+        start_s,
+        end_s,
+        zodiac_window_index=zodiac_window_index,
+        in_month=True,
+        is_overflow=False,
+    )
+
+    week_size = _week_size_for_window(registry, start_s, end_s, len(in_month))
+    first_dow = mayan_epoch_to_datetime(start_s).weekday()
+
+    overflow_top: list[dict] = []
+    if first_dow > 0 and zodiac_window_index > 0:
+        prev = windows[zodiac_window_index - 1]
+        prev_days = _split_window_days(
+            registry,
+            event_graphs,
+            prev.start.mayan_atomic_s,
+            prev.end.mayan_atomic_s,
+            zodiac_window_index=zodiac_window_index - 1,
+            in_month=False,
+            is_overflow=True,
+        )
+        overflow_top = prev_days[-first_dow:]
+
+    combined = overflow_top + in_month
+    remainder = len(combined) % week_size
+    overflow_bottom: list[dict] = []
+    if remainder != 0 and zodiac_window_index + 1 < len(windows):
+        next_w = windows[zodiac_window_index + 1]
+        next_days = _split_window_days(
+            registry,
+            event_graphs,
+            next_w.start.mayan_atomic_s,
+            next_w.end.mayan_atomic_s,
+            zodiac_window_index=zodiac_window_index + 1,
+            in_month=False,
+            is_overflow=True,
+        )
+        need = week_size - remainder
+        overflow_bottom = next_days[:need]
+        combined = combined + overflow_bottom
+
+    weeks: list[list[dict]] = []
+    for i in range(0, len(combined), week_size):
+        row = combined[i : i + week_size]
+        while len(row) < week_size:
+            row.append(
+                {
+                    "day_index": None,
+                    "start_mayan_atomic_s": None,
+                    "end_mayan_atomic_s": None,
+                    "lunar_phase_label": None,
+                    "calendar_solar_year_index": None,
+                    "zodiac_sign": None,
+                    "zodiac_window_index": None,
+                    "in_month": False,
+                    "is_overflow": False,
+                    "is_padding": True,
+                }
+            )
+        weeks.append(row)
+
+    return {
+        "zodiac_window_index": zodiac_window_index,
+        "header": {
+            "calendar_solar_year_index": year_index,
+            "year_label": f"YEAR {year_index}" if year_index is not None else "YEAR ΓÇö",
+            "month_label": sign.capitalize(),
+            "zodiac_sign": sign,
+            "zodiac_label": f"ZODIAC {sign.upper()}",
+        },
+        "weekday_labels": list(WEEKDAY_LABELS[:week_size]),
+        "week_size": week_size,
+        "weeks": weeks,
+        "window": {
+            "cycle_index": window.cycle_index,
+            "sign": sign,
+            "start_mayan_atomic_s": start_s,
+            "end_mayan_atomic_s": end_s,
+            "duration_days": len(in_month),
+        },
+    }
+
+---END---
+LINE 917 PATH c:\Users\Omar\Code\Oracle_LLM\CALENDAR\API\CalendarQueryAPI.py
+"""CalendarQueryAPI ΓÇö read-only calendar queries over EVENT_GRAPHS."""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+
+from COSMOLOGY.time.atomic_time import mayan_seconds_since_epoch
+
+from CALENDAR.API.month_grid import (
+    build_month_panel,
+    first_zodiac_window_in_year,
+    zodiac_window_index_at,
+)
+from CALENDAR.CALENDAR_MODELS.calendar_v1.builder import CalendarV1Builder
+from CALENDAR.CALENDAR_STATE.cache import CalendarCache
+from CALENDAR.DYNAMIC_CYCLE_INDEXER.lookup import (
+    calendar_solar_year_index_at,
+    graph_lookup_snapshot,
+)
+
+
+class CalendarQueryAPI:
+    """
+    Graph-authoritative calendar query surface for UI layers.
+
+    No EVENT_RESOLVER. No COSMOLOGY compute_state.
+    """
+
+    def __init__(self, builder: CalendarV1Builder | None = None) -> None:
+        self._builder = builder or CalendarV1Builder()
+        self._cache: CalendarCache | None = None
+
+    def _ensure_cache(self) -> CalendarCache:
+        if self._cache is None:
+            self._cache = self._builder.load_cache_from_graphs()
+        return self._cache
+
+    @property
+    def cache(self) -> CalendarCache:
+        return self._ensure_cache()
+
+    @property
+    def registry(self):
+        reg = self.cache.dynamic_registry
+        assert reg is not None
+        return reg
+
+    def now_mayan_atomic_s(self) -> float:
+        return mayan_seconds_since_epoch(datetime.now(timezone.utc))
+
+    def calendar_snapshot(self, mayan_atomic_s: float) -> dict:
+        cache = self._ensure_cache()
+        registry = cache.dynamic_registry
+        assert registry is not None
+        state = self._builder.temporal_state_at(cache, mayan_atomic_s)
+        lookup = graph_lookup_snapshot(registry, cache.event_graphs, mayan_atomic_s)
+        zw_index = zodiac_window_index_at(registry, mayan_atomic_s)
+        return {
+            "mayan_atomic_s": mayan_atomic_s,
+            "temporal_state": state.to_dict(),
+            "lookup": lookup,
+            "zodiac_window_index": zw_index,
+            "calendar_solar_year_index": lookup["calendar_solar_year_index"],
+        }
+
+    def month_panel(self, zodiac_window_index: int) -> dict:
+        cache = self._ensure_cache()
+        registry = cache.dynamic_registry
+        assert registry is not None
+        return build_month_panel(registry, cache.event_graphs, zodiac_window_index)
+
+    def month_panel_at(self, mayan_atomic_s: float) -> dict:
+        registry = self.registry
+        idx = zodiac_window_index_at(registry, mayan_atomic_s)
+        if idx is None:
+            raise ValueError(f"No zodiac window at t={mayan_atomic_s}")
+        panel = self.month_panel(idx)
+        panel["mayan_atomic_s"] = mayan_atomic_s
+        return panel
+
+    def range_query(
+        self,
+        t_start: float,
+        t_end: float,
+        *,
+        step_s: float = 86400.0,
+        max_points: int = 400,
+    ) -> dict:
+        if t_end < t_start:
+            raise ValueError("t_end must be >= t_start")
+        span = t_end - t_start
+        step = step_s
+        if span / step > max_points:
+            step = span / max_points
+        snapshots: list[dict] = []
+        t = t_start
+        while t <= t_end and len(snapshots) < max_points:
+            snapshots.append(self.calendar_snapshot(t))
+            t += step
+        return {
+            "t_start": t_start,
+            "t_end": t_end,
+            "step_s": step,
+            "count": len(snapshots),
+            "snapshots": snapshots,
+        }
+
+    def registry_summary(self) -> dict:
+        registry = self.registry
+        windows = []
+        for i, w in enumerate(registry.zodiac_windows):
+            mid = (w.start.mayan_atomic_s + w.end.mayan_atomic_s) * 0.5
+            windows.append(
+                {
+                    "zodiac_window_index": i,
+                    "cycle_index": w.cycle_index,
+                    "sign": w.sign,
+                    "start_mayan_atomic_s": w.start.mayan_atomic_s,
+                    "end_mayan_atomic_s": w.end.mayan_atomic_s,
+                    "calendar_solar_year_index": calendar_solar_year_index_at(registry, mid),
+                }
+            )
+        return {
+            "calendar_model_id": registry.calendar_model_id,
+            "cosmology_version": registry.cosmology_version,
+            "epoch_segment": (
+                {
+                    "start_mayan_atomic_s": registry.epoch_segment.start_mayan_atomic_s,
+                    "end_mayan_atomic_s": registry.epoch_segment.end_mayan_atomic_s,
+                }
+                if registry.epoch_segment
+                else None
+            ),
+            "solar_year_count": len(registry.solar_years),
+            "zodiac_window_count": len(registry.zodiac_windows),
+            "lunar_month_count": len(registry.lunar_months),
+            "zodiac_windows": windows,
+        }
+
+    def resolve_now(self) -> dict:
+        t = self.now_mayan_atomic_s()
+        snap = self.calendar_snapshot(t)
+        zw_index = snap["zodiac_window_index"]
+        panel = self.month_panel(zw_index) if zw_index is not None else None
+        return {
+            "mayan_atomic_s": t,
+            "zodiac_window_index": zw_index,
+            "calendar_solar_year_index": snap["calendar_solar_year_index"],
+            "snapshot": snap,
+            "month_panel": panel,
+        }
+
+    def navigate_month(self, zodiac_window_index: int, direction: int) -> dict:
+        count = len(self.registry.zodiac_windows)
+        target = max(0, min(count - 1, zodiac_window_index + direction))
+        panel = self.month_panel(target)
+        mid = (
+            panel["window"]["start_mayan_atomic_s"]
+            + panel["window"]["end_mayan_atomic_s"]
+        ) * 0.5
+        return {
+            "zodiac_window_index": target,
+            "mayan_atomic_s": mid,
+            "month_panel": panel,
+        }
+
+    def navigate_year(self, zodiac_window_index: int, direction: int) -> dict:
+        registry = self.registry
+        window = registry.zodiac_windows[zodiac_window_index]
+        mid = (window.start.mayan_atomic_s + window.end.mayan_atomic_s) * 0.5
+        year = calendar_solar_year_index_at(registry, mid)
+        if year is None:
+            return self.navigate_month(zodiac_window_index, 0)
+        target_year = year + direction
+        if target_year < 0:
+            target_idx = 0
+        else:
+            found = first_zodiac_window_in_year(registry, target_year)
+            target_idx = found if found is not None else zodiac_window_index
+        panel = self.month_panel(target_idx)
+        t_mid = (
+            panel["window"]["start_mayan_atomic_s"]
+            + panel["window"]["end_mayan_atomic_s"]
+        ) * 0.5
+        return {
+            "zodiac_window_index": target_idx,
+            "calendar_solar_year_index": target_year,
+            "mayan_atomic_s": t_mid,
+            "month_panel": panel,
+        }
+
+---END---
+LINE 917 PATH c:\Users\Omar\Code\Oracle_LLM\CALENDAR\API\__init__.py
+"""CALENDAR query API for UI and HTTP layers."""
+
+from CALENDAR.API.CalendarQueryAPI import CalendarQueryAPI
+
+__all__ = ["CalendarQueryAPI"]
+
+---END---
+LINE 1212 PATH c:\Users\Omar\Code\Oracle_LLM\CALENDAR\API\month_grid.py
+"""Month grid ΓÇö pure renderer over CalendarRegistry structure."""
+
+from __future__ import annotations
+
+from collections import defaultdict
+
+from CALENDAR.CALENDAR_INDEXER.instances import CalendarDayInstance, CalendarRegistry
+from CALENDAR.CALENDAR_INDEXER.lookup import (
+    calendar_days_for_panel,
+    calendar_days_for_window,
+    panel_role_for_day,
+)
+from CALENDAR.CYCLES.solar_zodiac import SIGN_NAMES
+from CALENDAR.DYNAMIC_CYCLE_INDEXER.instances import DynamicCycleRegistry
+from CALENDAR.DYNAMIC_CYCLE_INDEXER.lookup import calendar_solar_year_index_at
+from CALENDAR.EVENT_RESOLVER.event_definition import BoundaryEvent
+
+LUNAR_COLUMN_LABELS = ("1", "2", "3", "4", "5", "6", "7", "8")
+_ROW_MAX = 8
+
+
+def _padding_cell(column: int) -> dict:
+    return {
+        "day_ordinal": None,
+        "day_index": None,
+        "lunar_week_day_index": column,
+        "lunar_week_index": None,
+        "start_mayan_atomic_s": None,
+        "end_mayan_atomic_s": None,
+        "lunar_phase_label": None,
+        "zodiac_window_index": None,
+        "zodiac_sign": None,
+        "calendar_solar_year_index": None,
+        "in_month": False,
+        "is_overflow": False,
+        "is_overflow_prev": False,
+        "is_overflow_next": False,
+        "is_padding": True,
+    }
+
+
+def _cell_from_calendar_day(
+    day: CalendarDayInstance,
+    *,
+    role: str,
+    dynamic_registry: DynamicCycleRegistry,
+    calendar_registry: CalendarRegistry,
+) -> dict:
+    in_month = role == "in_month"
+    return {
+        "day_ordinal": day.day_ordinal,
+        "day_index": day.day_ordinal,
+        "lunar_week_day_index": day.lunar_week_day_index,
+        "lunar_week_index": day.lunar_week_index,
+        "start_mayan_atomic_s": day.start_mayan_atomic_s,
+        "end_mayan_atomic_s": day.end_mayan_atomic_s,
+        "lunar_phase_label": day.lunar_phase_label,
+        "zodiac_window_index": day.zodiac_window_index,
+        "zodiac_sign": day.zodiac_sign,
+        "calendar_solar_year_index": calendar_solar_year_index_at(
+            dynamic_registry,
+            day.start_mayan_atomic_s,
+            calendar_registry=calendar_registry,
+        ),
+        "in_month": in_month,
+        "is_overflow": role == "overflow",
+        "is_overflow_prev": day.is_overflow_prev,
+        "is_overflow_next": day.is_overflow_next,
+        "is_padding": False,
+    }
+
+
+def _build_row(
+    lunar_week_index: int,
+    days_in_week: list[CalendarDayInstance],
+    *,
+    panel_index: int,
+    dynamic_registry: DynamicCycleRegistry,
+    calendar_registry: CalendarRegistry,
+) -> dict:
+    slots = {col: _padding_cell(col) for col in range(1, _ROW_MAX + 1)}
+    for day in days_in_week:
+        role = panel_role_for_day(day, panel_index)
+        if role is None:
+            continue
+        col = day.lunar_week_day_index
+        if 1 <= col <= _ROW_MAX:
+            slots[col] = _cell_from_calendar_day(
+                day,
+                role=role,
+                dynamic_registry=dynamic_registry,
+                calendar_registry=calendar_registry,
+            )
+    return {
+        "week_index": lunar_week_index,
+        "week_length": _ROW_MAX,
+        "days": [slots[col] for col in range(1, _ROW_MAX + 1)],
+    }
+
+
+def build_lunar_week_rows(
+    dynamic_registry: DynamicCycleRegistry,
+    calendar_registry: CalendarRegistry,
+    _event_graphs: dict[str, tuple[BoundaryEvent, ...]],
+    *,
+    zodiac_window_index: int,
+) -> list[dict]:
+    """Group calendar days by lunar_week_index; render fixed 1ΓÇô8 slots."""
+
+    panel_days = calendar_days_for_panel(calendar_registry, zodiac_window_index)
+    by_week: dict[int, list[CalendarDayInstance]] = defaultdict(list)
+    for day in panel_days:
+        if day.lunar_week_index >= 0:
+            by_week[day.lunar_week_index].append(day)
+
+    rows = [
+        _build_row(
+            lunar_week_index,
+            sorted(week_days, key=lambda d: d.lunar_week_day_index),
+            panel_index=zodiac_window_index,
+            dynamic_registry=dynamic_registry,
+            calendar_registry=calendar_registry,
+        )
+        for lunar_week_index, week_days in sorted(by_week.items())
+    ]
+    rows.sort(
+        key=lambda row: min(
+            cell["start_mayan_atomic_s"]
+            for cell in row["days"]
+            if not cell.get("is_padding") and cell["start_mayan_atomic_s"] is not None
+        )
+    )
+    for display_index, row in enumerate(rows):
+        row["week_index"] = display_index
+    return rows
+
+
+def zodiac_window_index_at(
+    dynamic_registry: DynamicCycleRegistry,
+    mayan_atomic_s: float,
+) -> int | None:
+    for i, window in enumerate(dynamic_registry.zodiac_windows):
+        if window.start.mayan_atomic_s <= mayan_atomic_s < window.end.mayan_atomic_s:
+            return i
+    return None
+
+
+def first_zodiac_window_in_year(
+    dynamic_registry: DynamicCycleRegistry,
+    calendar_registry: CalendarRegistry,
+    calendar_solar_year_index: int,
+) -> int | None:
+    for i, window in enumerate(dynamic_registry.zodiac_windows):
+        if calendar_solar_year_index_at(
+            dynamic_registry,
+            window.start.mayan_atomic_s,
+            calendar_registry=calendar_registry,
+        ) == calendar_solar_year_index:
+            return i
+    return None
+
+
+def _solar_year_month_number(sign: str) -> int:
+    return SIGN_NAMES.index(sign.lower()) + 1
+
+
+def build_month_panel(
+    dynamic_registry: DynamicCycleRegistry,
+    calendar_registry: CalendarRegistry,
+    event_graphs: dict[str, tuple[BoundaryEvent, ...]],
+    zodiac_window_index: int,
+) -> dict:
+    del event_graphs
+
+    windows = dynamic_registry.zodiac_windows
+    if zodiac_window_index < 0 or zodiac_window_index >= len(windows):
+        raise IndexError(f"zodiac_window_index out of range: {zodiac_window_index}")
+
+    window = windows[zodiac_window_index]
+    start_s = window.start.mayan_atomic_s
+    end_s = window.end.mayan_atomic_s
+    year_index = calendar_solar_year_index_at(
+        dynamic_registry,
+        start_s,
+        calendar_registry=calendar_registry,
+    )
+    sign = window.sign
+    month_number = _solar_year_month_number(sign)
+    sign_title = sign.capitalize()
+
+    window_days = calendar_days_for_window(calendar_registry, zodiac_window_index)
+
+    lunar_weeks = build_lunar_week_rows(
+        dynamic_registry,
+        calendar_registry,
+        {},
+        zodiac_window_index=zodiac_window_index,
+    )
+
+    return {
+        "zodiac_window_index": zodiac_window_index,
+        "header": {
+            "calendar_solar_year_index": year_index,
+            "solar_year_label": (
+                f"Solar Year {year_index}" if year_index is not None else "Solar Year ΓÇö"
+            ),
+            "month_number": month_number,
+            "month_label": f"Month {month_number}",
+            "zodiac_sign": sign,
+            "zodiac_label": f"Zodiac {sign_title}",
+        },
+        "column_labels": list(LUNAR_COLUMN_LABELS),
+        "lunar_weeks": lunar_weeks,
+        "window": {
+            "cycle_index": window.cycle_index,
+            "sign": sign,
+            "start_mayan_atomic_s": start_s,
+            "end_mayan_atomic_s": end_s,
+            "duration_days": len(window_days),
+        },
+    }
+
+---END---
+LINE 1213 PATH c:\Users\Omar\Code\Oracle_LLM\CALENDAR\API\CalendarQueryAPI.py
+"""CalendarQueryAPI ΓÇö read-only calendar queries over EVENT_GRAPHS."""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+
+from COSMOLOGY.time.atomic_time import mayan_seconds_since_epoch
+
+from CALENDAR.API.month_grid import (
+    build_month_panel,
+    first_zodiac_window_in_year,
+    zodiac_window_index_at,
+)
+from CALENDAR.CALENDAR_MODELS.calendar_v1.builder import CalendarV1Builder
+from CALENDAR.CALENDAR_STATE.cache import CalendarCache
+from CALENDAR.DYNAMIC_CYCLE_INDEXER.lookup import (
+    calendar_solar_year_index_at,
+    graph_lookup_snapshot,
+)
+
+
+class CalendarQueryAPI:
+    """
+    Graph-authoritative calendar query surface for UI layers.
+
+    No EVENT_RESOLVER. No COSMOLOGY compute_state.
+    """
+
+    def __init__(self, builder: CalendarV1Builder | None = None) -> None:
+        self._builder = builder or CalendarV1Builder()
+        self._cache: CalendarCache | None = None
+
+    def _ensure_cache(self) -> CalendarCache:
+        if self._cache is None:
+            self._cache = self._builder.load_cache_from_graphs()
+        return self._cache
+
+    @property
+    def cache(self) -> CalendarCache:
+        return self._ensure_cache()
+
+    @property
+    def registry(self):
+        """Astronomical DynamicCycleRegistry."""
+        reg = self.cache.dynamic_registry
+        assert reg is not None
+        return reg
+
+    @property
+    def calendar_registry(self):
+        """Calendar structure registry from CALENDAR_INDEXER."""
+        reg = self.cache.calendar_registry
+        assert reg is not None
+        return reg
+
+    def now_mayan_atomic_s(self) -> float:
+        return mayan_seconds_since_epoch(datetime.now(timezone.utc))
+
+    def calendar_snapshot(self, mayan_atomic_s: float) -> dict:
+        cache = self._ensure_cache()
+        dynamic = cache.dynamic_registry
+        calendar = cache.calendar_registry
+        assert dynamic is not None
+        assert calendar is not None
+        state = self._builder.temporal_state_at(cache, mayan_atomic_s)
+        lookup = graph_lookup_snapshot(
+            dynamic,
+            cache.event_graphs,
+            mayan_atomic_s,
+            calendar_registry=calendar,
+        )
+        zw_index = zodiac_window_index_at(dynamic, mayan_atomic_s)
+        return {
+            "mayan_atomic_s": mayan_atomic_s,
+            "temporal_state": state.to_dict(),
+            "lookup": lookup,
+            "zodiac_window_index": zw_index,
+            "calendar_solar_year_index": lookup["calendar_solar_year_index"],
+        }
+
+    def month_panel(self, zodiac_window_index: int) -> dict:
+        cache = self._ensure_cache()
+        dynamic = cache.dynamic_registry
+        calendar = cache.calendar_registry
+        assert dynamic is not None
+        assert calendar is not None
+        return build_month_panel(
+            dynamic,
+            calendar,
+            cache.event_graphs,
+            zodiac_window_index,
+        )
+
+    def month_panel_at(self, mayan_atomic_s: float) -> dict:
+        dynamic = self.registry
+        idx = zodiac_window_index_at(dynamic, mayan_atomic_s)
+        if idx is None:
+            raise ValueError(f"No zodiac window at t={mayan_atomic_s}")
+        panel = self.month_panel(idx)
+        panel["mayan_atomic_s"] = mayan_atomic_s
+        return panel
+
+    def range_query(
+        self,
+        t_start: float,
+        t_end: float,
+        *,
+        step_s: float = 86400.0,
+        max_points: int = 400,
+    ) -> dict:
+        if t_end < t_start:
+            raise ValueError("t_end must be >= t_start")
+        span = t_end - t_start
+        step = step_s
+        if span / step > max_points:
+            step = span / max_points
+        snapshots: list[dict] = []
+        t = t_start
+        while t <= t_end and len(snapshots) < max_points:
+            snapshots.append(self.calendar_snapshot(t))
+            t += step
+        return {
+            "t_start": t_start,
+            "t_end": t_end,
+            "step_s": step,
+            "count": len(snapshots),
+            "snapshots": snapshots,
+        }
+
+    def registry_summary(self) -> dict:
+        dynamic = self.registry
+        calendar = self.calendar_registry
+        windows = []
+        for i, w in enumerate(dynamic.zodiac_windows):
+            mid = (w.start.mayan_atomic_s + w.end.mayan_atomic_s) * 0.5
+            windows.append(
+                {
+                    "zodiac_window_index": i,
+                    "cycle_index": w.cycle_index,
+                    "sign": w.sign,
+                    "start_mayan_atomic_s": w.start.mayan_atomic_s,
+                    "end_mayan_atomic_s": w.end.mayan_atomic_s,
+                    "calendar_solar_year_index": calendar_solar_year_index_at(
+                        dynamic,
+                        mid,
+                        calendar_registry=calendar,
+                    ),
+                }
+            )
+        epoch = calendar.epoch_segment
+        return {
+            "calendar_model_id": dynamic.calendar_model_id,
+            "cosmology_version": dynamic.cosmology_version,
+            "calendar_spec_id": calendar.calendar_spec_id,
+            "epoch_segment": (
+                {
+                    "start_mayan_atomic_s": epoch.start_mayan_atomic_s,
+                    "end_mayan_atomic_s": epoch.end_mayan_atomic_s,
+                }
+                if epoch
+                else None
+            ),
+            "solar_year_count": len(dynamic.solar_years),
+            "zodiac_window_count": len(dynamic.zodiac_windows),
+            "lunar_month_count": len(dynamic.lunar_months),
+            "calendar_day_count": len(calendar.calendar_days),
+            "zodiac_windows": windows,
+        }
+
+    def resolve_now(self) -> dict:
+        t = self.now_mayan_atomic_s()
+        snap = self.calendar_snapshot(t)
+        zw_index = snap["zodiac_window_index"]
+        panel = self.month_panel(zw_index) if zw_index is not None else None
+        return {
+            "mayan_atomic_s": t,
+            "zodiac_window_index": zw_index,
+            "calendar_solar_year_index": snap["calendar_solar_year_index"],
+            "snapshot": snap,
+            "month_panel": panel,
+        }
+
+    def navigate_month(self, zodiac_window_index: int, direction: int) -> dict:
+        count = len(self.registry.zodiac_windows)
+        target = max(0, min(count - 1, zodiac_window_index + direction))
+        panel = self.month_panel(target)
+        mid = (
+            panel["window"]["start_mayan_atomic_s"]
+            + panel["window"]["end_mayan_atomic_s"]
+        ) * 0.5
+        return {
+            "zodiac_window_index": target,
+            "mayan_atomic_s": mid,
+            "month_panel": panel,
+        }
+
+    def navigate_year(self, zodiac_window_index: int, direction: int) -> dict:
+        dynamic = self.registry
+        calendar = self.calendar_registry
+        window = dynamic.zodiac_windows[zodiac_window_index]
+        mid = (window.start.mayan_atomic_s + window.end.mayan_atomic_s) * 0.5
+        year = calendar_solar_year_index_at(
+            dynamic,
+            mid,
+            calendar_registry=calendar,
+        )
+        if year is None:
+            return self.navigate_month(zodiac_window_index, 0)
+        target_year = year + direction
+        if target_year < 0:
+            target_idx = 0
+        else:
+            found = first_zodiac_window_in_year(dynamic, calendar, target_year)
+            target_idx = found if found is not None else zodiac_window_index
+        panel = self.month_panel(target_idx)
+        t_mid = (
+            panel["window"]["start_mayan_atomic_s"]
+            + panel["window"]["end_mayan_atomic_s"]
+        ) * 0.5
+        return {
+            "zodiac_window_index": target_idx,
+            "calendar_solar_year_index": target_year,
+            "mayan_atomic_s": t_mid,
+            "month_panel": panel,
+        }
+
+---END---
+LINE 1299 PATH c:\Users\Omar\Code\Oracle_LLM\CALENDAR\API\month_panel.py
+"""
+Single UI month panel gate ΓÇö calendar_ui_v1 ΓåÆ metadata enrichment only.
+
+There is no alternate rendering path. Layout is produced exclusively by
+`AstroApp.calendar_ui_v1.renderer.render_month_panel`.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from AstroApp.calendar_ui_v1.renderer import render_month_panel
+from CALENDAR.API.panel_enrichment import enrich_month_panel
+from CALENDAR.CALENDAR_INDEXER.instances import CalendarRegistry
+from CALENDAR.DYNAMIC_CYCLE_INDEXER.instances import DynamicCycleRegistry
+from CALENDAR.EVENT_RESOLVER.event_definition import BoundaryEvent
+
+
+def build_month_panel(
+    dynamic_registry: DynamicCycleRegistry,
+    calendar_registry: CalendarRegistry,
+    event_graphs: dict[str, tuple[BoundaryEvent, ...]],
+    zodiac_window_index: int,
+) -> dict[str, Any]:
+    """Canon renderer ΓåÆ enrichment. No fallback paths."""
+    del event_graphs
+    if zodiac_window_index < 0 or zodiac_window_index >= len(dynamic_registry.zodiac_windows):
+        raise IndexError(f"zodiac_window_index out of range: {zodiac_window_index}")
+
+    base = render_month_panel(calendar_registry, zodiac_window_index)
+    return enrich_month_panel(base, dynamic_registry, calendar_registry)
+
+---END---
+LINE 1299 PATH c:\Users\Omar\Code\Oracle_LLM\CALENDAR\API\navigation.py
+"""Calendar navigation helpers ΓÇö not part of UI layout rendering."""
+
+from __future__ import annotations
+
+from CALENDAR.CALENDAR_INDEXER.instances import CalendarRegistry
+from CALENDAR.DYNAMIC_CYCLE_INDEXER.instances import DynamicCycleRegistry
+from CALENDAR.DYNAMIC_CYCLE_INDEXER.lookup import calendar_solar_year_index_at
+
+
+def zodiac_window_index_at(
+    dynamic_registry: DynamicCycleRegistry,
+    mayan_atomic_s: float,
+) -> int | None:
+    for i, window in enumerate(dynamic_registry.zodiac_windows):
+        if window.start.mayan_atomic_s <= mayan_atomic_s < window.end.mayan_atomic_s:
+            return i
+    return None
+
+
+def first_zodiac_window_in_year(
+    dynamic_registry: DynamicCycleRegistry,
+    calendar_registry: CalendarRegistry,
+    calendar_solar_year_index: int,
+) -> int | None:
+    for i, window in enumerate(dynamic_registry.zodiac_windows):
+        if calendar_solar_year_index_at(
+            dynamic_registry,
+            window.start.mayan_atomic_s,
+            calendar_registry=calendar_registry,
+        ) == calendar_solar_year_index:
+            return i
+    return None
+
+---END---

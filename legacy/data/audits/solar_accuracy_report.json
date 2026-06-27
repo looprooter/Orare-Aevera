@@ -1,0 +1,118 @@
+{
+  "generated_utc": "2026-06-26T03:51:49.093729+00:00",
+  "phase": "phase12.5",
+  "reference": "NASA/JPL Horizons DE441 drift-validation",
+  "comparison_note": "Production VSOP87Backend.sun_position + Observatory harmonization",
+  "historical_epochs": [
+    "epoch_1600",
+    "epoch_1700",
+    "epoch_1800",
+    "epoch_1900",
+    "j2000",
+    "epoch_2030",
+    "epoch_2500",
+    "epoch_3000"
+  ],
+  "historical_per_epoch": [
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "year": "1600",
+      "delta_lambda_deg": -0.5262599181687619,
+      "delta_beta_deg": -1.9790337518929088e-05,
+      "delta_distance_au": -1.2944459027663946e-05,
+      "conversion_applied": true
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "year": "1700",
+      "delta_lambda_deg": -0.376435570144281,
+      "delta_beta_deg": 1.6638532298209632e-05,
+      "delta_distance_au": -8.938838734540155e-06,
+      "conversion_applied": true
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "year": "1800",
+      "delta_lambda_deg": -0.27724638198333196,
+      "delta_beta_deg": -4.966330271762205e-05,
+      "delta_distance_au": 5.493266320155676e-06,
+      "conversion_applied": true
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "year": "1900",
+      "delta_lambda_deg": -0.12492101906912012,
+      "delta_beta_deg": 1.6242003446606524e-05,
+      "delta_distance_au": -5.578896059565963e-07,
+      "conversion_applied": true
+    },
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "year": "2000",
+      "delta_lambda_deg": -0.004606155368833242,
+      "delta_beta_deg": -4.886532187213345e-05,
+      "delta_distance_au": -6.257500371531499e-06,
+      "conversion_applied": true
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "year": "2030",
+      "delta_lambda_deg": 0.04578236362658572,
+      "delta_beta_deg": -1.7580818469107062e-05,
+      "delta_distance_au": -1.966810404652186e-06,
+      "conversion_applied": true
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "year": "2500",
+      "delta_lambda_deg": 0.7755185944076857,
+      "delta_beta_deg": -1.0039625799986026e-05,
+      "delta_distance_au": -3.973913592747458e-06,
+      "conversion_applied": true
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "year": "3000",
+      "delta_lambda_deg": 1.569633013844964,
+      "delta_beta_deg": -6.330711765448568e-05,
+      "delta_distance_au": -3.301787889786745e-05,
+      "conversion_applied": true
+    }
+  ],
+  "historical_delta_lambda_deg": {
+    "mean": 0.13518311589311338,
+    "rms": 0.6688066038829511,
+    "max": 1.569633013844964,
+    "max_abs": 1.569633013844964,
+    "n": 8
+  },
+  "full_drift_grid_delta_lambda_deg": {
+    "mean": 0.13424953642657655,
+    "rms": 0.5544947063105574,
+    "max": 1.569633013844964,
+    "max_abs": 1.569633013844964,
+    "n": 12
+  },
+  "baseline_reference": {
+    "near_term_rms_deg": 0.6688066038829511,
+    "full_grid_rms_deg": 0.5544947063105574,
+    "note": "Baseline ~0.06\u00b0 RMS applies to near-term epochs; full 1600\u20133000 grid RMS is larger due to distant-epoch VSOP87 drift"
+  },
+  "epoch_of_max_abs_error": {
+    "epoch_id": "epoch_3000",
+    "utc_iso": "3000-01-01T12:00:00+00:00",
+    "year": "3000",
+    "delta_lambda_deg": 1.569633013844964,
+    "delta_beta_deg": -6.330711765448568e-05,
+    "delta_distance_au": -3.301787889786745e-05,
+    "conversion_applied": true
+  }
+}

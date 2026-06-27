@@ -1,0 +1,63 @@
+{
+  "generated_utc": "2026-06-06T17:39:23.877181+00:00",
+  "version": "2.0",
+  "sun_accuracy": 93.68252778748811,
+  "moon_accuracy": 99.64255887298357,
+  "planetary_position_accuracy": 99.29760287442278,
+  "planetary_velocity_accuracy": 97.8411769856029,
+  "overall_accuracy": 97.61596663012433,
+  "method": {
+    "longitude": "Sun/Moon: 100-100*RMS(deg); planets geocentric: 100-10*RMS(deg)",
+    "distance": "Geocentric apparent distance vs Horizons OBSERVER",
+    "heliocentric_position": "100 - RMS(position_error_km)/1e5 from vector_validation",
+    "velocity": "vector_validation velocity_error_km_per_s",
+    "error_classes": {
+      "physics_truncation": "VSOP87B term limits vs DE441",
+      "implementation": "resolved in Phase 7.1 (single pipeline)"
+    }
+  },
+  "legacy_fields": {
+    "sun_accuracy_score": 93.68252778748811,
+    "moon_accuracy_score": 99.64255887298357,
+    "planetary_accuracy_score": 99.29760287442278,
+    "overall_accuracy_score": 97.61596663012433
+  },
+  "per_body": {
+    "sun": {
+      "longitude_score": 93.68252778748811,
+      "distance_score": 99.99978560923132
+    },
+    "moon": {
+      "longitude_score": 99.64255887298357,
+      "distance_score": 99.99999059250243
+    },
+    "mercury": {
+      "longitude_score": 94.86382575164517,
+      "distance_score": 99.9648251744589
+    },
+    "venus": {
+      "longitude_score": 89.78887759520056,
+      "distance_score": 99.95488092128988
+    },
+    "mars": {
+      "longitude_score": 98.64732013587022,
+      "distance_score": 99.97618380538232
+    },
+    "jupiter": {
+      "longitude_score": 95.93969112319796,
+      "distance_score": 99.93674189294558
+    },
+    "saturn": {
+      "longitude_score": 95.12500549335134,
+      "distance_score": 99.95727255393071
+    },
+    "uranus": {
+      "longitude_score": 94.98600660315786,
+      "distance_score": 99.95101804608628
+    },
+    "neptune": {
+      "longitude_score": 94.7985041814298,
+      "distance_score": 99.95032684187828
+    }
+  }
+}

@@ -1,0 +1,10 @@
+embedded_python/
+dist/
+python-*.zip
+packaging/windows/OraeAevara.ico
+
+# Root scratch — use legacy/scratch/ (Phase 21.2)
+/*.log
+/diag.txt
+/swas_hist.txt
+/.startup_verify.txt

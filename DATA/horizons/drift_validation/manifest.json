@@ -1,0 +1,152 @@
+{
+  "generated_utc": "2026-06-05T02:13:13.221075+00:00",
+  "phase": "phase11",
+  "source_authority": "NASA/JPL Horizons DE441",
+  "epoch_count": 12,
+  "files": [
+    {
+      "path": "horizons_epoch_1600.json",
+      "epoch_id": "epoch_1600",
+      "checksum_sha256": "7d781d8393b3c21968ca4d5b66af0f616fef83986ede6622333c856e0b1096a5",
+      "size_bytes": 1785
+    },
+    {
+      "path": "vectors/epoch_1600.json",
+      "epoch_id": "epoch_1600",
+      "checksum_sha256": "192cd2d48ff98164fa373cf59197ef993b1445e730fae4c393dfe16b213ea429",
+      "size_bytes": 1984
+    },
+    {
+      "path": "horizons_epoch_1700.json",
+      "epoch_id": "epoch_1700",
+      "checksum_sha256": "78dd056aa364481354dfd0ede10a1ba4f8cd688fe76d21a768b1ee0bcc3b90ba",
+      "size_bytes": 2544
+    },
+    {
+      "path": "vectors/epoch_1700.json",
+      "epoch_id": "epoch_1700",
+      "checksum_sha256": "d852adfd16b0758774f70c5de161babca5c68e07789de0c84d004d83461a4437",
+      "size_bytes": 3606
+    },
+    {
+      "path": "horizons_epoch_1800.json",
+      "epoch_id": "epoch_1800",
+      "checksum_sha256": "20a063ea2823c123ca3f584217bf8c838df9425a850e9fb2f66c22950c3ddd8d",
+      "size_bytes": 2728
+    },
+    {
+      "path": "vectors/epoch_1800.json",
+      "epoch_id": "epoch_1800",
+      "checksum_sha256": "808dea7c0d7b7a88024c51503da3c2252275dfb36f4f51009f4790e5bf7d03fd",
+      "size_bytes": 4020
+    },
+    {
+      "path": "horizons_epoch_1900.json",
+      "epoch_id": "epoch_1900",
+      "checksum_sha256": "2dc8ec17340a9e0b4d4efe7c600d930d74149620b5abbe9988d48de935b00d72",
+      "size_bytes": 3011
+    },
+    {
+      "path": "vectors/epoch_1900.json",
+      "epoch_id": "epoch_1900",
+      "checksum_sha256": "5f68c6b4b96a80c979a0ade1b49c231a8cc423479edbc6f1bb1886561ec2b17b",
+      "size_bytes": 4039
+    },
+    {
+      "path": "horizons_j2000.json",
+      "epoch_id": "j2000",
+      "checksum_sha256": "31ad2bd31a21ca008dc74b97bfd5feeb8a1d7d1498b7764ad5412a2efb6c6ff3",
+      "size_bytes": 2983
+    },
+    {
+      "path": "vectors/j2000.json",
+      "epoch_id": "j2000",
+      "checksum_sha256": "140c1cd54ecf6ff1d650f09d6863f8e2a4a7bdcac5f9a5958bcd82fdfb76ea7a",
+      "size_bytes": 4025
+    },
+    {
+      "path": "horizons_oracle_epoch.json",
+      "epoch_id": "oracle_epoch",
+      "checksum_sha256": "31822bd75817aaf0f97af065770f8cc2921aa15e7fc34aca869d463460e51d28",
+      "size_bytes": 3022
+    },
+    {
+      "path": "vectors/oracle_epoch.json",
+      "epoch_id": "oracle_epoch",
+      "checksum_sha256": "07848c2b46165ea125f5322b57427cee6f2bfd9dc66fd0d0e32a7ceaa580bdc3",
+      "size_bytes": 4038
+    },
+    {
+      "path": "horizons_blue_moon_2026.json",
+      "epoch_id": "blue_moon_2026",
+      "checksum_sha256": "acbea173f7c96ac26d6f2b90e8657981429d192a69d0e711bf79f48fdab6e228",
+      "size_bytes": 3029
+    },
+    {
+      "path": "vectors/blue_moon_2026.json",
+      "epoch_id": "blue_moon_2026",
+      "checksum_sha256": "03edce20b20317f2f0956b0cd338030e7f413f5a3eb096a2549484b150f65ec5",
+      "size_bytes": 4049
+    },
+    {
+      "path": "horizons_epoch_2030.json",
+      "epoch_id": "epoch_2030",
+      "checksum_sha256": "73959cba52ea9f167a27f60de3f7540cf8812e39627f3560649545d5bace96ca",
+      "size_bytes": 3011
+    },
+    {
+      "path": "vectors/epoch_2030.json",
+      "epoch_id": "epoch_2030",
+      "checksum_sha256": "0ed0c62ab13e2a1193c347a5ff1b259bd5a71d772094e1344a0e8c3bfadf3fe0",
+      "size_bytes": 4028
+    },
+    {
+      "path": "horizons_epoch_2100.json",
+      "epoch_id": "epoch_2100",
+      "checksum_sha256": "b5db4509b86a18dbfc731cd264dd6078c240576b2275fbfa75f0a24504056df5",
+      "size_bytes": 2727
+    },
+    {
+      "path": "vectors/epoch_2100.json",
+      "epoch_id": "epoch_2100",
+      "checksum_sha256": "ba2566d4184137c8adbdf5d11639715e5c3d9f3ac970d39881b488c793f9afce",
+      "size_bytes": 4009
+    },
+    {
+      "path": "horizons_epoch_2200.json",
+      "epoch_id": "epoch_2200",
+      "checksum_sha256": "7a1a083159d596f47d0862f41bff4b1bfa69299c89ed288993832d39b7904dff",
+      "size_bytes": 2728
+    },
+    {
+      "path": "vectors/epoch_2200.json",
+      "epoch_id": "epoch_2200",
+      "checksum_sha256": "843b5ed0b317829fdf642b6f3fcce0880ee82588f8ea0672d27ba7bc58205caf",
+      "size_bytes": 4014
+    },
+    {
+      "path": "horizons_epoch_2500.json",
+      "epoch_id": "epoch_2500",
+      "checksum_sha256": "d74e9879c23c8933759d2d2e0dd8abaad40d1d9d2af12fb484076045494b3904",
+      "size_bytes": 1971
+    },
+    {
+      "path": "vectors/epoch_2500.json",
+      "epoch_id": "epoch_2500",
+      "checksum_sha256": "8b0c75725d94de2e1e4d06ce2c9074e3630d5ca33c5e410c3fe1e993a926f23b",
+      "size_bytes": 2390
+    },
+    {
+      "path": "horizons_epoch_3000.json",
+      "epoch_id": "epoch_3000",
+      "checksum_sha256": "af33e0b402080bd42030cb46323ef42aa2961649a23c7c83d7fb45bae58fb65c",
+      "size_bytes": 1784
+    },
+    {
+      "path": "vectors/epoch_3000.json",
+      "epoch_id": "epoch_3000",
+      "checksum_sha256": "044d7e18cce2b7a11c85995ebb36229efed3f4eabe5d789b0f4251baa871ccda",
+      "size_bytes": 1984
+    }
+  ]
+}

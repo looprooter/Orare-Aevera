@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-06-04T03:30:00Z",
+  "phase": "phase5",
+  "moon_error_deg": -0.00087,
+  "sun_error_deg": -0.27,
+  "sun_error_harmonized_deg": 0.0728,
+  "frame": "Observatory harmonization: IAU 2006 precession + IAU 2000B nutation for Sun",
+  "notes": "J2000 state vector archive populated (11 bodies, Horizons DE441). Planetary Horizons snapshots at J2000, Oracle Epoch, winter solstice, Blue Moon. Blue Moon external data: direct Horizons integer second 2026-May-31 08:45:12; legacy interpolated label 08:45:12.463 retained in provenance."
+}

@@ -1,0 +1,247 @@
+{
+  "generated_utc": "2026-06-26T03:51:36.976007+00:00",
+  "phase": "phase12.1",
+  "per_epoch": [
+    {
+      "epoch_id": "epoch_1600",
+      "year": "1600",
+      "julian_century_tt": -3.999917851109083,
+      "meeus": {
+        "lon_deg": 111.36886365567875,
+        "lat_deg": 0.8249101338820554,
+        "dist_au": 0.0025749093123575515
+      },
+      "oracle_elp": {
+        "lon_deg": 348.48396270372905,
+        "lat_deg": -1872.7129886896125,
+        "dist_au": -0.09680654435180865
+      },
+      "imcce_reference": {
+        "lon_deg": 9.022863655351102,
+        "lat_deg": 1873.4834780717688,
+        "dist_km": -14376302.107530858
+      },
+      "meeus_minus_elp": {
+        "delta_lambda_deg": 122.8849009519497,
+        "delta_beta_deg": 1873.5378988234945,
+        "delta_distance_au": 0.0993814536641662
+      },
+      "elp_minus_imcce": {
+        "delta_lambda_deg": -20.538900951622054
+      }
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "year": "1700",
+      "julian_century_tt": -2.999917851109083,
+      "meeus": {
+        "lon_deg": 46.92742666152401,
+        "lat_deg": -4.423465392069632,
+        "dist_au": 0.002492987032053671
+      },
+      "oracle_elp": {
+        "lon_deg": 301.03821514197625,
+        "lat_deg": 519.7597858358555,
+        "dist_au": -0.11928387735888012
+      },
+      "imcce_reference": {
+        "lon_deg": 301.6689873836003,
+        "lat_deg": -519.6462325871936,
+        "dist_km": -17832746.039749723
+      },
+      "meeus_minus_elp": {
+        "delta_lambda_deg": 105.88921151954776,
+        "delta_beta_deg": -524.1832512279251,
+        "delta_distance_au": 0.12177686439093378
+      },
+      "elp_minus_imcce": {
+        "delta_lambda_deg": -0.6307722416240722
+      }
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "year": "1800",
+      "julian_century_tt": -1.9999452296169544,
+      "meeus": {
+        "lon_deg": 354.70635135991375,
+        "lat_deg": -3.2338702171594567,
+        "dist_au": 0.002641552605747505
+      },
+      "oracle_elp": {
+        "lon_deg": 239.96236598596442,
+        "lat_deg": 247.83540132966533,
+        "dist_au": 0.00825178485073228
+      },
+      "imcce_reference": {
+        "lon_deg": 239.20517836080398,
+        "lat_deg": -247.80589273697532,
+        "dist_km": 1234370.2848803697
+      },
+      "meeus_minus_elp": {
+        "delta_lambda_deg": 114.74398537394933,
+        "delta_beta_deg": -251.06927154682478,
+        "delta_distance_au": -0.005610232244984775
+      },
+      "elp_minus_imcce": {
+        "delta_lambda_deg": 0.7571876251604408
+      }
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "year": "1900",
+      "julian_century_tt": -0.9999726081248258,
+      "meeus": {
+        "lon_deg": 279.6192730313272,
+        "lat_deg": 1.7450799845205736,
+        "dist_au": 0.002450531827634461
+      },
+      "oracle_elp": {
+        "lon_deg": 304.6681616472779,
+        "lat_deg": -111.45168177268165,
+        "dist_au": 0.005877028237602834
+      },
+      "imcce_reference": {
+        "lon_deg": 304.63105648674536,
+        "lat_deg": 111.4501280281293,
+        "dist_km": 879179.0439099307
+      },
+      "meeus_minus_elp": {
+        "delta_lambda_deg": -25.04888861595066,
+        "delta_beta_deg": 113.19676175720222,
+        "delta_distance_au": -0.0034264964099683733
+      },
+      "elp_minus_imcce": {
+        "delta_lambda_deg": 0.03710516053251922
+      }
+    },
+    {
+      "epoch_id": "j2000",
+      "year": "2000",
+      "julian_century_tt": 2.033868262736786e-08,
+      "meeus": {
+        "lon_deg": 223.32764117354338,
+        "lat_deg": 5.1711477954869,
+        "dist_au": 0.0026901911904639087
+      },
+      "oracle_elp": {
+        "lon_deg": 225.14312200897055,
+        "lat_deg": 4.392495839619067,
+        "dist_au": 0.0024848275402342937
+      },
+      "imcce_reference": {
+        "lon_deg": 225.14312200897564,
+        "lat_deg": -4.39249583961886,
+        "dist_km": 371724.909075766
+      },
+      "meeus_minus_elp": {
+        "delta_lambda_deg": -1.8154808354271665,
+        "delta_beta_deg": 0.7786519558678329,
+        "delta_distance_au": 0.00020536365022961502
+      },
+      "elp_minus_imcce": {
+        "delta_lambda_deg": -5.087485988042317e-12
+      }
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "year": "2030",
+      "julian_century_tt": 0.30001371117702685,
+      "meeus": {
+        "lon_deg": 245.72442704356186,
+        "lat_deg": -1.7911713271028524,
+        "dist_au": 0.0024349715741677686
+      },
+      "oracle_elp": {
+        "lon_deg": 245.2851135544479,
+        "lat_deg": 10.803942472973665,
+        "dist_au": 0.002716133190008844
+      },
+      "imcce_reference": {
+        "lon_deg": 245.2849860578135,
+        "lat_deg": -10.803936666625905,
+        "dist_km": 406329.2814370913
+      },
+      "meeus_minus_elp": {
+        "delta_lambda_deg": 0.43931348911397095,
+        "delta_beta_deg": -12.595113800076517,
+        "delta_distance_au": -0.00028116161584107544
+      },
+      "elp_minus_imcce": {
+        "delta_lambda_deg": 0.00012749663437716663
+      }
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "year": "2500",
+      "julian_century_tt": 4.999917886399477,
+      "meeus": {
+        "lon_deg": 279.02889243030495,
+        "lat_deg": 4.844707026490885,
+        "dist_au": 0.0023870834657905523
+      },
+      "oracle_elp": {
+        "lon_deg": 17.260938005987555,
+        "lat_deg": -3758.0465162000455,
+        "dist_au": 0.14135149885358309
+      },
+      "imcce_reference": {
+        "lon_deg": 108.3040741160512,
+        "lat_deg": 3757.7750789844204,
+        "dist_km": 21290616.664611243
+      },
+      "meeus_minus_elp": {
+        "delta_lambda_deg": -98.2320455756826,
+        "delta_beta_deg": 3762.8912232265366,
+        "delta_distance_au": -0.13896441538779253
+      },
+      "elp_minus_imcce": {
+        "delta_lambda_deg": -91.04313611006364
+      }
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "year": "3000",
+      "julian_century_tt": 9.999808372367992,
+      "meeus": {
+        "lon_deg": 319.8477524355284,
+        "lat_deg": 5.0723718421932835,
+        "dist_au": 0.002680411265936826
+      },
+      "oracle_elp": {
+        "lon_deg": 37.25301614403725,
+        "lat_deg": 38903.148749617176,
+        "dist_au": -10.174949607737302
+      },
+      "imcce_reference": {
+        "lon_deg": 235.26205636002123,
+        "lat_deg": -39116.77086959249,
+        "dist_km": -1533956485.641188
+      },
+      "meeus_minus_elp": {
+        "delta_lambda_deg": -77.40526370850887,
+        "delta_beta_deg": -38898.07637777498,
+        "delta_distance_au": 10.177630019003239
+      },
+      "elp_minus_imcce": {
+        "delta_lambda_deg": 161.990959784016
+      }
+    }
+  ],
+  "growth_analysis": {
+    "meeus_vs_oracle_elp_delta_lambda": {
+      "values_deg": [
+        122.8849009519497,
+        105.88921151954776,
+        114.74398537394933,
+        -25.04888861595066,
+        -1.8154808354271665,
+        0.43931348911397095,
+        -98.2320455756826,
+        -77.40526370850887
+      ],
+      "abs_max_deg": 122.8849009519497,
+      "pattern": "catastrophic"
+    },
+    "interpretation": "Large |T| at historical/future epochs amplifies Poisson/main-problem contributions when higher-order T^n terms or divergent post-processing apply."
+  }
+}

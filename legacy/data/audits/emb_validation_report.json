@@ -1,0 +1,721 @@
+{
+  "generated_utc": "2026-06-06T17:39:30.271635+00:00",
+  "phase": "phase12",
+  "reference": "Horizons DE441 heliocentric vectors (drift_validation/vectors)",
+  "formula": "r_emb = (\u03bc/(1+\u03bc)) r_moon_geocentric; helio EMB = r_earth + offset",
+  "mass_ratio_mu": 0.005106456429843376,
+  "per_epoch": [
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "status": "earth_only",
+      "engine": {
+        "geocenter_position_au": {
+          "x": -0.2558320852606109,
+          "y": 0.9492827582687494,
+          "z": 2.434953937733214e-07
+        },
+        "emb_position_au": {
+          "x": -0.2558368514140272,
+          "y": 0.9492949395403706,
+          "z": 4.318336341028517e-07
+        },
+        "emb_offset_from_geocenter_km": 1957.0184404221611,
+        "mass_ratio_mu": 0.005106456429843376,
+        "emb_offset_factor": 0.005080513011508854,
+        "earth_reference_states": {
+          "frame": "ECLIPTIC_J2000",
+          "source": "VSOP87B_FULL",
+          "epoch_label": "epoch_1600",
+          "emb_offset_km": 1957.0184404221611,
+          "mass_ratio_mu": 0.005106456429843376,
+          "geocenter": {
+            "name": "earth",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "VSOP87B_FULL",
+            "epoch_label": "epoch_1600",
+            "position_au": {
+              "x": -0.2558320852606109,
+              "y": 0.9492827582687494,
+              "z": 2.434953937733214e-07
+            },
+            "distance_au": 0.9831519775676478,
+            "velocity_au_per_day": {
+              "x": -0.01682734834713706,
+              "y": -0.004510974420401936,
+              "z": 5.948309125231649e-07
+            }
+          },
+          "emb": {
+            "name": "earth_emb",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "EMB_MASS_WEIGHTED",
+            "epoch_label": "epoch_1600",
+            "position_au": {
+              "x": -0.2558368514140272,
+              "y": 0.9492949395403706,
+              "z": 4.318336341028517e-07
+            },
+            "distance_au": 0.9831649794305051
+          }
+        }
+      },
+      "geocenter_vs_horizons_km": 2557011.261771285
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "status": "earth_only",
+      "engine": {
+        "geocenter_position_au": {
+          "x": -0.2494029196768908,
+          "y": 0.9509910944810243,
+          "z": 3.3625463080632715e-06
+        },
+        "emb_position_au": {
+          "x": -0.24939429576144892,
+          "y": 0.9510003190448525,
+          "z": 2.385677887436631e-06
+        },
+        "emb_offset_from_geocenter_km": 1894.7547278841307,
+        "mass_ratio_mu": 0.005106456429843376,
+        "emb_offset_factor": 0.005080513011508854,
+        "earth_reference_states": {
+          "frame": "ECLIPTIC_J2000",
+          "source": "VSOP87B_FULL",
+          "epoch_label": "epoch_1700",
+          "emb_offset_km": 1894.7547278841307,
+          "mass_ratio_mu": 0.005106456429843376,
+          "geocenter": {
+            "name": "earth",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "VSOP87B_FULL",
+            "epoch_label": "epoch_1700",
+            "position_au": {
+              "x": -0.2494029196768908,
+              "y": 0.9509910944810243,
+              "z": 3.3625463080632715e-06
+            },
+            "distance_au": 0.9831509945765609,
+            "velocity_au_per_day": {
+              "x": -0.016872745469158623,
+              "y": -0.004412221301999253,
+              "z": 2.424376164715048e-07
+            }
+          },
+          "emb": {
+            "name": "earth_emb",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "EMB_MASS_WEIGHTED",
+            "epoch_label": "epoch_1700",
+            "position_au": {
+              "x": -0.24939429576144892,
+              "y": 0.9510003190448525,
+              "z": 2.385677887436631e-06
+            },
+            "distance_au": 0.9831577297603126
+          }
+        }
+      },
+      "geocenter_vs_horizons_km": 1860855.5640100306
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "status": "earth_only",
+      "engine": {
+        "geocenter_position_au": {
+          "x": -0.22507100451279938,
+          "y": 0.957118510013725,
+          "z": 1.315063051619091e-07
+        },
+        "emb_position_au": {
+          "x": -0.22505766258920562,
+          "y": 0.9571172738125878,
+          "z": -6.25563936586201e-07
+        },
+        "emb_offset_from_geocenter_km": 2007.6696045111948,
+        "mass_ratio_mu": 0.005106456429843376,
+        "emb_offset_factor": 0.005080513011508854,
+        "earth_reference_states": {
+          "frame": "ECLIPTIC_J2000",
+          "source": "VSOP87B_FULL",
+          "epoch_label": "epoch_1800",
+          "emb_offset_km": 2007.6696045111948,
+          "mass_ratio_mu": 0.005106456429843376,
+          "geocenter": {
+            "name": "earth",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "VSOP87B_FULL",
+            "epoch_label": "epoch_1800",
+            "position_au": {
+              "x": -0.22507100451279938,
+              "y": 0.957118510013725,
+              "z": 1.315063051619091e-07
+            },
+            "distance_au": 0.9832257112602939,
+            "velocity_au_per_day": {
+              "x": -0.01700455322928507,
+              "y": -0.003997801606718809,
+              "z": -4.5717759365503596e-07
+            }
+          },
+          "emb": {
+            "name": "earth_emb",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "EMB_MASS_WEIGHTED",
+            "epoch_label": "epoch_1800",
+            "position_au": {
+              "x": -0.22505766258920562,
+              "y": 0.9571172738125878,
+              "z": -6.25563936586201e-07
+            },
+            "distance_au": 0.983221453855106
+          }
+        }
+      },
+      "geocenter_vs_horizons_km": 1302065.350104447
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "status": "earth_only",
+      "engine": {
+        "geocenter_position_au": {
+          "x": -0.20132793162433357,
+          "y": 0.9624317845261453,
+          "z": -1.7254206537186084e-06
+        },
+        "emb_position_au": {
+          "x": -0.20132585219604265,
+          "y": 0.9624195153081626,
+          "z": -1.3462860079403208e-06
+        },
+        "emb_offset_from_geocenter_km": 1862.487332080504,
+        "mass_ratio_mu": 0.005106456429843376,
+        "emb_offset_factor": 0.005080513011508854,
+        "earth_reference_states": {
+          "frame": "ECLIPTIC_J2000",
+          "source": "VSOP87B_FULL",
+          "epoch_label": "epoch_1900",
+          "emb_offset_km": 1862.487332080504,
+          "mass_ratio_mu": 0.005106456429843376,
+          "geocenter": {
+            "name": "earth",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "VSOP87B_FULL",
+            "epoch_label": "epoch_1900",
+            "position_au": {
+              "x": -0.20132793162433357,
+              "y": 0.9624317845261453,
+              "z": -1.7254206537186084e-06
+            },
+            "distance_au": 0.9832638892592822,
+            "velocity_au_per_day": {
+              "x": -0.017116641186740722,
+              "y": -0.003583622098748407,
+              "z": -5.961193439036415e-07
+            }
+          },
+          "emb": {
+            "name": "earth_emb",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "EMB_MASS_WEIGHTED",
+            "epoch_label": "epoch_1900",
+            "position_au": {
+              "x": -0.20132585219604265,
+              "y": 0.9624195153081626,
+              "z": -1.3462860079403208e-06
+            },
+            "distance_au": 0.9832514542121328
+          }
+        }
+      },
+      "geocenter_vs_horizons_km": 631402.4076261665
+    },
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "status": "earth_only",
+      "engine": {
+        "geocenter_position_au": {
+          "x": -0.17713292276460496,
+          "y": 0.9672356707255435,
+          "z": -3.2476825408728632e-06
+        },
+        "emb_position_au": {
+          "x": -0.17714282464671485,
+          "y": 0.9672263306407425,
+          "z": -2.0158114421155946e-06
+        },
+        "emb_offset_from_geocenter_km": 2044.6365791340356,
+        "mass_ratio_mu": 0.005106456429843376,
+        "emb_offset_factor": 0.005080513011508854,
+        "earth_reference_states": {
+          "frame": "ECLIPTIC_J2000",
+          "source": "VSOP87B_FULL",
+          "epoch_label": "j2000",
+          "emb_offset_km": 2044.6365791340356,
+          "mass_ratio_mu": 0.005106456429843376,
+          "geocenter": {
+            "name": "earth",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "VSOP87B_FULL",
+            "epoch_label": "j2000",
+            "position_au": {
+              "x": -0.17713292276460496,
+              "y": 0.9672356707255435,
+              "z": -3.2476825408728632e-06
+            },
+            "distance_au": 0.9833213691675632,
+            "velocity_au_per_day": {
+              "x": -0.017207620920007827,
+              "y": -0.003158453362290814,
+              "z": 5.84950206680571e-08
+            }
+          },
+          "emb": {
+            "name": "earth_emb",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "EMB_MASS_WEIGHTED",
+            "epoch_label": "j2000",
+            "position_au": {
+              "x": -0.17714282464671485,
+              "y": 0.9672263306407425,
+              "z": -2.0158114421155946e-06
+            },
+            "distance_au": 0.9833139656349009
+          }
+        }
+      },
+      "geocenter_vs_horizons_km": 960.7567145213584
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "status": "earth_only",
+      "engine": {
+        "geocenter_position_au": {
+          "x": 0.00251766055654785,
+          "y": 0.9837160303691699,
+          "z": -2.698072938319021e-06
+        },
+        "emb_position_au": {
+          "x": 0.002530704303208148,
+          "y": 0.9837193404830278,
+          "z": -1.8845064446619977e-06
+        },
+        "emb_offset_from_geocenter_km": 2016.8438011843825,
+        "mass_ratio_mu": 0.005106456429843376,
+        "emb_offset_factor": 0.005080513011508854,
+        "earth_reference_states": {
+          "frame": "ECLIPTIC_J2000",
+          "source": "VSOP87B_FULL",
+          "epoch_label": "oracle_epoch",
+          "emb_offset_km": 2016.8438011843825,
+          "mass_ratio_mu": 0.005106456429843376,
+          "geocenter": {
+            "name": "earth",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "VSOP87B_FULL",
+            "epoch_label": "oracle_epoch",
+            "position_au": {
+              "x": 0.00251766055654785,
+              "y": 0.9837160303691699,
+              "z": -2.698072938319021e-06
+            },
+            "distance_au": 0.9837192521381469,
+            "velocity_au_per_day": {
+              "x": -0.017483090657977214,
+              "y": -2.6541926096967927e-05,
+              "z": 4.1672658708446163e-07
+            }
+          },
+          "emb": {
+            "name": "earth_emb",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "EMB_MASS_WEIGHTED",
+            "epoch_label": "oracle_epoch",
+            "position_au": {
+              "x": 0.002530704303208148,
+              "y": 0.9837193404830278,
+              "z": -1.8845064446619977e-06
+            },
+            "distance_au": 0.9837225957088639
+          }
+        }
+      },
+      "geocenter_vs_horizons_km": 86121.82790383894
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "status": "earth_only",
+      "engine": {
+        "geocenter_position_au": {
+          "x": -0.35229124512300425,
+          "y": -0.9506098434687265,
+          "z": 2.65915863986775e-06
+        },
+        "emb_position_au": {
+          "x": -0.3522959613327714,
+          "y": -0.9506227498603002,
+          "z": 1.4660831682029465e-06
+        },
+        "emb_offset_from_geocenter_km": 2063.371749920293,
+        "mass_ratio_mu": 0.005106456429843376,
+        "emb_offset_factor": 0.005080513011508854,
+        "earth_reference_states": {
+          "frame": "ECLIPTIC_J2000",
+          "source": "VSOP87B_FULL",
+          "epoch_label": "blue_moon_2026",
+          "emb_offset_km": 2063.371749920293,
+          "mass_ratio_mu": 0.005106456429843376,
+          "geocenter": {
+            "name": "earth",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "VSOP87B_FULL",
+            "epoch_label": "blue_moon_2026",
+            "position_au": {
+              "x": -0.35229124512300425,
+              "y": -0.9506098434687265,
+              "z": 2.65915863986775e-06
+            },
+            "distance_au": 1.0137890292842118,
+            "velocity_au_per_day": {
+              "x": 0.015847569965030672,
+              "y": -0.006041163375387626,
+              "z": -5.5512628097237056e-08
+            }
+          },
+          "emb": {
+            "name": "earth_emb",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "EMB_MASS_WEIGHTED",
+            "epoch_label": "blue_moon_2026",
+            "position_au": {
+              "x": -0.3522959613327714,
+              "y": -0.9506227498603002,
+              "z": 1.4660831682029465e-06
+            },
+            "distance_au": 1.0138027702297374
+          }
+        }
+      },
+      "geocenter_vs_horizons_km": 270174.72592489375
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "status": "earth_only",
+      "engine": {
+        "geocenter_position_au": {
+          "x": -0.18374736223869684,
+          "y": 0.9660265784279283,
+          "z": 1.0637541667754486e-06
+        },
+        "emb_position_au": {
+          "x": -0.18375244575125027,
+          "y": 0.966015306885537,
+          "z": 6.770799470395844e-07
+        },
+        "emb_offset_from_geocenter_km": 1850.661011508429,
+        "mass_ratio_mu": 0.005106456429843376,
+        "emb_offset_factor": 0.005080513011508854,
+        "earth_reference_states": {
+          "frame": "ECLIPTIC_J2000",
+          "source": "VSOP87B_FULL",
+          "epoch_label": "epoch_2030",
+          "emb_offset_km": 1850.661011508429,
+          "mass_ratio_mu": 0.005106456429843376,
+          "geocenter": {
+            "name": "earth",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "VSOP87B_FULL",
+            "epoch_label": "epoch_2030",
+            "position_au": {
+              "x": -0.18374736223869684,
+              "y": 0.9660265784279283,
+              "z": 1.0637541667754486e-06
+            },
+            "distance_au": 0.9833465530320329,
+            "velocity_au_per_day": {
+              "x": -0.017190483459357253,
+              "y": -0.003277173596814009,
+              "z": -6.068252672973883e-07
+            }
+          },
+          "emb": {
+            "name": "earth_emb",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "EMB_MASS_WEIGHTED",
+            "epoch_label": "epoch_2030",
+            "position_au": {
+              "x": -0.18375244575125027,
+              "y": 0.966015306885537,
+              "z": 6.770799470395844e-07
+            },
+            "distance_au": 0.9833364299451043
+          }
+        }
+      },
+      "geocenter_vs_horizons_km": 196494.6777141878
+    },
+    {
+      "epoch_id": "epoch_2100",
+      "utc_iso": "2100-01-01T12:00:00+00:00",
+      "status": "earth_only",
+      "engine": {
+        "geocenter_position_au": {
+          "x": -0.17042827224707002,
+          "y": 0.9684697582307478,
+          "z": -7.879992336699346e-07
+        },
+        "emb_position_au": {
+          "x": -0.17044041490481007,
+          "y": 0.9684731432329399,
+          "z": -6.828826255173581e-07
+        },
+        "emb_offset_from_geocenter_km": 1885.8437545615004,
+        "mass_ratio_mu": 0.005106456429843376,
+        "emb_offset_factor": 0.005080513011508854,
+        "earth_reference_states": {
+          "frame": "ECLIPTIC_J2000",
+          "source": "VSOP87B_FULL",
+          "epoch_label": "epoch_2100",
+          "emb_offset_km": 1885.8437545615004,
+          "mass_ratio_mu": 0.005106456429843376,
+          "geocenter": {
+            "name": "earth",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "VSOP87B_FULL",
+            "epoch_label": "epoch_2100",
+            "position_au": {
+              "x": -0.17042827224707002,
+              "y": 0.9684697582307478,
+              "z": -7.879992336699346e-07
+            },
+            "distance_au": 0.9833511420592674,
+            "velocity_au_per_day": {
+              "x": -0.017230253924038763,
+              "y": -0.0030438409006094957,
+              "z": 6.474570587607483e-07
+            }
+          },
+          "emb": {
+            "name": "earth_emb",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "EMB_MASS_WEIGHTED",
+            "epoch_label": "epoch_2100",
+            "position_au": {
+              "x": -0.17044041490481007,
+              "y": 0.9684731432329399,
+              "z": -6.828826255173581e-07
+            },
+            "distance_au": 0.9833565803902878
+          }
+        }
+      },
+      "geocenter_vs_horizons_km": 668562.346301829
+    },
+    {
+      "epoch_id": "epoch_2200",
+      "utc_iso": "2200-01-01T12:00:00+00:00",
+      "status": "earth_only",
+      "engine": {
+        "geocenter_position_au": {
+          "x": -0.1464179004635876,
+          "y": 0.9724544990178796,
+          "z": 3.3095607710207766e-06
+        },
+        "emb_position_au": {
+          "x": -0.1464208650405502,
+          "y": 0.9724678875216681,
+          "z": 2.2191981701033433e-06
+        },
+        "emb_offset_from_geocenter_km": 2057.879754615548,
+        "mass_ratio_mu": 0.005106456429843376,
+        "emb_offset_factor": 0.005080513011508854,
+        "earth_reference_states": {
+          "frame": "ECLIPTIC_J2000",
+          "source": "VSOP87B_FULL",
+          "epoch_label": "epoch_2200",
+          "emb_offset_km": 2057.879754615548,
+          "mass_ratio_mu": 0.005106456429843376,
+          "geocenter": {
+            "name": "earth",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "VSOP87B_FULL",
+            "epoch_label": "epoch_2200",
+            "position_au": {
+              "x": -0.1464179004635876,
+              "y": 0.9724544990178796,
+              "z": 3.3095607710207766e-06
+            },
+            "distance_au": 0.9834154535328563,
+            "velocity_au_per_day": {
+              "x": -0.01729598664106824,
+              "y": -0.0026324051878301447,
+              "z": 2.7175131876802796e-07
+            }
+          },
+          "emb": {
+            "name": "earth_emb",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "EMB_MASS_WEIGHTED",
+            "epoch_label": "epoch_2200",
+            "position_au": {
+              "x": -0.1464208650405502,
+              "y": 0.9724678875216681,
+              "z": 2.2191981701033433e-06
+            },
+            "distance_au": 0.9834291341957505
+          }
+        }
+      },
+      "geocenter_vs_horizons_km": 1336929.2813745106
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "status": "earth_only",
+      "engine": {
+        "geocenter_position_au": {
+          "x": -0.09236773900462543,
+          "y": 0.9794689397309052,
+          "z": -1.934469239775323e-06
+        },
+        "emb_position_au": {
+          "x": -0.09236584258831906,
+          "y": 0.9794570051833719,
+          "z": -9.102276158518552e-07
+        },
+        "emb_offset_from_geocenter_km": 1814.2644243659715,
+        "mass_ratio_mu": 0.005106456429843376,
+        "emb_offset_factor": 0.005080513011508854,
+        "earth_reference_states": {
+          "frame": "ECLIPTIC_J2000",
+          "source": "VSOP87B_FULL",
+          "epoch_label": "epoch_2500",
+          "emb_offset_km": 1814.2644243659715,
+          "mass_ratio_mu": 0.005106456429843376,
+          "geocenter": {
+            "name": "earth",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "VSOP87B_FULL",
+            "epoch_label": "epoch_2500",
+            "position_au": {
+              "x": -0.09236773900462543,
+              "y": 0.9794689397309052,
+              "z": -1.934469239775323e-06
+            },
+            "distance_au": 0.983814618264108,
+            "velocity_au_per_day": {
+              "x": -0.017408759225149284,
+              "y": -0.0016928540483007737,
+              "z": 1.306264559471353e-07
+            }
+          },
+          "emb": {
+            "name": "earth_emb",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "EMB_MASS_WEIGHTED",
+            "epoch_label": "epoch_2500",
+            "position_au": {
+              "x": -0.09236584258831906,
+              "y": 0.9794570051833719,
+              "z": -9.102276158518552e-07
+            },
+            "distance_au": 0.9838025583828589
+          }
+        }
+      },
+      "geocenter_vs_horizons_km": 3487742.9676339263
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "status": "earth_only",
+      "engine": {
+        "geocenter_position_au": {
+          "x": 0.009988857939779352,
+          "y": 0.9845750643348241,
+          "z": -2.4538901063662475e-06
+        },
+        "emb_position_au": {
+          "x": 0.009999225770577255,
+          "y": 0.984566317639821,
+          "z": -1.249880343103578e-06
+        },
+        "emb_offset_from_geocenter_km": 2037.2035046744486,
+        "mass_ratio_mu": 0.005106456429843376,
+        "emb_offset_factor": 0.005080513011508854,
+        "earth_reference_states": {
+          "frame": "ECLIPTIC_J2000",
+          "source": "VSOP87B_FULL",
+          "epoch_label": "epoch_3000",
+          "emb_offset_km": 2037.2035046744486,
+          "mass_ratio_mu": 0.005106456429843376,
+          "geocenter": {
+            "name": "earth",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "VSOP87B_FULL",
+            "epoch_label": "epoch_3000",
+            "position_au": {
+              "x": 0.009988857939779352,
+              "y": 0.9845750643348241,
+              "z": -2.4538901063662475e-06
+            },
+            "distance_au": 0.9846257332605551,
+            "velocity_au_per_day": {
+              "x": -0.017397989511843126,
+              "y": 7.856697236796606e-05,
+              "z": 1.1435393860230957e-07
+            }
+          },
+          "emb": {
+            "name": "earth_emb",
+            "origin": "heliocentric",
+            "frame": "ECLIPTIC_J2000",
+            "source": "EMB_MASS_WEIGHTED",
+            "epoch_label": "epoch_3000",
+            "position_au": {
+              "x": 0.009999225770577255,
+              "y": 0.984566317639821,
+              "z": -1.249880343103578e-06
+            },
+            "distance_au": 0.9846170922487636
+          }
+        }
+      },
+      "geocenter_vs_horizons_km": 7044874.618249939
+    }
+  ],
+  "summary": {
+    "emb_position_vs_horizons_km": null,
+    "geocenter_vs_emb_horizons_km": null
+  }
+}

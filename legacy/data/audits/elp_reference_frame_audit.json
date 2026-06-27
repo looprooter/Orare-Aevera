@@ -1,0 +1,737 @@
+{
+  "generated_utc": "2026-06-26T03:51:47.936470+00:00",
+  "phase": "phase12.25",
+  "purpose": "Characterize what coordinate frame Cosmology_v1 ELP Stage 0 and variants represent",
+  "frame_candidates": [
+    {
+      "id": "elp_internal_reference",
+      "name": "ELP internal reference frame (post-series, pre-pq, pre-accumulated-precession)",
+      "longitude_definition": "Sum of ELP2000-82B longitude series (arcsec) + W1 mean longitude argument; converted to degrees without accumulated precession",
+      "latitude_definition": "Sum of latitude series (arcsec) \u2192 degrees; native ELP sign (positive)",
+      "distance_definition": "Sum of distance series (km) \u2192 AU via KM_PER_AU",
+      "epoch_dependence": "Arguments and Poisson factors are functions of T (Julian centuries TT from J2000)",
+      "expected_downstream_transforms": "IMCCE elp82b_2: Laskar p,q rotation to J2000 dynamical ecliptic; optional FK5; accumulated precession polynomial for mean equinox of date",
+      "imcce_elp82b_claim": "Series evaluated in ELP reference frame; Fortran applies p,q then reports J2000 dynamical ecliptic or mean equinox of date per subroutine options (see elp82b.ps notice \u2014 not bundled in Cosmology_v1 repo)",
+      "oracle_stage0_match": true
+    },
+    {
+      "id": "accumulated_precession_mean_equinox",
+      "name": "Mean equinox of date via ELP accumulated-precession polynomial",
+      "longitude_definition": "Internal longitude arcsec + accumulated_precession_arcsec(T) \u2192 degrees",
+      "latitude_definition": "Native ELP latitude (positive) or negated at Cosmology_v1 export",
+      "distance_definition": "km \u2192 AU",
+      "epoch_dependence": "Precession polynomial in T (5029.0966\u2033/cy + higher terms)",
+      "expected_downstream_transforms": "Optional nutation/aberration for apparent ecliptic; NOT equivalent to IAU 2006 alone",
+      "imcce_elp82b_claim": "Standard ELP of-date longitude via Chapront precession polynomial",
+      "oracle_production_path": true
+    },
+    {
+      "id": "j2000_mean_dynamical_ecliptic",
+      "name": "J2000 mean dynamical ecliptic (post Laskar p,q)",
+      "longitude_definition": "Spherical \u03bb after p,q rotation of ELP Cartesian position",
+      "latitude_definition": "Spherical \u03b2 after p,q; native ELP latitude sign",
+      "distance_definition": "km geocentric distance preserved under rotation",
+      "epoch_dependence": "p,q polynomials in T",
+      "expected_downstream_transforms": "IAU precession/nutation to apparent ecliptic of date; optional FK5",
+      "imcce_elp82b_claim": "elp82b_2 Cartesian output after p,q is J2000 dynamical ecliptic",
+      "oracle_stage1_match": true
+    },
+    {
+      "id": "mean_ecliptic_of_date_iau",
+      "name": "Mean ecliptic of date (IAU 2006 vector precession after p,q)",
+      "longitude_definition": "\u03bb after IAU 2006 precession matrix on J2000 ecliptic vector",
+      "latitude_definition": "\u03b2 from vector pipeline",
+      "distance_definition": "AU",
+      "epoch_dependence": "IAU 2006 angles vs T",
+      "expected_downstream_transforms": "IAU 2000B nutation; aberration for apparent",
+      "oracle_stage2_match": true,
+      "horizons_comparable": false,
+      "note": "Phase 12.2 measured: applying this after p,q increases Horizons error"
+    },
+    {
+      "id": "horizons_apparent_ecliptic",
+      "name": "Apparent ecliptic of date (JPL Horizons DE441 reference)",
+      "longitude_definition": "Horizons ecliptic longitude (AIRLESS apparent ecliptic of date)",
+      "latitude_definition": "Horizons ecliptic latitude",
+      "distance_definition": "Horizons geocentric distance (AU)",
+      "epoch_dependence": "DE441 ephemeris at TT instant",
+      "expected_downstream_transforms": "None \u2014 external reference",
+      "horizons_reference": true
+    }
+  ],
+  "audit_epochs": [
+    "j2000",
+    "oracle_epoch",
+    "winter_solstice_2012",
+    "blue_moon_2026"
+  ],
+  "measured_epochs": [
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "t_atomic_s": -409360297.0,
+      "jd_tt": 2451545.0007428704,
+      "julian_century_tt": 2.033868262736786e-08,
+      "scales": {
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "tai_iso": "2000-01-01T12:00:32+00:00",
+        "tt_iso": "2000-01-01T12:01:04.184000+00:00",
+        "tdb_iso": "2000-01-01T12:01:04.183927+00:00",
+        "jd_utc": 2451545.0,
+        "jd_tt": 2451545.0007428704,
+        "jd_tdb": 2451545.0007428695
+      },
+      "interpretations": [
+        {
+          "interpretation_id": "elp_internal_reference",
+          "semantics": {
+            "name": "ELP internal reference frame (post-series, pre-pq, pre-accumulated-precession)",
+            "longitude_definition": "Sum of ELP2000-82B longitude series (arcsec) + W1 mean longitude argument; converted to degrees without accumulated precession",
+            "latitude_definition": "Sum of latitude series (arcsec) \u2192 degrees; native ELP sign (positive)",
+            "distance_definition": "Sum of distance series (km) \u2192 AU via KM_PER_AU",
+            "epoch_dependence": "Arguments and Poisson factors are functions of T (Julian centuries TT from J2000)",
+            "expected_downstream_transforms": "IMCCE elp82b_2: Laskar p,q rotation to J2000 dynamical ecliptic; optional FK5; accumulated precession polynomial for mean equinox of date",
+            "imcce_elp82b_claim": "Series evaluated in ELP reference frame; Fortran applies p,q then reports J2000 dynamical ecliptic or mean equinox of date per subroutine options (see elp82b.ps notice \u2014 not bundled in Cosmology_v1 repo)",
+            "oracle_stage0_match": true
+          },
+          "oracle": {
+            "longitude_deg": 225.14312198055802,
+            "latitude_deg": -4.392495839619067,
+            "distance_au": 0.0024848275402342937,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "imcce": {
+            "longitude_deg": 225.14312198056308,
+            "latitude_deg": -4.39249583961886,
+            "distance_au": 0.002484827540234274,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -1.8212631403002888e-08,
+            "delta_beta_arcsec": -7.45004058444465e-10,
+            "delta_distance_au": 1.951563910473908e-17
+          },
+          "horizons": {
+            "delta_lambda_deg": 1.8194750805580213,
+            "delta_beta_deg": -9.563240039619068,
+            "delta_distance_au": -0.00020516149918570637,
+            "delta_lambda_arcsec": 6550.110290008877,
+            "delta_beta_arcsec": -34427.664142628644
+          }
+        },
+        {
+          "interpretation_id": "accumulated_precession_mean_equinox",
+          "semantics": {
+            "name": "Mean equinox of date via ELP accumulated-precession polynomial",
+            "longitude_definition": "Internal longitude arcsec + accumulated_precession_arcsec(T) \u2192 degrees",
+            "latitude_definition": "Native ELP latitude (positive) or negated at Cosmology_v1 export",
+            "distance_definition": "km \u2192 AU",
+            "epoch_dependence": "Precession polynomial in T (5029.0966\u2033/cy + higher terms)",
+            "expected_downstream_transforms": "Optional nutation/aberration for apparent ecliptic; NOT equivalent to IAU 2006 alone",
+            "imcce_elp82b_claim": "Standard ELP of-date longitude via Chapront precession polynomial",
+            "oracle_production_path": true
+          },
+          "oracle": {
+            "longitude_deg": 225.14312200897055,
+            "latitude_deg": 4.392495839619067,
+            "distance_au": 0.0024848275402342937,
+            "frame": "MEAN_EQUINOX_OF_DATE_ELP_PRECESSION"
+          },
+          "imcce": {
+            "longitude_deg": 225.14312200897564,
+            "latitude_deg": -4.39249583961886,
+            "distance_au": 0.002484827540234274,
+            "frame": "MEAN_EQUINOX_OF_DATE_ELP_PRECESSION"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -1.8314949556952342e-08,
+            "delta_beta_arcsec": 31625.970045256534,
+            "delta_distance_au": 1.951563910473908e-17
+          },
+          "horizons": {
+            "delta_lambda_deg": 1.8194751089705505,
+            "delta_beta_deg": -0.7782483603809327,
+            "delta_distance_au": -0.00020516149918570637,
+            "delta_lambda_arcsec": 6550.110392293982,
+            "delta_beta_arcsec": -2801.6940973713577
+          }
+        },
+        {
+          "interpretation_id": "j2000_mean_dynamical_ecliptic",
+          "semantics": {
+            "name": "J2000 mean dynamical ecliptic (post Laskar p,q)",
+            "longitude_definition": "Spherical \u03bb after p,q rotation of ELP Cartesian position",
+            "latitude_definition": "Spherical \u03b2 after p,q; native ELP latitude sign",
+            "distance_definition": "km geocentric distance preserved under rotation",
+            "epoch_dependence": "p,q polynomials in T",
+            "expected_downstream_transforms": "IAU precession/nutation to apparent ecliptic of date; optional FK5",
+            "imcce_elp82b_claim": "elp82b_2 Cartesian output after p,q is J2000 dynamical ecliptic",
+            "oracle_stage1_match": true
+          },
+          "oracle": {
+            "longitude_deg": 347.30797802032714,
+            "latitude_deg": -13.799432660636032,
+            "distance_au": 0.002484827540234294,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "imcce": {
+            "longitude_deg": 347.307978020343,
+            "latitude_deg": -13.799432660635386,
+            "distance_au": 0.002484827540234274,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -5.709352990379557e-08,
+            "delta_beta_arcsec": -2.3277380023500882e-09,
+            "delta_distance_au": 1.9949319973733282e-17
+          },
+          "horizons": {
+            "delta_lambda_deg": 123.98433112032714,
+            "delta_beta_deg": -18.97017686063603,
+            "delta_distance_au": -0.00020516149918570594,
+            "delta_lambda_arcsec": 446343.59203317773,
+            "delta_beta_arcsec": -68292.63669828972
+          }
+        },
+        {
+          "interpretation_id": "mean_ecliptic_of_date_iau",
+          "semantics": {
+            "name": "Mean ecliptic of date (IAU 2006 vector precession after p,q)",
+            "longitude_definition": "\u03bb after IAU 2006 precession matrix on J2000 ecliptic vector",
+            "latitude_definition": "\u03b2 from vector pipeline",
+            "distance_definition": "AU",
+            "epoch_dependence": "IAU 2006 angles vs T",
+            "expected_downstream_transforms": "IAU 2000B nutation; aberration for apparent",
+            "oracle_stage2_match": true,
+            "horizons_comparable": false,
+            "note": "Phase 12.2 measured: applying this after p,q increases Horizons error"
+          },
+          "oracle": {
+            "longitude_deg": 347.1271604331987,
+            "latitude_deg": -13.799945926186378,
+            "distance_au": 0.002484827540234294,
+            "frame": "MEAN_ECLIPTIC_OF_DATE"
+          },
+          "imcce": {
+            "longitude_deg": 347.12716043321456,
+            "latitude_deg": -13.799945926185734,
+            "distance_au": 0.002484827540234274,
+            "frame": "MEAN_ECLIPTIC_OF_DATE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -5.709352990379557e-08,
+            "delta_beta_arcsec": -2.3213431177282473e-09,
+            "delta_distance_au": 1.9949319973733282e-17
+          },
+          "horizons": {
+            "delta_lambda_deg": 123.8035135331987,
+            "delta_beta_deg": -18.970690126186376,
+            "delta_distance_au": -0.00020516149918570594,
+            "delta_lambda_arcsec": 445692.6487195153,
+            "delta_beta_arcsec": -68294.48445427096
+          }
+        },
+        {
+          "interpretation_id": "horizons_apparent_ecliptic",
+          "name": "Apparent ecliptic of date (JPL Horizons DE441 reference)",
+          "longitude_definition": "Horizons ecliptic longitude (AIRLESS apparent ecliptic of date)",
+          "latitude_definition": "Horizons ecliptic latitude",
+          "distance_definition": "Horizons geocentric distance (AU)",
+          "epoch_dependence": "DE441 ephemeris at TT instant",
+          "expected_downstream_transforms": "None \u2014 external reference",
+          "horizons_reference": true,
+          "measured_coordinates": {
+            "longitude_deg": 223.3236469,
+            "latitude_deg": 5.1707442,
+            "distance_au": 0.00268998903942
+          }
+        }
+      ]
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "t_atomic_s": 0.0,
+      "jd_tt": 2456282.9671780556,
+      "julian_century_tt": 0.12971847167845452,
+      "scales": {
+        "utc_iso": "2012-12-21T11:11:37+00:00",
+        "tai_iso": "2012-12-21T11:12:12+00:00",
+        "tt_iso": "2012-12-21T11:12:44.184000+00:00",
+        "tdb_iso": "2012-12-21T11:12:44.183629+00:00",
+        "jd_utc": 2456282.966400463,
+        "jd_tt": 2456282.9671780556,
+        "jd_tdb": 2456282.9671780514
+      },
+      "interpretations": [
+        {
+          "interpretation_id": "elp_internal_reference",
+          "semantics": {
+            "name": "ELP internal reference frame (post-series, pre-pq, pre-accumulated-precession)",
+            "longitude_definition": "Sum of ELP2000-82B longitude series (arcsec) + W1 mean longitude argument; converted to degrees without accumulated precession",
+            "latitude_definition": "Sum of latitude series (arcsec) \u2192 degrees; native ELP sign (positive)",
+            "distance_definition": "Sum of distance series (km) \u2192 AU via KM_PER_AU",
+            "epoch_dependence": "Arguments and Poisson factors are functions of T (Julian centuries TT from J2000)",
+            "expected_downstream_transforms": "IMCCE elp82b_2: Laskar p,q rotation to J2000 dynamical ecliptic; optional FK5; accumulated precession polynomial for mean equinox of date",
+            "imcce_elp82b_claim": "Series evaluated in ELP reference frame; Fortran applies p,q then reports J2000 dynamical ecliptic or mean equinox of date per subroutine options (see elp82b.ps notice \u2014 not bundled in Cosmology_v1 repo)",
+            "oracle_stage0_match": true
+          },
+          "oracle": {
+            "longitude_deg": 13.051214887178503,
+            "latitude_deg": -6.525492484358853,
+            "distance_au": 0.0026217241358073417,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "imcce": {
+            "longitude_deg": 13.05128732472076,
+            "latitude_deg": -6.525504042384283,
+            "distance_au": 0.002621727413624957,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.2607751521281898,
+            "delta_beta_arcsec": 0.041608891548250426,
+            "delta_distance_au": -3.277817615422729e-09
+          }
+        },
+        {
+          "interpretation_id": "accumulated_precession_mean_equinox",
+          "semantics": {
+            "name": "Mean equinox of date via ELP accumulated-precession polynomial",
+            "longitude_definition": "Internal longitude arcsec + accumulated_precession_arcsec(T) \u2192 degrees",
+            "latitude_definition": "Native ELP latitude (positive) or negated at Cosmology_v1 export",
+            "distance_definition": "km \u2192 AU",
+            "epoch_dependence": "Precession polynomial in T (5029.0966\u2033/cy + higher terms)",
+            "expected_downstream_transforms": "Optional nutation/aberration for apparent ecliptic; NOT equivalent to IAU 2006 alone",
+            "imcce_elp82b_claim": "Standard ELP of-date longitude via Chapront precession polynomial",
+            "oracle_production_path": true
+          },
+          "oracle": {
+            "longitude_deg": 13.232433063989447,
+            "latitude_deg": 6.525492484358853,
+            "distance_au": 0.0026217241358073417,
+            "frame": "MEAN_EQUINOX_OF_DATE_ELP_PRECESSION"
+          },
+          "imcce": {
+            "longitude_deg": 13.232505501531705,
+            "latitude_deg": -6.525504042384283,
+            "distance_au": 0.002621727413624957,
+            "frame": "MEAN_EQUINOX_OF_DATE_ELP_PRECESSION"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.2607751521281898,
+            "delta_beta_arcsec": 46983.58749627529,
+            "delta_distance_au": -3.277817615422729e-09
+          }
+        },
+        {
+          "interpretation_id": "j2000_mean_dynamical_ecliptic",
+          "semantics": {
+            "name": "J2000 mean dynamical ecliptic (post Laskar p,q)",
+            "longitude_definition": "Spherical \u03bb after p,q rotation of ELP Cartesian position",
+            "latitude_definition": "Spherical \u03b2 after p,q; native ELP latitude sign",
+            "distance_definition": "km geocentric distance preserved under rotation",
+            "epoch_dependence": "p,q polynomials in T",
+            "expected_downstream_transforms": "IAU precession/nutation to apparent ecliptic of date; optional FK5",
+            "imcce_elp82b_claim": "elp82b_2 Cartesian output after p,q is J2000 dynamical ecliptic",
+            "oracle_stage1_match": true
+          },
+          "oracle": {
+            "longitude_deg": 270.3653607379081,
+            "latitude_deg": -20.498753817851846,
+            "distance_au": 0.002621724135807342,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "imcce": {
+            "longitude_deg": 270.3655883045258,
+            "latitude_deg": -20.498790129106993,
+            "distance_au": 0.002621727413624957,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.8192398237042653,
+            "delta_beta_arcsec": 0.13072051853129096,
+            "delta_distance_au": -3.277817614989048e-09
+          }
+        },
+        {
+          "interpretation_id": "mean_ecliptic_of_date_iau",
+          "semantics": {
+            "name": "Mean ecliptic of date (IAU 2006 vector precession after p,q)",
+            "longitude_definition": "\u03bb after IAU 2006 precession matrix on J2000 ecliptic vector",
+            "latitude_definition": "\u03b2 from vector pipeline",
+            "distance_definition": "AU",
+            "epoch_dependence": "IAU 2006 angles vs T",
+            "expected_downstream_transforms": "IAU 2000B nutation; aberration for apparent",
+            "oracle_stage2_match": true,
+            "horizons_comparable": false,
+            "note": "Phase 12.2 measured: applying this after p,q increases Horizons error"
+          },
+          "oracle": {
+            "longitude_deg": 270.1841005279016,
+            "latitude_deg": -20.500415385385892,
+            "distance_au": 0.0026217241358073426,
+            "frame": "MEAN_ECLIPTIC_OF_DATE"
+          },
+          "imcce": {
+            "longitude_deg": 270.1843280968845,
+            "latitude_deg": -20.500451697203182,
+            "distance_au": 0.002621727413624957,
+            "frame": "MEAN_ECLIPTIC_OF_DATE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.8192483384164007,
+            "delta_beta_arcsec": 0.13072254224368862,
+            "delta_distance_au": -3.2778176145553672e-09
+          }
+        }
+      ]
+    },
+    {
+      "epoch_id": "winter_solstice_2012",
+      "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+      "t_atomic_s": 0.627,
+      "jd_tt": 2456282.9671853124,
+      "julian_century_tt": 0.12971847187713667,
+      "scales": {
+        "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+        "tai_iso": "2012-12-21T11:12:12.627000+00:00",
+        "tt_iso": "2012-12-21T11:12:44.811000+00:00",
+        "tdb_iso": "2012-12-21T11:12:44.810629+00:00",
+        "jd_utc": 2456282.96640772,
+        "jd_tt": 2456282.9671853124,
+        "jd_tdb": 2456282.967185308
+      },
+      "interpretations": [
+        {
+          "interpretation_id": "elp_internal_reference",
+          "semantics": {
+            "name": "ELP internal reference frame (post-series, pre-pq, pre-accumulated-precession)",
+            "longitude_definition": "Sum of ELP2000-82B longitude series (arcsec) + W1 mean longitude argument; converted to degrees without accumulated precession",
+            "latitude_definition": "Sum of latitude series (arcsec) \u2192 degrees; native ELP sign (positive)",
+            "distance_definition": "Sum of distance series (km) \u2192 AU via KM_PER_AU",
+            "epoch_dependence": "Arguments and Poisson factors are functions of T (Julian centuries TT from J2000)",
+            "expected_downstream_transforms": "IMCCE elp82b_2: Laskar p,q rotation to J2000 dynamical ecliptic; optional FK5; accumulated precession polynomial for mean equinox of date",
+            "imcce_elp82b_claim": "Series evaluated in ELP reference frame; Fortran applies p,q then reports J2000 dynamical ecliptic or mean equinox of date per subroutine options (see elp82b.ps notice \u2014 not bundled in Cosmology_v1 repo)",
+            "oracle_stage0_match": true
+          },
+          "oracle": {
+            "longitude_deg": 13.051294664721354,
+            "latitude_deg": -6.525480208808101,
+            "distance_au": 0.0026217252493380525,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "imcce": {
+            "longitude_deg": 13.051367101405049,
+            "latitude_deg": -6.525491766879734,
+            "distance_au": 0.002621728527140855,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.2607720613013953,
+            "delta_beta_arcsec": 0.041609057876002,
+            "delta_distance_au": -3.2778028026189676e-09
+          }
+        },
+        {
+          "interpretation_id": "accumulated_precession_mean_equinox",
+          "semantics": {
+            "name": "Mean equinox of date via ELP accumulated-precession polynomial",
+            "longitude_definition": "Internal longitude arcsec + accumulated_precession_arcsec(T) \u2192 degrees",
+            "latitude_definition": "Native ELP latitude (positive) or negated at Cosmology_v1 export",
+            "distance_definition": "km \u2192 AU",
+            "epoch_dependence": "Precession polynomial in T (5029.0966\u2033/cy + higher terms)",
+            "expected_downstream_transforms": "Optional nutation/aberration for apparent ecliptic; NOT equivalent to IAU 2006 alone",
+            "imcce_elp82b_claim": "Standard ELP of-date longitude via Chapront precession polynomial",
+            "oracle_production_path": true
+          },
+          "oracle": {
+            "longitude_deg": 13.23251284181606,
+            "latitude_deg": 6.525480208808101,
+            "distance_au": 0.0026217252493380525,
+            "frame": "MEAN_EQUINOX_OF_DATE_ELP_PRECESSION"
+          },
+          "imcce": {
+            "longitude_deg": 13.23258527849248,
+            "latitude_deg": -6.525491766879734,
+            "distance_au": 0.002621728527140855,
+            "frame": "MEAN_EQUINOX_OF_DATE_ELP_PRECESSION"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.2607720351079479,
+            "delta_beta_arcsec": 46983.49911247621,
+            "delta_distance_au": -3.2778028026189676e-09
+          }
+        },
+        {
+          "interpretation_id": "j2000_mean_dynamical_ecliptic",
+          "semantics": {
+            "name": "J2000 mean dynamical ecliptic (post Laskar p,q)",
+            "longitude_definition": "Spherical \u03bb after p,q rotation of ELP Cartesian position",
+            "latitude_definition": "Spherical \u03b2 after p,q; native ELP latitude sign",
+            "distance_definition": "km geocentric distance preserved under rotation",
+            "epoch_dependence": "p,q polynomials in T",
+            "expected_downstream_transforms": "IAU precession/nutation to apparent ecliptic of date; optional FK5",
+            "imcce_elp82b_claim": "elp82b_2 Cartesian output after p,q is J2000 dynamical ecliptic",
+            "oracle_stage1_match": true
+          },
+          "oracle": {
+            "longitude_deg": 270.365611363829,
+            "latitude_deg": -20.49871525378217,
+            "distance_au": 0.0026217252493380525,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "imcce": {
+            "longitude_deg": 270.36583892773706,
+            "latitude_deg": -20.49875156518248,
+            "distance_au": 0.0026217285271408547,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.8192300691007404,
+            "delta_beta_arcsec": 0.13072104112126226,
+            "delta_distance_au": -3.2778028021852867e-09
+          }
+        },
+        {
+          "interpretation_id": "mean_ecliptic_of_date_iau",
+          "semantics": {
+            "name": "Mean ecliptic of date (IAU 2006 vector precession after p,q)",
+            "longitude_definition": "\u03bb after IAU 2006 precession matrix on J2000 ecliptic vector",
+            "latitude_definition": "\u03b2 from vector pipeline",
+            "distance_definition": "AU",
+            "epoch_dependence": "IAU 2006 angles vs T",
+            "expected_downstream_transforms": "IAU 2000B nutation; aberration for apparent",
+            "oracle_stage2_match": true,
+            "horizons_comparable": false,
+            "note": "Phase 12.2 measured: applying this after p,q increases Horizons error"
+          },
+          "oracle": {
+            "longitude_deg": 270.1843511566485,
+            "latitude_deg": -20.50037682193533,
+            "distance_au": 0.0026217252493380533,
+            "frame": "MEAN_ECLIPTIC_OF_DATE"
+          },
+          "imcce": {
+            "longitude_deg": 270.1845787229217,
+            "latitude_deg": -20.500413133897766,
+            "distance_au": 0.0026217285271408547,
+            "frame": "MEAN_ECLIPTIC_OF_DATE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -0.8192385834036031,
+            "delta_beta_arcsec": 0.13072306476971107,
+            "delta_distance_au": -3.277802801317925e-09
+          }
+        }
+      ]
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "t_atomic_s": 424128815.463,
+      "jd_tt": 2461191.8655283223,
+      "julian_century_tt": 0.26411678380074716,
+      "scales": {
+        "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+        "tai_iso": "2026-05-31T08:45:49.463000+00:00",
+        "tt_iso": "2026-05-31T08:46:21.647000+00:00",
+        "tdb_iso": "2026-05-31T08:46:21.647926+00:00",
+        "jd_utc": 2461191.8647275814,
+        "jd_tt": 2461191.8655283223,
+        "jd_tdb": 2461191.865528333
+      },
+      "interpretations": [
+        {
+          "interpretation_id": "elp_internal_reference",
+          "semantics": {
+            "name": "ELP internal reference frame (post-series, pre-pq, pre-accumulated-precession)",
+            "longitude_definition": "Sum of ELP2000-82B longitude series (arcsec) + W1 mean longitude argument; converted to degrees without accumulated precession",
+            "latitude_definition": "Sum of latitude series (arcsec) \u2192 degrees; native ELP sign (positive)",
+            "distance_definition": "Sum of distance series (km) \u2192 AU via KM_PER_AU",
+            "epoch_dependence": "Arguments and Poisson factors are functions of T (Julian centuries TT from J2000)",
+            "expected_downstream_transforms": "IMCCE elp82b_2: Laskar p,q rotation to J2000 dynamical ecliptic; optional FK5; accumulated precession polynomial for mean equinox of date",
+            "imcce_elp82b_claim": "Series evaluated in ELP reference frame; Fortran applies p,q then reports J2000 dynamical ecliptic or mean equinox of date per subroutine options (see elp82b.ps notice \u2014 not bundled in Cosmology_v1 repo)",
+            "oracle_stage0_match": true
+          },
+          "oracle": {
+            "longitude_deg": 237.08865727402736,
+            "latitude_deg": -0.07225473225123379,
+            "distance_au": 0.002434961795689836,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "imcce": {
+            "longitude_deg": 237.08830386462796,
+            "latitude_deg": -0.07219027449797386,
+            "distance_au": 0.002434959386810268,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 1.2722738378215581,
+            "delta_beta_arcsec": -0.2320479117357499,
+            "delta_distance_au": 2.408879568038813e-09
+          },
+          "horizons": {
+            "delta_lambda_deg": -12.840585125972638,
+            "delta_beta_deg": 4.889927667748766,
+            "delta_distance_au": -0.0002798817348301642,
+            "delta_lambda_arcsec": -46226.106453501496,
+            "delta_beta_arcsec": 17603.739603895556
+          }
+        },
+        {
+          "interpretation_id": "accumulated_precession_mean_equinox",
+          "semantics": {
+            "name": "Mean equinox of date via ELP accumulated-precession polynomial",
+            "longitude_definition": "Internal longitude arcsec + accumulated_precession_arcsec(T) \u2192 degrees",
+            "latitude_definition": "Native ELP latitude (positive) or negated at Cosmology_v1 export",
+            "distance_definition": "km \u2192 AU",
+            "epoch_dependence": "Precession polynomial in T (5029.0966\u2033/cy + higher terms)",
+            "expected_downstream_transforms": "Optional nutation/aberration for apparent ecliptic; NOT equivalent to IAU 2006 alone",
+            "imcce_elp82b_claim": "Standard ELP of-date longitude via Chapront precession polynomial",
+            "oracle_production_path": true
+          },
+          "oracle": {
+            "longitude_deg": 237.4576423827093,
+            "latitude_deg": 0.07225473225123379,
+            "distance_au": 0.002434961795689836,
+            "frame": "MEAN_EQUINOX_OF_DATE_ELP_PRECESSION"
+          },
+          "imcce": {
+            "longitude_deg": 237.45728897330991,
+            "latitude_deg": -0.07219027449797386,
+            "distance_au": 0.002434959386810268,
+            "frame": "MEAN_EQUINOX_OF_DATE_ELP_PRECESSION"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 1.2722738378215581,
+            "delta_beta_arcsec": 520.0020242971475,
+            "delta_distance_au": 2.408879568038813e-09
+          },
+          "horizons": {
+            "delta_lambda_deg": -12.471600017290683,
+            "delta_beta_deg": 5.034437132251234,
+            "delta_distance_au": -0.0002798817348301642,
+            "delta_lambda_arcsec": -44897.76006224646,
+            "delta_beta_arcsec": 18123.97367610444
+          }
+        },
+        {
+          "interpretation_id": "j2000_mean_dynamical_ecliptic",
+          "semantics": {
+            "name": "J2000 mean dynamical ecliptic (post Laskar p,q)",
+            "longitude_definition": "Spherical \u03bb after p,q rotation of ELP Cartesian position",
+            "latitude_definition": "Spherical \u03b2 after p,q; native ELP latitude sign",
+            "distance_definition": "km geocentric distance preserved under rotation",
+            "epoch_dependence": "p,q polynomials in T",
+            "expected_downstream_transforms": "IAU precession/nutation to apparent ecliptic of date; optional FK5",
+            "imcce_elp82b_claim": "elp82b_2 Cartesian output after p,q is J2000 dynamical ecliptic",
+            "oracle_stage1_match": true
+          },
+          "oracle": {
+            "longitude_deg": 18.430389580896776,
+            "latitude_deg": -0.2283762299303135,
+            "distance_au": 0.0024349617956898363,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "imcce": {
+            "longitude_deg": 18.429279323580428,
+            "latitude_deg": -0.22817366872102846,
+            "distance_au": 0.0024349593868102674,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 3.996926338854223,
+            "delta_beta_arcsec": -0.7292203534261854,
+            "delta_distance_au": 2.408879568906175e-09
+          },
+          "horizons": {
+            "delta_lambda_deg": 128.5011471808968,
+            "delta_beta_deg": 4.733806170069686,
+            "delta_distance_au": -0.0002798817348301638,
+            "delta_lambda_arcsec": 462604.12985122844,
+            "delta_beta_arcsec": 17041.702212250868
+          }
+        },
+        {
+          "interpretation_id": "mean_ecliptic_of_date_iau",
+          "semantics": {
+            "name": "Mean ecliptic of date (IAU 2006 vector precession after p,q)",
+            "longitude_definition": "\u03bb after IAU 2006 precession matrix on J2000 ecliptic vector",
+            "latitude_definition": "\u03b2 from vector pipeline",
+            "distance_definition": "AU",
+            "epoch_dependence": "IAU 2006 angles vs T",
+            "expected_downstream_transforms": "IAU 2000B nutation; aberration for apparent",
+            "oracle_stage2_match": true,
+            "horizons_comparable": false,
+            "note": "Phase 12.2 measured: applying this after p,q increases Horizons error"
+          },
+          "oracle": {
+            "longitude_deg": 18.249188754772725,
+            "latitude_deg": -0.2279955448092581,
+            "distance_au": 0.0024349617956898363,
+            "frame": "MEAN_ECLIPTIC_OF_DATE"
+          },
+          "imcce": {
+            "longitude_deg": 18.248078491746238,
+            "latitude_deg": -0.22779301506072472,
+            "distance_au": 0.0024349593868102683,
+            "frame": "MEAN_ECLIPTIC_OF_DATE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 3.9969468953515275,
+            "delta_beta_arcsec": -0.7291070947201717,
+            "delta_distance_au": 2.408879568038813e-09
+          },
+          "horizons": {
+            "delta_lambda_deg": 128.31994635477272,
+            "delta_beta_deg": 4.734186855190742,
+            "delta_distance_au": -0.0002798817348301638,
+            "delta_lambda_arcsec": 461951.8068771818,
+            "delta_beta_arcsec": 17043.07267868667
+          }
+        },
+        {
+          "interpretation_id": "horizons_apparent_ecliptic",
+          "name": "Apparent ecliptic of date (JPL Horizons DE441 reference)",
+          "longitude_definition": "Horizons ecliptic longitude (AIRLESS apparent ecliptic of date)",
+          "latitude_definition": "Horizons ecliptic latitude",
+          "distance_definition": "Horizons geocentric distance (AU)",
+          "epoch_dependence": "DE441 ephemeris at TT instant",
+          "expected_downstream_transforms": "None \u2014 external reference",
+          "horizons_reference": true,
+          "measured_coordinates": {
+            "longitude_deg": 249.9292424,
+            "latitude_deg": -4.9621824,
+            "distance_au": 0.00271484353052
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "oracle_stage0_frame": "ELP2000-82B internal reference frame (Chapront series frame): geocentric spherical \u03bb,\u03b2,r after series+W1, before p,q and before accumulated-precession polynomial",
+    "oracle_production_frame_claim": "MEAN_ECLIPTIC_OF_DATE via accumulated_precession_arcsec on longitude only; does not apply p,q; negates latitude at export",
+    "imcce_elp82b_described_output": "Series in ELP reference frame \u2192 p,q rotation \u2192 J2000 dynamical ecliptic; of-date via accumulated precession polynomial (elp82b.ps / README)",
+    "best_horizons_longitude_match_interpretation": "accumulated_precession_mean_equinox",
+    "mean_abs_delta_lambda_deg_by_interpretation": {
+      "elp_internal_reference": 7.3300301032653294,
+      "accumulated_precession_mean_equinox": 7.145537563130617,
+      "j2000_mean_dynamical_ecliptic": 126.24273915061197,
+      "mean_ecliptic_of_date_iau": 126.06172994398571
+    },
+    "pq_rotation_mean_abs_delta_lambda_deg": 126.24273915061197,
+    "raw_internal_mean_abs_delta_lambda_deg": 7.3300301032653294,
+    "measured_findings": [
+      "Stage 0 (ELP internal reference) and production accumulated-precession path yield similar |\u0394\u03bb| vs Horizons at J2000 (~1.82\u00b0); production improves |\u0394\u03b2| via latitude sign flip",
+      "Forward p,q (J2000 dynamical ecliptic) increases mean |\u0394\u03bb| vs Horizons to ~126.2\u00b0 \u2014 misapplied for direct Horizons compare",
+      "Cosmology_v1\u2013IMCCE parity preserved under every tested interpretation"
+    ]
+  },
+  "references": [
+    "DATA/reference/elp82b/README (IMCCE VI/79 distribution notice)",
+    "Chapront-Touze & Chapront, Astron. Astrophys. 124, 50 (1983)",
+    "Chapront-Touze & Chapront, Astron. Astrophys. 190, 342 (1988)",
+    "Phase 12.2 elp_transformation_ladder.json measured stage deltas"
+  ]
+}

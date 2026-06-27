@@ -1,0 +1,251 @@
+{
+  "generated_utc": "2026-06-26T03:51:48.835671+00:00",
+  "phase": "phase12.25",
+  "purpose": "Explicit coordinate system transition map from published series to Horizons",
+  "lineage": [
+    {
+      "from": "published_elp2000_82b_series",
+      "to": "oracle_stage_0_raw_elp",
+      "mathematical_operation": "Sum ELP1\u2013ELP36 series + W1; Delaunay/planetary arguments at T; Poisson factors t^n; output \u03bb,\u03b2 in arcsec, r in km",
+      "frame_before": "Theory-defined ELP2000-82B reference frame (Chapront)",
+      "frame_after": "ELP_INTERNAL_REFERENCE (same frame, evaluated)",
+      "oracle_module": "COSMOLOGY/ephemeris/elp2000_full.py: elp2000_spherical_arcsec",
+      "expected_effect_size": "Full periodic main problem O(10\u2074\u2033); measured ELP1 ~24526\u2033 at J2000"
+    },
+    {
+      "from": "oracle_stage_0_raw_elp",
+      "to": "oracle_stage_1_pq_rotation",
+      "mathematical_operation": "Spherical \u2192 Cartesian; Laskar p(T),q(T),tw rotation matrix; Cartesian \u2192 spherical",
+      "frame_before": "ELP_INTERNAL_REFERENCE",
+      "frame_after": "J2000_MEAN_DYNAMICAL_ECLIPTIC",
+      "oracle_module": "COSMOLOGY/observatory/elp_transform_stages.py",
+      "expected_effect_size": "O(10\u00b2\u201310\u00b3\u00b0) at J2000 \u2014 measured ~122\u00b0 \u0394\u03bb increment",
+      "production_applied": false
+    },
+    {
+      "from": "oracle_stage_1_pq_rotation",
+      "to": "oracle_stage_2_precession",
+      "mathematical_operation": "J2000 ecliptic vector \u2192 equatorial J2000 \u2192 IAU 2006 precession \u2192 mean equatorial of date \u2192 mean ecliptic of date",
+      "frame_before": "J2000_MEAN_DYNAMICAL_ECLIPTIC",
+      "frame_after": "MEAN_ECLIPTIC_OF_DATE (IAU 2006)",
+      "oracle_module": "COSMOLOGY/astronomy/frame_transform.py + elp_transform_stages.py",
+      "expected_effect_size": "O(10\u00b2\u2033) at J2000 \u2014 measured sub-degree incremental",
+      "production_applied": false
+    },
+    {
+      "from": "oracle_stage_2_precession",
+      "to": "oracle_stage_3_nutation",
+      "mathematical_operation": "Mean ecliptic \u2192 mean equator \u2192 IAU 2000B nutation matrix \u2192 true equator \u2192 true ecliptic",
+      "frame_before": "MEAN_ECLIPTIC_OF_DATE (IAU 2006)",
+      "frame_after": "TRUE_ECLIPTIC_OF_DATE",
+      "oracle_module": "COSMOLOGY/astronomy/frame_transform.py",
+      "expected_effect_size": "O(10\u2033) \u2014 measured sub-arcsec incremental at J2000",
+      "production_applied": false
+    },
+    {
+      "from": "oracle_stage_3_nutation",
+      "to": "oracle_stage_4_aberration",
+      "mathematical_operation": "Add Meeus annual aberration_longitude_deg to \u03bb (diagnostic hook)",
+      "frame_before": "TRUE_ECLIPTIC_OF_DATE",
+      "frame_after": "TRUE_ECLIPTIC_OF_DATE_WITH_ABERRATION",
+      "oracle_module": "COSMOLOGY/astronomy/geometry.py",
+      "expected_effect_size": "~20\u2033 at J2000",
+      "production_applied": false
+    },
+    {
+      "from": "oracle_stage_4_aberration",
+      "to": "oracle_stage_5_apparent",
+      "mathematical_operation": "Diagnostic terminus (no additional Cosmology_v1 transform)",
+      "frame_before": "TRUE_ECLIPTIC_OF_DATE_WITH_ABERRATION",
+      "frame_after": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC",
+      "expected_effect_size": "0 incremental",
+      "production_applied": false
+    },
+    {
+      "from": "oracle_stage_0_raw_elp",
+      "to": "oracle_production_elp2000_full",
+      "mathematical_operation": "Add accumulated_precession_arcsec(T) to \u03bb; negate \u03b2; km\u2192AU; tag MEAN_ECLIPTIC_OF_DATE \u2014 skips p,q",
+      "frame_before": "ELP_INTERNAL_REFERENCE",
+      "frame_after": "MEAN_EQUINOX_OF_DATE (ELP precession polynomial)",
+      "oracle_module": "COSMOLOGY/ephemeris/elp2000_full.py: elp2000_geocentric_moon",
+      "expected_effect_size": "Precession O(5029\u2033/cy \u00d7 T); at J2000 negligible",
+      "production_applied": true
+    },
+    {
+      "from": "oracle_stage_5_apparent",
+      "to": "horizons_de441_comparison",
+      "mathematical_operation": "Observatory signed \u0394\u03bb, \u0394\u03b2, \u0394distance vs frozen Horizons export",
+      "frame_before": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC",
+      "frame_after": "ECLIPTIC_OF_DATE (Horizons DE441 apparent)",
+      "oracle_module": "COSMOLOGY/observatory/crosscheck.py",
+      "expected_effect_size": "Phase 12.2 J2000: ~124\u00b0 \u0394\u03bb at stage 5; ~1.82\u00b0 at stage 0"
+    }
+  ],
+  "stage_order": [
+    "stage_0_raw_elp",
+    "stage_1_pq_rotation",
+    "stage_2_precession",
+    "stage_3_nutation",
+    "stage_4_aberration",
+    "stage_5_apparent"
+  ],
+  "measured_j2000_lineage": {
+    "epoch": {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "t_atomic_s": -409360297.0,
+      "jd_tt": 2451545.0007428704,
+      "julian_century_tt": 2.033868262736786e-08,
+      "scales": {
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "tai_iso": "2000-01-01T12:00:32+00:00",
+        "tt_iso": "2000-01-01T12:01:04.184000+00:00",
+        "tdb_iso": "2000-01-01T12:01:04.183927+00:00",
+        "jd_utc": 2451545.0,
+        "jd_tt": 2451545.0007428704,
+        "jd_tdb": 2451545.0007428695
+      }
+    },
+    "stage_chain": [
+      {
+        "stage_id": "stage_0_raw_elp",
+        "label": "Raw ELP output (internal reference frame)",
+        "coordinates": {
+          "longitude_deg": 225.14312198055802,
+          "latitude_deg": -4.392495839619067,
+          "distance_au": 0.0024848275402342937,
+          "frame": "ELP_INTERNAL_REFERENCE"
+        },
+        "horizons_delta": {
+          "delta_lambda_deg": 1.8194750805580213,
+          "delta_beta_deg": -9.563240039619068,
+          "delta_distance_au": -0.00020516149918570637,
+          "delta_lambda_arcsec": 6550.110290008877,
+          "delta_beta_arcsec": -34427.664142628644
+        }
+      },
+      {
+        "stage_id": "stage_1_pq_rotation",
+        "label": "ELP + Laskar p,q rotation to J2000 dynamical ecliptic",
+        "coordinates": {
+          "longitude_deg": 347.30797802032714,
+          "latitude_deg": -13.799432660636032,
+          "distance_au": 0.002484827540234294,
+          "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+        },
+        "incremental_from_previous": {
+          "delta_lambda_deg": 122.16485603976912,
+          "delta_beta_deg": -9.406936821016966,
+          "delta_distance_au": 4.336808689942018e-19,
+          "delta_lambda_arcsec": 439793.48174316884,
+          "delta_beta_arcsec": -33864.97255566108
+        },
+        "horizons_delta": {
+          "delta_lambda_deg": 123.98433112032714,
+          "delta_beta_deg": -18.97017686063603,
+          "delta_distance_au": -0.00020516149918570594,
+          "delta_lambda_arcsec": 446343.59203317773,
+          "delta_beta_arcsec": -68292.63669828972
+        }
+      },
+      {
+        "stage_id": "stage_2_precession",
+        "label": "ELP + IAU 2006 precession to mean ecliptic of date",
+        "coordinates": {
+          "longitude_deg": 347.1271604331987,
+          "latitude_deg": -13.799945926186378,
+          "distance_au": 0.002484827540234294,
+          "frame": "MEAN_ECLIPTIC_OF_DATE"
+        },
+        "incremental_from_previous": {
+          "delta_lambda_deg": -0.18081758712844476,
+          "delta_beta_deg": -0.0005132655503459205,
+          "delta_distance_au": 0.0,
+          "delta_lambda_arcsec": -650.9433136624011,
+          "delta_beta_arcsec": -1.8477559812453137
+        },
+        "horizons_delta": {
+          "delta_lambda_deg": 123.8035135331987,
+          "delta_beta_deg": -18.970690126186376,
+          "delta_distance_au": -0.00020516149918570594,
+          "delta_lambda_arcsec": 445692.6487195153,
+          "delta_beta_arcsec": -68294.48445427096
+        }
+      },
+      {
+        "stage_id": "stage_3_nutation",
+        "label": "ELP + IAU 2000B nutation to true ecliptic of date",
+        "coordinates": {
+          "longitude_deg": 347.1246532211762,
+          "latitude_deg": -13.79717434202662,
+          "distance_au": 0.0024848275402342937,
+          "frame": "TRUE_ECLIPTIC_OF_DATE"
+        },
+        "incremental_from_previous": {
+          "delta_lambda_deg": -0.0025072120225217986,
+          "delta_beta_deg": 0.0027715841597579782,
+          "delta_distance_au": -4.336808689942018e-19,
+          "delta_lambda_arcsec": -9.025963281078475,
+          "delta_beta_arcsec": 9.977702975128722
+        },
+        "horizons_delta": {
+          "delta_lambda_deg": 123.80100632117617,
+          "delta_beta_deg": -18.96791854202662,
+          "delta_distance_au": -0.00020516149918570637,
+          "delta_lambda_arcsec": 445683.62275623425,
+          "delta_beta_arcsec": -68284.50675129583
+        }
+      },
+      {
+        "stage_id": "stage_4_aberration",
+        "label": "ELP + Meeus annual aberration (longitude diagnostic hook)",
+        "coordinates": {
+          "longitude_deg": 347.11504958942294,
+          "latitude_deg": -13.79717434202662,
+          "distance_au": 0.0024848275402342937,
+          "frame": "TRUE_ECLIPTIC_OF_DATE_WITH_ABERRATION"
+        },
+        "incremental_from_previous": {
+          "delta_lambda_deg": -0.009603631753236641,
+          "delta_beta_deg": 0.0,
+          "delta_distance_au": 0.0,
+          "delta_lambda_arcsec": -34.57307431165191,
+          "delta_beta_arcsec": 0.0
+        },
+        "horizons_delta": {
+          "delta_lambda_deg": 123.79140268942294,
+          "delta_beta_deg": -18.96791854202662,
+          "delta_distance_au": -0.00020516149918570637,
+          "delta_lambda_arcsec": 445649.0496819226,
+          "delta_beta_arcsec": -68284.50675129583
+        }
+      },
+      {
+        "stage_id": "stage_5_apparent",
+        "label": "Full apparent ecliptic of date (diagnostic pipeline terminus)",
+        "coordinates": {
+          "longitude_deg": 347.11504958942294,
+          "latitude_deg": -13.79717434202662,
+          "distance_au": 0.0024848275402342937,
+          "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+        },
+        "incremental_from_previous": {
+          "delta_lambda_deg": 0.0,
+          "delta_beta_deg": 0.0,
+          "delta_distance_au": 0.0,
+          "delta_lambda_arcsec": 0.0,
+          "delta_beta_arcsec": 0.0
+        },
+        "horizons_delta": {
+          "delta_lambda_deg": 123.79140268942294,
+          "delta_beta_deg": -18.96791854202662,
+          "delta_distance_au": -0.00020516149918570637,
+          "delta_lambda_arcsec": 445649.0496819226,
+          "delta_beta_arcsec": -68284.50675129583
+        }
+      }
+    ]
+  },
+  "logical_chain_summary": "Published ELP series \u2192 Stage 0 (ELP ref) \u2192 [Production: +ELP precession, no p,q] OR [Audit: Stage 1 p,q \u2192 Stage 2 IAU precession \u2192 Stage 3 nutation \u2192 Stage 4 aberration \u2192 Stage 5] \u2192 Horizons compare",
+  "measured_conclusion": "Horizons comparison is only meaningful at Stage 0 without misapplied p,q; production path uses ELP accumulated precession instead of IMCCE full Cartesian chain"
+}

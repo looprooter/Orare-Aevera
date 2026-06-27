@@ -1,0 +1,1876 @@
+{
+  "generated_utc": "2026-06-06T17:39:25.433535+00:00",
+  "phase": "phase11",
+  "reference": "NASA/JPL Horizons DE441 frozen DATA/horizons/drift_validation",
+  "comparison_note": "Validation only \u2014 no calibration applied",
+  "epochs": {
+    "epoch_1600": {
+      "label": "Historical 1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "utc_stamp": "1600-01-01 12:00",
+      "year": "1600"
+    },
+    "epoch_1700": {
+      "label": "Historical 1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "utc_stamp": "1700-01-01 12:00",
+      "year": "1700"
+    },
+    "epoch_1800": {
+      "label": "Historical 1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "utc_stamp": "1800-01-01 12:00",
+      "year": "1800"
+    },
+    "epoch_1900": {
+      "label": "Historical 1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "utc_stamp": "1900-01-01 12:00",
+      "year": "1900",
+      "legacy_horizons_file": "horizons_epoch_1900.json",
+      "legacy_vectors_file": "epoch_1900.json"
+    },
+    "j2000": {
+      "label": "J2000.0",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "utc_stamp": "2000-01-01 12:00",
+      "year": "2000",
+      "legacy_horizons_file": "horizons_j2000.json",
+      "legacy_vectors_file": "j2000.json"
+    },
+    "oracle_epoch": {
+      "label": "Mayan Epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "utc_stamp": "2012-12-21 11:11:37",
+      "year": "2012",
+      "legacy_horizons_file": "horizons_oracle_epoch.json",
+      "legacy_vectors_file": "oracle_epoch.json"
+    },
+    "blue_moon_2026": {
+      "label": "Blue Moon 2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "utc_stamp": "2026-05-31 08:45:12.463",
+      "year": "2026",
+      "legacy_horizons_file": "horizons_blue_moon_2026.json",
+      "legacy_vectors_file": "blue_moon_2026.json"
+    },
+    "epoch_2030": {
+      "label": "Near future 2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "utc_stamp": "2030-01-01 12:00",
+      "year": "2030",
+      "legacy_horizons_file": "horizons_epoch_2030.json",
+      "legacy_vectors_file": "epoch_2030.json"
+    },
+    "epoch_2100": {
+      "label": "Future 2100",
+      "utc_iso": "2100-01-01T12:00:00+00:00",
+      "utc_stamp": "2100-01-01 12:00",
+      "year": "2100"
+    },
+    "epoch_2200": {
+      "label": "Future 2200",
+      "utc_iso": "2200-01-01T12:00:00+00:00",
+      "utc_stamp": "2200-01-01 12:00",
+      "year": "2200"
+    },
+    "epoch_2500": {
+      "label": "Future 2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "utc_stamp": "2500-01-01 12:00",
+      "year": "2500"
+    },
+    "epoch_3000": {
+      "label": "Future 3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "utc_stamp": "3000-01-01 12:00",
+      "year": "3000"
+    }
+  },
+  "per_epoch_records": [
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "year": "1600",
+      "body": "sun",
+      "t_atomic": -13032141097.0,
+      "delta_lambda_deg": -0.5262599181687619,
+      "delta_beta_deg": -1.9790337518929088e-05,
+      "delta_distance_au": -1.2944459027663946e-05,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "year": "1600",
+      "body": "moon",
+      "t_atomic": -13032141097.0,
+      "delta_lambda_deg": -0.014056544321249476,
+      "delta_beta_deg": 0.0006130338820553582,
+      "delta_distance_au": 2.1426167551557435e-08,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "year": "1600",
+      "body": "mercury",
+      "t_atomic": -13032141097.0,
+      "delta_lambda_deg": -0.23095557648042586,
+      "delta_beta_deg": -0.01472026490113132,
+      "delta_distance_au": -0.0024876198285763707,
+      "status": "compared",
+      "position_error_km": 96.81218901991559,
+      "velocity_error_km_per_s": 6.126859907808091e-05
+    },
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "year": "1600",
+      "body": "venus",
+      "t_atomic": -13032141097.0,
+      "delta_lambda_deg": -2.5147727447522357,
+      "delta_beta_deg": -0.002548827510903351,
+      "delta_distance_au": 0.006895660628490896,
+      "status": "compared",
+      "position_error_km": 708.8225007831568,
+      "velocity_error_km_per_s": 0.0002035587333002808
+    },
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "year": "1600",
+      "body": "earth",
+      "t_atomic": -13032141097.0,
+      "position_error_km": 2557011.261771285,
+      "velocity_error_km_per_s": 0.5373283513037544,
+      "status": "vector_only"
+    },
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "year": "1600",
+      "body": "mars",
+      "t_atomic": -13032141097.0,
+      "status": "no_reference"
+    },
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "year": "1600",
+      "body": "jupiter",
+      "t_atomic": -13032141097.0,
+      "status": "no_reference"
+    },
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "year": "1600",
+      "body": "saturn",
+      "t_atomic": -13032141097.0,
+      "status": "no_reference"
+    },
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "year": "1600",
+      "body": "uranus",
+      "t_atomic": -13032141097.0,
+      "status": "no_reference"
+    },
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "year": "1600",
+      "body": "neptune",
+      "t_atomic": -13032141097.0,
+      "status": "no_reference"
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "year": "1700",
+      "body": "sun",
+      "t_atomic": -9876381097.0,
+      "delta_lambda_deg": -0.376435570144281,
+      "delta_beta_deg": 1.6638532298209632e-05,
+      "delta_distance_au": -8.938838734540155e-06,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "year": "1700",
+      "body": "moon",
+      "t_atomic": -9876381097.0,
+      "delta_lambda_deg": 0.0047578615240126965,
+      "delta_beta_deg": -0.0001785920696324439,
+      "delta_distance_au": -1.7434313632916712e-07,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "year": "1700",
+      "body": "mercury",
+      "t_atomic": -9876381097.0,
+      "delta_lambda_deg": -0.3582845910842707,
+      "delta_beta_deg": 0.005934037362040345,
+      "delta_distance_au": -0.0042767377716573796,
+      "status": "compared",
+      "position_error_km": 89.3392003281631,
+      "velocity_error_km_per_s": 8.94625412063269e-05
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "year": "1700",
+      "body": "venus",
+      "t_atomic": -9876381097.0,
+      "delta_lambda_deg": -0.058110177052526524,
+      "delta_beta_deg": -0.013737339411932226,
+      "delta_distance_au": -0.0026501351868393197,
+      "status": "compared",
+      "position_error_km": 1429.7511935564814,
+      "velocity_error_km_per_s": 0.0004573295183422113
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "year": "1700",
+      "body": "earth",
+      "t_atomic": -9876381097.0,
+      "position_error_km": 1860855.5640100306,
+      "velocity_error_km_per_s": 0.3922743211889632,
+      "status": "vector_only"
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "year": "1700",
+      "body": "mars",
+      "t_atomic": -9876381097.0,
+      "delta_lambda_deg": 0.2513998546339167,
+      "delta_beta_deg": -0.010640794064276093,
+      "delta_distance_au": 0.012161456638845936,
+      "status": "compared",
+      "position_error_km": 6844.279013698983,
+      "velocity_error_km_per_s": 0.0006100407617766156
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "year": "1700",
+      "body": "jupiter",
+      "t_atomic": -9876381097.0,
+      "delta_lambda_deg": 0.2425488043784867,
+      "delta_beta_deg": -0.0312823222289306,
+      "delta_distance_au": 9.208534552751502e-05,
+      "status": "compared",
+      "position_error_km": 13468.875633064501,
+      "velocity_error_km_per_s": 0.0017581960742912247
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "year": "1700",
+      "body": "saturn",
+      "t_atomic": -9876381097.0,
+      "status": "no_reference"
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "year": "1700",
+      "body": "uranus",
+      "t_atomic": -9876381097.0,
+      "delta_lambda_deg": 0.3843493345628275,
+      "delta_beta_deg": 0.039533071714182355,
+      "delta_distance_au": -0.00047193608369866524,
+      "status": "compared",
+      "position_error_km": 5807.637485945397,
+      "velocity_error_km_per_s": 5.8921931262555826e-05
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "year": "1700",
+      "body": "neptune",
+      "t_atomic": -9876381097.0,
+      "delta_lambda_deg": 0.34728062428811546,
+      "delta_beta_deg": 0.008540037452354765,
+      "delta_distance_au": -0.012370663699567075,
+      "status": "compared",
+      "position_error_km": 75610.71451451605,
+      "velocity_error_km_per_s": 0.0009500099084561448
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "year": "1800",
+      "body": "sun",
+      "t_atomic": -6720707497.0,
+      "delta_lambda_deg": -0.27724638198333196,
+      "delta_beta_deg": -4.966330271762205e-05,
+      "delta_distance_au": 5.493266320155676e-06,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "year": "1800",
+      "body": "moon",
+      "t_atomic": -6720707497.0,
+      "delta_lambda_deg": 0.006604659913762134,
+      "delta_beta_deg": -6.861715945660762e-05,
+      "delta_distance_au": -2.7608484249501755e-07,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "year": "1800",
+      "body": "mercury",
+      "t_atomic": -6720707497.0,
+      "delta_lambda_deg": -0.4500655198247614,
+      "delta_beta_deg": -0.0008726997736694386,
+      "delta_distance_au": 0.0020655756072838205,
+      "status": "compared",
+      "position_error_km": 37.39853896081553,
+      "velocity_error_km_per_s": 4.844017440896025e-05
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "year": "1800",
+      "body": "venus",
+      "t_atomic": -6720707497.0,
+      "delta_lambda_deg": -0.24224606911323576,
+      "delta_beta_deg": -0.017754846977721783,
+      "delta_distance_au": 0.006424902111458297,
+      "status": "compared",
+      "position_error_km": 1374.2523121201764,
+      "velocity_error_km_per_s": 0.00043963778337662024
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "year": "1800",
+      "body": "earth",
+      "t_atomic": -6720707497.0,
+      "position_error_km": 1302065.350104447,
+      "velocity_error_km_per_s": 0.27169202008881893,
+      "status": "vector_only"
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "year": "1800",
+      "body": "mars",
+      "t_atomic": -6720707497.0,
+      "delta_lambda_deg": 0.06074126993775053,
+      "delta_beta_deg": -0.014394282985101328,
+      "delta_distance_au": 0.00516893000649743,
+      "status": "compared",
+      "position_error_km": 4580.498935541724,
+      "velocity_error_km_per_s": 0.00047272490545305335
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "year": "1800",
+      "body": "jupiter",
+      "t_atomic": -6720707497.0,
+      "delta_lambda_deg": 0.3406278713102182,
+      "delta_beta_deg": 0.031795115251585016,
+      "delta_distance_au": -0.002455568897543614,
+      "status": "compared",
+      "position_error_km": 31402.44923493315,
+      "velocity_error_km_per_s": 0.0006891215724845312
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "year": "1800",
+      "body": "saturn",
+      "t_atomic": -6720707497.0,
+      "delta_lambda_deg": 0.2878478660302335,
+      "delta_beta_deg": 0.021105041344347653,
+      "delta_distance_au": 0.0040603651221946535,
+      "status": "compared",
+      "position_error_km": 113964.74751595155,
+      "velocity_error_km_per_s": 0.0011086434610268106
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "year": "1800",
+      "body": "uranus",
+      "t_atomic": -6720707497.0,
+      "delta_lambda_deg": 0.2385906555742281,
+      "delta_beta_deg": -0.001009283469137423,
+      "delta_distance_au": 0.008520139007796246,
+      "status": "compared",
+      "position_error_km": 15787.963539638073,
+      "velocity_error_km_per_s": 0.00018256427536327962
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "year": "1800",
+      "body": "neptune",
+      "t_atomic": -6720707497.0,
+      "delta_lambda_deg": 0.22689228939847794,
+      "delta_beta_deg": -0.020661895148892606,
+      "delta_distance_au": 0.0070359432320188375,
+      "status": "compared",
+      "position_error_km": 48709.58696966426,
+      "velocity_error_km_per_s": 0.0009175448861198951
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "year": "1900",
+      "body": "sun",
+      "t_atomic": -3565033897.0,
+      "delta_lambda_deg": -0.12492101906912012,
+      "delta_beta_deg": 1.6242003446606524e-05,
+      "delta_distance_au": -5.578896059565963e-07,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "year": "1900",
+      "body": "moon",
+      "t_atomic": -3565033897.0,
+      "delta_lambda_deg": 0.0031216313272466323,
+      "delta_beta_deg": 0.0008181845205734728,
+      "delta_distance_au": 1.2977244461323534e-08,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "year": "1900",
+      "body": "mercury",
+      "t_atomic": -3565033897.0,
+      "delta_lambda_deg": -0.07134286974752513,
+      "delta_beta_deg": -0.004660449899075214,
+      "delta_distance_au": 0.0016678584177820532,
+      "status": "compared",
+      "position_error_km": 66.73589415527995,
+      "velocity_error_km_per_s": 3.643899130836511e-05
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "year": "1900",
+      "body": "venus",
+      "t_atomic": -3565033897.0,
+      "delta_lambda_deg": -0.02114830393304601,
+      "delta_beta_deg": -0.0033323974639936083,
+      "delta_distance_au": -0.0019873368853884354,
+      "status": "compared",
+      "position_error_km": 1330.031340262584,
+      "velocity_error_km_per_s": 0.0004167699099857256
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "year": "1900",
+      "body": "earth",
+      "t_atomic": -3565033897.0,
+      "position_error_km": 631402.4076261665,
+      "velocity_error_km_per_s": 0.1313322889144752,
+      "status": "vector_only"
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "year": "1900",
+      "body": "mars",
+      "t_atomic": -3565033897.0,
+      "delta_lambda_deg": 0.025229403947093942,
+      "delta_beta_deg": -0.0072449633946714,
+      "delta_distance_au": -0.0002897590430817054,
+      "status": "compared",
+      "position_error_km": 6329.930545768757,
+      "velocity_error_km_per_s": 0.0007623600496424447
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "year": "1900",
+      "body": "jupiter",
+      "t_atomic": -3565033897.0,
+      "delta_lambda_deg": 0.08943604171986408,
+      "delta_beta_deg": -0.01035535129980969,
+      "delta_distance_au": 0.0026294896735281625,
+      "status": "compared",
+      "position_error_km": 45901.512023477575,
+      "velocity_error_km_per_s": 0.0013759054740710983
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "year": "1900",
+      "body": "saturn",
+      "t_atomic": -3565033897.0,
+      "delta_lambda_deg": 0.11003482856483515,
+      "delta_beta_deg": -0.012203492362603208,
+      "delta_distance_au": 0.0010159390261339496,
+      "status": "compared",
+      "position_error_km": 234363.7847401364,
+      "velocity_error_km_per_s": 0.0023679840309363473
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "year": "1900",
+      "body": "uranus",
+      "t_atomic": -3565033897.0,
+      "delta_lambda_deg": 0.11118522680797582,
+      "delta_beta_deg": -0.012085325233628978,
+      "delta_distance_au": 0.0021698374950815946,
+      "status": "compared",
+      "position_error_km": 26174.20855195618,
+      "velocity_error_km_per_s": 0.00019841531099159287
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "year": "1900",
+      "body": "neptune",
+      "t_atomic": -3565033897.0,
+      "delta_lambda_deg": 0.11933025374457884,
+      "delta_beta_deg": 0.013511302616152632,
+      "delta_distance_au": -0.0011491622319788064,
+      "status": "compared",
+      "position_error_km": 6411.968402105714,
+      "velocity_error_km_per_s": 0.0009145288321030972
+    },
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "year": "2000",
+      "body": "sun",
+      "t_atomic": -409360297.0,
+      "delta_lambda_deg": -0.004606155368833242,
+      "delta_beta_deg": -4.886532187213345e-05,
+      "delta_distance_au": -6.257500371531499e-06,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "year": "2000",
+      "body": "moon",
+      "t_atomic": -409360297.0,
+      "delta_lambda_deg": 0.003994273543383997,
+      "delta_beta_deg": 0.00040359548690016567,
+      "delta_distance_au": 2.021510439086452e-07,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "year": "2000",
+      "body": "mercury",
+      "t_atomic": -409360297.0,
+      "delta_lambda_deg": 0.011532025608971708,
+      "delta_beta_deg": -0.0007658664541952964,
+      "delta_distance_au": 4.95720142599243e-05,
+      "status": "compared",
+      "position_error_km": 70.56625985313335,
+      "velocity_error_km_per_s": 3.9244823110975225e-05
+    },
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "year": "2000",
+      "body": "venus",
+      "t_atomic": -409360297.0,
+      "delta_lambda_deg": 0.006725856166411859,
+      "delta_beta_deg": -0.0001849698596623206,
+      "delta_distance_au": 0.00010233228224199031,
+      "status": "compared",
+      "position_error_km": 555.5878797343449,
+      "velocity_error_km_per_s": 0.00017581345320772033
+    },
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "year": "2000",
+      "body": "earth",
+      "t_atomic": -409360297.0,
+      "position_error_km": 960.7567145213584,
+      "velocity_error_km_per_s": 0.0005690023607736122,
+      "status": "vector_only"
+    },
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "year": "2000",
+      "body": "mars",
+      "t_atomic": -409360297.0,
+      "delta_lambda_deg": 0.006839999962494403,
+      "delta_beta_deg": 5.296844539537382e-05,
+      "delta_distance_au": -7.166177347683877e-05,
+      "status": "compared",
+      "position_error_km": 5516.437965036304,
+      "velocity_error_km_per_s": 0.0005783523547584561
+    },
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "year": "2000",
+      "body": "jupiter",
+      "t_atomic": -409360297.0,
+      "delta_lambda_deg": 0.0007616884421146608,
+      "delta_beta_deg": 0.0001756389146974069,
+      "delta_distance_au": -2.4523544537302655e-05,
+      "status": "compared",
+      "position_error_km": 5871.381672748477,
+      "velocity_error_km_per_s": 0.0002460295179849157
+    },
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "year": "2000",
+      "body": "saturn",
+      "t_atomic": -409360297.0,
+      "delta_lambda_deg": 0.0034926577664933234,
+      "delta_beta_deg": 0.000525752531897794,
+      "delta_distance_au": -3.5332321029812874e-05,
+      "status": "compared",
+      "position_error_km": 99969.18681162636,
+      "velocity_error_km_per_s": 0.001926800156812068
+    },
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "year": "2000",
+      "body": "uranus",
+      "t_atomic": -409360297.0,
+      "delta_lambda_deg": 0.005542327858165663,
+      "delta_beta_deg": 2.911203587452338e-05,
+      "delta_distance_au": 3.6550679638480688e-06,
+      "status": "compared",
+      "position_error_km": 25469.085203076098,
+      "velocity_error_km_per_s": 0.0001991628424996581
+    },
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "year": "2000",
+      "body": "neptune",
+      "t_atomic": -409360297.0,
+      "delta_lambda_deg": 0.006527770900845553,
+      "delta_beta_deg": -4.677521075091562e-05,
+      "delta_distance_au": -6.867070643679085e-05,
+      "status": "compared",
+      "position_error_km": 15261.131943991655,
+      "velocity_error_km_per_s": 0.000920823229849869
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "year": "2012",
+      "body": "sun",
+      "t_atomic": 0.0,
+      "delta_lambda_deg": 0.02165621090921377,
+      "delta_beta_deg": -1.735334271101035e-05,
+      "delta_distance_au": 4.659086927039091e-06,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "year": "2012",
+      "body": "moon",
+      "t_atomic": 0.0,
+      "delta_lambda_deg": -0.003267294951577071,
+      "delta_beta_deg": 8.665456669687543e-05,
+      "delta_distance_au": -2.737482544014347e-07,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "year": "2012",
+      "body": "mercury",
+      "t_atomic": 0.0,
+      "delta_lambda_deg": 0.01939954301408875,
+      "delta_beta_deg": -0.0004234913933997553,
+      "delta_distance_au": -2.9612349555563355e-05,
+      "status": "compared",
+      "position_error_km": 48.73520291356633,
+      "velocity_error_km_per_s": 2.940443950664457e-05
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "year": "2012",
+      "body": "venus",
+      "t_atomic": 0.0,
+      "delta_lambda_deg": 0.014797860251348993,
+      "delta_beta_deg": 0.0003887650206926274,
+      "delta_distance_au": -0.0001347658917474348,
+      "status": "compared",
+      "position_error_km": 955.5869038273041,
+      "velocity_error_km_per_s": 0.00031085349549455656
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "year": "2012",
+      "body": "earth",
+      "t_atomic": 0.0,
+      "position_error_km": 86121.82790383894,
+      "velocity_error_km_per_s": 0.018094889098733215,
+      "status": "vector_only"
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "year": "2012",
+      "body": "mars",
+      "t_atomic": 0.0,
+      "delta_lambda_deg": 0.006398262129096111,
+      "delta_beta_deg": 0.0008517657558129166,
+      "delta_distance_au": 0.00021044792918134547,
+      "status": "compared",
+      "position_error_km": 7682.1862163569085,
+      "velocity_error_km_per_s": 0.0008680051968441596
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "year": "2012",
+      "body": "jupiter",
+      "t_atomic": 0.0,
+      "delta_lambda_deg": -0.025314340659164714,
+      "delta_beta_deg": -0.0018704399003625083,
+      "delta_distance_au": 0.00022131656643153974,
+      "status": "compared",
+      "position_error_km": 4409.094672459099,
+      "velocity_error_km_per_s": 0.001328736605469171
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "year": "2012",
+      "body": "saturn",
+      "t_atomic": 0.0,
+      "delta_lambda_deg": -0.005925023340239477,
+      "delta_beta_deg": 0.0010575880155889728,
+      "delta_distance_au": -0.0003014563681826843,
+      "status": "compared",
+      "position_error_km": 51445.300369297736,
+      "velocity_error_km_per_s": 0.0012074645194744145
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "year": "2012",
+      "body": "uranus",
+      "t_atomic": 0.0,
+      "delta_lambda_deg": -0.015017258470839678,
+      "delta_beta_deg": -0.0002784161341278235,
+      "delta_distance_au": 0.0005861259182360357,
+      "status": "compared",
+      "position_error_km": 33940.34189785306,
+      "velocity_error_km_per_s": 0.00023213346772967767
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "year": "2012",
+      "body": "neptune",
+      "t_atomic": 0.0,
+      "delta_lambda_deg": -0.010375879195805737,
+      "delta_beta_deg": 0.0006755595128258296,
+      "delta_distance_au": 0.0004079085143793293,
+      "status": "compared",
+      "position_error_km": 23172.04719460063,
+      "velocity_error_km_per_s": 0.0008950592771257418
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "year": "2026",
+      "body": "sun",
+      "t_atomic": 424128815.463,
+      "delta_lambda_deg": 0.07270122104792165,
+      "delta_beta_deg": 1.9713734594348166e-05,
+      "delta_distance_au": 4.854575922808024e-06,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "year": "2026",
+      "body": "moon",
+      "t_atomic": 424128815.463,
+      "delta_lambda_deg": -0.0023851438607778164,
+      "delta_beta_deg": -0.00010091438717552137,
+      "delta_distance_au": -1.9000143828065696e-09,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "year": "2026",
+      "body": "mercury",
+      "t_atomic": 424128815.463,
+      "delta_lambda_deg": 0.06750328142928197,
+      "delta_beta_deg": -0.0013378890977366886,
+      "delta_distance_au": 0.0004252021612014545,
+      "status": "compared",
+      "position_error_km": 105.13743842488233,
+      "velocity_error_km_per_s": 8.742566157525025e-05
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "year": "2026",
+      "body": "venus",
+      "t_atomic": 424128815.463,
+      "delta_lambda_deg": 0.04419880851411051,
+      "delta_beta_deg": -0.002012397908605301,
+      "delta_distance_au": 0.0009259719871848038,
+      "status": "compared",
+      "position_error_km": 1208.394652870833,
+      "velocity_error_km_per_s": 0.00038972653103802525
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "year": "2026",
+      "body": "earth",
+      "t_atomic": 424128815.463,
+      "position_error_km": 270174.72592489375,
+      "velocity_error_km_per_s": 0.05243230515339723,
+      "status": "vector_only"
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "year": "2026",
+      "body": "mars",
+      "t_atomic": 424128815.463,
+      "delta_lambda_deg": 0.01797617840625776,
+      "delta_beta_deg": -0.00106667851022757,
+      "delta_distance_au": -0.0008549548108351956,
+      "status": "compared",
+      "position_error_km": 6384.350352413134,
+      "velocity_error_km_per_s": 0.0007068955546706349
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "year": "2026",
+      "body": "jupiter",
+      "t_atomic": 424128815.463,
+      "delta_lambda_deg": -0.011788217436404125,
+      "delta_beta_deg": -0.0025070199759003042,
+      "delta_distance_au": 0.001264366097949221,
+      "status": "compared",
+      "position_error_km": 5767.836602054281,
+      "velocity_error_km_per_s": 0.0018383201722336658
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "year": "2026",
+      "body": "saturn",
+      "t_atomic": 424128815.463,
+      "delta_lambda_deg": -0.019386443571230316,
+      "delta_beta_deg": -0.0010361344860339017,
+      "delta_distance_au": -0.001409373555237181,
+      "status": "compared",
+      "position_error_km": 27694.018604371417,
+      "velocity_error_km_per_s": 0.0013874872827502266
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "year": "2026",
+      "body": "uranus",
+      "t_atomic": 424128815.463,
+      "delta_lambda_deg": -0.019464981186267494,
+      "delta_beta_deg": -0.0030040948865791006,
+      "delta_distance_au": -0.00024519508946951873,
+      "status": "compared",
+      "position_error_km": 39482.73427260749,
+      "velocity_error_km_per_s": 7.918740167766602e-05
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "year": "2026",
+      "body": "neptune",
+      "t_atomic": 424128815.463,
+      "delta_lambda_deg": -0.025482498355277272,
+      "delta_beta_deg": -0.0006224054330952189,
+      "delta_distance_au": -0.001673078070737688,
+      "status": "compared",
+      "position_error_km": 30342.675683008118,
+      "velocity_error_km_per_s": 0.0009279218715383242
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "year": "2030",
+      "body": "sun",
+      "t_atomic": 537410903.0,
+      "delta_lambda_deg": 0.04578236362658572,
+      "delta_beta_deg": -1.7580818469107062e-05,
+      "delta_distance_au": -1.966810404652186e-06,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "year": "2030",
+      "body": "moon",
+      "t_atomic": 537410903.0,
+      "delta_lambda_deg": -0.004949156438129876,
+      "delta_beta_deg": -7.97271028525337e-05,
+      "delta_distance_au": 1.4698144776845515e-07,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "year": "2030",
+      "body": "mercury",
+      "t_atomic": 537410903.0,
+      "delta_lambda_deg": 0.07277076784248493,
+      "delta_beta_deg": -0.0008486118337280857,
+      "delta_distance_au": -5.1860625155275564e-05,
+      "status": "compared",
+      "position_error_km": 37.53276243238063,
+      "velocity_error_km_per_s": 6.43350122826672e-05
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "year": "2030",
+      "body": "venus",
+      "t_atomic": 537410903.0,
+      "delta_lambda_deg": 0.24428665144034767,
+      "delta_beta_deg": -0.012447355193681897,
+      "delta_distance_au": 0.00017898430310853142,
+      "status": "compared",
+      "position_error_km": 1241.1450173112942,
+      "velocity_error_km_per_s": 0.00043196237257050546
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "year": "2030",
+      "body": "earth",
+      "t_atomic": 537410903.0,
+      "position_error_km": 196494.6777141878,
+      "velocity_error_km_per_s": 0.04101339342041261,
+      "status": "vector_only"
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "year": "2030",
+      "body": "mars",
+      "t_atomic": 537410903.0,
+      "delta_lambda_deg": 0.0030734676073507217,
+      "delta_beta_deg": 0.0012059378300750545,
+      "delta_distance_au": 0.0006728142875735976,
+      "status": "compared",
+      "position_error_km": 5745.533865314478,
+      "velocity_error_km_per_s": 0.0006206311651167543
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "year": "2030",
+      "body": "jupiter",
+      "t_atomic": 537410903.0,
+      "delta_lambda_deg": -0.021717319147825265,
+      "delta_beta_deg": 0.0027851159210998677,
+      "delta_distance_au": -0.000996188085792049,
+      "status": "compared",
+      "position_error_km": 13990.562234688072,
+      "velocity_error_km_per_s": 0.00129126222547342
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "year": "2030",
+      "body": "saturn",
+      "t_atomic": 537410903.0,
+      "delta_lambda_deg": -0.04115145722068547,
+      "delta_beta_deg": -0.0028371266330009526,
+      "delta_distance_au": 0.0010862780773202019,
+      "status": "compared",
+      "position_error_km": 18297.45859694288,
+      "velocity_error_km_per_s": 0.0013323558843089441
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "year": "2030",
+      "body": "uranus",
+      "t_atomic": 537410903.0,
+      "delta_lambda_deg": -0.043142620840256996,
+      "delta_beta_deg": -0.004063994692603948,
+      "delta_distance_au": 0.0005500855963802564,
+      "status": "compared",
+      "position_error_km": 40743.09875879399,
+      "velocity_error_km_per_s": 9.425767626215901e-05
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "year": "2030",
+      "body": "neptune",
+      "t_atomic": 537410903.0,
+      "delta_lambda_deg": -0.03295970064751508,
+      "delta_beta_deg": -0.0008049871393400743,
+      "delta_distance_au": 0.0012101514262461421,
+      "status": "compared",
+      "position_error_km": 32671.456432660078,
+      "velocity_error_km_per_s": 0.0009391984532849147
+    },
+    {
+      "epoch_id": "epoch_2100",
+      "utc_iso": "2100-01-01T12:00:00+00:00",
+      "year": "2100",
+      "body": "sun",
+      "t_atomic": 2746399703.0,
+      "delta_lambda_deg": 0.14439950683879488,
+      "delta_beta_deg": -2.2186563367092655e-05,
+      "delta_distance_au": -2.029792907087824e-07,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_2100",
+      "utc_iso": "2100-01-01T12:00:00+00:00",
+      "year": "2100",
+      "body": "moon",
+      "t_atomic": 2746399703.0,
+      "delta_lambda_deg": -0.0004350808906963266,
+      "delta_beta_deg": -0.0005552844964395454,
+      "delta_distance_au": 2.4924484825442766e-07,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_2100",
+      "utc_iso": "2100-01-01T12:00:00+00:00",
+      "year": "2100",
+      "body": "mercury",
+      "t_atomic": 2746399703.0,
+      "delta_lambda_deg": 0.07931734149582326,
+      "delta_beta_deg": 0.003819316373131265,
+      "delta_distance_au": 0.000517721000589777,
+      "status": "compared",
+      "position_error_km": 35.006740049347655,
+      "velocity_error_km_per_s": 2.9844750819613697e-05
+    },
+    {
+      "epoch_id": "epoch_2100",
+      "utc_iso": "2100-01-01T12:00:00+00:00",
+      "year": "2100",
+      "body": "venus",
+      "t_atomic": 2746399703.0,
+      "delta_lambda_deg": 0.06642301763707792,
+      "delta_beta_deg": 0.0012776703811210322,
+      "delta_distance_au": 0.0027370626723779434,
+      "status": "compared",
+      "position_error_km": 64.00000459948716,
+      "velocity_error_km_per_s": 1.3277115460315232e-05
+    },
+    {
+      "epoch_id": "epoch_2100",
+      "utc_iso": "2100-01-01T12:00:00+00:00",
+      "year": "2100",
+      "body": "earth",
+      "t_atomic": 2746399703.0,
+      "position_error_km": 668562.346301829,
+      "velocity_error_km_per_s": 0.1388955575054402,
+      "status": "vector_only"
+    },
+    {
+      "epoch_id": "epoch_2100",
+      "utc_iso": "2100-01-01T12:00:00+00:00",
+      "year": "2100",
+      "body": "mars",
+      "t_atomic": 2746399703.0,
+      "delta_lambda_deg": -0.208792462931239,
+      "delta_beta_deg": -0.02599174751386868,
+      "delta_distance_au": 0.004210608873769339,
+      "status": "compared",
+      "position_error_km": 7291.999869492197,
+      "velocity_error_km_per_s": 0.0008023600259686432
+    },
+    {
+      "epoch_id": "epoch_2100",
+      "utc_iso": "2100-01-01T12:00:00+00:00",
+      "year": "2100",
+      "body": "jupiter",
+      "t_atomic": 2746399703.0,
+      "delta_lambda_deg": -0.10253075450310689,
+      "delta_beta_deg": 0.004424242458979544,
+      "delta_distance_au": -0.00426784861830054,
+      "status": "compared",
+      "position_error_km": 33099.42447640432,
+      "velocity_error_km_per_s": 0.0027537170020458645
+    },
+    {
+      "epoch_id": "epoch_2100",
+      "utc_iso": "2100-01-01T12:00:00+00:00",
+      "year": "2100",
+      "body": "saturn",
+      "t_atomic": 2746399703.0,
+      "delta_lambda_deg": -0.11217310227749522,
+      "delta_beta_deg": 0.006344050114631905,
+      "delta_distance_au": -0.004370438485597816,
+      "status": "compared",
+      "position_error_km": 145878.09134378936,
+      "velocity_error_km_per_s": 0.0014547975891954007
+    },
+    {
+      "epoch_id": "epoch_2100",
+      "utc_iso": "2100-01-01T12:00:00+00:00",
+      "year": "2100",
+      "body": "uranus",
+      "t_atomic": 2746399703.0,
+      "delta_lambda_deg": -0.1172095760033649,
+      "delta_beta_deg": -0.005246748042987526,
+      "delta_distance_au": 0.004444228859910027,
+      "status": "compared",
+      "position_error_km": 25325.0165766335,
+      "velocity_error_km_per_s": 0.0002542418202872064
+    },
+    {
+      "epoch_id": "epoch_2100",
+      "utc_iso": "2100-01-01T12:00:00+00:00",
+      "year": "2100",
+      "body": "neptune",
+      "t_atomic": 2746399703.0,
+      "delta_lambda_deg": -0.12011487562668322,
+      "delta_beta_deg": -0.0021541128419445554,
+      "delta_distance_au": -0.0040390118063449165,
+      "status": "compared",
+      "position_error_km": 47782.475155098306,
+      "velocity_error_km_per_s": 0.000942008965254395
+    },
+    {
+      "epoch_id": "epoch_2200",
+      "utc_iso": "2200-01-01T12:00:00+00:00",
+      "year": "2200",
+      "body": "sun",
+      "t_atomic": 5902073303.0,
+      "delta_lambda_deg": 0.2907725711780813,
+      "delta_beta_deg": 3.1978274918601635e-05,
+      "delta_distance_au": 1.2669687309285749e-06,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_2200",
+      "utc_iso": "2200-01-01T12:00:00+00:00",
+      "year": "2200",
+      "body": "moon",
+      "t_atomic": 5902073303.0,
+      "delta_lambda_deg": -0.0033929419421951934,
+      "delta_beta_deg": -0.00015947795526738417,
+      "delta_distance_au": 5.872929490814693e-10,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_2200",
+      "utc_iso": "2200-01-01T12:00:00+00:00",
+      "year": "2200",
+      "body": "mercury",
+      "t_atomic": 5902073303.0,
+      "delta_lambda_deg": 0.25167152472789667,
+      "delta_beta_deg": 0.0018540994269675704,
+      "delta_distance_au": 0.0028391018134534818,
+      "status": "compared",
+      "position_error_km": 66.73623264133052,
+      "velocity_error_km_per_s": 8.031813379909963e-05
+    },
+    {
+      "epoch_id": "epoch_2200",
+      "utc_iso": "2200-01-01T12:00:00+00:00",
+      "year": "2200",
+      "body": "venus",
+      "t_atomic": 5902073303.0,
+      "delta_lambda_deg": 0.0917423077272872,
+      "delta_beta_deg": 0.011090949991498622,
+      "delta_distance_au": -0.0037529949388492856,
+      "status": "compared",
+      "position_error_km": 850.1757592827529,
+      "velocity_error_km_per_s": 0.0002711626167235592
+    },
+    {
+      "epoch_id": "epoch_2200",
+      "utc_iso": "2200-01-01T12:00:00+00:00",
+      "year": "2200",
+      "body": "earth",
+      "t_atomic": 5902073303.0,
+      "position_error_km": 1336929.2813745106,
+      "velocity_error_km_per_s": 0.27598012570469854,
+      "status": "vector_only"
+    },
+    {
+      "epoch_id": "epoch_2200",
+      "utc_iso": "2200-01-01T12:00:00+00:00",
+      "year": "2200",
+      "body": "mars",
+      "t_atomic": 5902073303.0,
+      "delta_lambda_deg": -0.6117051316462891,
+      "delta_beta_deg": -0.011000437396251339,
+      "delta_distance_au": -0.007024425805154277,
+      "status": "compared",
+      "position_error_km": 4287.387628956818,
+      "velocity_error_km_per_s": 0.0004259371424409445
+    },
+    {
+      "epoch_id": "epoch_2200",
+      "utc_iso": "2200-01-01T12:00:00+00:00",
+      "year": "2200",
+      "body": "jupiter",
+      "t_atomic": 5902073303.0,
+      "delta_lambda_deg": -0.16946982812697797,
+      "delta_beta_deg": 0.006893076839633805,
+      "delta_distance_au": 0.007103194787141831,
+      "status": "compared",
+      "position_error_km": 17177.40389946444,
+      "velocity_error_km_per_s": 0.0010600883181120227
+    },
+    {
+      "epoch_id": "epoch_2200",
+      "utc_iso": "2200-01-01T12:00:00+00:00",
+      "year": "2200",
+      "body": "saturn",
+      "t_atomic": 5902073303.0,
+      "delta_lambda_deg": -0.19766136961294478,
+      "delta_beta_deg": 0.011164029644732176,
+      "delta_distance_au": 0.006548548256242626,
+      "status": "compared",
+      "position_error_km": 126730.21056218141,
+      "velocity_error_km_per_s": 0.001971349496720978
+    },
+    {
+      "epoch_id": "epoch_2200",
+      "utc_iso": "2200-01-01T12:00:00+00:00",
+      "year": "2200",
+      "body": "uranus",
+      "t_atomic": 5902073303.0,
+      "delta_lambda_deg": -0.2638977318492408,
+      "delta_beta_deg": -0.027468399270385496,
+      "delta_distance_au": 0.0021811471113011294,
+      "status": "compared",
+      "position_error_km": 39177.64726976701,
+      "velocity_error_km_per_s": 0.0002572640303539319
+    },
+    {
+      "epoch_id": "epoch_2200",
+      "utc_iso": "2200-01-01T12:00:00+00:00",
+      "year": "2200",
+      "body": "neptune",
+      "t_atomic": 5902073303.0,
+      "delta_lambda_deg": -0.23452573434392932,
+      "delta_beta_deg": -0.011250456076364213,
+      "delta_distance_au": 0.008652425746323189,
+      "status": "compared",
+      "position_error_km": 81674.78682784057,
+      "velocity_error_km_per_s": 0.0008754824614280698
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "year": "2500",
+      "body": "sun",
+      "t_atomic": 15369180503.0,
+      "delta_lambda_deg": 0.7755185944076857,
+      "delta_beta_deg": -1.0039625799986026e-05,
+      "delta_distance_au": -3.973913592747458e-06,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "year": "2500",
+      "body": "moon",
+      "t_atomic": 15369180503.0,
+      "delta_lambda_deg": -0.0004757696950719037,
+      "delta_beta_deg": -0.000554673509115311,
+      "delta_distance_au": 1.3825760552480665e-08,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "year": "2500",
+      "body": "mercury",
+      "t_atomic": 15369180503.0,
+      "delta_lambda_deg": 0.36495279007993986,
+      "delta_beta_deg": 0.017840320705393764,
+      "delta_distance_au": -0.0033602331517661455,
+      "status": "compared",
+      "position_error_km": 86.04719978630243,
+      "velocity_error_km_per_s": 6.015276350153603e-05
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "year": "2500",
+      "body": "venus",
+      "t_atomic": 15369180503.0,
+      "delta_lambda_deg": 3.6009873261127154,
+      "delta_beta_deg": -0.20567546786022461,
+      "delta_distance_au": 0.008846511848562999,
+      "status": "compared",
+      "position_error_km": 1066.353760311286,
+      "velocity_error_km_per_s": 0.0003854756245380785
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "year": "2500",
+      "body": "earth",
+      "t_atomic": 15369180503.0,
+      "position_error_km": 3487742.9676339263,
+      "velocity_error_km_per_s": 0.7162624367422128,
+      "status": "vector_only"
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "year": "2500",
+      "body": "mars",
+      "t_atomic": 15369180503.0,
+      "delta_lambda_deg": -0.019131690025744774,
+      "delta_beta_deg": 0.03658427810961429,
+      "delta_distance_au": 0.0030296328285457363,
+      "status": "compared",
+      "position_error_km": 10014.776849500511,
+      "velocity_error_km_per_s": 0.0010855309568631438
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "year": "2500",
+      "body": "jupiter",
+      "t_atomic": 15369180503.0,
+      "status": "no_reference"
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "year": "2500",
+      "body": "saturn",
+      "t_atomic": 15369180503.0,
+      "status": "no_reference"
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "year": "2500",
+      "body": "uranus",
+      "t_atomic": 15369180503.0,
+      "status": "no_reference"
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "year": "2500",
+      "body": "neptune",
+      "t_atomic": 15369180503.0,
+      "status": "no_reference"
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "year": "3000",
+      "body": "sun",
+      "t_atomic": 31147634903.0,
+      "delta_lambda_deg": 1.569633013844964,
+      "delta_beta_deg": -6.330711765448568e-05,
+      "delta_distance_au": -3.301787889786745e-05,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "year": "3000",
+      "body": "moon",
+      "t_atomic": 31147634903.0,
+      "delta_lambda_deg": -0.004136664471616314,
+      "delta_beta_deg": 0.000225742193283196,
+      "delta_distance_au": -1.8676065317380433e-07,
+      "status": "compared"
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "year": "3000",
+      "body": "mercury",
+      "t_atomic": 31147634903.0,
+      "delta_lambda_deg": 0.734773271858046,
+      "delta_beta_deg": 0.03548126218101616,
+      "delta_distance_au": -0.007308898419016607,
+      "status": "compared",
+      "position_error_km": 190.9022429492925,
+      "velocity_error_km_per_s": 0.00015003718597638338
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "year": "3000",
+      "body": "venus",
+      "t_atomic": 31147634903.0,
+      "delta_lambda_deg": 0.5543093100261558,
+      "delta_beta_deg": 0.04109848539597438,
+      "delta_distance_au": 0.025498241170852864,
+      "status": "compared",
+      "position_error_km": 1178.0081733119014,
+      "velocity_error_km_per_s": 0.0003770796373727499
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "year": "3000",
+      "body": "earth",
+      "t_atomic": 31147634903.0,
+      "position_error_km": 7044874.618249939,
+      "velocity_error_km_per_s": 1.4490190511286143,
+      "status": "vector_only"
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "year": "3000",
+      "body": "mars",
+      "t_atomic": 31147634903.0,
+      "status": "no_reference"
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "year": "3000",
+      "body": "jupiter",
+      "t_atomic": 31147634903.0,
+      "status": "no_reference"
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "year": "3000",
+      "body": "saturn",
+      "t_atomic": 31147634903.0,
+      "status": "no_reference"
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "year": "3000",
+      "body": "uranus",
+      "t_atomic": 31147634903.0,
+      "status": "no_reference"
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "year": "3000",
+      "body": "neptune",
+      "t_atomic": 31147634903.0,
+      "status": "no_reference"
+    }
+  ],
+  "summary_by_body": {
+    "sun": {
+      "delta_lambda_deg": {
+        "mean": 0.13424953642657655,
+        "rms": 0.5544947063105574,
+        "max": 1.569633013844964,
+        "max_abs": 1.569633013844964,
+        "epoch_of_max": "epoch_3000",
+        "n": 12
+      },
+      "delta_beta_deg": {
+        "mean": -1.3684490404383367e-05,
+        "rms": 3.215698228519072e-05,
+        "max": -6.330711765448568e-05,
+        "max_abs": 6.330711765448568e-05,
+        "epoch_of_max": "epoch_3000",
+        "n": 12
+      },
+      "delta_distance_au": {
+        "mean": -4.298864335394725e-06,
+        "rms": 1.108251796029685e-05,
+        "max": -3.301787889786745e-05,
+        "max_abs": 3.301787889786745e-05,
+        "epoch_of_max": "epoch_3000",
+        "n": 12
+      },
+      "position_error_km": null,
+      "velocity_error_km_per_s": null,
+      "epochs_compared": 12
+    },
+    "moon": {
+      "delta_lambda_deg": {
+        "mean": -0.001218347521909043,
+        "rms": 0.005472979060349888,
+        "max": -0.014056544321249476,
+        "max_abs": 0.014056544321249476,
+        "epoch_of_max": "epoch_1600",
+        "n": 12
+      },
+      "delta_beta_deg": {
+        "mean": 3.749366413081009e-05,
+        "rms": 0.0004042662774861659,
+        "max": 0.0008181845205734728,
+        "max_abs": 0.0008181845205734728,
+        "epoch_of_max": "epoch_1900",
+        "n": 12
+      },
+      "delta_distance_au": {
+        "mean": -2.213692461135493e-08,
+        "rms": 1.6878245339228847e-07,
+        "max": -2.7608484249501755e-07,
+        "max_abs": 2.7608484249501755e-07,
+        "epoch_of_max": "epoch_1800",
+        "n": 12
+      },
+      "position_error_km": null,
+      "velocity_error_km_per_s": null,
+      "epochs_compared": 12
+    },
+    "mercury": {
+      "delta_lambda_deg": {
+        "mean": 0.0409393324099625,
+        "rms": 0.3085491328108082,
+        "max": 0.734773271858046,
+        "max_abs": 0.734773271858046,
+        "epoch_of_max": "epoch_3000",
+        "n": 12
+      },
+      "delta_beta_deg": {
+        "mean": 0.003441646891301109,
+        "rms": 0.012492925508299063,
+        "max": 0.03548126218101616,
+        "max_abs": 0.03548126218101616,
+        "epoch_of_max": "epoch_3000",
+        "n": 12
+      },
+      "delta_distance_au": {
+        "mean": -0.0008291609275964026,
+        "rms": 0.0029545672331681917,
+        "max": -0.007308898419016607,
+        "max_abs": 0.007308898419016607,
+        "epoch_of_max": "epoch_3000",
+        "n": 12
+      },
+      "position_error_km": {
+        "mean": 77.57915845953416,
+        "rms": 87.82117851085461,
+        "max": 190.9022429492925,
+        "max_abs": 190.9022429492925,
+        "epoch_of_max": "epoch_3000",
+        "n": 12
+      },
+      "velocity_error_km_per_s": {
+        "mean": 6.46977563811586e-05,
+        "rms": 7.250855082244739e-05,
+        "max": 0.00015003718597638338,
+        "max_abs": 0.00015003718597638338,
+        "epoch_of_max": "epoch_3000",
+        "n": 12
+      },
+      "epochs_compared": 12
+    },
+    "venus": {
+      "delta_lambda_deg": {
+        "mean": 0.14893282025203428,
+        "rms": 1.2824351860830447,
+        "max": 3.6009873261127154,
+        "max_abs": 3.6009873261127154,
+        "epoch_of_max": "epoch_2500",
+        "n": 12
+      },
+      "delta_beta_deg": {
+        "mean": -0.016986477616453204,
+        "rms": 0.061098859388761625,
+        "max": -0.20567546786022461,
+        "max_abs": 0.20567546786022461,
+        "epoch_of_max": "epoch_2500",
+        "n": 12
+      },
+      "delta_distance_au": {
+        "mean": 0.0035903695084544877,
+        "rms": 0.008419807391256853,
+        "max": 0.025498241170852864,
+        "max_abs": 0.025498241170852864,
+        "epoch_of_max": "epoch_3000",
+        "n": 12
+      },
+      "position_error_km": {
+        "mean": 996.8424581643,
+        "rms": 1067.6438947232843,
+        "max": 1429.7511935564814,
+        "max_abs": 1429.7511935564814,
+        "epoch_of_max": "epoch_1700",
+        "n": 12
+      },
+      "velocity_error_km_per_s": {
+        "mean": 0.0003227205659508624,
+        "rms": 0.00034737941163456675,
+        "max": 0.0004573295183422113,
+        "max_abs": 0.0004573295183422113,
+        "epoch_of_max": "epoch_1700",
+        "n": 12
+      },
+      "epochs_compared": 12
+    },
+    "earth": {
+      "delta_lambda_deg": null,
+      "delta_beta_deg": null,
+      "delta_distance_au": null,
+      "position_error_km": {
+        "mean": 1620266.3154441314,
+        "rms": 2520633.5272085844,
+        "max": 7044874.618249939,
+        "max_abs": 7044874.618249939,
+        "epoch_of_max": "epoch_3000",
+        "n": 12
+      },
+      "velocity_error_km_per_s": {
+        "mean": 0.3354078118841912,
+        "rms": 0.5201417845492996,
+        "max": 1.4490190511286143,
+        "max_abs": 1.4490190511286143,
+        "epoch_of_max": "epoch_3000",
+        "n": 12
+      },
+      "epochs_compared": 12
+    },
+    "mars": {
+      "delta_lambda_deg": {
+        "mean": -0.04679708479793128,
+        "rms": 0.22047487529890003,
+        "max": -0.6117051316462891,
+        "max_abs": 0.6117051316462891,
+        "epoch_of_max": "epoch_2200",
+        "n": 10
+      },
+      "delta_beta_deg": {
+        "mean": -0.003164395372349878,
+        "rms": 0.015846834831448067,
+        "max": 0.03658427810961429,
+        "max_abs": 0.03658427810961429,
+        "epoch_of_max": "epoch_2500",
+        "n": 10
+      },
+      "delta_distance_au": {
+        "mean": 0.0017213089131865368,
+        "rms": 0.00502181576607744,
+        "max": 0.012161456638845936,
+        "max_abs": 0.012161456638845936,
+        "epoch_of_max": "epoch_1700",
+        "n": 10
+      },
+      "position_error_km": {
+        "mean": 6467.738124207982,
+        "rms": 6655.539183700478,
+        "max": 10014.776849500511,
+        "max_abs": 10014.776849500511,
+        "epoch_of_max": "epoch_2500",
+        "n": 10
+      },
+      "velocity_error_km_per_s": {
+        "mean": 0.0006932838113534851,
+        "rms": 0.0007178580477905918,
+        "max": 0.0010855309568631438,
+        "max_abs": 0.0010855309568631438,
+        "epoch_of_max": "epoch_2500",
+        "n": 10
+      },
+      "epochs_compared": 10
+    },
+    "jupiter": {
+      "delta_lambda_deg": {
+        "mean": 0.03806154955302274,
+        "rms": 0.15752976899453094,
+        "max": 0.3406278713102182,
+        "max_abs": 0.3406278713102182,
+        "epoch_of_max": "epoch_1800",
+        "n": 9
+      },
+      "delta_beta_deg": {
+        "mean": 6.4506645547265e-06,
+        "rms": 0.015568508750374455,
+        "max": 0.031795115251585016,
+        "max_abs": 0.031795115251585016,
+        "epoch_of_max": "epoch_1800",
+        "n": 9
+      },
+      "delta_distance_au": {
+        "mean": 0.0003962581471560848,
+        "rms": 0.003059829643699784,
+        "max": 0.007103194787141831,
+        "max_abs": 0.007103194787141831,
+        "epoch_of_max": "epoch_2200",
+        "n": 9
+      },
+      "position_error_km": {
+        "mean": 19009.837827699324,
+        "rms": 23447.400589157874,
+        "max": 45901.512023477575,
+        "max_abs": 45901.512023477575,
+        "epoch_of_max": "epoch_1900",
+        "n": 9
+      },
+      "velocity_error_km_per_s": {
+        "mean": 0.0013712641069073238,
+        "rms": 0.0015289376522953915,
+        "max": 0.0027537170020458645,
+        "max_abs": 0.0027537170020458645,
+        "epoch_of_max": "epoch_2100",
+        "n": 9
+      },
+      "epochs_compared": 9
+    },
+    "saturn": {
+      "delta_lambda_deg": {
+        "mean": 0.0031347445423708376,
+        "rms": 0.13635132038820577,
+        "max": 0.2878478660302335,
+        "max_abs": 0.2878478660302335,
+        "epoch_of_max": "epoch_1800",
+        "n": 8
+      },
+      "delta_beta_deg": {
+        "mean": 0.003014963521195055,
+        "rms": 0.00980910480176775,
+        "max": 0.021105041344347653,
+        "max_abs": 0.021105041344347653,
+        "epoch_of_max": "epoch_1800",
+        "n": 8
+      },
+      "delta_distance_au": {
+        "mean": 0.000824316218980492,
+        "rms": 0.0032163910685227876,
+        "max": 0.006548548256242626,
+        "max_abs": 0.006548548256242626,
+        "epoch_of_max": "epoch_2200",
+        "n": 8
+      },
+      "position_error_km": {
+        "mean": 102292.84981803714,
+        "rms": 121961.84033170406,
+        "max": 234363.7847401364,
+        "max_abs": 234363.7847401364,
+        "epoch_of_max": "epoch_1900",
+        "n": 8
+      },
+      "velocity_error_km_per_s": {
+        "mean": 0.0015946103026531484,
+        "rms": 0.001647343168958912,
+        "max": 0.0023679840309363473,
+        "max_abs": 0.0023679840309363473,
+        "epoch_of_max": "epoch_1900",
+        "n": 8
+      },
+      "epochs_compared": 8
+    },
+    "uranus": {
+      "delta_lambda_deg": {
+        "mean": 0.031215041828136354,
+        "rms": 0.18345104427922604,
+        "max": 0.3843493345628275,
+        "max_abs": 0.3843493345628275,
+        "epoch_of_max": "epoch_1700",
+        "n": 9
+      },
+      "delta_beta_deg": {
+        "mean": -0.0015104531088214908,
+        "rms": 0.01672522321322471,
+        "max": 0.039533071714182355,
+        "max_abs": 0.039533071714182355,
+        "epoch_of_max": "epoch_1700",
+        "n": 9
+      },
+      "delta_distance_au": {
+        "mean": 0.001970898653722328,
+        "rms": 0.003378667254694754,
+        "max": 0.008520139007796246,
+        "max_abs": 0.008520139007796246,
+        "epoch_of_max": "epoch_1800",
+        "n": 9
+      },
+      "position_error_km": {
+        "mean": 27989.74817291898,
+        "rms": 30117.971122375726,
+        "max": 40743.09875879399,
+        "max_abs": 40743.09875879399,
+        "epoch_of_max": "epoch_2030",
+        "n": 9
+      },
+      "velocity_error_km_per_s": {
+        "mean": 0.00017290541738085863,
+        "rms": 0.00018729085151382747,
+        "max": 0.0002572640303539319,
+        "max_abs": 0.0002572640303539319,
+        "epoch_of_max": "epoch_2200",
+        "n": 9
+      },
+      "epochs_compared": 9
+    },
+    "neptune": {
+      "delta_lambda_deg": {
+        "mean": 0.030730250018089687,
+        "rms": 0.16919401293609151,
+        "max": 0.34728062428811546,
+        "max_abs": 0.34728062428811546,
+        "epoch_of_max": "epoch_1700",
+        "n": 9
+      },
+      "delta_beta_deg": {
+        "mean": -0.0014237480298949284,
+        "rms": 0.009516700961246422,
+        "max": -0.020661895148892606,
+        "max_abs": 0.020661895148892606,
+        "epoch_of_max": "epoch_1800",
+        "n": 9
+      },
+      "delta_distance_au": {
+        "mean": -0.0002215730662330865,
+        "rms": 0.005768412459845135,
+        "max": -0.012370663699567075,
+        "max_abs": 0.012370663699567075,
+        "epoch_of_max": "epoch_1700",
+        "n": 9
+      },
+      "position_error_km": {
+        "mean": 40181.87145816504,
+        "rms": 46954.58921920372,
+        "max": 81674.78682784057,
+        "max_abs": 81674.78682784057,
+        "epoch_of_max": "epoch_2200",
+        "n": 9
+      },
+      "velocity_error_km_per_s": {
+        "mean": 0.0009202864316844946,
+        "rms": 0.0009205553954227396,
+        "max": 0.0009500099084561448,
+        "max_abs": 0.0009500099084561448,
+        "epoch_of_max": "epoch_1700",
+        "n": 9
+      },
+      "epochs_compared": 9
+    }
+  }
+}

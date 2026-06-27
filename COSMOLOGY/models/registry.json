@@ -1,0 +1,53 @@
+{
+  "generated_note": "Phase 8 scientific model registry; implementations are not relocated here",
+  "models": [
+    {
+      "id": "vsop87b",
+      "name": "VSOP87B (truncated)",
+      "role": "Heliocentric planetary L, B, R; geocentric Sun from Earth",
+      "implementation": [
+        "COSMOLOGY.ephemeris.planet_pipeline",
+        "COSMOLOGY.ephemeris.vsop87",
+        "COSMOLOGY.ephemeris.vsop87_data",
+        "COSMOLOGY.ephemeris.vsop87_planet_rb_data"
+      ],
+      "coefficient_source": "IMCCE VSOP87B via scripts/parse_vsop87d_imcce.py",
+      "frame": "ECLIPTIC_J2000",
+      "provenance_doc": "DATA/reference/theory_registry.json"
+    },
+    {
+      "id": "meeus_ch47",
+      "name": "Meeus Chapter 47 lunar",
+      "role": "Geocentric Moon position and phase helpers",
+      "implementation": [
+        "COSMOLOGY.astronomy.lunar",
+        "COSMOLOGY.astronomy.meeus_ch47",
+        "COSMOLOGY.astronomy.meeus_ch47_tables"
+      ],
+      "frame": "ECLIPTIC_J2000",
+      "provenance_doc": "DATA/reference/theory_registry.json"
+    },
+    {
+      "id": "iau2000b",
+      "name": "IAU 2000B nutation",
+      "role": "Nutation in longitude and obliquity",
+      "implementation": ["COSMOLOGY.orientation.iau2000b"],
+      "provenance_doc": "DATA/reference/theory_registry.json"
+    },
+    {
+      "id": "iau2006",
+      "name": "IAU 2006 precession",
+      "role": "Precession angles (P03 theory)",
+      "implementation": ["COSMOLOGY.orientation.precession"],
+      "provenance_doc": "DATA/reference/theory_registry.json"
+    },
+    {
+      "id": "velocity_fd",
+      "name": "Central finite-difference velocity",
+      "role": "Planetary heliocentric velocity AU/day",
+      "implementation": ["COSMOLOGY.ephemeris.planet_velocity"],
+      "parameters": { "dt_seconds": 60 },
+      "provenance_doc": "DATA/reference/theory_registry.json"
+    }
+  ]
+}

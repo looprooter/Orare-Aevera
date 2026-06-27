@@ -1,0 +1,285 @@
+{
+  "manifest_version": "1",
+  "product": {
+    "name": "Orae Aevara",
+    "version": "1.0.1",
+    "slug": "AstroApp"
+  },
+  "release": {
+    "certified_artifact_id": "calendar_v1-1-1",
+    "calendar_mode": "artifact",
+    "artifact_format_version": 2,
+    "purity_bundle": true
+  },
+  "launcher": {
+    "entrypoints": {
+      "windows_start": "start_orae_aevara.bat",
+      "windows_stop": "stop_orae_aevara.bat",
+      "unix_start": "start_orae_aevara.sh",
+      "unix_stop": "stop_orae_aevara.sh"
+    },
+    "orchestrator": "scripts/orae_aevara_launcher.py",
+    "validate_command": "poetry run python scripts/orae_aevara_launcher.py validate",
+    "api_url_default": "http://127.0.0.1:8000",
+    "frontend_url_default": "http://127.0.0.1:8000/observatory",
+    "phase": "21.2"
+  },
+  "toolchain": {
+    "python": {
+      "minimum_version": "3.10",
+      "package_manager": "poetry",
+      "install_command": "poetry install --with api"
+    },
+    "node": {
+      "minimum_version": "18",
+      "package_manager": "npm",
+      "install_command": "cd AstroApp && npm install",
+      "required_at_runtime": false,
+      "required_for_frontend_rebuild": true
+    },
+    "required_on_path_runtime": ["poetry"],
+    "required_on_path_developer": ["poetry", "node", "npm", "npx"]
+  },
+  "python_packages": {
+    "declared_api_group": [
+      "fastapi>=0.136.3,<0.137.0",
+      "uvicorn[standard]>=0.48.0,<0.49.0"
+    ],
+    "locked_runtime_closure": [
+      "annotated-doc==0.0.4",
+      "annotated-types==0.7.0",
+      "anyio==4.13.0",
+      "click==8.4.1",
+      "colorama==0.4.6",
+      "exceptiongroup==1.3.1",
+      "fastapi==0.136.3",
+      "h11==0.16.0",
+      "httptools==0.8.0",
+      "idna==3.17",
+      "pydantic==2.13.4",
+      "pydantic-core==2.46.4",
+      "python-dotenv==1.2.2",
+      "pyyaml==6.0.3",
+      "starlette==1.2.1",
+      "typing-extensions==4.15.0",
+      "typing-inspection==0.4.2",
+      "uvicorn==0.48.0",
+      "uvloop==0.22.1",
+      "watchfiles==1.2.0",
+      "websockets==16.0"
+    ],
+    "source_tree_packages": [
+      "api",
+      "COSMOLOGY",
+      "CALENDAR",
+      "DATA"
+    ],
+    "optional_source_packages": [
+      "DIVINATION"
+    ],
+    "not_required_at_runtime": [
+      "pytest",
+      "pygments",
+      "pluggy",
+      "iniconfig",
+      "packaging",
+      "tomli"
+    ]
+  },
+  "node_packages": {
+    "install_root": "AstroApp",
+    "production_dependencies": {
+      "@expo/ui": "~56.0.15",
+      "expo": "~56.0.8",
+      "expo-constants": "~56.0.16",
+      "expo-device": "~56.0.4",
+      "expo-font": "~56.0.5",
+      "expo-glass-effect": "~56.0.4",
+      "expo-image": "~56.0.9",
+      "expo-linking": "~56.0.13",
+      "expo-router": "~56.2.8",
+      "expo-splash-screen": "~56.0.10",
+      "expo-status-bar": "~56.0.4",
+      "expo-symbols": "~56.0.5",
+      "expo-system-ui": "~56.0.5",
+      "expo-web-browser": "~56.0.5",
+      "react": "19.2.3",
+      "react-dom": "19.2.3",
+      "react-native": "0.85.3",
+      "react-native-gesture-handler": "~2.31.1",
+      "react-native-reanimated": "4.3.1",
+      "react-native-safe-area-context": "~5.7.0",
+      "react-native-screens": "4.25.2",
+      "react-native-web": "~0.21.0",
+      "react-native-worklets": "0.8.3"
+    },
+    "dev_dependencies": {
+      "@types/react": "~19.2.2",
+      "typescript": "~6.0.3"
+    },
+    "required_installed": "frontend/dist/index.html"
+  },
+  "static_frontend": {
+    "export_directory": "frontend/dist",
+    "build_script": "scripts/build_static_frontend.py",
+    "required_pages": ["index.html", "observatory.html", "calendar.html"]
+  },
+  "data_directories": {
+    "runtime_required": [
+      {
+        "path": "DATA/reference/elp82b",
+        "purpose": "ELP lunar ephemeris coefficients (ELP1–ELP36) for Observatory live pipeline",
+        "verified_by_launcher": "DATA/reference/elp82b/ELP1"
+      }
+    ],
+    "runtime_optional": [
+      {
+        "path": "DATA/reference",
+        "purpose": "Theory/constants registries — not on primary UI hot path",
+        "note": "May be referenced by metadata or diagnostics routes"
+      },
+      {
+        "path": "DATA/horizons",
+        "purpose": "Frozen Horizons validation vectors — observatory audit routes only"
+      },
+      {
+        "path": "DATA/validation",
+        "purpose": "Validation snapshots — not used by Calendar/Observatory primary tabs"
+      }
+    ]
+  },
+  "artifact_bundle": {
+    "active_id": "calendar_v1-1-1",
+    "root": "CALENDAR/models/artifacts/calendar_v1-1-1",
+    "registry": "CALENDAR/models/artifacts/registry.json",
+    "required_files": [
+      "manifest.json",
+      "registry.json",
+      "temporal_index.json",
+      "swas_snapshot.json",
+      "index.json"
+    ],
+    "required_directories": [
+      "month_panels"
+    ],
+    "panel_count": 444,
+    "approximate_size_bytes": 17364407,
+    "historical_retained": [
+      "legacy/artifacts/calendar_v1-1-12"
+    ]
+  },
+  "configuration": {
+    "backend": [
+      {
+        "path": "CALENDAR/config/calendar_settings.py",
+        "purpose": "Engine lineage and default mode (SETTINGS.mode=artifact)"
+      },
+      {
+        "path": "CALENDAR/models/artifacts/registry.json",
+        "purpose": "Active artifact pointer"
+      },
+      {
+        "path": "CALENDAR/events/graphs/registry.json",
+        "purpose": "Event graph lineage pointer (graphs embedded in artifact at runtime)"
+      },
+      {
+        "path": "pyproject.toml",
+        "purpose": "Poetry package definition"
+      },
+      {
+        "path": "poetry.lock",
+        "purpose": "Locked Python dependencies"
+      }
+    ],
+    "frontend": [
+      {
+        "path": "AstroApp/app.json",
+        "purpose": "Expo product config, icons, splash"
+      },
+      {
+        "path": "AstroApp/app.config.js",
+        "purpose": "Env injection for API URL"
+      },
+      {
+        "path": "AstroApp/package.json",
+        "purpose": "Node dependencies"
+      },
+      {
+        "path": "AstroApp/package-lock.json",
+        "purpose": "Locked Node dependencies"
+      },
+      {
+        "path": "AstroApp/.env",
+        "purpose": "Optional EXPO_PUBLIC_COSMIC_API_URL override (launcher sets at runtime)"
+      }
+    ],
+    "runtime_state": [
+      {
+        "path": ".orae_aevara/runtime.json",
+        "purpose": "Launcher PID tracking (created at start, removed at stop)"
+      }
+    ]
+  },
+  "environment_variables": {
+    "backend": [
+      {
+        "name": "ORACLE_CALENDAR_MODE",
+        "required": true,
+        "value": "artifact",
+        "set_by": "launcher"
+      }
+    ],
+    "frontend": [
+      {
+        "name": "ORAE_STATIC_FRONTEND_DIR",
+        "required": true,
+        "default": "frontend/dist",
+        "set_by": "launcher",
+        "purpose": "Enables FastAPI static UI mount (Phase 20.5)"
+      },
+      {
+        "name": "EXPO_PUBLIC_COSMIC_API_URL",
+        "required": true,
+        "default": "http://127.0.0.1:8000",
+        "set_by": "build_static_frontend.py at export time",
+        "purpose": "API base URL baked into static JS bundle"
+      }
+    ],
+    "optional": [
+      {
+        "name": "ORACLE_OBSERVATORY_LIVE",
+        "purpose": "Enable live Horizons health probe in observatory diagnostics"
+      }
+    ]
+  },
+  "api_entrypoint": {
+    "module": "api.server:app",
+    "command": "poetry run uvicorn api.server:app --host 127.0.0.1 --port 8000",
+    "health_check": "GET /health"
+  },
+  "frontend_entrypoint": {
+    "directory": "frontend/dist",
+    "served_by": "api.server:app via api/static_ui.py",
+    "build_command": "poetry run python scripts/build_static_frontend.py",
+    "primary_routes": [
+      "/observatory",
+      "/calendar"
+    ],
+    "runtime_requires_node": false
+  },
+  "frontend_source": {
+    "directory": "AstroApp",
+    "dev_command": "npx expo start --web",
+    "note": "Source tree for UI rebuilds only — not started by launcher"
+  },
+  "assets": {
+    "app_icon": "AstroApp/assets/images/icon.png",
+    "android_adaptive_foreground": "AstroApp/assets/images/android-icon-foreground.png",
+    "android_adaptive_background": "AstroApp/assets/images/android-icon-background.png",
+    "favicon": "AstroApp/assets/images/favicon.png",
+    "splash": "AstroApp/assets/images/splash-icon.png"
+  },
+  "documentation_user_facing": [
+    "README_FIRST_RUN.md"
+  ]
+}

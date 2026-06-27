@@ -1,0 +1,1008 @@
+{
+  "dependency_graph": {
+    "allowed_edges": [
+      {
+        "from": "EVENT_GRAPH",
+        "to": "DYNAMIC_CYCLE_INDEXER",
+        "type": "timestamps/events"
+      },
+      {
+        "from": "CALENDAR_SPECIFIER",
+        "to": "CALENDAR_INDEXER",
+        "type": "rules"
+      },
+      {
+        "from": "CALENDAR_INDEXER",
+        "to": "UI",
+        "type": "indexed_registry_read"
+      },
+      {
+        "from": "DYNAMIC_CYCLE_INDEXER",
+        "to": "CALENDAR_SYNTHESIZER",
+        "type": "projection"
+      }
+    ],
+    "detected_leaks": [
+      {
+        "evidence": "lunar_week_builder._chunk_span_length uses spec.lunar_week_max_columns",
+        "flag": "INDEXER_PRESENTATION_COUPLING",
+        "source_layer": "CALENDAR_INDEXER",
+        "target_layer": "UI"
+      },
+      {
+        "evidence": "Documented owner of panel_membership is SYNTHESIZER; runtime assigns in INDEXER",
+        "flag": "INDEXER_UI_LEAKAGE",
+        "source_layer": "CALENDAR_INDEXER",
+        "target_layer": "CALENDAR_SYNTHESIZER"
+      }
+    ],
+    "pipeline": [
+      "EVENT_GRAPH",
+      "DYNAMIC_CYCLE_INDEXER",
+      "CALENDAR_SPECIFIER",
+      "CALENDAR_INDEXER",
+      "CALENDAR_SYNTHESIZER",
+      "UI"
+    ],
+    "static_hit_counts": {
+      "EVENT_GRAPH_CALENDAR_LEAKAGE": 0,
+      "INDEXER_PRESENTATION_COUPLING": 2,
+      "INDEXER_UI_LEAKAGE": 0,
+      "SPECIFIER_INSTANCE_LEAKAGE": 1
+    }
+  },
+  "indexer_id": "calendar_indexer_v6_truth_layer",
+  "leak_edges": [
+    {
+      "evidence": "lunar_week_builder._chunk_span_length uses spec.lunar_week_max_columns",
+      "flag": "INDEXER_PRESENTATION_COUPLING",
+      "source_layer": "CALENDAR_INDEXER",
+      "target_layer": "UI"
+    },
+    {
+      "evidence": "Documented owner of panel_membership is SYNTHESIZER; runtime assigns in INDEXER",
+      "flag": "INDEXER_UI_LEAKAGE",
+      "source_layer": "CALENDAR_INDEXER",
+      "target_layer": "CALENDAR_SYNTHESIZER"
+    }
+  ],
+  "lunar_week_independence": {
+    "continuation_chunks_without_phase_col1": 0,
+    "identity_is_lunar_week_index_only": true,
+    "note": "Lunar weeks are indexed by lunar_week_index and SI-day intervals alone. panel_membership is projection metadata currently assigned in indexer on all weeks.",
+    "panel_fields_required_for_identity": false,
+    "total_lunar_weeks": 1831,
+    "weeks_length_lte_2": 0,
+    "weeks_with_overflow_flags": 0,
+    "weeks_with_panel_fields_assigned_in_indexer": 0
+  },
+  "max_cols_trace": [
+    {
+      "classification": "ontology",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\__init__.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "LUNAR_WEEK_COLUMNS,",
+      "line_number": 7,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Specifier defines lunar week column cardinality"
+    },
+    {
+      "classification": "ontology",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\__init__.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "LUNAR_WEEK_MAX_COLUMNS,",
+      "line_number": 22,
+      "pattern": "LUNAR_WEEK_MAX_COLUMNS",
+      "rationale": "Specifier defines lunar week column cardinality"
+    },
+    {
+      "classification": "ontology",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\__init__.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "\"LUNAR_WEEK_COLUMNS\",",
+      "line_number": 69,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Specifier defines lunar week column cardinality"
+    },
+    {
+      "classification": "ontology",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\__init__.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "\"LUNAR_WEEK_MAX_COLUMNS\",",
+      "line_number": 70,
+      "pattern": "LUNAR_WEEK_MAX_COLUMNS",
+      "rationale": "Specifier defines lunar week column cardinality"
+    },
+    {
+      "classification": "alignment",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\__init__.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "LUNAR_WEEK_COLUMNS,",
+      "line_number": 16,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "ALIGN rule: column position equals day position (1..8)"
+    },
+    {
+      "classification": "alignment",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\__init__.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "\"LUNAR_WEEK_COLUMNS\",",
+      "line_number": 45,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "ALIGN rule: column position equals day position (1..8)"
+    },
+    {
+      "classification": "alignment",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\alignment_rules.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "4. Phase-to-column alignment \u2014 column 1 = anchor phase; columns 2\u20138 = derived illumination",
+      "line_number": 10,
+      "pattern": "literal_8",
+      "rationale": "ALIGN rule: column position equals day position (1..8)"
+    },
+    {
+      "classification": "alignment",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\alignment_rules.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "LUNAR_WEEK_COLUMNS = 8",
+      "line_number": 79,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "ALIGN rule: column position equals day position (1..8)"
+    },
+    {
+      "classification": "alignment",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\alignment_rules.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "DERIVED_ILLUMINATION_COLUMN_END = 8",
+      "line_number": 82,
+      "pattern": "literal_8",
+      "rationale": "ALIGN rule: column position equals day position (1..8)"
+    },
+    {
+      "classification": "alignment",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\alignment_rules.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "summary=\"Column 1 = anchor phase day; columns 2\u20138 = derived illumination progression.\",",
+      "line_number": 141,
+      "pattern": "literal_8",
+      "rationale": "ALIGN rule: column position equals day position (1..8)"
+    },
+    {
+      "classification": "alignment",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\alignment_rules.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "\"\"\"Rule 4 \u2014 columns 2\u20138 carry derived illumination progression.\"\"\"",
+      "line_number": 185,
+      "pattern": "literal_8",
+      "rationale": "ALIGN rule: column position equals day position (1..8)"
+    },
+    {
+      "classification": "alignment",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\alignment_rules.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "if not (1 <= lunar_week_day_index <= LUNAR_WEEK_COLUMNS):",
+      "line_number": 210,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "ALIGN rule: column position equals day position (1..8)"
+    },
+    {
+      "classification": "alignment",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\alignment_rules.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "if not (1 <= column_index <= LUNAR_WEEK_COLUMNS):",
+      "line_number": 212,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "ALIGN rule: column position equals day position (1..8)"
+    },
+    {
+      "classification": "alignment",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\enforcement.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "LUNAR_WEEK_COLUMNS,",
+      "line_number": 13,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "ALIGN rule: column position equals day position (1..8)"
+    },
+    {
+      "classification": "alignment",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\enforcement.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "day.lunar_week_day_index <= LUNAR_WEEK_COLUMNS",
+      "line_number": 58,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "ALIGN rule: column position equals day position (1..8)"
+    },
+    {
+      "classification": "ontology",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\specification.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "LUNAR_WEEK_MAX_COLUMNS = 8",
+      "line_number": 23,
+      "pattern": "LUNAR_WEEK_MAX_COLUMNS",
+      "rationale": "Specifier defines lunar week column cardinality"
+    },
+    {
+      "classification": "ontology",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\specification.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "Column 1 = quarter anchor label. Columns 2\u20138 = specifier illumination map.",
+      "line_number": 76,
+      "pattern": "literal_8",
+      "rationale": "Specifier defines lunar week column cardinality"
+    },
+    {
+      "classification": "ontology",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\specification.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "if labels is None or column > LUNAR_WEEK_MAX_COLUMNS:",
+      "line_number": 84,
+      "pattern": "LUNAR_WEEK_MAX_COLUMNS",
+      "rationale": "Specifier defines lunar week column cardinality"
+    },
+    {
+      "classification": "ontology",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\specification.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "lunar_week_max_columns: int = LUNAR_WEEK_MAX_COLUMNS",
+      "line_number": 103,
+      "pattern": "LUNAR_WEEK_MAX_COLUMNS",
+      "rationale": "Specifier defines lunar week column cardinality"
+    },
+    {
+      "classification": "ontology",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\structure_rules.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "LUNAR_WEEK_CONSTRUCTION_CHUNK_SIZE = 8",
+      "line_number": 14,
+      "pattern": "literal_8",
+      "rationale": "Specifier defines lunar week column cardinality"
+    },
+    {
+      "classification": "ontology",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\structure_rules.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "LUNAR_WEEK_MAX_COLUMNS = LUNAR_WEEK_CONSTRUCTION_CHUNK_SIZE",
+      "line_number": 15,
+      "pattern": "LUNAR_WEEK_MAX_COLUMNS",
+      "rationale": "Specifier defines lunar week column cardinality"
+    },
+    {
+      "classification": "indexer_structural",
+      "file": "CALENDAR\\CALENDAR_INDEXER\\lunar_week_builder.py",
+      "layer": "CALENDAR_INDEXER",
+      "line_excerpt": "\"max_cols\",",
+      "line_number": 233,
+      "pattern": "max_cols",
+      "rationale": "Indexer reads column cap for week construction"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\CALENDAR_SYNTHESIZER\\panel_projection.py",
+      "layer": "CALENDAR_SYNTHESIZER",
+      "line_excerpt": "from CALENDAR.CALENDAR_SPECIFIER import LUNAR_WEEK_MAX_COLUMNS",
+      "line_number": 14,
+      "pattern": "LUNAR_WEEK_MAX_COLUMNS",
+      "rationale": "Synthesizer presentation mapping"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\CALENDAR_SYNTHESIZER\\panel_projection.py",
+      "layer": "CALENDAR_SYNTHESIZER",
+      "line_excerpt": "max_columns: int = LUNAR_WEEK_MAX_COLUMNS,",
+      "line_number": 129,
+      "pattern": "LUNAR_WEEK_MAX_COLUMNS",
+      "rationale": "Synthesizer presentation mapping"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\__init__.py",
+      "layer": "UI",
+      "line_excerpt": "LUNAR_WEEK_COLUMNS,",
+      "line_number": 6,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\__init__.py",
+      "layer": "UI",
+      "line_excerpt": "\"LUNAR_WEEK_COLUMNS\",",
+      "line_number": 15,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\layout_contract.py",
+      "layer": "UI",
+      "line_excerpt": "LUNAR_WEEK_COLUMNS = 8",
+      "line_number": 5,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\layout_contract.py",
+      "layer": "UI",
+      "line_excerpt": "COLUMN_LABELS: tuple[str, ...] = tuple(str(i) for i in range(1, LUNAR_WEEK_COLUMNS + 1))",
+      "line_number": 6,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\layout_invariants.py",
+      "layer": "UI",
+      "line_excerpt": "LUNAR_WEEK_COLUMNS,",
+      "line_number": 8,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\layout_invariants.py",
+      "layer": "UI",
+      "line_excerpt": "\"\"\"Raised when UI canon output violates the 8-column layout contract.\"\"\"",
+      "line_number": 16,
+      "pattern": "literal_8",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\layout_invariants.py",
+      "layer": "UI",
+      "line_excerpt": "if len(days) != LUNAR_WEEK_COLUMNS:",
+      "line_number": 40,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\layout_invariants.py",
+      "layer": "UI",
+      "line_excerpt": "f\"row {row_idx}: expected {LUNAR_WEEK_COLUMNS} cells, got {len(days)}\"",
+      "line_number": 42,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\layout_invariants.py",
+      "layer": "UI",
+      "line_excerpt": "if week.get(\"week_length\") != LUNAR_WEEK_COLUMNS:",
+      "line_number": 44,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\layout_invariants.py",
+      "layer": "UI",
+      "line_excerpt": "f\"row {row_idx}: week_length must be {LUNAR_WEEK_COLUMNS}\"",
+      "line_number": 46,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\types.py",
+      "layer": "UI",
+      "line_excerpt": "LUNAR_WEEK_COLUMNS,",
+      "line_number": 9,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\types.py",
+      "layer": "UI",
+      "line_excerpt": "COLUMN_LABELS: tuple[str, ...] = tuple(str(i) for i in range(1, LUNAR_WEEK_COLUMNS + 1))",
+      "line_number": 14,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\week_row_view.py",
+      "layer": "UI",
+      "line_excerpt": "\"\"\"Fixed 8-column lunar week display row \u2014 slots keyed by display column within chunk.\"\"\"",
+      "line_number": 1,
+      "pattern": "literal_8",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\week_row_view.py",
+      "layer": "UI",
+      "line_excerpt": "from AstroApp.calendar_ui_v1.types import LUNAR_WEEK_COLUMNS, WeekRowView",
+      "line_number": 9,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\week_row_view.py",
+      "layer": "UI",
+      "line_excerpt": "for col in range(1, LUNAR_WEEK_COLUMNS + 1)",
+      "line_number": 22,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\week_row_view.py",
+      "layer": "UI",
+      "line_excerpt": "if 1 <= display_col <= LUNAR_WEEK_COLUMNS:",
+      "line_number": 35,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\week_row_view.py",
+      "layer": "UI",
+      "line_excerpt": "ordered = tuple(slots[col] for col in range(1, LUNAR_WEEK_COLUMNS + 1))",
+      "line_number": 38,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "ui",
+      "file": "AstroApp\\calendar_ui_v1\\week_row_view.py",
+      "layer": "UI",
+      "line_excerpt": "week_length=LUNAR_WEEK_COLUMNS,",
+      "line_number": 42,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Fixed 8-column render lattice in presentation layer"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\cosmological_boundaries.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "Column-1 labels must be quarter anchors (illumination map handles cols 2\u20138).",
+      "line_number": 82,
+      "pattern": "literal_8",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_3_edge_case_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "if week_length == 8:",
+      "line_number": 373,
+      "pattern": "literal_8",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_3_edge_case_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "\"8-day week at quarter anchor \u2014 structural max-column preference.\",",
+      "line_number": 377,
+      "pattern": "literal_8",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_3_edge_case_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "return \"structural_artifact\", \"8-day week without explicit quarter anchor label.\"",
+      "line_number": 379,
+      "pattern": "literal_8",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_3_edge_case_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "f\"{len(artifact_weeks)} flagged 6/8-day weeks classified as structural artifacts\"",
+      "line_number": 855,
+      "pattern": "literal_8",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_3_edge_case_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "lines.extend([\"\", \"## Flagged 6/8-Day Weeks (sample)\", \"\"])",
+      "line_number": 917,
+      "pattern": "literal_8",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_6_decoupling_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "snaps = last_day.lunar_week_day_index in (7, 8)",
+      "line_number": 437,
+      "pattern": "literal_8",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_6_decoupling_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "\"months with 7\u20138 day weeks; not alone evidence of week-driven month shaping.\"",
+      "line_number": 523,
+      "pattern": "literal_8",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "(\"max_cols\", \"Grid width cap driving week split/merge\"),",
+      "line_number": 62,
+      "pattern": "max_cols",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "(\"lunar_week_max_columns\", \"Specifier column cap consumed for structural chunking\"),",
+      "line_number": 63,
+      "pattern": "lunar_week_max_columns",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "(\"LUNAR_WEEK_MAX_COLUMNS\", \"Eight-column lattice referenced in indexer logic\"),",
+      "line_number": 65,
+      "pattern": "LUNAR_WEEK_MAX_COLUMNS",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "(\"LUNAR_WEEK_MAX_COLUMNS\", re.compile(r\"LUNAR_WEEK_MAX_COLUMNS\")),",
+      "line_number": 84,
+      "pattern": "LUNAR_WEEK_MAX_COLUMNS",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "(\"lunar_week_max_columns\", re.compile(r\"lunar_week_max_columns\")),",
+      "line_number": 85,
+      "pattern": "lunar_week_max_columns",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "(\"max_cols\", re.compile(r\"\\bmax_cols\\b\")),",
+      "line_number": 86,
+      "pattern": "max_cols",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "(\"LUNAR_WEEK_COLUMNS\", re.compile(r\"LUNAR_WEEK_COLUMNS\")),",
+      "line_number": 87,
+      "pattern": "LUNAR_WEEK_COLUMNS",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "return \"ui\", \"Fixed 8-column render lattice in presentation layer\"",
+      "line_number": 350,
+      "pattern": "literal_8",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "if \"max_cols\" in lower or \"lunar_week_max_columns\" in lower:",
+      "line_number": 364,
+      "pattern": "lunar_week_max_columns",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "\"\"\"Q7 \u2014 every LUNAR_WEEK_MAX_COLUMNS / max_cols / 8 reference, classified.\"\"\"",
+      "line_number": 375,
+      "pattern": "LUNAR_WEEK_MAX_COLUMNS",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "max_cols: tuple[MaxColsReference, ...],",
+      "line_number": 551,
+      "pattern": "max_cols",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "\"solely from 8-column lattice splitting (presentation coupling in indexer).\"",
+      "line_number": 579,
+      "pattern": "literal_8",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "r for r in max_cols if r.classification == \"indexer_structural\"",
+      "line_number": 594,
+      "pattern": "max_cols",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "answer=\"YES \u2014 _chunk_span_length uses max_cols (8) to split phase spans.\"",
+      "line_number": 614,
+      "pattern": "max_cols",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "question=\"Where does the 8-column concept first appear and who owns it?\",",
+      "line_number": 654,
+      "pattern": "literal_8",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "\"Specifier/ALIGN define ontology+alignment; indexer applies max_cols for structural \"",
+      "line_number": 656,
+      "pattern": "max_cols",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "\"chunking; UI mirrors 8-column render lattice.\"",
+      "line_number": 657,
+      "pattern": "literal_8",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "evidence=\"lunar_week_builder._chunk_span_length uses spec.lunar_week_max_columns\",",
+      "line_number": 686,
+      "pattern": "lunar_week_max_columns",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "max_cols = trace_max_cols_references()",
+      "line_number": 742,
+      "pattern": "max_cols",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "ui_leaks, presentation, synth_check, lunar, zodiac, provenance, max_cols",
+      "line_number": 749,
+      "pattern": "max_cols",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "structural_8 = sum(1 for r in max_cols if r.classification == \"indexer_structural\")",
+      "line_number": 756,
+      "pattern": "max_cols",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "f\"Alignment: specifier/ALIGN own column cardinality ({sum(1 for r in max_cols if r.classification == 'alignment')} refs)",
+      "line_number": 761,
+      "pattern": "max_cols",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "f\"Indexing: phase-anchored weeks with {structural_8} structural max_cols site(s). \"",
+      "line_number": 762,
+      "pattern": "max_cols",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "f\"Primary leaks: panel_membership in indexer; 8-column chunk splitting in lunar_week_builder.\"",
+      "line_number": 764,
+      "pattern": "literal_8",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "max_cols_trace=max_cols,",
+      "line_number": 797,
+      "pattern": "max_cols",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_8_ontology_separation_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "f\"- Total max_cols/8 references traced: **{len(report.max_cols_trace)}** \"",
+      "line_number": 872,
+      "pattern": "max_cols",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_9_ontology_purity_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "max_cols_hits = _indexer_source_hits(\"max_cols\")",
+      "line_number": 107,
+      "pattern": "max_cols",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_9_ontology_purity_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "\"max_cols structural splitting = 0\",",
+      "line_number": 144,
+      "pattern": "max_cols",
+      "rationale": "Read-only audit instrumentation"
+    },
+    {
+      "classification": "projection",
+      "file": "CALENDAR\\validation\\phase11_9_ontology_purity_audit.py",
+      "layer": "VALIDATION",
+      "line_excerpt": "{\"max_cols\": max_cols_hits, \"_chunk_span_length\": chunk_hits},",
+      "line_number": 146,
+      "pattern": "max_cols",
+      "rationale": "Read-only audit instrumentation"
+    }
+  ],
+  "provenance": [
+    {
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\alignment_rules.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "def day_position_matches_column(day_position: int, column_index: int) -> bool:",
+      "line_number": 174,
+      "purpose": "Column coordinate (alignment name; indexer uses lunar_week_day_index)",
+      "symbol": "column_index"
+    },
+    {
+      "file": "AstroApp\\calendar_ui_v1_diagnostics\\compare_pipeline.py",
+      "layer": "UI_DIAGNOSTICS",
+      "line_excerpt": "row_index: int | None = None",
+      "line_number": 15,
+      "purpose": "Row coordinate in panel grid",
+      "symbol": "row_index"
+    },
+    {
+      "file": "AstroApp\\calendar_ui_v1\\month_view.py",
+      "layer": "UI",
+      "line_excerpt": "display_week_index=display_index,",
+      "line_number": 118,
+      "purpose": "Enumerate-order row label in UI",
+      "symbol": "display_week_index"
+    },
+    {
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\alignment_rules.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "lunar_week_day_index: int,",
+      "line_number": 206,
+      "purpose": "Indexed day position within lunar week (1..N)",
+      "symbol": "lunar_week_day_index"
+    },
+    {
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\enforcement.py",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_excerpt": "if day.lunar_week_index < 0:",
+      "line_number": 37,
+      "purpose": "Indexed lunar week membership id",
+      "symbol": "lunar_week_index"
+    },
+    {
+      "file": "CALENDAR\\CALENDAR_INDEXER\\instances.py",
+      "layer": "CALENDAR_INDEXER",
+      "line_excerpt": "panel_membership: tuple[tuple[int, str], ...] = ()",
+      "line_number": 38,
+      "purpose": "Panel overflow/in_month role tuple",
+      "symbol": "panel_membership"
+    },
+    {
+      "file": "AstroApp\\calendar_ui_v1\\week_row_view.py",
+      "layer": "UI",
+      "line_excerpt": "display_week_index: int,",
+      "line_number": 17,
+      "purpose": "Enumerate-order row label in UI",
+      "symbol": "display_week_index"
+    },
+    {
+      "file": "CALENDAR\\CALENDAR_INDEXER\\validation.py",
+      "layer": "CALENDAR_INDEXER",
+      "line_excerpt": "{\"panel_membership\", \"is_overflow_prev\", \"is_overflow_next\"}",
+      "line_number": 25,
+      "purpose": "Panel overflow/in_month role tuple",
+      "symbol": "panel_membership"
+    }
+  ],
+  "question_answers": [
+    {
+      "answer": "NO presentation-only objects detected by static token scan.",
+      "evidence": [],
+      "flags": [],
+      "question": "Does CALENDAR_INDEXER create visual-presentation objects?",
+      "question_id": "Q1"
+    },
+    {
+      "answer": "YES \u2014 _chunk_span_length uses max_cols (8) to split phase spans.",
+      "evidence": [
+        "CALENDAR\\CALENDAR_INDEXER\\lunar_week_builder.py:232 `_chunk_span_length`",
+        "CALENDAR\\CALENDAR_INDEXER\\lunar_week_builder.py:233 `max_cols`"
+      ],
+      "flags": [
+        "INDEXER_PRESENTATION_COUPLING"
+      ],
+      "question": "Does CALENDAR_INDEXER split/merge structures for UI reasons?",
+      "question_id": "Q2"
+    },
+    {
+      "answer": "NO \u2014 CalendarProjector maps DynamicCycleRegistry \u2192 CalendarStructure only.",
+      "evidence": [
+        "{'projects_from': 'DynamicCycleRegistry', 'output_type': 'CalendarStructure', 'modifies_calendar_registry': False, 'output_has_calendar_days': False, 'metadata_touches_indexed_fields': False, 'interval_count': 2423, 'lunar_month_count': 457, 'verdict': 'CLEAN'}"
+      ],
+      "flags": [],
+      "question": "Does CALENDAR_SYNTHESIZER alter indexed truth?",
+      "question_id": "Q3"
+    },
+    {
+      "answer": "YES \u2014 lunar week identity is lunar_week_index + SI-day membership only; no month panel is required for existence.",
+      "evidence": [
+        "panel_fields_assigned=0/1831",
+        "continuation_chunks=0"
+      ],
+      "flags": [],
+      "question": "Can a Lunar Week exist independently of a Month Panel?",
+      "question_id": "Q4"
+    },
+    {
+      "answer": "YES \u2014 zodiac months are SI-day partitions from dynamic zodiac windows.",
+      "evidence": [
+        "months_audited=444"
+      ],
+      "flags": [],
+      "question": "Can a Zodiac Month exist independently of Lunar Weeks?",
+      "question_id": "Q5"
+    },
+    {
+      "answer": "See provenance trace \u2014 lunar_week_day_index originates in CALENDAR_INDEXER instances.",
+      "evidence": [
+        "column_index: first in CALENDAR_SPECIFIER at CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\alignment_rules.py:174",
+        "row_index: first in UI_DIAGNOSTICS at AstroApp\\calendar_ui_v1_diagnostics\\compare_pipeline.py:15",
+        "display_week_index: first in UI at AstroApp\\calendar_ui_v1\\month_view.py:118",
+        "lunar_week_day_index: first in CALENDAR_SPECIFIER at CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\alignment_rules.py:206",
+        "lunar_week_index: first in CALENDAR_SPECIFIER at CALENDAR\\CALENDAR_SPECIFIER\\ALIGNMENT_SPECIFIER\\enforcement.py:37",
+        "panel_membership: first in CALENDAR_INDEXER at CALENDAR\\CALENDAR_INDEXER\\instances.py:38",
+        "display_week_index: first in UI at AstroApp\\calendar_ui_v1\\week_row_view.py:17",
+        "panel_membership: first in CALENDAR_INDEXER at CALENDAR\\CALENDAR_INDEXER\\validation.py:25"
+      ],
+      "flags": [],
+      "question": "Where are rows and columns first created?",
+      "question_id": "Q6"
+    },
+    {
+      "answer": "Specifier/ALIGN define ontology+alignment; indexer applies max_cols for structural chunking; UI mirrors 8-column render lattice.",
+      "evidence": [
+        "CALENDAR\\CALENDAR_INDEXER\\lunar_week_builder.py:233 [indexer_structural] Indexer reads column cap for week construction"
+      ],
+      "flags": [
+        "INDEXER_PRESENTATION_COUPLING"
+      ],
+      "question": "Where does the 8-column concept first appear and who owns it?",
+      "question_id": "Q7"
+    }
+  ],
+  "root_cause_summary": "Remaining behavior is primarily ontology leakage (INDEXER \u2194 UI/projection concepts), not bad astronomy or alignment. Astronomy: EVENT_GRAPH clean (0 calendar token hits). Alignment: specifier/ALIGN own column cardinality (11 refs). Indexing: phase-anchored weeks with 1 structural max_cols site(s). Synthesizer: CLEAN. Primary leaks: panel_membership in indexer; 8-column chunk splitting in lunar_week_builder.",
+  "static_hits": [
+    {
+      "detail": "Splits phase spans to fit column lattice",
+      "file": "CALENDAR\\CALENDAR_INDEXER\\lunar_week_builder.py",
+      "flag": "INDEXER_PRESENTATION_COUPLING",
+      "layer": "CALENDAR_INDEXER",
+      "line_number": 232,
+      "token": "_chunk_span_length"
+    },
+    {
+      "detail": "Grid width cap driving week split/merge",
+      "file": "CALENDAR\\CALENDAR_INDEXER\\lunar_week_builder.py",
+      "flag": "INDEXER_PRESENTATION_COUPLING",
+      "layer": "CALENDAR_INDEXER",
+      "line_number": 233,
+      "token": "max_cols"
+    },
+    {
+      "detail": "Indexed membership in specifier module",
+      "file": "CALENDAR\\CALENDAR_SPECIFIER\\structure_rules.py",
+      "flag": "SPECIFIER_INSTANCE_LEAKAGE",
+      "layer": "CALENDAR_SPECIFIER",
+      "line_number": 24,
+      "token": "lunar_week_index"
+    }
+  ],
+  "synthesizer_truth_check": {
+    "interval_count": 2423,
+    "lunar_month_count": 457,
+    "metadata_touches_indexed_fields": false,
+    "modifies_calendar_registry": false,
+    "output_has_calendar_days": false,
+    "output_type": "CalendarStructure",
+    "projects_from": "DynamicCycleRegistry",
+    "verdict": "CLEAN"
+  },
+  "verdict": "PARTIAL",
+  "verdict_rationale": "Ontology leakage detected: 2 INDEXER_PRESENTATION_COUPLING hit(s). Astronomy/alignment/indexing core is sound; residual issues are projection concepts in indexer.",
+  "zodiac_month_independence": {
+    "construction_depends_on_week_structure": false,
+    "months_audited": 444,
+    "months_with_coincidental_week_arithmetic": 0,
+    "sample": [
+      {
+        "coincidental_week_arithmetic": false,
+        "days_missing_week_assignment": 0,
+        "lunar_week_count": 5,
+        "month_length_days": 29,
+        "si_ordinals_contiguous": true,
+        "sign": "capricorn",
+        "zodiac_window_index": 0
+      },
+      {
+        "coincidental_week_arithmetic": false,
+        "days_missing_week_assignment": 0,
+        "lunar_week_count": 5,
+        "month_length_days": 30,
+        "si_ordinals_contiguous": true,
+        "sign": "aquarius",
+        "zodiac_window_index": 1
+      },
+      {
+        "coincidental_week_arithmetic": false,
+        "days_missing_week_assignment": 0,
+        "lunar_week_count": 5,
+        "month_length_days": 30,
+        "si_ordinals_contiguous": true,
+        "sign": "pisces",
+        "zodiac_window_index": 2
+      }
+    ],
+    "si_grid_precedes_week_assignment": true
+  }
+}

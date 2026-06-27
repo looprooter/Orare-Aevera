@@ -1,0 +1,857 @@
+{
+  "zodiac_window_index": 14,
+  "grid_columns": 9,
+  "panel_width": 9,
+  "header": {
+    "calendar_solar_year_index": 1,
+    "solar_year_label": "Solar Year 1",
+    "month_number": 12,
+    "month_label": "Month 12",
+    "zodiac_sign": "pisces",
+    "zodiac_label": "Zodiac Pisces"
+  },
+  "column_labels": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "lunar_weeks": [
+    {
+      "week_index": 0,
+      "lunar_week_index": 57,
+      "week_length": 9,
+      "days": [
+        {
+          "day_ordinal": 1,
+          "day_index": 1,
+          "lunar_week_day_index": 1,
+          "lunar_week_index": 57,
+          "start_mayan_atomic_s": 36633600.0,
+          "end_mayan_atomic_s": 36720000.0,
+          "lunar_phase_label": "Waning Gibbous",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": true,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 2,
+          "day_index": 2,
+          "lunar_week_day_index": 2,
+          "lunar_week_index": 57,
+          "start_mayan_atomic_s": 36720000.0,
+          "end_mayan_atomic_s": 36806400.0,
+          "lunar_phase_label": "Waning Gibbous",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 3,
+          "day_index": 3,
+          "lunar_week_day_index": 3,
+          "lunar_week_index": 57,
+          "start_mayan_atomic_s": 36806400.0,
+          "end_mayan_atomic_s": 36892800.0,
+          "lunar_phase_label": "Waning Gibbous",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 4,
+          "day_index": 4,
+          "lunar_week_day_index": 4,
+          "lunar_week_index": 57,
+          "start_mayan_atomic_s": 36892800.0,
+          "end_mayan_atomic_s": 36979200.0,
+          "lunar_phase_label": "Waning Gibbous",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 5,
+          "day_index": 5,
+          "lunar_week_day_index": 5,
+          "lunar_week_index": 58,
+          "start_mayan_atomic_s": 36979200.0,
+          "end_mayan_atomic_s": 37065600.0,
+          "lunar_phase_label": "Last Quarter",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          },
+          "lunar_phase_event_mayan_atomic_s": 37000024.672265604
+        },
+        {
+          "day_ordinal": 6,
+          "day_index": 6,
+          "lunar_week_day_index": 6,
+          "lunar_week_index": 58,
+          "start_mayan_atomic_s": 37065600.0,
+          "end_mayan_atomic_s": 37152000.0,
+          "lunar_phase_label": "Waning Crescent",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 7,
+          "day_index": 7,
+          "lunar_week_day_index": 7,
+          "lunar_week_index": 58,
+          "start_mayan_atomic_s": 37152000.0,
+          "end_mayan_atomic_s": 37238400.0,
+          "lunar_phase_label": "Waning Crescent",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 8,
+          "day_index": 8,
+          "lunar_week_day_index": 8,
+          "lunar_week_index": 58,
+          "start_mayan_atomic_s": 37238400.0,
+          "end_mayan_atomic_s": 37324800.0,
+          "lunar_phase_label": "Waning Crescent",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": null,
+          "day_index": null,
+          "lunar_week_day_index": 9,
+          "lunar_week_index": null,
+          "start_mayan_atomic_s": null,
+          "end_mayan_atomic_s": null,
+          "lunar_phase_label": null,
+          "zodiac_window_index": null,
+          "zodiac_sign": null,
+          "calendar_solar_year_index": null,
+          "in_month": false,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": true,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": true
+          }
+        }
+      ]
+    },
+    {
+      "week_index": 1,
+      "lunar_week_index": 58,
+      "week_length": 9,
+      "days": [
+        {
+          "day_ordinal": 9,
+          "day_index": 9,
+          "lunar_week_day_index": 1,
+          "lunar_week_index": 58,
+          "start_mayan_atomic_s": 37324800.0,
+          "end_mayan_atomic_s": 37411200.0,
+          "lunar_phase_label": "Waning Crescent",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": true,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 10,
+          "day_index": 10,
+          "lunar_week_day_index": 2,
+          "lunar_week_index": 58,
+          "start_mayan_atomic_s": 37411200.0,
+          "end_mayan_atomic_s": 37497600.0,
+          "lunar_phase_label": "Waning Crescent",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 11,
+          "day_index": 11,
+          "lunar_week_day_index": 3,
+          "lunar_week_index": 59,
+          "start_mayan_atomic_s": 37497600.0,
+          "end_mayan_atomic_s": 37584000.0,
+          "lunar_phase_label": "New Moon",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          },
+          "lunar_phase_event_mayan_atomic_s": 37571580.857031226
+        },
+        {
+          "day_ordinal": 12,
+          "day_index": 12,
+          "lunar_week_day_index": 4,
+          "lunar_week_index": 59,
+          "start_mayan_atomic_s": 37584000.0,
+          "end_mayan_atomic_s": 37670400.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 13,
+          "day_index": 13,
+          "lunar_week_day_index": 5,
+          "lunar_week_index": 59,
+          "start_mayan_atomic_s": 37670400.0,
+          "end_mayan_atomic_s": 37756800.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 14,
+          "day_index": 14,
+          "lunar_week_day_index": 6,
+          "lunar_week_index": 59,
+          "start_mayan_atomic_s": 37756800.0,
+          "end_mayan_atomic_s": 37843200.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 15,
+          "day_index": 15,
+          "lunar_week_day_index": 7,
+          "lunar_week_index": 59,
+          "start_mayan_atomic_s": 37843200.0,
+          "end_mayan_atomic_s": 37929600.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": null,
+          "day_index": null,
+          "lunar_week_day_index": 8,
+          "lunar_week_index": null,
+          "start_mayan_atomic_s": null,
+          "end_mayan_atomic_s": null,
+          "lunar_phase_label": null,
+          "zodiac_window_index": null,
+          "zodiac_sign": null,
+          "calendar_solar_year_index": null,
+          "in_month": false,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": true,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": true
+          }
+        },
+        {
+          "day_ordinal": null,
+          "day_index": null,
+          "lunar_week_day_index": 9,
+          "lunar_week_index": null,
+          "start_mayan_atomic_s": null,
+          "end_mayan_atomic_s": null,
+          "lunar_phase_label": null,
+          "zodiac_window_index": null,
+          "zodiac_sign": null,
+          "calendar_solar_year_index": null,
+          "in_month": false,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": true,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": true
+          }
+        }
+      ]
+    },
+    {
+      "week_index": 2,
+      "lunar_week_index": 59,
+      "week_length": 9,
+      "days": [
+        {
+          "day_ordinal": 16,
+          "day_index": 16,
+          "lunar_week_day_index": 1,
+          "lunar_week_index": 59,
+          "start_mayan_atomic_s": 37929600.0,
+          "end_mayan_atomic_s": 38016000.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": true,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 17,
+          "day_index": 17,
+          "lunar_week_day_index": 2,
+          "lunar_week_index": 59,
+          "start_mayan_atomic_s": 38016000.0,
+          "end_mayan_atomic_s": 38102400.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 18,
+          "day_index": 18,
+          "lunar_week_day_index": 3,
+          "lunar_week_index": 59,
+          "start_mayan_atomic_s": 38102400.0,
+          "end_mayan_atomic_s": 38188800.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 19,
+          "day_index": 19,
+          "lunar_week_day_index": 4,
+          "lunar_week_index": 60,
+          "start_mayan_atomic_s": 38188800.0,
+          "end_mayan_atomic_s": 38275200.0,
+          "lunar_phase_label": "First Quarter",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          },
+          "lunar_phase_event_mayan_atomic_s": 38195791.18671872
+        },
+        {
+          "day_ordinal": 20,
+          "day_index": 20,
+          "lunar_week_day_index": 5,
+          "lunar_week_index": 60,
+          "start_mayan_atomic_s": 38275200.0,
+          "end_mayan_atomic_s": 38361600.0,
+          "lunar_phase_label": "Waxing Gibbous",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 21,
+          "day_index": 21,
+          "lunar_week_day_index": 6,
+          "lunar_week_index": 60,
+          "start_mayan_atomic_s": 38361600.0,
+          "end_mayan_atomic_s": 38448000.0,
+          "lunar_phase_label": "Waxing Gibbous",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 22,
+          "day_index": 22,
+          "lunar_week_day_index": 7,
+          "lunar_week_index": 60,
+          "start_mayan_atomic_s": 38448000.0,
+          "end_mayan_atomic_s": 38534400.0,
+          "lunar_phase_label": "Waxing Gibbous",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": null,
+          "day_index": null,
+          "lunar_week_day_index": 8,
+          "lunar_week_index": null,
+          "start_mayan_atomic_s": null,
+          "end_mayan_atomic_s": null,
+          "lunar_phase_label": null,
+          "zodiac_window_index": null,
+          "zodiac_sign": null,
+          "calendar_solar_year_index": null,
+          "in_month": false,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": true,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": true
+          }
+        },
+        {
+          "day_ordinal": null,
+          "day_index": null,
+          "lunar_week_day_index": 9,
+          "lunar_week_index": null,
+          "start_mayan_atomic_s": null,
+          "end_mayan_atomic_s": null,
+          "lunar_phase_label": null,
+          "zodiac_window_index": null,
+          "zodiac_sign": null,
+          "calendar_solar_year_index": null,
+          "in_month": false,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": true,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": true
+          }
+        }
+      ]
+    },
+    {
+      "week_index": 3,
+      "lunar_week_index": 60,
+      "week_length": 9,
+      "days": [
+        {
+          "day_ordinal": 23,
+          "day_index": 23,
+          "lunar_week_day_index": 1,
+          "lunar_week_index": 60,
+          "start_mayan_atomic_s": 38534400.0,
+          "end_mayan_atomic_s": 38620800.0,
+          "lunar_phase_label": "Waxing Gibbous",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": true,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 24,
+          "day_index": 24,
+          "lunar_week_day_index": 2,
+          "lunar_week_index": 60,
+          "start_mayan_atomic_s": 38620800.0,
+          "end_mayan_atomic_s": 38707200.0,
+          "lunar_phase_label": "Waxing Gibbous",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 25,
+          "day_index": 25,
+          "lunar_week_day_index": 3,
+          "lunar_week_index": 60,
+          "start_mayan_atomic_s": 38707200.0,
+          "end_mayan_atomic_s": 38793600.0,
+          "lunar_phase_label": "Waxing Gibbous",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 26,
+          "day_index": 26,
+          "lunar_week_day_index": 4,
+          "lunar_week_index": 60,
+          "start_mayan_atomic_s": 38793600.0,
+          "end_mayan_atomic_s": 38880000.0,
+          "lunar_phase_label": "Waxing Gibbous",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 27,
+          "day_index": 27,
+          "lunar_week_day_index": 5,
+          "lunar_week_index": 61,
+          "start_mayan_atomic_s": 38880000.0,
+          "end_mayan_atomic_s": 38966400.0,
+          "lunar_phase_label": "Full Moon",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          },
+          "lunar_phase_event_mayan_atomic_s": 38900336.14570309
+        },
+        {
+          "day_ordinal": 28,
+          "day_index": 28,
+          "lunar_week_day_index": 6,
+          "lunar_week_index": 61,
+          "start_mayan_atomic_s": 38966400.0,
+          "end_mayan_atomic_s": 39052800.0,
+          "lunar_phase_label": "Waning Gibbous",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 29,
+          "day_index": 29,
+          "lunar_week_day_index": 7,
+          "lunar_week_index": 61,
+          "start_mayan_atomic_s": 39052800.0,
+          "end_mayan_atomic_s": 39139200.0,
+          "lunar_phase_label": "Waning Gibbous",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 30,
+          "day_index": 30,
+          "lunar_week_day_index": 8,
+          "lunar_week_index": 61,
+          "start_mayan_atomic_s": 39139200.0,
+          "end_mayan_atomic_s": 39225600.0,
+          "lunar_phase_label": "Waning Gibbous",
+          "zodiac_window_index": 14,
+          "zodiac_sign": "pisces",
+          "calendar_solar_year_index": 1,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": null,
+          "day_index": null,
+          "lunar_week_day_index": 9,
+          "lunar_week_index": null,
+          "start_mayan_atomic_s": null,
+          "end_mayan_atomic_s": null,
+          "lunar_phase_label": null,
+          "zodiac_window_index": null,
+          "zodiac_sign": null,
+          "calendar_solar_year_index": null,
+          "in_month": false,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": true,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": true
+          }
+        }
+      ]
+    }
+  ],
+  "window": {
+    "cycle_index": 14,
+    "sign": "pisces",
+    "start_mayan_atomic_s": 36670942.78304845,
+    "end_mayan_atomic_s": 39258898.707848445,
+    "duration_days": 30
+  }
+}

@@ -1,0 +1,31 @@
+﻿..................F..F....FFF.....                                       [100%]
+================================== FAILURES ===================================
+E   AssertionError: month_view.py imports forbidden CALENDAR.EVENT_RESOLVER.event_definition
+    assert not True
+     +  where True = <built-in method startswith of str object at 0x0000022D140316B0>('CALENDAR.EVENT_RESOLVER')
+     +    where <built-in method startswith of str object at 0x0000022D140316B0> = 'CALENDAR.EVENT_RESOLVER.event_definition'.startswith
+     +      where 'CALENDAR.EVENT_RESOLVER.event_definition' = <ast.ImportFrom object at 0x0000022D15CBCB20>.module
+C:\Users\Omar\Code\Oracle_LLM\tests\test_calendar_phase11_ui_canon.py:57: AssertionError: month_view.py imports forbidden CALENDAR.EVENT_RESOLVER.event_definition
+E   assert 2 <= 1
+     +  where 2 = len({172, 173})
+C:\Users\Omar\Code\Oracle_LLM\tests\test_calendar_phase11_ui_canon.py:86: assert 2 <= 1
+E   assert 11 <= 9
+     +  where 11 = LunarPanelRow(lunar_week_index=0, display_index=0, week_length=11, days=(CalendarDayInstance(zodiac_window_index=0, da..._overflow_prev=False, is_overflow_next=False, panel_membership=())), day_positions=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)).week_length
+C:\Users\Omar\Code\Oracle_LLM\tests\test_calendar_phase11_11_ui_grid_stabilization.py:34: assert 11 <= 9
+E   assert [6, 7, 8, 1, 2, 3, ...] == [1, 2, 3, 4, 5, 6, ...]
+      
+      At index 0 diff: 6 != 1
+      Use -v to get more diff
+C:\Users\Omar\Code\Oracle_LLM\tests\test_calendar_phase11_11_ui_grid_stabilization.py:49: assert [6, 7, 8, 1, 2, 3, ...] == [1, 2, 3, 4, 5, 6, ...]
+E   assert [1, 2, 3, 4, 5, 6, ...] == [1, 2, 3, 4, 5, 6, ...]
+      
+      Right contains 2 more items, first extra item: 10
+      Use -v to get more diff
+C:\Users\Omar\Code\Oracle_LLM\tests\test_calendar_phase11_11_ui_grid_stabilization.py:63: assert [1, 2, 3, 4, 5, 6, ...] == [1, 2, 3, 4, 5, 6, ...]
+=========================== short test summary info ===========================
+FAILED tests/test_calendar_phase11_ui_canon.py::test_ui_canon_modules_have_no_forbidden_imports
+FAILED tests/test_calendar_phase11_ui_canon.py::test_row_grouping_by_lunar_week_index
+FAILED tests/test_calendar_phase11_11_ui_grid_stabilization.py::test_synthesizer_does_not_emit_panel_width
+FAILED tests/test_calendar_phase11_11_ui_grid_stabilization.py::test_fixed_grid_shape_n_weeks_by_nine_columns
+FAILED tests/test_calendar_phase11_11_ui_grid_stabilization.py::test_si_day_ordering_preserved
+5 failed, 29 passed in 375.17s (0:06:15)

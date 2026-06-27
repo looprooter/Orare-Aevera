@@ -1,0 +1,415 @@
+{
+  "generated_utc": "2026-06-26T03:51:35.988785+00:00",
+  "phase": "phase12.1",
+  "per_epoch": [
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "t_atomic_s": -409360297.0,
+      "jd_tt": 2451545.0007428704,
+      "julian_century_tt": 2.033868262736786e-08,
+      "scales": {
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "tai_iso": "2000-01-01T12:00:32+00:00",
+        "tt_iso": "2000-01-01T12:01:04.184000+00:00",
+        "tdb_iso": "2000-01-01T12:01:04.183927+00:00",
+        "jd_utc": 2451545.0,
+        "jd_tt": 2451545.0007428704,
+        "jd_tdb": 2451545.0007428695
+      },
+      "dominant_lon_deltas": [
+        {
+          "file": "ELP1",
+          "oracle_lon_arcsec": 24525.764918824156,
+          "reference_lon_arcsec": 24525.764918842426,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": -1.8269929569214582e-08
+        },
+        {
+          "file": "ELP10",
+          "oracle_lon_arcsec": 10.703405379671633,
+          "reference_lon_arcsec": 10.703405379671633,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP11",
+          "oracle_lon_arcsec": 0.0,
+          "reference_lon_arcsec": 0.0,
+          "oracle_lat_arcsec": 0.4605874474673488,
+          "reference_lat_arcsec": 0.4605874474673488,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP12",
+          "oracle_lon_arcsec": 0.0,
+          "reference_lon_arcsec": 0.0,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 12.623958394021741,
+          "reference_dist_km": 12.623958394021741,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP13",
+          "oracle_lon_arcsec": 3.834400633546595e-09,
+          "reference_lon_arcsec": 3.834400633546595e-09,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP14",
+          "oracle_lon_arcsec": 0.0,
+          "reference_lon_arcsec": 0.0,
+          "oracle_lat_arcsec": 1.4923302373328362e-10,
+          "reference_lat_arcsec": 1.4923302373328362e-10,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP15",
+          "oracle_lon_arcsec": 0.0,
+          "reference_lon_arcsec": 0.0,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 5.144082283827831e-10,
+          "reference_dist_km": 5.144082283827831e-10,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP16",
+          "oracle_lon_arcsec": -0.22550827829852788,
+          "reference_lon_arcsec": -0.22550827829852788,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        }
+      ],
+      "total_oracle_lon_arcsec": 810515.2391300088,
+      "total_reference_lon_arcsec": 810515.2391300271,
+      "ELP1_lon_oracle": 24525.764918824156,
+      "ELP1_lon_reference": 24525.764918842426
+    },
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "t_atomic_s": -13032141097.0,
+      "jd_tt": 2305448.0004882407,
+      "julian_century_tt": -3.999917851109083,
+      "scales": {
+        "utc_iso": "1600-01-01T12:00:00+00:00",
+        "tai_iso": "1600-01-01T12:00:10+00:00",
+        "tt_iso": "1600-01-01T12:00:42.184000+00:00",
+        "tdb_iso": "1600-01-01T12:00:42.184126+00:00",
+        "jd_utc": 2305448.0,
+        "jd_tt": 2305448.0004882407,
+        "jd_tdb": 2305448.000488242
+      },
+      "dominant_lon_deltas": [
+        {
+          "file": "ELP1",
+          "oracle_lon_arcsec": 12535862.88210768,
+          "reference_lon_arcsec": 12609802.925533338,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": -73940.04342565686
+        },
+        {
+          "file": "ELP10",
+          "oracle_lon_arcsec": -15.605916543163756,
+          "reference_lon_arcsec": -15.605916543163756,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP11",
+          "oracle_lon_arcsec": 0.0,
+          "reference_lon_arcsec": 0.0,
+          "oracle_lat_arcsec": 0.053939850045824224,
+          "reference_lat_arcsec": 0.053939850045824224,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP12",
+          "oracle_lon_arcsec": 0.0,
+          "reference_lon_arcsec": 0.0,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 10.109740257801251,
+          "reference_dist_km": 10.109740257801251,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP13",
+          "oracle_lon_arcsec": 1.071011548752831,
+          "reference_lon_arcsec": 1.071011548752831,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP14",
+          "oracle_lon_arcsec": 0.0,
+          "reference_lon_arcsec": 0.0,
+          "oracle_lat_arcsec": -0.0013010768767729344,
+          "reference_lat_arcsec": -0.0013010768767729344,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP15",
+          "oracle_lon_arcsec": 0.0,
+          "reference_lon_arcsec": 0.0,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": -0.008278840904397494,
+          "reference_dist_km": -0.008278840904397494,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP16",
+          "oracle_lon_arcsec": 0.32031261407097245,
+          "reference_lon_arcsec": 0.32031261407097245,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        }
+      ],
+      "total_oracle_lon_arcsec": -6916773359.541319,
+      "total_reference_lon_arcsec": -6916699419.497893,
+      "ELP1_lon_oracle": 12535862.88210768,
+      "ELP1_lon_reference": 12609802.925533338
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "t_atomic_s": -3565033897.0,
+      "jd_tt": 2415021.0004882407,
+      "julian_century_tt": -0.9999726081248258,
+      "scales": {
+        "utc_iso": "1900-01-01T12:00:00+00:00",
+        "tai_iso": "1900-01-01T12:00:10+00:00",
+        "tt_iso": "1900-01-01T12:00:42.184000+00:00",
+        "tdb_iso": "1900-01-01T12:00:42.183984+00:00",
+        "jd_utc": 2415021.0,
+        "jd_tt": 2415021.0004882407,
+        "jd_tdb": 2415021.0004882407
+      },
+      "dominant_lon_deltas": [
+        {
+          "file": "ELP1",
+          "oracle_lon_arcsec": 75771.7317478502,
+          "reference_lon_arcsec": 75638.1531700498,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 133.57857780039194
+        },
+        {
+          "file": "ELP10",
+          "oracle_lon_arcsec": 13.661780994139374,
+          "reference_lon_arcsec": 13.661780994139374,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP11",
+          "oracle_lon_arcsec": 0.0,
+          "reference_lon_arcsec": 0.0,
+          "oracle_lat_arcsec": 0.3926818624137581,
+          "reference_lat_arcsec": 0.3926818624137581,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP12",
+          "oracle_lon_arcsec": 0.0,
+          "reference_lon_arcsec": 0.0,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 10.598767242606275,
+          "reference_dist_km": 10.598767242606275,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP13",
+          "oracle_lon_arcsec": -0.27702164684240604,
+          "reference_lon_arcsec": -0.27702164684240604,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP14",
+          "oracle_lon_arcsec": 0.0,
+          "reference_lon_arcsec": 0.0,
+          "oracle_lat_arcsec": -0.008567699798892263,
+          "reference_lat_arcsec": -0.008567699798892263,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP15",
+          "oracle_lon_arcsec": 0.0,
+          "reference_lon_arcsec": 0.0,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": -0.042983753087354755,
+          "reference_dist_km": -0.042983753087354755,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP16",
+          "oracle_lon_arcsec": -0.1816844850009128,
+          "reference_lon_arcsec": -0.1816844850009128,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        }
+      ],
+      "total_oracle_lon_arcsec": -1731650166.7710648,
+      "total_reference_lon_arcsec": -1731650300.3496425,
+      "ELP1_lon_oracle": 75771.7317478502,
+      "ELP1_lon_reference": 75638.1531700498
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "t_atomic_s": 31147634903.0,
+      "jd_tt": 2816788.000800741,
+      "julian_century_tt": 9.999808372367992,
+      "scales": {
+        "utc_iso": "3000-01-01T12:00:00+00:00",
+        "tai_iso": "3000-01-01T12:00:37+00:00",
+        "tt_iso": "3000-01-01T12:01:09.184000+00:00",
+        "tdb_iso": "3000-01-01T12:01:09.183455+00:00",
+        "jd_utc": 2816788.0,
+        "jd_tt": 2816788.000800741,
+        "jd_tdb": 2816788.0008007344
+      },
+      "dominant_lon_deltas": [
+        {
+          "file": "ELP1",
+          "oracle_lon_arcsec": 5168708912.0870075,
+          "reference_lon_arcsec": 5182381744.6317835,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": -13672832.544775963
+        },
+        {
+          "file": "ELP10",
+          "oracle_lon_arcsec": -9.456095863087164,
+          "reference_lon_arcsec": -9.456095863087164,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP11",
+          "oracle_lon_arcsec": 0.0,
+          "reference_lon_arcsec": 0.0,
+          "oracle_lat_arcsec": 0.3204936983501762,
+          "reference_lat_arcsec": 0.3204936983501762,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP12",
+          "oracle_lon_arcsec": 0.0,
+          "reference_lon_arcsec": 0.0,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 10.849415489515657,
+          "reference_dist_km": 10.849415489515657,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP13",
+          "oracle_lon_arcsec": -1.681613475838775,
+          "reference_lon_arcsec": -1.681613475838775,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP14",
+          "oracle_lon_arcsec": 0.0,
+          "reference_lon_arcsec": 0.0,
+          "oracle_lat_arcsec": 0.05902438112644868,
+          "reference_lat_arcsec": 0.05902438112644868,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP15",
+          "oracle_lon_arcsec": 0.0,
+          "reference_lon_arcsec": 0.0,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.12441394264094402,
+          "reference_dist_km": 0.12441394264094402,
+          "lon_delta_arcsec": 0.0
+        },
+        {
+          "file": "ELP16",
+          "oracle_lon_arcsec": -0.3127209437206183,
+          "reference_lon_arcsec": -0.3127209437206183,
+          "oracle_lat_arcsec": 0.0,
+          "reference_lat_arcsec": 0.0,
+          "oracle_dist_km": 0.0,
+          "reference_dist_km": 0.0,
+          "lon_delta_arcsec": 0.0
+        }
+      ],
+      "total_oracle_lon_arcsec": 22494755709.818382,
+      "total_reference_lon_arcsec": 22508428542.36316,
+      "ELP1_lon_oracle": 5168708912.0870075,
+      "ELP1_lon_reference": 5182381744.6317835
+    }
+  ],
+  "note": "Cosmology_v1 serie-A applies Earth-eccentricity factors and full Poisson; reference uses IMCCE Poisson without eccentricity on serie A."
+}

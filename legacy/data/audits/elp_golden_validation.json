@@ -1,0 +1,724 @@
+{
+  "generated_utc": "2026-06-26T03:51:42.815320+00:00",
+  "phase": "phase12.2",
+  "purpose": "Canonical Cosmology_v1 vs IMCCE ELP parity proof at golden epochs",
+  "reference": "IMCCE ELP 2000-82B algorithm port (elp_imcce_reference.py)",
+  "golden_epochs": [
+    "j2000",
+    "oracle_epoch",
+    "winter_solstice_2012",
+    "blue_moon_2026"
+  ],
+  "thresholds_documented": {
+    "stage_0_raw_elp": {
+      "max_delta_lambda_arcsec": 2.0,
+      "max_delta_beta_arcsec": 2.0,
+      "rationale": "Cosmology_v1 serie-A/B eccentricity factors vs bare IMCCE; |T| < 0.5 cy"
+    },
+    "stage_1_pq_rotation": {
+      "max_delta_lambda_arcsec": 5.0,
+      "max_delta_beta_arcsec": 2.0,
+      "rationale": "Vector rotation can amplify raw Cosmology_v1\u2013IMCCE eccentricity delta; \u2264 5 arcsec for |T| < 0.5 cy"
+    },
+    "stage_2_precession": {
+      "max_delta_lambda_arcsec": 5.0,
+      "max_delta_beta_arcsec": 2.0,
+      "rationale": "Shared IAU 2006 vector precession after identical raw inputs"
+    },
+    "stage_3_nutation": {
+      "max_delta_lambda_arcsec": 5.0,
+      "max_delta_beta_arcsec": 2.0,
+      "rationale": "Shared IAU 2000B nutation after identical raw inputs"
+    },
+    "stage_4_aberration": {
+      "max_delta_lambda_arcsec": 5.0,
+      "max_delta_beta_arcsec": 2.0,
+      "rationale": "Identical aberration hook applied to both paths"
+    },
+    "stage_5_apparent": {
+      "max_delta_lambda_arcsec": 5.0,
+      "max_delta_beta_arcsec": 2.0,
+      "rationale": "Full diagnostic pipeline terminus"
+    }
+  },
+  "target": "Sub-arcsecond agreement at J2000; \u2264 2 arcsec within |T| < 0.5 cy (Cosmology_v1 eccentricity)",
+  "all_epochs_pass": true,
+  "per_epoch": [
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "t_atomic_s": -409360297.0,
+      "jd_tt": 2451545.0007428704,
+      "julian_century_tt": 2.033868262736786e-08,
+      "scales": {
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "tai_iso": "2000-01-01T12:00:32+00:00",
+        "tt_iso": "2000-01-01T12:01:04.184000+00:00",
+        "tdb_iso": "2000-01-01T12:01:04.183927+00:00",
+        "jd_utc": 2451545.0,
+        "jd_tt": 2451545.0007428704,
+        "jd_tdb": 2451545.0007428695
+      },
+      "stages": [
+        {
+          "stage_id": "stage_0_raw_elp",
+          "label": "Raw ELP output (internal reference frame)",
+          "oracle": {
+            "longitude_deg": 225.14312198055802,
+            "latitude_deg": -4.392495839619067,
+            "distance_au": 0.0024848275402342937,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "imcce": {
+            "longitude_deg": 225.14312198056308,
+            "latitude_deg": -4.39249583961886,
+            "distance_au": 0.002484827540234274,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "delta_lambda_arcsec": -1.8212631403002888e-08,
+          "delta_beta_arcsec": -7.45004058444465e-10,
+          "delta_distance_au": 1.951563910473908e-17,
+          "threshold": {
+            "max_delta_lambda_arcsec": 2.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Cosmology_v1 serie-A/B eccentricity factors vs bare IMCCE; |T| < 0.5 cy"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_1_pq_rotation",
+          "label": "ELP + Laskar p,q rotation to J2000 dynamical ecliptic",
+          "oracle": {
+            "longitude_deg": 347.30797802032714,
+            "latitude_deg": -13.799432660636032,
+            "distance_au": 0.002484827540234294,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "imcce": {
+            "longitude_deg": 347.307978020343,
+            "latitude_deg": -13.799432660635386,
+            "distance_au": 0.002484827540234274,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "delta_lambda_arcsec": -5.709352990379557e-08,
+          "delta_beta_arcsec": -2.3277380023500882e-09,
+          "delta_distance_au": 1.9949319973733282e-17,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Vector rotation can amplify raw Cosmology_v1\u2013IMCCE eccentricity delta; \u2264 5 arcsec for |T| < 0.5 cy"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_2_precession",
+          "label": "ELP + IAU 2006 precession to mean ecliptic of date",
+          "oracle": {
+            "longitude_deg": 347.1271604331987,
+            "latitude_deg": -13.799945926186378,
+            "distance_au": 0.002484827540234294,
+            "frame": "MEAN_ECLIPTIC_OF_DATE"
+          },
+          "imcce": {
+            "longitude_deg": 347.12716043321456,
+            "latitude_deg": -13.799945926185734,
+            "distance_au": 0.002484827540234274,
+            "frame": "MEAN_ECLIPTIC_OF_DATE"
+          },
+          "delta_lambda_arcsec": -5.709352990379557e-08,
+          "delta_beta_arcsec": -2.3213431177282473e-09,
+          "delta_distance_au": 1.9949319973733282e-17,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Shared IAU 2006 vector precession after identical raw inputs"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_3_nutation",
+          "label": "ELP + IAU 2000B nutation to true ecliptic of date",
+          "oracle": {
+            "longitude_deg": 347.1246532211762,
+            "latitude_deg": -13.79717434202662,
+            "distance_au": 0.0024848275402342937,
+            "frame": "TRUE_ECLIPTIC_OF_DATE"
+          },
+          "imcce": {
+            "longitude_deg": 347.12465322119203,
+            "latitude_deg": -13.797174342025972,
+            "distance_au": 0.002484827540234274,
+            "frame": "TRUE_ECLIPTIC_OF_DATE"
+          },
+          "delta_lambda_arcsec": -5.709352990379557e-08,
+          "delta_beta_arcsec": -2.334132886971929e-09,
+          "delta_distance_au": 1.951563910473908e-17,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Shared IAU 2000B nutation after identical raw inputs"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_4_aberration",
+          "label": "ELP + Meeus annual aberration (longitude diagnostic hook)",
+          "oracle": {
+            "longitude_deg": 347.11504958942294,
+            "latitude_deg": -13.79717434202662,
+            "distance_au": 0.0024848275402342937,
+            "frame": "TRUE_ECLIPTIC_OF_DATE_WITH_ABERRATION"
+          },
+          "imcce": {
+            "longitude_deg": 347.1150495894388,
+            "latitude_deg": -13.797174342025972,
+            "distance_au": 0.002484827540234274,
+            "frame": "TRUE_ECLIPTIC_OF_DATE_WITH_ABERRATION"
+          },
+          "delta_lambda_arcsec": -5.709352990379557e-08,
+          "delta_beta_arcsec": -2.334132886971929e-09,
+          "delta_distance_au": 1.951563910473908e-17,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Identical aberration hook applied to both paths"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_5_apparent",
+          "label": "Full apparent ecliptic of date (diagnostic pipeline terminus)",
+          "oracle": {
+            "longitude_deg": 347.11504958942294,
+            "latitude_deg": -13.79717434202662,
+            "distance_au": 0.0024848275402342937,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "imcce": {
+            "longitude_deg": 347.1150495894388,
+            "latitude_deg": -13.797174342025972,
+            "distance_au": 0.002484827540234274,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "delta_lambda_arcsec": -5.709352990379557e-08,
+          "delta_beta_arcsec": -2.334132886971929e-09,
+          "delta_distance_au": 1.951563910473908e-17,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Full diagnostic pipeline terminus"
+          },
+          "pass": true
+        }
+      ],
+      "epoch_pass": true
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "t_atomic_s": 0.0,
+      "jd_tt": 2456282.9671780556,
+      "julian_century_tt": 0.12971847167845452,
+      "scales": {
+        "utc_iso": "2012-12-21T11:11:37+00:00",
+        "tai_iso": "2012-12-21T11:12:12+00:00",
+        "tt_iso": "2012-12-21T11:12:44.184000+00:00",
+        "tdb_iso": "2012-12-21T11:12:44.183629+00:00",
+        "jd_utc": 2456282.966400463,
+        "jd_tt": 2456282.9671780556,
+        "jd_tdb": 2456282.9671780514
+      },
+      "stages": [
+        {
+          "stage_id": "stage_0_raw_elp",
+          "label": "Raw ELP output (internal reference frame)",
+          "oracle": {
+            "longitude_deg": 13.051214887178503,
+            "latitude_deg": -6.525492484358853,
+            "distance_au": 0.0026217241358073417,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "imcce": {
+            "longitude_deg": 13.05128732472076,
+            "latitude_deg": -6.525504042384283,
+            "distance_au": 0.002621727413624957,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "delta_lambda_arcsec": -0.2607751521281898,
+          "delta_beta_arcsec": 0.041608891548250426,
+          "delta_distance_au": -3.277817615422729e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 2.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Cosmology_v1 serie-A/B eccentricity factors vs bare IMCCE; |T| < 0.5 cy"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_1_pq_rotation",
+          "label": "ELP + Laskar p,q rotation to J2000 dynamical ecliptic",
+          "oracle": {
+            "longitude_deg": 270.3653607379081,
+            "latitude_deg": -20.498753817851846,
+            "distance_au": 0.002621724135807342,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "imcce": {
+            "longitude_deg": 270.3655883045258,
+            "latitude_deg": -20.498790129106993,
+            "distance_au": 0.002621727413624957,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "delta_lambda_arcsec": -0.8192398237042653,
+          "delta_beta_arcsec": 0.13072051853129096,
+          "delta_distance_au": -3.277817614989048e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Vector rotation can amplify raw Cosmology_v1\u2013IMCCE eccentricity delta; \u2264 5 arcsec for |T| < 0.5 cy"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_2_precession",
+          "label": "ELP + IAU 2006 precession to mean ecliptic of date",
+          "oracle": {
+            "longitude_deg": 270.1841005279016,
+            "latitude_deg": -20.500415385385892,
+            "distance_au": 0.0026217241358073426,
+            "frame": "MEAN_ECLIPTIC_OF_DATE"
+          },
+          "imcce": {
+            "longitude_deg": 270.1843280968845,
+            "latitude_deg": -20.500451697203182,
+            "distance_au": 0.002621727413624957,
+            "frame": "MEAN_ECLIPTIC_OF_DATE"
+          },
+          "delta_lambda_arcsec": -0.8192483384164007,
+          "delta_beta_arcsec": 0.13072254224368862,
+          "delta_distance_au": -3.2778176145553672e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Shared IAU 2006 vector precession after identical raw inputs"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_3_nutation",
+          "label": "ELP + IAU 2000B nutation to true ecliptic of date",
+          "oracle": {
+            "longitude_deg": 270.1825007320303,
+            "latitude_deg": -20.50040628990862,
+            "distance_au": 0.002621724135807343,
+            "frame": "TRUE_ECLIPTIC_OF_DATE"
+          },
+          "imcce": {
+            "longitude_deg": 270.18272830305307,
+            "latitude_deg": -20.500442590433803,
+            "distance_au": 0.0026217274136249575,
+            "frame": "TRUE_ECLIPTIC_OF_DATE"
+          },
+          "delta_lambda_arcsec": -0.8192556819949459,
+          "delta_beta_arcsec": 0.13068189065279512,
+          "delta_distance_au": -3.2778176145553672e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Shared IAU 2000B nutation after identical raw inputs"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_4_aberration",
+          "label": "ELP + Meeus annual aberration (longitude diagnostic hook)",
+          "oracle": {
+            "longitude_deg": 270.18068502287156,
+            "latitude_deg": -20.50040628990862,
+            "distance_au": 0.002621724135807343,
+            "frame": "TRUE_ECLIPTIC_OF_DATE_WITH_ABERRATION"
+          },
+          "imcce": {
+            "longitude_deg": 270.18091259389433,
+            "latitude_deg": -20.500442590433803,
+            "distance_au": 0.0026217274136249575,
+            "frame": "TRUE_ECLIPTIC_OF_DATE_WITH_ABERRATION"
+          },
+          "delta_lambda_arcsec": -0.8192556819949459,
+          "delta_beta_arcsec": 0.13068189065279512,
+          "delta_distance_au": -3.2778176145553672e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Identical aberration hook applied to both paths"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_5_apparent",
+          "label": "Full apparent ecliptic of date (diagnostic pipeline terminus)",
+          "oracle": {
+            "longitude_deg": 270.18068502287156,
+            "latitude_deg": -20.50040628990862,
+            "distance_au": 0.002621724135807343,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "imcce": {
+            "longitude_deg": 270.18091259389433,
+            "latitude_deg": -20.500442590433803,
+            "distance_au": 0.0026217274136249575,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "delta_lambda_arcsec": -0.8192556819949459,
+          "delta_beta_arcsec": 0.13068189065279512,
+          "delta_distance_au": -3.2778176145553672e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Full diagnostic pipeline terminus"
+          },
+          "pass": true
+        }
+      ],
+      "epoch_pass": true
+    },
+    {
+      "epoch_id": "winter_solstice_2012",
+      "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+      "t_atomic_s": 0.627,
+      "jd_tt": 2456282.9671853124,
+      "julian_century_tt": 0.12971847187713667,
+      "scales": {
+        "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+        "tai_iso": "2012-12-21T11:12:12.627000+00:00",
+        "tt_iso": "2012-12-21T11:12:44.811000+00:00",
+        "tdb_iso": "2012-12-21T11:12:44.810629+00:00",
+        "jd_utc": 2456282.96640772,
+        "jd_tt": 2456282.9671853124,
+        "jd_tdb": 2456282.967185308
+      },
+      "stages": [
+        {
+          "stage_id": "stage_0_raw_elp",
+          "label": "Raw ELP output (internal reference frame)",
+          "oracle": {
+            "longitude_deg": 13.051294664721354,
+            "latitude_deg": -6.525480208808101,
+            "distance_au": 0.0026217252493380525,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "imcce": {
+            "longitude_deg": 13.051367101405049,
+            "latitude_deg": -6.525491766879734,
+            "distance_au": 0.002621728527140855,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "delta_lambda_arcsec": -0.2607720613013953,
+          "delta_beta_arcsec": 0.041609057876002,
+          "delta_distance_au": -3.2778028026189676e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 2.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Cosmology_v1 serie-A/B eccentricity factors vs bare IMCCE; |T| < 0.5 cy"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_1_pq_rotation",
+          "label": "ELP + Laskar p,q rotation to J2000 dynamical ecliptic",
+          "oracle": {
+            "longitude_deg": 270.365611363829,
+            "latitude_deg": -20.49871525378217,
+            "distance_au": 0.0026217252493380525,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "imcce": {
+            "longitude_deg": 270.36583892773706,
+            "latitude_deg": -20.49875156518248,
+            "distance_au": 0.0026217285271408547,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "delta_lambda_arcsec": -0.8192300691007404,
+          "delta_beta_arcsec": 0.13072104112126226,
+          "delta_distance_au": -3.2778028021852867e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Vector rotation can amplify raw Cosmology_v1\u2013IMCCE eccentricity delta; \u2264 5 arcsec for |T| < 0.5 cy"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_2_precession",
+          "label": "ELP + IAU 2006 precession to mean ecliptic of date",
+          "oracle": {
+            "longitude_deg": 270.1843511566485,
+            "latitude_deg": -20.50037682193533,
+            "distance_au": 0.0026217252493380533,
+            "frame": "MEAN_ECLIPTIC_OF_DATE"
+          },
+          "imcce": {
+            "longitude_deg": 270.1845787229217,
+            "latitude_deg": -20.500413133897766,
+            "distance_au": 0.0026217285271408547,
+            "frame": "MEAN_ECLIPTIC_OF_DATE"
+          },
+          "delta_lambda_arcsec": -0.8192385834036031,
+          "delta_beta_arcsec": 0.13072306476971107,
+          "delta_distance_au": -3.277802801317925e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Shared IAU 2006 vector precession after identical raw inputs"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_3_nutation",
+          "label": "ELP + IAU 2000B nutation to true ecliptic of date",
+          "oracle": {
+            "longitude_deg": 270.18275135858096,
+            "latitude_deg": -20.500367714021813,
+            "distance_au": 0.0026217252493380538,
+            "frame": "TRUE_ECLIPTIC_OF_DATE"
+          },
+          "imcce": {
+            "longitude_deg": 270.18297892689395,
+            "latitude_deg": -20.50040401469227,
+            "distance_au": 0.0026217285271408555,
+            "frame": "TRUE_ECLIPTIC_OF_DATE"
+          },
+          "delta_lambda_arcsec": -0.8192459267775121,
+          "delta_beta_arcsec": 0.13068241363924926,
+          "delta_distance_au": -3.277802801751606e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Shared IAU 2000B nutation after identical raw inputs"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_4_aberration",
+          "label": "ELP + Meeus annual aberration (longitude diagnostic hook)",
+          "oracle": {
+            "longitude_deg": 270.18093564940347,
+            "latitude_deg": -20.500367714021813,
+            "distance_au": 0.0026217252493380538,
+            "frame": "TRUE_ECLIPTIC_OF_DATE_WITH_ABERRATION"
+          },
+          "imcce": {
+            "longitude_deg": 270.18116321771646,
+            "latitude_deg": -20.50040401469227,
+            "distance_au": 0.0026217285271408555,
+            "frame": "TRUE_ECLIPTIC_OF_DATE_WITH_ABERRATION"
+          },
+          "delta_lambda_arcsec": -0.8192459267775121,
+          "delta_beta_arcsec": 0.13068241363924926,
+          "delta_distance_au": -3.277802801751606e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Identical aberration hook applied to both paths"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_5_apparent",
+          "label": "Full apparent ecliptic of date (diagnostic pipeline terminus)",
+          "oracle": {
+            "longitude_deg": 270.18093564940347,
+            "latitude_deg": -20.500367714021813,
+            "distance_au": 0.0026217252493380538,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "imcce": {
+            "longitude_deg": 270.18116321771646,
+            "latitude_deg": -20.50040401469227,
+            "distance_au": 0.0026217285271408555,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "delta_lambda_arcsec": -0.8192459267775121,
+          "delta_beta_arcsec": 0.13068241363924926,
+          "delta_distance_au": -3.277802801751606e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Full diagnostic pipeline terminus"
+          },
+          "pass": true
+        }
+      ],
+      "epoch_pass": true
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "t_atomic_s": 424128815.463,
+      "jd_tt": 2461191.8655283223,
+      "julian_century_tt": 0.26411678380074716,
+      "scales": {
+        "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+        "tai_iso": "2026-05-31T08:45:49.463000+00:00",
+        "tt_iso": "2026-05-31T08:46:21.647000+00:00",
+        "tdb_iso": "2026-05-31T08:46:21.647926+00:00",
+        "jd_utc": 2461191.8647275814,
+        "jd_tt": 2461191.8655283223,
+        "jd_tdb": 2461191.865528333
+      },
+      "stages": [
+        {
+          "stage_id": "stage_0_raw_elp",
+          "label": "Raw ELP output (internal reference frame)",
+          "oracle": {
+            "longitude_deg": 237.08865727402736,
+            "latitude_deg": -0.07225473225123379,
+            "distance_au": 0.002434961795689836,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "imcce": {
+            "longitude_deg": 237.08830386462796,
+            "latitude_deg": -0.07219027449797386,
+            "distance_au": 0.002434959386810268,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "delta_lambda_arcsec": 1.2722738378215581,
+          "delta_beta_arcsec": -0.2320479117357499,
+          "delta_distance_au": 2.408879568038813e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 2.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Cosmology_v1 serie-A/B eccentricity factors vs bare IMCCE; |T| < 0.5 cy"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_1_pq_rotation",
+          "label": "ELP + Laskar p,q rotation to J2000 dynamical ecliptic",
+          "oracle": {
+            "longitude_deg": 18.430389580896776,
+            "latitude_deg": -0.2283762299303135,
+            "distance_au": 0.0024349617956898363,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "imcce": {
+            "longitude_deg": 18.429279323580428,
+            "latitude_deg": -0.22817366872102846,
+            "distance_au": 0.0024349593868102674,
+            "frame": "J2000_MEAN_DYNAMICAL_ECLIPTIC"
+          },
+          "delta_lambda_arcsec": 3.996926338854223,
+          "delta_beta_arcsec": -0.7292203534261854,
+          "delta_distance_au": 2.408879568906175e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Vector rotation can amplify raw Cosmology_v1\u2013IMCCE eccentricity delta; \u2264 5 arcsec for |T| < 0.5 cy"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_2_precession",
+          "label": "ELP + IAU 2006 precession to mean ecliptic of date",
+          "oracle": {
+            "longitude_deg": 18.249188754772725,
+            "latitude_deg": -0.2279955448092581,
+            "distance_au": 0.0024349617956898363,
+            "frame": "MEAN_ECLIPTIC_OF_DATE"
+          },
+          "imcce": {
+            "longitude_deg": 18.248078491746238,
+            "latitude_deg": -0.22779301506072472,
+            "distance_au": 0.0024349593868102683,
+            "frame": "MEAN_ECLIPTIC_OF_DATE"
+          },
+          "delta_lambda_arcsec": 3.9969468953515275,
+          "delta_beta_arcsec": -0.7291070947201717,
+          "delta_distance_au": 2.408879568038813e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Shared IAU 2006 vector precession after identical raw inputs"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_3_nutation",
+          "label": "ELP + IAU 2000B nutation to true ecliptic of date",
+          "oracle": {
+            "longitude_deg": 18.246522445725493,
+            "latitude_deg": -0.22529546684683008,
+            "distance_au": 0.002434961795689836,
+            "frame": "TRUE_ECLIPTIC_OF_DATE"
+          },
+          "imcce": {
+            "longitude_deg": 18.24541218605279,
+            "latitude_deg": -0.22509291984798258,
+            "distance_au": 0.0024349593868102683,
+            "frame": "TRUE_ECLIPTIC_OF_DATE"
+          },
+          "delta_lambda_arcsec": 3.996934821732623,
+          "delta_beta_arcsec": -0.7291691958510094,
+          "delta_distance_au": 2.4088795676051322e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Shared IAU 2000B nutation after identical raw inputs"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_4_aberration",
+          "label": "ELP + Meeus annual aberration (longitude diagnostic hook)",
+          "oracle": {
+            "longitude_deg": 18.242912680429814,
+            "latitude_deg": -0.22529546684683008,
+            "distance_au": 0.002434961795689836,
+            "frame": "TRUE_ECLIPTIC_OF_DATE_WITH_ABERRATION"
+          },
+          "imcce": {
+            "longitude_deg": 18.24180242075711,
+            "latitude_deg": -0.22509291984798258,
+            "distance_au": 0.0024349593868102683,
+            "frame": "TRUE_ECLIPTIC_OF_DATE_WITH_ABERRATION"
+          },
+          "delta_lambda_arcsec": 3.996934821732623,
+          "delta_beta_arcsec": -0.7291691958510094,
+          "delta_distance_au": 2.4088795676051322e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Identical aberration hook applied to both paths"
+          },
+          "pass": true
+        },
+        {
+          "stage_id": "stage_5_apparent",
+          "label": "Full apparent ecliptic of date (diagnostic pipeline terminus)",
+          "oracle": {
+            "longitude_deg": 18.242912680429814,
+            "latitude_deg": -0.22529546684683008,
+            "distance_au": 0.002434961795689836,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "imcce": {
+            "longitude_deg": 18.24180242075711,
+            "latitude_deg": -0.22509291984798258,
+            "distance_au": 0.0024349593868102683,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "delta_lambda_arcsec": 3.996934821732623,
+          "delta_beta_arcsec": -0.7291691958510094,
+          "delta_distance_au": 2.4088795676051322e-09,
+          "threshold": {
+            "max_delta_lambda_arcsec": 5.0,
+            "max_delta_beta_arcsec": 2.0,
+            "rationale": "Full diagnostic pipeline terminus"
+          },
+          "pass": true
+        }
+      ],
+      "epoch_pass": true
+    }
+  ]
+}

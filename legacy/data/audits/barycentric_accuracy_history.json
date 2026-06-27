@@ -1,0 +1,188 @@
+{
+  "artifact": "barycentric_accuracy_history",
+  "note": "Append-only phase baselines; prior phases are never removed",
+  "entries": [
+    {
+      "phase": "phase10",
+      "generated_utc": "2026-06-06T17:39:24.834399+00:00",
+      "reference": "NASA/JPL Horizons DE441 SSB vectors (CENTER=500@0)",
+      "records": [
+        {
+          "phase": "phase10",
+          "epoch_id": "j2000",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "t_atomic": -409360297.0,
+          "body": "sun",
+          "position_error_km": 116.31057780567377,
+          "velocity_error_km_per_s": 1.1940799090375856e-06,
+          "delta_x_km": 114.24792254119434,
+          "delta_y_km": 7.250965589280111,
+          "delta_z_km": -20.566628370591634,
+          "sun_distance_from_ssb_km": 1147019.2625888186
+        },
+        {
+          "phase": "phase10",
+          "epoch_id": "j2000",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "t_atomic": -409360297.0,
+          "body": "earth",
+          "position_error_km": 1000.7068787567946,
+          "velocity_error_km_per_s": 0.0005748340258097689,
+          "delta_x_km": 439.84890058718264,
+          "delta_y_km": -892.7359561267792,
+          "delta_z_km": 104.73640475889022,
+          "sun_distance_from_ssb_km": 1147019.2625888186
+        },
+        {
+          "phase": "phase10",
+          "epoch_id": "j2000",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "t_atomic": -409360297.0,
+          "body": "jupiter",
+          "position_error_km": 5978.6422064884755,
+          "velocity_error_km_per_s": 0.00024501794851283196,
+          "delta_x_km": 5265.166039160554,
+          "delta_y_km": -2783.430751183686,
+          "delta_z_km": 524.120660383438,
+          "sun_distance_from_ssb_km": 1147019.2625888186
+        },
+        {
+          "phase": "phase10",
+          "epoch_id": "j2000",
+          "utc_iso": "2000-01-01T12:00:00+00:00",
+          "t_atomic": -409360297.0,
+          "body": "saturn",
+          "position_error_km": 99891.28911794811,
+          "velocity_error_km_per_s": 0.001927623826638969,
+          "delta_x_km": -63110.154951552184,
+          "delta_y_km": 77146.85146103086,
+          "delta_z_km": 6613.720079214922,
+          "sun_distance_from_ssb_km": 1147019.2625888186
+        },
+        {
+          "phase": "phase10",
+          "epoch_id": "blue_moon_2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "t_atomic": 424128815.463,
+          "body": "sun",
+          "position_error_km": 131.77417024461138,
+          "velocity_error_km_per_s": 1.1002964667618646e-06,
+          "delta_x_km": 130.7702915486104,
+          "delta_y_km": -5.566704126517952,
+          "delta_z_km": -15.25039662156587,
+          "sun_distance_from_ssb_km": 862109.8658808229
+        },
+        {
+          "phase": "phase10",
+          "epoch_id": "blue_moon_2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "t_atomic": 424128815.463,
+          "body": "earth",
+          "position_error_km": 270299.57025876915,
+          "velocity_error_km_per_s": 0.05243217616108679,
+          "delta_x_km": 252989.01706423296,
+          "delta_y_km": -94761.2807245974,
+          "delta_z_km": -8872.125020680487,
+          "sun_distance_from_ssb_km": 862109.8658808229
+        },
+        {
+          "phase": "phase10",
+          "epoch_id": "blue_moon_2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "t_atomic": 424128815.463,
+          "body": "jupiter",
+          "position_error_km": 5715.400337529311,
+          "velocity_error_km_per_s": 0.0018377836966197484,
+          "delta_x_km": -1995.3543542694003,
+          "delta_y_km": 5354.691046463965,
+          "delta_z_km": 107.91578219594773,
+          "sun_distance_from_ssb_km": 862109.8658808229
+        },
+        {
+          "phase": "phase10",
+          "epoch_id": "blue_moon_2026",
+          "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+          "t_atomic": 424128815.463,
+          "body": "saturn",
+          "position_error_km": 27729.27487338316,
+          "velocity_error_km_per_s": 0.0013870830297493036,
+          "delta_x_km": 9112.575857348433,
+          "delta_y_km": 25872.342421469984,
+          "delta_z_km": 4061.4706540751604,
+          "sun_distance_from_ssb_km": 862109.8658808229
+        }
+      ]
+    },
+    {
+      "phase": "phase11",
+      "generated_utc": "2026-06-06T17:39:28.613258+00:00",
+      "reference": "NASA/JPL Horizons DE441 SSB vectors (CENTER=500@0)",
+      "records": [
+        {
+          "phase": "phase11",
+          "epoch_id": "j2000",
+          "body": "sun",
+          "position_error_km": 116.31057780567377,
+          "velocity_error_km_per_s": 1.1940799090375856e-06,
+          "sun_distance_from_ssb_km": 1147019.2625888186
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "j2000",
+          "body": "earth",
+          "position_error_km": 1000.7068787567946,
+          "velocity_error_km_per_s": 0.0005748340258097689,
+          "sun_distance_from_ssb_km": 1147019.2625888186
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "j2000",
+          "body": "jupiter",
+          "position_error_km": 5978.6422064884755,
+          "velocity_error_km_per_s": 0.00024501794851283196,
+          "sun_distance_from_ssb_km": 1147019.2625888186
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "j2000",
+          "body": "saturn",
+          "position_error_km": 99891.28911794811,
+          "velocity_error_km_per_s": 0.001927623826638969,
+          "sun_distance_from_ssb_km": 1147019.2625888186
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "blue_moon_2026",
+          "body": "sun",
+          "position_error_km": 131.77417024461138,
+          "velocity_error_km_per_s": 1.1002964667618646e-06,
+          "sun_distance_from_ssb_km": 862109.8658808229
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "blue_moon_2026",
+          "body": "earth",
+          "position_error_km": 270299.57025876915,
+          "velocity_error_km_per_s": 0.05243217616108679,
+          "sun_distance_from_ssb_km": 862109.8658808229
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "blue_moon_2026",
+          "body": "jupiter",
+          "position_error_km": 5715.400337529311,
+          "velocity_error_km_per_s": 0.0018377836966197484,
+          "sun_distance_from_ssb_km": 862109.8658808229
+        },
+        {
+          "phase": "phase11",
+          "epoch_id": "blue_moon_2026",
+          "body": "saturn",
+          "position_error_km": 27729.27487338316,
+          "velocity_error_km_per_s": 0.0013870830297493036,
+          "sun_distance_from_ssb_km": 862109.8658808229
+        }
+      ]
+    }
+  ]
+}

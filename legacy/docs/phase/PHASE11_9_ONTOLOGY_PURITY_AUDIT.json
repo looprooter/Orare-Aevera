@@ -1,0 +1,71 @@
+{
+  "checks": [
+    {
+      "check_id": "A",
+      "description": "panel_membership assignments in INDEXER = 0",
+      "expected": 0,
+      "passed": true,
+      "value": 0
+    },
+    {
+      "check_id": "B",
+      "description": "overflow flag assignments in INDEXER = 0",
+      "expected": 0,
+      "passed": true,
+      "value": 0
+    },
+    {
+      "check_id": "C",
+      "description": "continuation chunks = 0",
+      "expected": 0,
+      "passed": true,
+      "value": 0
+    },
+    {
+      "check_id": "D",
+      "description": "max_cols structural splitting = 0",
+      "expected": 0,
+      "passed": true,
+      "value": {
+        "_chunk_span_length": [],
+        "max_cols": []
+      }
+    },
+    {
+      "check_id": "E",
+      "description": "indexer runtime projection fields absent",
+      "expected": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check_id": "F",
+      "description": "synthesizer derives panel projection from truth",
+      "expected": 13515,
+      "passed": true,
+      "value": 13515
+    },
+    {
+      "check_id": "G",
+      "description": "9-day phase intervals preserved as single weeks",
+      "expected": "nine_day>=0, continuation=0",
+      "passed": true,
+      "value": {
+        "continuation_chunks": 0,
+        "nine_day_weeks": 49
+      }
+    }
+  ],
+  "continuation_chunks": 0,
+  "indexer_id": "calendar_indexer_v6_truth_layer",
+  "nine_day_weeks": 49,
+  "synthesizer_panel_coverage": 13515,
+  "verdict": "PASS",
+  "verdict_rationale": "Truth layer is ontology-pure.",
+  "week_length_histogram": {
+    "6": 157,
+    "7": 868,
+    "8": 757,
+    "9": 49
+  }
+}

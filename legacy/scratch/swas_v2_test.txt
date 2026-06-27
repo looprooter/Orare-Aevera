@@ -1,0 +1,42 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.10.11, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\Omar\Code\Oracle_LLM\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Omar\Code\Oracle_LLM
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collecting ... collected 17 items
+
+tests/test_calendar_swas_v2_boundary_optimizer.py::test_no_one_day_weeks FAILED [  5%]
+tests/test_calendar_swas_v2_boundary_optimizer.py::test_no_weeks_longer_than_eight_except_horizon PASSED [ 11%]
+tests/test_calendar_swas_v2_boundary_optimizer.py::test_si_day_completeness_preserved PASSED [ 17%]
+tests/test_calendar_swas_v2_boundary_optimizer.py::test_deterministic_rerun PASSED [ 23%]
+tests/test_calendar_swas_v2_boundary_optimizer.py::test_anchor_identity_preserved PASSED [ 29%]
+tests/test_calendar_swas_v2_boundary_optimizer.py::test_v1_assignments_unchanged_by_pipeline PASSED [ 35%]
+tests/test_calendar_swas_v2_boundary_optimizer.py::test_eliminates_singleton_and_eleven_day_v1_artifacts FAILED [ 41%]
+tests/test_calendar_swas_v2_boundary_optimizer.py::test_no_temporal_reordering PASSED [ 47%]
+tests/test_calendar_swas_v2_boundary_optimizer.py::test_optimizer_source_has_no_v1_mutation PASSED [ 52%]
+tests/test_calendar_swas_v1_assignment.py::test_every_si_day_assigned_exactly_once PASSED [ 58%]
+tests/test_calendar_swas_v1_assignment.py::test_nearest_anchor_assignment_rule PASSED [ 64%]
+tests/test_calendar_swas_v1_assignment.py::test_deterministic_rerun PASSED [ 70%]
+tests/test_calendar_swas_v1_assignment.py::test_no_double_assignment_in_weeks PASSED [ 76%]
+tests/test_calendar_swas_v1_assignment.py::test_reconstruct_from_midpoint_and_anchors_only PASSED [ 82%]
+tests/test_calendar_swas_v1_assignment.py::test_diagnostics_histogram PASSED [ 88%]
+tests/test_calendar_swas_v1_assignment.py::test_no_forbidden_synthesizer_patterns PASSED [ 94%]
+tests/test_calendar_swas_v1_assignment.py::test_swas_reduces_extreme_week_artifacts_vs_indexer PASSED [100%]
+
+================================== FAILURES ===================================
+____________________________ test_no_one_day_weeks ____________________________
+tests\test_calendar_swas_v2_boundary_optimizer.py:51: in test_no_one_day_weeks
+    assert all(week.length != 1 for week in v2_model.weeks)
+E   assert False
+E    +  where False = all(<generator object test_no_one_day_weeks.<locals>.<genexpr> at 0x000001C0967F0DD0>)
+____________ test_eliminates_singleton_and_eleven_day_v1_artifacts ____________
+tests\test_calendar_swas_v2_boundary_optimizer.py:103: in test_eliminates_singleton_and_eleven_day_v1_artifacts
+    assert v2_hist.get(1, 0) == 0
+E   assert 1 == 0
+E    +  where 1 = <built-in method get of dict object at 0x000001C098661580>(1, 0)
+E    +    where <built-in method get of dict object at 0x000001C098661580> = {1: 1, 6: 46, 7: 1037, 8: 746, ...}.get
+=========================== short test summary info ===========================
+FAILED tests/test_calendar_swas_v2_boundary_optimizer.py::test_no_one_day_weeks
+FAILED tests/test_calendar_swas_v2_boundary_optimizer.py::test_eliminates_singleton_and_eleven_day_v1_artifacts
+======================== 2 failed, 15 passed in 39.89s ========================

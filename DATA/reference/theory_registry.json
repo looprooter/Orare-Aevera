@@ -1,0 +1,250 @@
+{
+  "registry_version": "1.1",
+  "generated_utc": "2026-06-04T22:00:00Z",
+  "models": [
+    {
+      "model": "VSOP87",
+      "version": "VSOP87B Phase 9 — planets L0-L4/B0-B3/R0-R3; Earth L0-L2/B0/R0-R1 (legacy Sun path)",
+      "purpose": "Heliocentric L,B,R → Cartesian position; velocity via finite difference",
+      "source": "Bretagnon & Francou VSOP87; coefficients from IMCCE VSOP87B files (Phase 9 expansion)",
+      "implemented_modules": [
+        "COSMOLOGY.ephemeris.planet_pipeline",
+        "COSMOLOGY.ephemeris.vsop87",
+        "COSMOLOGY.ephemeris.vsop87_series_index",
+        "COSMOLOGY.ephemeris.vsop87_planet_l_data",
+        "COSMOLOGY.ephemeris.vsop87_planet_rb_data",
+        "COSMOLOGY.ephemeris.vsop87_data",
+        "COSMOLOGY.ephemeris.planet_velocity",
+        "COSMOLOGY.bodies.planets"
+      ],
+      "frame": "ECLIPTIC_J2000",
+      "accuracy_class": "arcsecond Sun/Earth; planets: full VSOP87B L/B/R series (published IMCCE)",
+      "velocity_method": "central finite difference, dt=60s, documented in planet_velocity.py",
+      "implementation_level": "VSOP87B_L0-L4_B0-B3_R0-R3",
+      "vsop87b_bodies": {
+        "earth": {
+          "model": "VSOP87B",
+          "implementation_level": "L0-L2_B0_R0-R1",
+          "coefficient_module": "COSMOLOGY.ephemeris.vsop87_data",
+          "evaluation": "mean_L + truncated series * 1e-8 rad (legacy Phase 7 Sun path preserved)",
+          "longitude_terms": {"L0": 35, "L1": 10, "L2": 5},
+          "latitude_terms": {"B0": 5},
+          "radius_terms": {"R0": 11, "R1": 4}
+        },
+        "mercury": {
+          "model": "VSOP87B",
+          "implementation_level": "L0-L4_B0-B3_R0-R3",
+          "coefficient_module": "COSMOLOGY.ephemeris.vsop87_planet_l_data / vsop87_planet_rb_data",
+          "evaluation": "physical radians/AU via _eval_series_physical",
+          "longitude_terms": {"L0": 500, "L1": 250, "L2": 120, "L3": 60, "L4": 23},
+          "latitude_terms": {"B0": 120, "B1": 60, "B2": 30, "B3": 15},
+          "radius_terms": {"R0": 250, "R1": 120, "R2": 60, "R3": 30}
+        },
+        "venus": {
+          "model": "VSOP87B",
+          "implementation_level": "L0-L4_B0-B3_R0-R3",
+          "coefficient_module": "COSMOLOGY.ephemeris.vsop87_planet_l_data / vsop87_planet_rb_data",
+          "evaluation": "physical radians/AU via _eval_series_physical",
+          "longitude_terms": {"L0": 331, "L1": 196, "L2": 64, "L3": 5, "L4": 4},
+          "latitude_terms": {"B0": 120, "B1": 60, "B2": 30, "B3": 10},
+          "radius_terms": {"R0": 250, "R1": 120, "R2": 56, "R3": 6}
+        },
+        "mars": {
+          "model": "VSOP87B",
+          "implementation_level": "L0-L4_B0-B3_R0-R3",
+          "coefficient_module": "COSMOLOGY.ephemeris.vsop87_planet_l_data / vsop87_planet_rb_data",
+          "evaluation": "physical radians/AU via _eval_series_physical",
+          "longitude_terms": {"L0": 500, "L1": 250, "L2": 120, "L3": 60, "L4": 30},
+          "latitude_terms": {"B0": 120, "B1": 60, "B2": 30, "B3": 15},
+          "radius_terms": {"R0": 250, "R1": 120, "R2": 60, "R3": 30}
+        },
+        "jupiter": {
+          "model": "VSOP87B",
+          "implementation_level": "L0-L4_B0-B3_R0-R3",
+          "coefficient_module": "COSMOLOGY.ephemeris.vsop87_planet_l_data / vsop87_planet_rb_data",
+          "evaluation": "physical radians/AU via _eval_series_physical",
+          "longitude_terms": {"L0": 500, "L1": 250, "L2": 120, "L3": 60, "L4": 30},
+          "latitude_terms": {"B0": 120, "B1": 60, "B2": 30, "B3": 15},
+          "radius_terms": {"R0": 250, "R1": 120, "R2": 60, "R3": 30}
+        },
+        "saturn": {
+          "model": "VSOP87B",
+          "implementation_level": "L0-L4_B0-B3_R0-R3",
+          "coefficient_module": "COSMOLOGY.ephemeris.vsop87_planet_l_data / vsop87_planet_rb_data",
+          "evaluation": "physical radians/AU via _eval_series_physical",
+          "longitude_terms": {"L0": 500, "L1": 250, "L2": 120, "L3": 60, "L4": 30},
+          "latitude_terms": {"B0": 120, "B1": 60, "B2": 30, "B3": 15},
+          "radius_terms": {"R0": 250, "R1": 120, "R2": 60, "R3": 30}
+        },
+        "uranus": {
+          "model": "VSOP87B",
+          "implementation_level": "L0-L4_B0-B3_R0-R3",
+          "coefficient_module": "COSMOLOGY.ephemeris.vsop87_planet_l_data / vsop87_planet_rb_data",
+          "evaluation": "physical radians/AU via _eval_series_physical",
+          "longitude_terms": {"L0": 500, "L1": 250, "L2": 120, "L3": 60, "L4": 8},
+          "latitude_terms": {"B0": 120, "B1": 60, "B2": 30, "B3": 13},
+          "radius_terms": {"R0": 250, "R1": 120, "R2": 60, "R3": 30}
+        },
+        "neptune": {
+          "model": "VSOP87B",
+          "implementation_level": "L0-L3_B0-B3_R0-R3",
+          "coefficient_module": "COSMOLOGY.ephemeris.vsop87_planet_l_data / vsop87_planet_rb_data",
+          "evaluation": "physical radians/AU via _eval_series_physical",
+          "longitude_terms": {"L0": 462, "L1": 209, "L2": 57, "L3": 18},
+          "latitude_terms": {"B0": 120, "B1": 49, "B2": 13, "B3": 2},
+          "radius_terms": {"R0": 250, "R1": 120, "R2": 60, "R3": 21}
+        }
+      }
+    },
+    {
+      "model": "Solar_System_Barycenter",
+      "version": "Phase 10 — mass-weighted SSB from VSOP87B heliocentric states",
+      "purpose": "Derive barycentric state vectors without altering heliocentric ephemeris",
+      "source": "Classical mass-weighted sum; JPL planetary mass ratios (DE441 family)",
+      "implemented_modules": [
+        "COSMOLOGY.astronomy.solar_system_barycenter",
+        "COSMOLOGY.reference.planetary_masses",
+        "COSMOLOGY.core.state_vector",
+        "COSMOLOGY.diagnostics.barycentric_report",
+        "COSMOLOGY.observatory.barycentric_validation"
+      ],
+      "frame": "ECLIPTIC_J2000",
+      "reference_center": "BARYCENTRIC (derived from HELIOCENTRIC)",
+      "equations": {
+        "position": "r_ssb = Σ(μ_i r_i) / (1 + Σ μ_i)  [μ_i = M_i/M☉, Sun at origin]",
+        "velocity": "v_ssb = Σ(μ_i v_i) / (1 + Σ μ_i)",
+        "body_barycentric": "r_i|ssb = r_i|sun − r_ssb",
+        "sun_barycentric": "r_sun|ssb = −r_ssb"
+      },
+      "bodies_included": [
+        "mercury",
+        "venus",
+        "earth (Earth–Moon system mass)",
+        "mars",
+        "jupiter",
+        "saturn",
+        "uranus",
+        "neptune"
+      ],
+      "mass_source": "COSMOLOGY.reference.planetary_masses (JPL M/M_sun)",
+      "validation": "Horizons DE441 CENTER=500@0 — measurement only, no calibration",
+      "additive_api": [
+        "CosmicEngine.compute_ssb(t)",
+        "CosmicEngine.compute_body_reference_states(body, t)",
+        "CosmicEngine.sun_barycentric_state(t)"
+      ]
+    },
+    {
+      "model": "MEEUS_CH47",
+      "version": "Astronomical Algorithms Ch. 47 (full Tables 47.A/47.B)",
+      "purpose": "Production geocentric lunar longitude, latitude, distance",
+      "source": "Jean Meeus; published tables in meeus_ch47_tables.py",
+      "implemented_modules": [
+        "COSMOLOGY.astronomy.meeus_ch47",
+        "COSMOLOGY.astronomy.meeus_ch47_tables",
+        "COSMOLOGY.astronomy.lunar",
+        "COSMOLOGY.models.lunar.registry"
+      ],
+      "frame": "MEAN_ECLIPTIC_OF_DATE",
+      "production_default": true,
+      "assumptions": [
+        "60-term ELP2000-82B subset",
+        "Earth eccentricity on solar-argument terms",
+        "Mean equinox of date"
+      ]
+    },
+    {
+      "model": "Meeus_Ch47",
+      "version": "alias — see MEEUS_CH47",
+      "purpose": "Backward-compatible registry name for production lunar model",
+      "alias_of": "MEEUS_CH47"
+    },
+    {
+      "model": "ELP2000_FULL",
+      "version": "Phase 12 — Chapront ELP 2000-82B (IMCCE VI/79 coefficients)",
+      "purpose": "Parallel scientific lunar backend for comparison (not production)",
+      "source": "Chapront-Touzé & Chapront; IMCCE ftp.imcce.fr/pub/ephem/moon/elp82b",
+      "implemented_modules": [
+        "COSMOLOGY.ephemeris.elp2000_full",
+        "COSMOLOGY.ephemeris.elp2000_series",
+        "DATA.reference.elp82b",
+        "COSMOLOGY.models.lunar.registry",
+        "COSMOLOGY.observatory.lunar_comparison"
+      ],
+      "frame": "MEAN_ECLIPTIC_OF_DATE",
+      "production_default": false,
+      "coefficient_provenance": "Published IMCCE ELP1–ELP36 only — no fitting"
+    },
+    {
+      "model": "Earth_Moon_Barycenter",
+      "version": "Phase 12 — mass-weighted EMB offset",
+      "purpose": "Additive Earth geocenter + EMB dual-reference states",
+      "source": "μ = M_moon/M_earth; r_emb = (μ/(1+μ)) r_moon_geocentric",
+      "implemented_modules": [
+        "COSMOLOGY.astronomy.earth_moon_barycenter",
+        "COSMOLOGY.core.state_vector.EarthReferenceStates"
+      ],
+      "additive_api": [
+        "CosmicEngine.compute_emb_state(t)",
+        "CosmicEngine.compute_earth_reference_states(t)"
+      ]
+    },
+    {
+      "model": "ELP2000",
+      "version": "legacy scaffold (delegates to Meeus)",
+      "purpose": "Backward-compatible hook — superseded by ELP2000_FULL",
+      "implemented_modules": ["COSMOLOGY.ephemeris.elp2000"]
+    },
+    {
+      "model": "IAU_2006_Precession",
+      "version": "P03 (Capitaine et al.)",
+      "purpose": "J2000 → mean equator/ecliptic of date",
+      "source": "IAU 2006 resolutions",
+      "implemented_modules": [
+        "COSMOLOGY.orientation.precession",
+        "COSMOLOGY.astronomy.frame_transform"
+      ]
+    },
+    {
+      "model": "IAU_2000B_Nutation",
+      "version": "77-term truncated table",
+      "purpose": "Nutation in longitude and obliquity",
+      "source": "IAU 2000B; McCarthy & Luzum",
+      "implemented_modules": [
+        "COSMOLOGY.orientation.iau2000b",
+        "COSMOLOGY.orientation.nutation"
+      ]
+    },
+    {
+      "model": "TT_TDB_conversion",
+      "version": "Morrison & Stephenson 2004 approximate",
+      "purpose": "Relativistic TDB − TT for ephemeris time",
+      "source": "COSMOLOGY.time.scales.tdb_minus_tt_seconds",
+      "implemented_modules": ["COSMOLOGY.time.scales"]
+    },
+    {
+      "model": "Leap_seconds",
+      "version": "IERS table through 2017+ entries in leap_seconds.py",
+      "purpose": "UTC ↔ TAI at civil-time boundary only",
+      "source": "IERS Bulletin C",
+      "implemented_modules": ["COSMOLOGY.time.leap_seconds"]
+    },
+    {
+      "model": "Annual_aberration",
+      "version": "Meeus simplified",
+      "purpose": "Sun apparent longitude correction in J2000 ecliptic",
+      "source": "Astronomical Algorithms",
+      "implemented_modules": ["COSMOLOGY.astronomy.geometry"]
+    },
+    {
+      "model": "JPL_Horizons_validation",
+      "version": "DE441 frozen exports",
+      "purpose": "External reference only (Observatory)",
+      "source": "NASA/JPL Horizons API",
+      "implemented_modules": [
+        "COSMOLOGY.observatory.external_reference",
+        "COSMOLOGY.observatory.crosscheck"
+      ]
+    }
+  ]
+}

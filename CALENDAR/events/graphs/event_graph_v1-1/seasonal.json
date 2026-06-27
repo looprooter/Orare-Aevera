@@ -1,0 +1,1952 @@
+{
+  "cosmology_version": "cosmology_v1",
+  "calendar_model_id": "calendar_v1.0",
+  "resolver_version": "1.0.0",
+  "cycle_id": "seasonal",
+  "generated_at_utc_audit": "2026-06-06T19:47:32.315082+00:00",
+  "horizon": {
+    "t_start_mayan_atomic_s": 0.0,
+    "t_end_mayan_atomic_s": 1168519703.0
+  },
+  "event_count": 149,
+  "events": [
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 12596.2646484375,
+      "residual_error": -6.414846325242252e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.00000064148463
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 7700678.836488441,
+      "residual_error": 9.236827054337482e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.9999990763173
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 15715090.088776443,
+      "residual_error": -8.395403483518749e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000083954032
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 23806416.749960445,
+      "residual_error": -2.0276297618693206e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 180.00000020276295
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 31571180.275656447,
+      "residual_error": -9.386975534653175e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.00000093869755
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 39258898.668040454,
+      "residual_error": -1.5915026096990914e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 1.5915027652907768e-07
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 47272892.98848845,
+      "residual_error": -9.908534934766067e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000099085348
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 55364106.62464845,
+      "residual_error": 2.0765469344041776e-09,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.99999999792345
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 63129255.231688455,
+      "residual_error": -6.359655344567727e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.00000063596553
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 70816612.76237644,
+      "residual_error": 3.9112273952923715e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.99999960887726
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 78830602.43796046,
+      "residual_error": 3.1458446869692125e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999968541553
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 86922096.09306446,
+      "residual_error": -3.6870039821224054e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 180.00000036870043
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 94686947.53940049,
+      "residual_error": 1.923327772601624e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.9999998076672
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 102374251.10119252,
+      "residual_error": -2.767478690657299e-08,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 2.7674809530836564e-08
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 110388938.72288853,
+      "residual_error": -1.6305398276017513e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.000000163054
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 118480479.49018453,
+      "residual_error": 4.5903914269729285e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.99999954096086
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 126245238.37101653,
+      "residual_error": 5.703175816051953e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.9999994296824
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 133932631.06996056,
+      "residual_error": 3.043174956474104e-08,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.99999996956825
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 141946776.2378965,
+      "residual_error": -6.51773461868288e-08,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000006517735
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 150037775.3255765,
+      "residual_error": -6.584191964975616e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 180.0000006584192
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 157802870.7378645,
+      "residual_error": 5.542676717595896e-08,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.99999994457323
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 165490212.7856725,
+      "residual_error": 6.432781560761214e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.99999935672184
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 173504172.82260048,
+      "residual_error": -1.6213118669838877e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000016213119
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 181595785.36410445,
+      "residual_error": -2.0478546502999961e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 180.0000002047855
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 189361033.72512847,
+      "residual_error": -2.758181381068425e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.00000027581814
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 197047664.8875605,
+      "residual_error": 3.4782732427629526e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.9999996521727
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 205061955.37338448,
+      "residual_error": -5.915026690672676e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000059150268
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 213154028.97293645,
+      "residual_error": 8.411633984906075e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.9999991588366
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 220919301.66420048,
+      "residual_error": -4.501721377891954e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.00000045017214
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 228605625.38087243,
+      "residual_error": 4.829821591556538e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.99999951701784
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 236619848.29498446,
+      "residual_error": 1.937096527626636e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999980629035
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 244711367.49684048,
+      "residual_error": -1.8121511402569013e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 180.0000001812151
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 252476970.41581646,
+      "residual_error": -7.722182999714278e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.0000007722183
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 260163443.4316884,
+      "residual_error": -7.680386602260114e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 7.680386391491212e-07
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 268177620.8924884,
+      "residual_error": 2.0092517161174328e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999979907483
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 276269240.5118804,
+      "residual_error": 2.0693195779131202e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.99999979306804
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 284035433.9921363,
+      "residual_error": -6.285444555942377e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.00000062854446
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 291721720.9922643,
+      "residual_error": 1.5562608268737677e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.9999998443739
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 299735152.3994323,
+      "residual_error": 1.6484226250668144e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999983515774
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 307826813.04845643,
+      "residual_error": 7.154733339120867e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.99999928452667
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 315593332.66452026,
+      "residual_error": 9.280398671762669e-08,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.999999907196
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 323279565.91693616,
+      "residual_error": 5.104964770907827e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.9999994895035
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 331292734.7786962,
+      "residual_error": -5.100053499518253e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000051000535
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 339384487.66144824,
+      "residual_error": 2.434724706290581e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.99999975652753
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 347150683.79591215,
+      "residual_error": 4.5522074287873693e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.99999954477926
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 354837062.6979921,
+      "residual_error": 5.006620540370932e-08,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.9999999499338
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 362850900.6413522,
+      "residual_error": 4.560603343861658e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999954393967
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 370942461.2046162,
+      "residual_error": -1.7049779899025452e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 180.0000001704978
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 378708747.1397841,
+      "residual_error": -6.420220870495541e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.0000006420221
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 386395248.356616,
+      "residual_error": -5.2521954785333946e-08,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 5.2521927381039835e-08
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 394408756.7358161,
+      "residual_error": 9.274224623823102e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999907257754
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 402499494.60519207,
+      "residual_error": 1.8439536120240518e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.99999981560464
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 410266281.300936,
+      "residual_error": -5.189673402128392e-08,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.00000005189673
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 417952657.9911759,
+      "residual_error": 1.7792342532629846e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.9999998220766
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 425966059.9808719,
+      "residual_error": -8.226264753830037e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000082262649
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 434057129.18388,
+      "residual_error": 9.535472429433867e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.99999904645276
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 441824037.5308239,
+      "residual_error": 8.902843546820804e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.99999910971565
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 449509860.3763279,
+      "residual_error": -8.609424639871577e-08,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 8.609422650707535e-08
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 457523806.478664,
+      "residual_error": -6.388528390743886e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000063885285
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 465615304.557448,
+      "residual_error": 1.5811349385330686e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.9999998418865
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 473381973.80448794,
+      "residual_error": -4.2028949565064977e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.0000004202895
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 481067816.88832796,
+      "residual_error": -2.9988922278789687e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 2.998892135932119e-07
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 489081840.1838801,
+      "residual_error": 3.3123748721664015e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999966876251
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 497172773.5799122,
+      "residual_error": -5.48174455161643e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 180.00000054817446
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 504939373.15399206,
+      "residual_error": 2.9213509833425633e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.9999997078649
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 512625481.105672,
+      "residual_error": -7.367907528532669e-08,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 7.367909439829311e-08
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 520639514.5756881,
+      "residual_error": 1.831612621572276e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999981683874
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 528730792.13402414,
+      "residual_error": 6.89891351157712e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.99999931010865
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 536497709.77069604,
+      "residual_error": 7.159388246691378e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.9999992840612
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 544183434.74228,
+      "residual_error": 3.621400992415147e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.9999996378599
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 552197132.2337999,
+      "residual_error": 7.389017753212102e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999926109822
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 560288833.8018637,
+      "residual_error": 9.317695059962716e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.9999990682305
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 568055970.8530636,
+      "residual_error": -4.307912604417652e-08,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.0000000430791
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 575741180.2447436,
+      "residual_error": -2.0910135845042532e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 2.0910134975642494e-07
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 583754807.9527115,
+      "residual_error": -2.71604676527204e-08,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000002716048
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 591846700.6237514,
+      "residual_error": 8.949623975240684e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.9999991050376
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 599613699.4349515,
+      "residual_error": 6.901286155880371e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.9999993098714
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 607298673.0444875,
+      "residual_error": -7.00557052368822e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 7.005570297076956e-07
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 615312849.2887756,
+      "residual_error": 1.6382314527163544e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999983617685
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 623404755.0096717,
+      "residual_error": -1.9651906768558547e-08,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 180.0000000196519
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 631172221.4038479,
+      "residual_error": 6.411767117242562e-08,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.99999993588233
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 638857220.4495437,
+      "residual_error": 8.890316962606448e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.9999991109683
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 646870777.1574476,
+      "residual_error": -1.230549173669715e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000012305493
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 654962059.5818315,
+      "residual_error": -5.626513370771136e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 180.00000056265134
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 662730200.0342475,
+      "residual_error": -3.528037950673024e-08,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.0000000352804
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 670415151.8571595,
+      "residual_error": 1.802872020562063e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.9999998197128
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 678428118.9991114,
+      "residual_error": 4.065377368078771e-08,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999995934623
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 686519751.7789514,
+      "residual_error": 8.953101655606588e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.99999910468983
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 694288054.6910152,
+      "residual_error": 4.4579059021998546e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.9999995542094
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 701972728.8174152,
+      "residual_error": 4.697685653809458e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.99999953023143
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 709986095.4176711,
+      "residual_error": 8.077096822489693e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999919229032
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 718078111.730567,
+      "residual_error": -7.547651534878241e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 180.00000075476515
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 725846225.0879431,
+      "residual_error": -9.548816706228536e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.00000095488167
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 733531108.896775,
+      "residual_error": -4.6759657834627433e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 4.675965560741596e-07
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 741544549.151303,
+      "residual_error": -7.763402436467004e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000077634027
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 749635656.950919,
+      "residual_error": -3.565452288967208e-08,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 180.00000003565452
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 757403847.5015111,
+      "residual_error": -6.086989969844581e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.000000608699
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 765089005.1361351,
+      "residual_error": 1.5407613318529911e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.99999984592387
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 773102391.864135,
+      "residual_error": 2.8157197107248066e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999971842803
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 781193536.712071,
+      "residual_error": 3.910156749498128e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.99999960898433
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 788962229.792711,
+      "residual_error": 5.044324211667117e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.9999994955676
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 796647031.984647,
+      "residual_error": -3.143474600619811e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 3.143474610056707e-07
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 804660261.4508228,
+      "residual_error": -2.3830364170862595e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000023830367
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 812751649.1587906,
+      "residual_error": 5.310351696152793e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.99999946896483
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 820520449.9560386,
+      "residual_error": -5.706162937713088e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.0000005706163
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 828204885.6460867,
+      "residual_error": -3.507799419821822e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 3.5077994106277877e-07
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 836218120.1994946,
+      "residual_error": -5.942794132351992e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000059427938
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 844309407.0475585,
+      "residual_error": 3.040132128262485e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.9999996959868
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 852077780.2961345,
+      "residual_error": 2.510429908397782e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.999999748957
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 859762271.9457345,
+      "residual_error": 3.598371449697879e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.99999964016286
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 867776087.9918784,
+      "residual_error": -6.871439950373315e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000068714398
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 875867357.3664063,
+      "residual_error": -3.2761755619503674e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 180.00000032761756
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 883635853.5932865,
+      "residual_error": -3.860757828988426e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.0000003860758
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 891320469.7694786,
+      "residual_error": 8.840054874781345e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.9999991159945
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 899333891.2233665,
+      "residual_error": 5.824455229230807e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999941755448
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 907424739.3529663,
+      "residual_error": 6.989057510509156e-08,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.99999993010942
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 915193574.4337342,
+      "residual_error": -8.295100997202098e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.0000008295101
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 922877871.4414141,
+      "residual_error": 2.1231244318187237e-08,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.99999997876876
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 930890909.8046141,
+      "residual_error": -4.338248800195288e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000043382491
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 938982284.0203578,
+      "residual_error": 4.156903798957501e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.99999958430962
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 946751187.0046139,
+      "residual_error": 7.494433589272376e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.99999925055664
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 954434820.0179257,
+      "residual_error": 7.827764534340531e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.99999921722355
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 962448463.5405495,
+      "residual_error": -7.823388159522437e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000078233884
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 970540448.8876853,
+      "residual_error": 5.098989674934273e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.99999949010103
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 978309318.8049332,
+      "residual_error": -1.980607748919283e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.0000001980608
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 985992838.7932212,
+      "residual_error": -1.4389325997399283e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 1.4389326888179788e-07
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 994006526.5526452,
+      "residual_error": 6.085194144134221e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999939148059
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 1002097753.2386613,
+      "residual_error": -2.1203049982432276e-08,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 180.00000002120302
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 1009866991.5378613,
+      "residual_error": -2.846368261089083e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.0000002846368
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 1017550684.0496693,
+      "residual_error": -2.447973770358658e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 2.447973960501698e-07
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 1025563916.391237,
+      "residual_error": 4.1269274220212537e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999958730726
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 1033655325.3328688,
+      "residual_error": 5.135981950843416e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.9999994864018
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 1041425255.4956207,
+      "residual_error": 1.0715996268118033e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.99999989284004
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 1049108684.5772848,
+      "residual_error": 3.8300220239761984e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.9999996169978
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 1057121543.7814448,
+      "residual_error": 2.601762503218197e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 89.99999973982375
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 1065213399.7359407,
+      "residual_error": 4.888940736691438e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.99999951110593
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 1072983435.2928687,
+      "residual_error": -2.3060727016854798e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.00000023060727
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 1080666682.0083246,
+      "residual_error": 9.759469321579672e-08,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.9999999024053
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 1088679467.8899884,
+      "residual_error": -6.477114311564947e-08,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000006477114
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 1096771127.2119086,
+      "residual_error": -3.12369309085625e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 180.0000003123693
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 1104540794.8292525,
+      "residual_error": -6.533590521939914e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 270.00000065335905
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 1112224233.864196,
+      "residual_error": 8.103475011012051e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.9999991896525
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 1120237491.42074,
+      "residual_error": -6.336472324619535e-08,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000006336472
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 1128328950.5711398,
+      "residual_error": 9.213673024532909e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 179.9999990786327
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 1136098937.5781796,
+      "residual_error": 3.1332399430539226e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.999999686676
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "vernal_equinox",
+      "mayan_atomic_s": 1143782499.1490595,
+      "residual_error": 6.307435569397057e-07,
+      "metadata": {
+        "label": "Vernal Equinox",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 359.99999936925644
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "summer_solstice",
+      "mayan_atomic_s": 1151795448.9280672,
+      "residual_error": -1.4477893728326308e-07,
+      "metadata": {
+        "label": "Summer Solstice",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 90.00000014477891
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "autumn_equinox",
+      "mayan_atomic_s": 1159886418.9300508,
+      "residual_error": -1.1854513104481157e-07,
+      "metadata": {
+        "label": "Autumn Equinox",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 180.00000011854513
+      }
+    },
+    {
+      "event_type": "seasonal",
+      "cycle_id": "seasonal",
+      "boundary_id": "winter_solstice",
+      "mayan_atomic_s": 1167656925.7194908,
+      "residual_error": 6.68471784592839e-07,
+      "metadata": {
+        "label": "Winter Solstice",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "seasonal",
+        "sun_longitude_deg": 269.9999993315282
+      }
+    }
+  ],
+  "rules": "Immutable ledger \u2014 events produced exclusively by EVENT_RESOLVER"
+}

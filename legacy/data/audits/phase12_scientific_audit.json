@@ -1,0 +1,84 @@
+{
+  "generated_utc": "2026-06-06T17:39:31.083820+00:00",
+  "phase": "phase12",
+  "lunar_comparison": {
+    "meeus_ch47": {
+      "mean": -0.001218347521909043,
+      "rms": 0.005472979060349888,
+      "max": 0.014056544321249476,
+      "n": 12
+    },
+    "elp2000_full": {
+      "mean": -28.940271593417435,
+      "rms": 83.79092117410731,
+      "max": 166.3314837450202,
+      "n": 12
+    },
+    "improvement_rms_pct": -1530892.9062427396,
+    "improvement_max_pct": -1183202.8085969505
+  },
+  "emb_validation_summary": {
+    "emb_position_vs_horizons_km": null,
+    "geocenter_vs_emb_horizons_km": null
+  },
+  "ssb_emb_effects_sample": [
+    {
+      "epoch_id": "epoch_1600",
+      "ssb_offset_delta_km_geocenter_vs_emb_earth": 0.005870001117304429,
+      "emb_offset_from_geocenter_km": 1957.0184404221611,
+      "sun_longitude_deg": 285.0812807731773
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "ssb_offset_delta_km_geocenter_vs_emb_earth": 0.0056832433493662895,
+      "emb_offset_from_geocenter_km": 1894.7547278841307,
+      "sun_longitude_deg": 284.68847109926776
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "ssb_offset_delta_km_geocenter_vs_emb_earth": 0.006021927273452792,
+      "emb_offset_from_geocenter_km": 2007.6696045111948,
+      "sun_longitude_deg": 283.2246479206087
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "ssb_offset_delta_km_geocenter_vs_emb_earth": 0.005586458727515414,
+      "emb_offset_from_geocenter_km": 1862.487332080504,
+      "sun_longitude_deg": 281.8141456503864
+    }
+  ],
+  "sun_geometry": {
+    "note": "Sun path unchanged \u2014 production compute_state uses VSOP87 geocenter Earth",
+    "emb_ssb_shift_order_km": "sub-km to few-km depending on epoch (Earth mass distribution)"
+  },
+  "targets": {
+    "lunar_rms_delta_lambda_deg": {
+      "phase11": 0.0055,
+      "target": 0.003,
+      "elp_measured": 83.79092117410731,
+      "meeus_measured": 0.005472979060349888
+    },
+    "lunar_max_delta_lambda_deg": {
+      "phase11": 0.014,
+      "target": 0.008,
+      "elp_measured": 166.3314837450202,
+      "meeus_measured": 0.014056544321249476
+    }
+  },
+  "production_decision": {
+    "recommended_model": "MEEUS_CH47",
+    "elp_beats_meeus": false,
+    "meets_phase12_targets": false,
+    "rationale": "MEEUS_CH47 retained \u2014 ELP2000_FULL parallel backend does not yet beat production Meeus vs Horizons across drift epochs.",
+    "recommended_lunar_model_fn": "recommended_lunar_model"
+  },
+  "architecture": {
+    "cosmic_engine_preserved": true,
+    "compute_state_moon_backend": "MEEUS_CH47 (VSOP87Backend.moon_position)",
+    "additive_apis": [
+      "compute_emb_state",
+      "compute_earth_reference_states",
+      "ELP2000Backend.compute_moon_state"
+    ]
+  }
+}

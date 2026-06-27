@@ -1,0 +1,1297 @@
+{
+  "generated_utc": "2026-06-06T17:39:23.794162+00:00",
+  "phase": "phase9",
+  "epochs": {
+    "epoch_1900": "1900-01-01T12:00:00+00:00",
+    "j2000": "2000-01-01T12:00:00+00:00",
+    "oracle_epoch": "2012-12-21T11:11:37+00:00",
+    "winter_solstice_2012": "2012-12-21T11:11:37.627000+00:00",
+    "blue_moon_2026": "2026-05-31T08:45:12.463000+00:00",
+    "epoch_2030": "2030-01-01T12:00:00+00:00",
+    "epoch_2100": "2100-01-01T12:00:00+00:00",
+    "epoch_2200": "2200-01-01T12:00:00+00:00",
+    "epoch_2500": "2500-01-01T12:00:00+00:00"
+  },
+  "bodies": {
+    "mercury": {
+      "epochs": {
+        "epoch_1900": {
+          "engine_vx_au_per_day": 0.005840605210991612,
+          "engine_vy_au_per_day": -0.02437029713976857,
+          "engine_vz_au_per_day": -0.0025251845274923412,
+          "engine_speed_au_per_day": 0.025187310471925368,
+          "engine_speed_km_per_s": 43.610740917359344,
+          "position_au": {
+            "x": -0.3846475360746986,
+            "y": -0.17492381120161263,
+            "z": 0.021138178334423698
+          },
+          "distance_au": 0.42308260342033904,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 3.643899130836511e-05,
+          "position_error_km": 66.73589415527995,
+          "horizons_vx_au_per_day": 0.005840587824380068,
+          "horizons_vy_au_per_day": -0.02437030899759178,
+          "horizons_vz_au_per_day": -0.002525184488580863
+        },
+        "j2000": {
+          "engine_vx_au_per_day": 0.02136639030479337,
+          "engine_vy_au_per_day": -0.006447982323076751,
+          "engine_vz_au_per_day": -0.0024878618068757685,
+          "engine_speed_au_per_day": 0.02245637030033103,
+          "engine_speed_km_per_s": 38.88223588634539,
+          "position_au": {
+            "x": -0.13009341801042199,
+            "y": -0.44728770100955006,
+            "z": -0.02459837180625464
+          },
+          "distance_au": 0.46647150478840804,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 3.9244823110975225e-05,
+          "position_error_km": 70.56625985313335,
+          "horizons_vx_au_per_day": 0.02136639127837668,
+          "horizons_vy_au_per_day": -0.006448004836320296,
+          "horizons_vz_au_per_day": -0.002487864244840452
+        },
+        "oracle_epoch": {
+          "engine_vx_au_per_day": 0.011754352827955117,
+          "engine_vy_au_per_day": -0.020765310024324357,
+          "engine_vz_au_per_day": -0.0027751558054255054,
+          "engine_speed_au_per_day": 0.024022164776613057,
+          "engine_speed_km_per_s": 41.59334143733628,
+          "position_au": {
+            "x": -0.3452690015663017,
+            "y": -0.2744669349462417,
+            "z": 0.009253813794557263
+          },
+          "distance_au": 0.4411671054046523,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 2.940443950664457e-05,
+          "position_error_km": 48.73520291356633,
+          "horizons_vx_au_per_day": 0.01175433930503355,
+          "horizons_vy_au_per_day": -0.02076531666923562,
+          "horizons_vz_au_per_day": -0.00277514797085223
+        },
+        "winter_solstice_2012": {
+          "engine_vx_au_per_day": 0.011754361437987804,
+          "engine_vy_au_per_day": -0.020765303130199086,
+          "engine_vz_au_per_day": -0.002775156037000265,
+          "engine_speed_au_per_day": 0.024022163056927445,
+          "engine_speed_km_per_s": 41.59333845977486,
+          "position_au": {
+            "x": -0.3452689162664887,
+            "y": -0.2744670856373119,
+            "z": 0.009253793655623217
+          },
+          "distance_au": 0.4411671319750554,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 4.704454314624198e-05,
+          "position_error_km": 74.8102653453117,
+          "horizons_vx_au_per_day": 0.01175433930503355,
+          "horizons_vy_au_per_day": -0.02076531666923562,
+          "horizons_vz_au_per_day": -0.00277514797085223
+        },
+        "blue_moon_2026": {
+          "engine_vx_au_per_day": -0.01886564022070214,
+          "engine_vy_au_per_day": -0.023721367217710565,
+          "engine_vz_au_per_day": -0.0002082901711109031,
+          "engine_speed_au_per_day": 0.03030938845324711,
+          "engine_speed_km_per_s": 52.47939785677006,
+          "position_au": {
+            "x": -0.30909206985834264,
+            "y": 0.1623967962906234,
+            "z": 0.041620770069933734
+          },
+          "distance_au": 0.3516289459017661,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 8.742566157525025e-05,
+          "position_error_km": 105.13743842488233,
+          "horizons_vx_au_per_day": -0.01886567729318644,
+          "horizons_vy_au_per_day": -0.02372133465404725,
+          "horizons_vz_au_per_day": -0.0002082794596310508
+        },
+        "epoch_2030": {
+          "engine_vx_au_per_day": -0.032725906382073955,
+          "engine_vy_au_per_day": -0.006602241085800209,
+          "engine_vz_au_per_day": 0.0024616818378980776,
+          "engine_speed_au_per_day": 0.033475878081901514,
+          "engine_speed_km_per_s": 57.962037972977626,
+          "position_au": {
+            "x": -0.08474699532166255,
+            "y": 0.3005644160542726,
+            "z": 0.03233675665753964
+          },
+          "distance_au": 0.3139533201691371,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 6.43350122826672e-05,
+          "position_error_km": 37.53276243238063,
+          "horizons_vx_au_per_day": -0.03272591327691348,
+          "horizons_vy_au_per_day": -0.006602205291661964,
+          "horizons_vz_au_per_day": 0.002461674637051008
+        },
+        "epoch_2100": {
+          "engine_vx_au_per_day": 0.017312873779056215,
+          "engine_vy_au_per_day": 0.017667576513660244,
+          "engine_vz_au_per_day": -0.0001390526770828071,
+          "engine_speed_au_per_day": 0.024736576036359096,
+          "engine_speed_km_per_s": 42.83031369731442,
+          "position_au": {
+            "x": 0.24751123464461075,
+            "y": -0.3478860031234017,
+            "z": -0.05111863998462041
+          },
+          "distance_au": 0.4299995323234111,
+          "horizons_status": "no_frozen_vector"
+        },
+        "epoch_2200": {
+          "engine_vx_au_per_day": -0.012255949421975387,
+          "engine_vy_au_per_day": 0.02852736428327618,
+          "engine_vz_au_per_day": 0.0034563932035966416,
+          "engine_speed_au_per_day": 0.031240445950124165,
+          "engine_speed_km_per_s": 54.091483725196916,
+          "position_au": {
+            "x": 0.32918855399603675,
+            "y": 0.08200627691870423,
+            "z": -0.023324076155011524
+          },
+          "distance_au": 0.34005021109323486,
+          "horizons_status": "no_frozen_vector"
+        },
+        "epoch_2500": {
+          "engine_vx_au_per_day": 0.0204224043420953,
+          "engine_vy_au_per_day": -0.009205933000431266,
+          "engine_vz_au_per_day": -0.0026060808416672465,
+          "engine_speed_au_per_day": 0.02255250449226798,
+          "engine_speed_km_per_s": 39.0486880902254,
+          "position_au": {
+            "x": -0.17360506079951069,
+            "y": -0.4308024519915452,
+            "z": -0.019761016576703375
+          },
+          "distance_au": 0.46488704816683607,
+          "horizons_status": "no_frozen_vector"
+        }
+      }
+    },
+    "venus": {
+      "epochs": {
+        "epoch_1900": {
+          "engine_vx_au_per_day": 0.005018914061709623,
+          "engine_vy_au_per_day": 0.019476418420178998,
+          "engine_vz_au_per_day": -2.9344208058446064e-05,
+          "engine_speed_au_per_day": 0.020112713241113467,
+          "engine_speed_km_per_s": 34.824294848035535,
+          "position_au": {
+            "x": 0.7024334491051526,
+            "y": -0.18395195483491864,
+            "z": -0.043066054798588244
+          },
+          "distance_au": 0.727396561158536,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0004167699099857256,
+          "position_error_km": 1330.031340262584,
+          "horizons_vx_au_per_day": 0.005019147701155054,
+          "horizons_vy_au_per_day": 0.01947636302804389,
+          "horizons_vz_au_per_day": -2.936103376840046e-05
+        },
+        "j2000": {
+          "engine_vx_au_per_day": 0.0007980095134296761,
+          "engine_vy_au_per_day": -0.020295221815769815,
+          "engine_vz_au_per_day": -0.00032344699419317724,
+          "engine_speed_au_per_day": 0.02031347990111187,
+          "engine_speed_km_per_s": 35.171913654092386,
+          "position_au": {
+            "x": -0.7183026249867142,
+            "y": -0.03265037600088558,
+            "z": 0.0410143300675355
+          },
+          "distance_au": 0.7202130819324875,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.00017581345320772033,
+          "position_error_km": 555.5878797343449,
+          "horizons_vx_au_per_day": 0.0007981109304996716,
+          "horizons_vy_au_per_day": -0.02029521900157709,
+          "horizons_vz_au_per_day": -0.0003234511397157996
+        },
+        "oracle_epoch": {
+          "engine_vx_au_per_day": 0.011062879032293083,
+          "engine_vy_au_per_day": -0.01693473255214517,
+          "engine_vz_au_per_day": -0.0008705249653279123,
+          "engine_speed_au_per_day": 0.020246734867901402,
+          "engine_speed_km_per_s": 35.05634751001731,
+          "position_au": {
+            "x": -0.6010964126499647,
+            "y": -0.3999658632100174,
+            "z": 0.029210784284081116
+          },
+          "distance_au": 0.7225945328830562,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.00031085349549455656,
+          "position_error_km": 955.5869038273041,
+          "horizons_vx_au_per_day": 0.01106303069631388,
+          "horizons_vy_au_per_day": -0.01693463651174631,
+          "horizons_vz_au_per_day": -0.000870527482200149
+        },
+        "winter_solstice_2012": {
+          "engine_vx_au_per_day": 0.011062882451078337,
+          "engine_vy_au_per_day": -0.01693473027200909,
+          "engine_vz_au_per_day": -0.0008705251315774265,
+          "engine_speed_au_per_day": 0.020246734835938016,
+          "engine_speed_km_per_s": 35.05634745467408,
+          "position_au": {
+            "x": -0.6010963323681168,
+            "y": -0.399965986103102,
+            "z": 0.02921077796679764
+          },
+          "distance_au": 0.7225945338675445,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0003037370231943252,
+          "position_error_km": 933.6101588675343,
+          "horizons_vx_au_per_day": 0.01106303069631388,
+          "horizons_vy_au_per_day": -0.01693463651174631,
+          "horizons_vz_au_per_day": -0.000870527482200149
+        },
+        "blue_moon_2026": {
+          "engine_vx_au_per_day": -0.007720702809077551,
+          "engine_vy_au_per_day": -0.018827302254580403,
+          "engine_vz_au_per_day": 0.00018681295457068092,
+          "engine_speed_au_per_day": 0.020349728772920333,
+          "engine_speed_km_per_s": 35.234677011011634,
+          "position_au": {
+            "x": -0.6646972668716238,
+            "y": 0.2706660489456403,
+            "z": 0.04207129607514261
+          },
+          "distance_au": 0.7189245861645661,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.00038972653103802525,
+          "position_error_km": 1208.394652870833,
+          "horizons_vx_au_per_day": -0.007720493601162629,
+          "horizons_vy_au_per_day": -0.01882738434935831,
+          "horizons_vz_au_per_day": 0.0001868004581346591
+        },
+        "epoch_2030": {
+          "engine_vx_au_per_day": -0.020114314023268465,
+          "engine_vy_au_per_day": -0.00280745387065906,
+          "engine_vz_au_per_day": 0.0011219826986148818,
+          "engine_speed_au_per_day": 0.020340262314889748,
+          "engine_speed_km_per_s": 35.21828624753425,
+          "position_au": {
+            "x": -0.09589795966053531,
+            "y": 0.712682193694313,
+            "z": 0.015331369324113777
+          },
+          "distance_au": 0.7192686415806991,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.00043196237257050546,
+          "position_error_km": 1241.1450173112942,
+          "horizons_vx_au_per_day": -0.02011429387470973,
+          "horizons_vy_au_per_day": -0.002807702404048,
+          "horizons_vz_au_per_day": 0.001121974634228154
+        },
+        "epoch_2100": {
+          "engine_vx_au_per_day": -0.006696338164129401,
+          "engine_vy_au_per_day": 0.019020481287030933,
+          "engine_vz_au_per_day": 0.000651191183965727,
+          "engine_speed_au_per_day": 0.020175324115283614,
+          "engine_speed_km_per_s": 34.93270287417581,
+          "position_au": {
+            "x": 0.6842480769913,
+            "y": 0.23736307683312055,
+            "z": -0.036129486729709635
+          },
+          "distance_au": 0.7251496403648905,
+          "horizons_status": "no_frozen_vector"
+        },
+        "epoch_2200": {
+          "engine_vx_au_per_day": 0.011981507157541316,
+          "engine_vy_au_per_day": -0.016285368171318204,
+          "engine_vz_au_per_day": -0.0009211352503032955,
+          "engine_speed_au_per_day": 0.020239027160191003,
+          "engine_speed_km_per_s": 35.04300194680604,
+          "position_au": {
+            "x": -0.5782364291751004,
+            "y": -0.4329501694093468,
+            "z": 0.02712495268229156
+          },
+          "distance_au": 0.7228685774570435,
+          "horizons_status": "no_frozen_vector"
+        },
+        "epoch_2500": {
+          "engine_vx_au_per_day": -0.02023522680502543,
+          "engine_vy_au_per_day": 0.001413731542392327,
+          "engine_vz_au_per_day": 0.0011805041726384996,
+          "engine_speed_au_per_day": 0.020318873758808375,
+          "engine_speed_km_per_s": 35.181252885877754,
+          "position_au": {
+            "x": 0.053991865729433326,
+            "y": 0.7179617473255699,
+            "z": 0.007706042691048552
+          },
+          "distance_au": 0.7200302599764034,
+          "horizons_status": "no_frozen_vector"
+        }
+      }
+    },
+    "earth": {
+      "epochs": {
+        "epoch_1900": {
+          "engine_vx_au_per_day": -0.017116641186740722,
+          "engine_vy_au_per_day": -0.003583622098748407,
+          "engine_vz_au_per_day": -5.961193439036415e-07,
+          "engine_speed_au_per_day": 0.017487760097211567,
+          "engine_speed_km_per_s": 30.279301780732354,
+          "position_au": {
+            "x": -0.20132793162433357,
+            "y": 0.9624317845261453,
+            "z": -1.7254206537186084e-06
+          },
+          "distance_au": 0.9832638892592822,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.1313322889144752,
+          "position_error_km": 631402.4076261665,
+          "horizons_vx_au_per_day": -0.01711362925683436,
+          "horizons_vy_au_per_day": -0.003659403039039313,
+          "horizons_vz_au_per_day": -1.826038276178163e-06
+        },
+        "j2000": {
+          "engine_vx_au_per_day": -0.017207620920007827,
+          "engine_vy_au_per_day": -0.003158453362290814,
+          "engine_vz_au_per_day": 5.84950206680571e-08,
+          "engine_speed_au_per_day": 0.017495086320789586,
+          "engine_speed_km_per_s": 30.291986820634477,
+          "position_au": {
+            "x": -0.17713292276460496,
+            "y": 0.9672356707255435,
+            "z": -3.2476825408728632e-06
+          },
+          "distance_au": 0.9833213691675633,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0005690023607736122,
+          "position_error_km": 960.7567145213584,
+          "horizons_vx_au_per_day": -0.01720762569416583,
+          "horizons_vy_au_per_day": -0.003158778648263086,
+          "horizons_vz_au_per_day": 1.049872703755038e-07
+        },
+        "oracle_epoch": {
+          "engine_vx_au_per_day": -0.017483090657977214,
+          "engine_vy_au_per_day": -2.6541926096967927e-05,
+          "engine_vz_au_per_day": 4.1672658708446163e-07,
+          "engine_speed_au_per_day": 0.01748311081022345,
+          "engine_speed_km_per_s": 30.271251740990508,
+          "position_au": {
+            "x": 0.00251766055654785,
+            "y": 0.9837160303691699,
+            "z": -2.698072938319021e-06
+          },
+          "distance_au": 0.9837192521381469,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.018094889098733215,
+          "position_error_km": 86121.82790383894,
+          "horizons_vx_au_per_day": -0.01748322319125442,
+          "horizons_vy_au_per_day": -1.609222998612037e-05,
+          "horizons_vz_au_per_day": 4.701201255017678e-07
+        },
+        "winter_solstice_2012": {
+          "engine_vx_au_per_day": -0.017483090625132862,
+          "engine_vy_au_per_day": -2.6544143283402377e-05,
+          "engine_vz_au_per_day": 4.167273598226583e-07,
+          "engine_speed_au_per_day": 0.017483110780745312,
+          "engine_speed_km_per_s": 30.271251689950383,
+          "position_au": {
+            "x": 0.002517533684080476,
+            "y": 0.983716030176551,
+            "z": -2.6980699141868855e-06
+          },
+          "distance_au": 0.9837192516208284,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.01809872841689044,
+          "position_error_km": 86140.78182168868,
+          "horizons_vx_au_per_day": -0.01748322319125442,
+          "horizons_vy_au_per_day": -1.609222998612037e-05,
+          "horizons_vz_au_per_day": 4.701201255017678e-07
+        },
+        "blue_moon_2026": {
+          "engine_vx_au_per_day": 0.015847569965030672,
+          "engine_vy_au_per_day": -0.006041163375387626,
+          "engine_vz_au_per_day": -5.5512628097237056e-08,
+          "engine_speed_au_per_day": 0.016959986106354824,
+          "engine_speed_km_per_s": 29.36548389597529,
+          "position_au": {
+            "x": -0.35229124512300425,
+            "y": -0.9506098434687265,
+            "z": 2.65915863986775e-06
+          },
+          "distance_au": 1.0137890292842118,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.05243230515339723,
+          "position_error_km": 270174.72592489375,
+          "horizons_vx_au_per_day": 0.01583606733089366,
+          "horizons_vy_au_per_day": -0.006069174575958998,
+          "horizons_vz_au_per_day": 2.14839377922025e-07
+        },
+        "epoch_2030": {
+          "engine_vx_au_per_day": -0.017190483459357253,
+          "engine_vy_au_per_day": -0.003277173596814009,
+          "engine_vz_au_per_day": -6.068252672973883e-07,
+          "engine_speed_au_per_day": 0.017500073963224474,
+          "engine_speed_km_per_s": 30.30062270822791,
+          "position_au": {
+            "x": -0.18374736223869684,
+            "y": 0.9660265784279283,
+            "z": 1.0637541667754486e-06
+          },
+          "distance_au": 0.9833465530320329,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.04101339342041261,
+          "position_error_km": 196494.6777141878,
+          "horizons_vx_au_per_day": -0.01719234671954029,
+          "horizons_vy_au_per_day": -0.003253561222619155,
+          "horizons_vz_au_per_day": -3.455119364610052e-07
+        },
+        "epoch_2100": {
+          "engine_vx_au_per_day": -0.017230253924038763,
+          "engine_vy_au_per_day": -0.0030438409006094957,
+          "engine_vz_au_per_day": 6.474570587607483e-07,
+          "engine_speed_au_per_day": 0.01749704598308746,
+          "engine_speed_km_per_s": 30.295379891317964,
+          "position_au": {
+            "x": -0.17042827224707002,
+            "y": 0.9684697582307478,
+            "z": -7.879992336699346e-07
+          },
+          "distance_au": 0.9833511420592674,
+          "horizons_status": "no_frozen_vector"
+        },
+        "epoch_2200": {
+          "engine_vx_au_per_day": -0.01729598664106824,
+          "engine_vy_au_per_day": -0.0026324051878301447,
+          "engine_vz_au_per_day": 2.7175131876802796e-07,
+          "engine_speed_au_per_day": 0.017495162503811584,
+          "engine_speed_km_per_s": 30.292118728248767,
+          "position_au": {
+            "x": -0.1464179004635876,
+            "y": 0.9724544990178796,
+            "z": 3.3095607710207766e-06
+          },
+          "distance_au": 0.9834154535328563,
+          "horizons_status": "no_frozen_vector"
+        },
+        "epoch_2500": {
+          "engine_vx_au_per_day": -0.017408759225149284,
+          "engine_vy_au_per_day": -0.0016928540483007737,
+          "engine_vz_au_per_day": 1.306264559471353e-07,
+          "engine_speed_au_per_day": 0.017490873408870462,
+          "engine_speed_km_per_s": 30.28469234548925,
+          "position_au": {
+            "x": -0.09236773900462543,
+            "y": 0.9794689397309052,
+            "z": -1.934469239775323e-06
+          },
+          "distance_au": 0.9838146182641079,
+          "horizons_status": "no_frozen_vector"
+        }
+      }
+    },
+    "mars": {
+      "epochs": {
+        "epoch_1900": {
+          "engine_vx_au_per_day": 0.013835411920806173,
+          "engine_vy_au_per_day": 0.005551965479835275,
+          "engine_vz_au_per_day": -0.00022693635649662092,
+          "engine_speed_au_per_day": 0.014909542039162976,
+          "engine_speed_km_per_s": 25.815228497348574,
+          "position_au": {
+            "x": 0.4422518407658353,
+            "y": -1.3497701501191797,
+            "z": -0.03919197898176445
+          },
+          "distance_au": 1.420915958116464,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0007623600496424447,
+          "position_error_km": 6329.930545768757,
+          "horizons_vx_au_per_day": 0.01383533399260334,
+          "horizons_vy_au_per_day": 0.005552398791319569,
+          "horizons_vz_au_per_day": -0.0002269306783294423
+        },
+        "j2000": {
+          "engine_vx_au_per_day": 0.0006718336300082228,
+          "engine_vy_au_per_day": 0.015187274167108439,
+          "engine_vz_au_per_day": 0.0003016309810272011,
+          "engine_speed_au_per_day": 0.015205118819070267,
+          "engine_speed_km_per_s": 26.32700693372003,
+          "position_au": {
+            "x": 1.3907131271153823,
+            "y": -0.013453225045134685,
+            "z": -0.03446934921129248
+          },
+          "distance_au": 1.391205278609239,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0005783523547584561,
+          "position_error_km": 5516.437965036304,
+          "horizons_vx_au_per_day": 0.0006715012709559518,
+          "horizons_vy_au_per_day": 0.01518724807735055,
+          "horizons_vz_au_per_day": 0.0003016517281779526
+        },
+        "oracle_epoch": {
+          "engine_vx_au_per_day": 0.010490726499581271,
+          "engine_vy_au_per_day": 0.011026968162735074,
+          "engine_vz_au_per_day": -2.6560968229838444e-05,
+          "engine_speed_au_per_day": 0.015220055020794864,
+          "engine_speed_km_per_s": 26.352868322311988,
+          "position_au": {
+            "x": 0.9757365182555955,
+            "y": -0.9885327721858309,
+            "z": -0.04466792327270607
+          },
+          "distance_au": 1.3896956566502079,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0008680051968441596,
+          "position_error_km": 7682.1862163569085,
+          "horizons_vx_au_per_day": 0.01049041302133633,
+          "horizons_vy_au_per_day": 0.01102735783346663,
+          "horizons_vz_au_per_day": -2.652625815075484e-05
+        },
+        "winter_solstice_2012": {
+          "engine_vx_au_per_day": 0.010490725695904146,
+          "engine_vy_au_per_day": 0.01102696892948174,
+          "engine_vz_au_per_day": -2.656093255337666e-05,
+          "engine_speed_au_per_day": 0.015220055022292045,
+          "engine_speed_km_per_s": 26.352868324904293,
+          "position_au": {
+            "x": 0.9757365943853845,
+            "y": -0.9885326921646035,
+            "z": -0.04466792346545532
+          },
+          "distance_au": 1.3896956531873095,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0008660988865165591,
+          "position_error_km": 7665.6660990045,
+          "horizons_vx_au_per_day": 0.01049041302133633,
+          "horizons_vy_au_per_day": 0.01102735783346663,
+          "horizons_vz_au_per_day": -2.652625815075484e-05
+        },
+        "blue_moon_2026": {
+          "engine_vx_au_per_day": -0.0036593278036534116,
+          "engine_vy_au_per_day": 0.014545844349411752,
+          "engine_vz_au_per_day": 0.00039455991474784957,
+          "engine_speed_au_per_day": 0.015004264238483356,
+          "engine_speed_km_per_s": 25.979235896959107,
+          "position_au": {
+            "x": 1.3461670532629615,
+            "y": 0.42313107021388796,
+            "z": -0.024142895712459807
+          },
+          "distance_au": 1.4113073787394501,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0007068955546706349,
+          "position_error_km": 6384.350352413134,
+          "horizons_vx_au_per_day": -0.003659694985143759,
+          "horizons_vy_au_per_day": 0.01454566599479267,
+          "horizons_vz_au_per_day": 0.0003945668998490293
+        },
+        "epoch_2030": {
+          "engine_vx_au_per_day": 0.005742607687775347,
+          "engine_vy_au_per_day": 0.014184051014041188,
+          "engine_vz_au_per_day": 0.00015647561123321996,
+          "engine_speed_au_per_day": 0.015303245761652337,
+          "engine_speed_km_per_s": 26.49690949932858,
+          "position_au": {
+            "x": 1.2814977499608278,
+            "y": -0.5142193454449215,
+            "z": -0.04219479916754736
+          },
+          "distance_au": 1.3814624205751156,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0006206311651167543,
+          "position_error_km": 5745.533865314478,
+          "horizons_vx_au_per_day": 0.005742281180834728,
+          "horizons_vy_au_per_day": 0.01418419505648708,
+          "horizons_vz_au_per_day": 0.0001565091886790544
+        },
+        "epoch_2100": {
+          "engine_vx_au_per_day": -0.01230467061257734,
+          "engine_vy_au_per_day": 0.006790358133699215,
+          "engine_vz_au_per_day": 0.0004422864016953576,
+          "engine_speed_au_per_day": 0.014060921012829995,
+          "engine_speed_km_per_s": 24.34587781944739,
+          "position_au": {
+            "x": 0.6035521633709016,
+            "y": 1.3841375800264246,
+            "z": 0.014343531533225255
+          },
+          "distance_au": 1.510072114585243,
+          "horizons_status": "no_frozen_vector"
+        },
+        "epoch_2200": {
+          "engine_vx_au_per_day": -0.011352083513775924,
+          "engine_vy_au_per_day": -0.006219999333030302,
+          "engine_vz_au_per_day": 0.0001433489120555853,
+          "engine_speed_au_per_day": 0.012945220767419458,
+          "engine_speed_km_per_s": 22.41409100170568,
+          "position_au": {
+            "x": -0.8668806513780546,
+            "y": 1.3863642419214446,
+            "z": 0.05006567371112566
+          },
+          "distance_au": 1.6358467063561337,
+          "horizons_status": "no_frozen_vector"
+        },
+        "epoch_2500": {
+          "engine_vx_au_per_day": 0.013843363396484065,
+          "engine_vy_au_per_day": 0.005404752072930563,
+          "engine_vz_au_per_day": -0.0002111568301160771,
+          "engine_speed_au_per_day": 0.014862524762094317,
+          "engine_speed_km_per_s": 25.733820111520068,
+          "position_au": {
+            "x": 0.4256018630475458,
+            "y": -1.3601660153310224,
+            "z": -0.038692776189895715
+          },
+          "distance_au": 1.425722857367551,
+          "horizons_status": "no_frozen_vector"
+        }
+      }
+    },
+    "jupiter": {
+      "epochs": {
+        "epoch_1900": {
+          "engine_vx_au_per_day": 0.00617092088084803,
+          "engine_vy_au_per_day": -0.003871366354530892,
+          "engine_vz_au_per_day": -0.00012270228629152058,
+          "engine_speed_au_per_day": 0.0072857942476947015,
+          "engine_speed_km_per_s": 12.61503826172958,
+          "position_au": {
+            "x": -3.013191457041704,
+            "y": -4.461933495309793,
+            "z": 0.08574696849213068
+          },
+          "distance_au": 5.384749373551397,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0013759054740710983,
+          "position_error_km": 45901.512023477575,
+          "horizons_vx_au_per_day": 0.006170372480662987,
+          "horizons_vy_au_per_day": -0.00387079138853144,
+          "horizons_vz_au_per_day": -0.0001227142440043012
+        },
+        "j2000": {
+          "engine_vx_au_per_day": -0.0045681845557510314,
+          "engine_vy_au_per_day": 0.006443250383476595,
+          "engine_vz_au_per_day": 7.55759618686902e-05,
+          "engine_speed_au_per_day": 0.007898702258319776,
+          "engine_speed_km_per_s": 13.676262027059256,
+          "position_au": {
+            "x": 4.001211867350336,
+            "y": 2.9385571279154328,
+            "z": -0.10178164244217894
+          },
+          "distance_au": 4.965397658212884,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0002460295179849157,
+          "position_error_km": 5871.381672748477,
+          "horizons_vx_au_per_day": -0.004568326480815793,
+          "horizons_vy_au_per_day": 0.006443254852603829,
+          "horizons_vz_au_per_day": 7.558125239901836e-05
+        },
+        "oracle_epoch": {
+          "engine_vx_au_per_day": -0.007303635112858586,
+          "engine_vy_au_per_day": 0.00260185773342414,
+          "engine_vz_au_per_day": 0.00015262418204264883,
+          "engine_speed_au_per_day": 0.0077547433012127515,
+          "engine_speed_km_per_s": 13.427003306556902,
+          "position_au": {
+            "x": 1.5024052449909642,
+            "y": 4.831784575783329,
+            "z": -0.05368303509996368
+          },
+          "distance_au": 5.060261413722772,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.001328736605469171,
+          "position_error_km": 4409.094672459099,
+          "horizons_vx_au_per_day": -0.007303708481290182,
+          "horizons_vy_au_per_day": 0.002601094117748099,
+          "horizons_vz_au_per_day": 0.0001526035502018425
+        },
+        "winter_solstice_2012": {
+          "engine_vx_au_per_day": -0.007303635146111986,
+          "engine_vy_au_per_day": 0.0026018576509301283,
+          "engine_vz_au_per_day": 0.00015262418290695745,
+          "engine_speed_au_per_day": 0.007754743304870504,
+          "engine_speed_km_per_s": 13.427003312890143,
+          "position_au": {
+            "x": 1.5024051919894468,
+            "y": 4.831784594664663,
+            "z": -0.05368303399239047
+          },
+          "distance_au": 5.060261416003549,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0013285890131090115,
+          "position_error_km": 4406.7253381847,
+          "horizons_vx_au_per_day": -0.007303708481290182,
+          "horizons_vy_au_per_day": 0.002601094117748099,
+          "horizons_vz_au_per_day": 0.0001526035502018425
+        },
+        "blue_moon_2026": {
+          "engine_vx_au_per_day": -0.0065430711006086995,
+          "engine_vy_au_per_day": -0.0035680190776332665,
+          "engine_vz_au_per_day": 0.00016120775696848444,
+          "engine_speed_au_per_day": 0.007454430059158279,
+          "engine_speed_km_per_s": 12.907023890418442,
+          "position_au": {
+            "x": -2.7333358607066254,
+            "y": 4.500436640814009,
+            "z": 0.04246034532059962
+          },
+          "distance_au": 5.265629854664193,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0018383201722336658,
+          "position_error_km": 5767.836602054281,
+          "horizons_vx_au_per_day": -0.006543067774306394,
+          "horizons_vy_au_per_day": -0.003569080451386568,
+          "horizons_vz_au_per_day": 0.000161180898529825
+        },
+        "epoch_2030": {
+          "engine_vx_au_per_day": 0.004983243760037226,
+          "engine_vy_au_per_day": -0.005243595095087983,
+          "engine_vz_au_per_day": -8.969920278545374e-05,
+          "engine_speed_au_per_day": 0.007234366167133168,
+          "engine_speed_km_per_s": 12.525992760037525,
+          "position_au": {
+            "x": -4.015511458999563,
+            "y": -3.641388579718603,
+            "z": 0.10497284163029952
+          },
+          "distance_au": 5.42172134689176,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.00129126222547342,
+          "position_error_km": 13990.562234688072,
+          "horizons_vx_au_per_day": 0.00498378219061067,
+          "horizons_vy_au_per_day": -0.005244110926218831,
+          "horizons_vz_au_per_day": -8.971255170615641e-05
+        },
+        "epoch_2100": {
+          "engine_vx_au_per_day": 0.0011721058453417754,
+          "engine_vy_au_per_day": -0.007097883557225515,
+          "engine_vz_au_per_day": 3.681926763476895e-06,
+          "engine_speed_au_per_day": 0.007194011166324486,
+          "engine_speed_km_per_s": 12.45611981798804,
+          "position_au": {
+            "x": -5.373178190977837,
+            "y": -0.9122500919971743,
+            "z": 0.12388847453156247
+          },
+          "distance_au": 5.451476172237248,
+          "horizons_status": "no_frozen_vector"
+        },
+        "epoch_2200": {
+          "engine_vx_au_per_day": 0.0023938394281231012,
+          "engine_vy_au_per_day": 0.007491789116915726,
+          "engine_vz_au_per_day": -8.532160343244222e-05,
+          "engine_speed_au_per_day": 0.007865408518060961,
+          "engine_speed_km_per_s": 13.618615352865303,
+          "position_au": {
+            "x": 4.708288505743176,
+            "y": -1.6405747253015142,
+            "z": -0.09787326760605518
+          },
+          "distance_au": 4.986887331705352,
+          "horizons_status": "no_frozen_vector"
+        },
+        "epoch_2500": {
+          "engine_vx_au_per_day": -0.0076288772787780346,
+          "engine_vy_au_per_day": -0.000192460139345485,
+          "engine_vz_au_per_day": 0.00016974773722019942,
+          "engine_speed_au_per_day": 0.00763319223747077,
+          "engine_speed_km_per_s": 13.216542886219859,
+          "position_au": {
+            "x": -0.37989286087760354,
+            "y": 5.127835821578535,
+            "z": -0.014379906564594626
+          },
+          "distance_au": 5.141908748754939,
+          "horizons_status": "no_frozen_vector"
+        }
+      }
+    },
+    "saturn": {
+      "epochs": {
+        "epoch_1900": {
+          "engine_vx_au_per_day": 0.005273994057155562,
+          "engine_vy_au_per_day": -0.00022536073871037843,
+          "engine_vz_au_per_day": -0.00020510199494783166,
+          "engine_speed_au_per_day": 0.005282789755971351,
+          "engine_speed_km_per_s": 9.146922440382948,
+          "position_au": {
+            "x": -0.3627668207171542,
+            "y": -10.05856049914257,
+            "z": 0.19145259949855828
+          },
+          "distance_au": 10.066920739679002,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0023679840309363473,
+          "position_error_km": 234363.7847401364,
+          "horizons_vx_au_per_day": 0.005273277559427848,
+          "horizons_vy_au_per_day": -0.0002265043050514535,
+          "horizons_vz_au_per_day": -0.000204879990979449
+        },
+        "j2000": {
+          "engine_vx_au_per_day": -0.0042926340504578775,
+          "engine_vy_au_per_day": 0.003890039363270148,
+          "engine_vz_au_per_day": 0.00010296065016568434,
+          "engine_speed_au_per_day": 0.005793937714061497,
+          "engine_speed_km_per_s": 10.031953067037332,
+          "position_au": {
+            "x": 6.405987799349392,
+            "y": 6.570504098490644,
+            "z": -0.3690316256088768
+          },
+          "distance_au": 9.183920085366331,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.001926800156812068,
+          "position_error_km": 99969.18681162636,
+          "horizons_vx_au_per_day": -0.004291884583766368,
+          "horizons_vy_au_per_day": 0.003890802044702252,
+          "horizons_vz_au_per_day": 0.0001026524529460716
+        },
+        "oracle_epoch": {
+          "engine_vx_au_per_day": 0.00280985290075364,
+          "engine_vy_au_per_day": -0.004637573360852798,
+          "engine_vz_au_per_day": -3.1251081882288645e-05,
+          "engine_speed_au_per_day": 0.005422484359708562,
+          "engine_speed_km_per_s": 9.388797617088585,
+          "position_au": {
+            "x": -8.110541915710671,
+            "y": -5.466247917642637,
+            "z": 0.41792503260100133
+          },
+          "distance_au": 9.789556567920059,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0012074645194744145,
+          "position_error_km": 51445.300369297736,
+          "horizons_vx_au_per_day": 0.002809626114989067,
+          "horizons_vy_au_per_day": -0.004637005987022662,
+          "horizons_vz_au_per_day": -3.15872051252078e-05
+        },
+        "winter_solstice_2012": {
+          "engine_vx_au_per_day": 0.002809852916101363,
+          "engine_vy_au_per_day": -0.004637573341668144,
+          "engine_vz_au_per_day": -3.125108248180908e-05,
+          "engine_speed_au_per_day": 0.005422484351257332,
+          "engine_speed_km_per_s": 9.388797602455645,
+          "position_au": {
+            "x": -8.11054189531996,
+            "y": -5.466247951296877,
+            "z": 0.4179250323742168
+          },
+          "distance_au": 9.789556569808592,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0012074456362356585,
+          "position_error_km": 51451.088659321504,
+          "horizons_vx_au_per_day": 0.002809626114989067,
+          "horizons_vy_au_per_day": -0.004637005987022662,
+          "horizons_vz_au_per_day": -3.15872051252078e-05
+        },
+        "blue_moon_2026": {
+          "engine_vx_au_per_day": -0.0009545713633940522,
+          "engine_vy_au_per_day": 0.005528124514952992,
+          "engine_vz_au_per_day": -5.828497368742802e-05,
+          "engine_speed_au_per_day": 0.0056102374529777245,
+          "engine_speed_km_per_s": 9.713883994060867,
+          "position_au": {
+            "x": 9.40084141137723,
+            "y": 1.0924446364147191,
+            "z": -0.3932014909740695
+          },
+          "distance_au": 9.472268046143995,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0013874872827502266,
+          "position_error_km": 27694.018604371417,
+          "horizons_vx_au_per_day": -0.0009539775284029895,
+          "horizons_vy_au_per_day": 0.005528578589057009,
+          "horizons_vz_au_per_day": -5.857363273310114e-05
+        },
+        "epoch_2030": {
+          "engine_vx_au_per_day": -0.004745737423519358,
+          "engine_vy_au_per_day": 0.003353162641630547,
+          "engine_vz_au_per_day": 0.00013064318518996032,
+          "engine_speed_au_per_day": 0.005812296537174913,
+          "engine_speed_km_per_s": 10.063740576832759,
+          "position_au": {
+            "x": 5.5018586775544955,
+            "y": 7.269652133471089,
+            "z": -0.3455236862357947
+          },
+          "distance_au": 9.123468510780997,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0013323558843089441,
+          "position_error_km": 18297.45859694288,
+          "horizons_vx_au_per_day": -0.00474616677872646,
+          "horizons_vy_au_per_day": 0.003353756645603996,
+          "horizons_vz_au_per_day": 0.0001304087848894029
+        },
+        "epoch_2100": {
+          "engine_vx_au_per_day": 0.0014769915735257655,
+          "engine_vy_au_per_day": -0.0053059042992842365,
+          "engine_vz_au_per_day": 3.257733211192715e-05,
+          "engine_speed_au_per_day": 0.005507738721471507,
+          "engine_speed_km_per_s": 9.53641186463053,
+          "position_au": {
+            "x": -9.152655292382414,
+            "y": -3.080720760863267,
+            "z": 0.41822684168543556
+          },
+          "distance_au": 9.666273997704387,
+          "horizons_status": "no_frozen_vector"
+        },
+        "epoch_2200": {
+          "engine_vx_au_per_day": 0.002516146157347521,
+          "engine_vy_au_per_day": 0.004799186359676355,
+          "engine_vz_au_per_day": -0.0001827397361831018,
+          "engine_speed_au_per_day": 0.005421860843955565,
+          "engine_speed_km_per_s": 9.387718026475202,
+          "position_au": {
+            "x": 8.461432172748914,
+            "y": -4.979992504949296,
+            "z": -0.2537890663070835
+          },
+          "distance_au": 9.821434144439323,
+          "horizons_status": "no_frozen_vector"
+        },
+        "epoch_2500": {
+          "engine_vx_au_per_day": -0.0035111088257622214,
+          "engine_vy_au_per_day": 0.00453246870499413,
+          "engine_vz_au_per_day": 6.627808861736639e-05,
+          "engine_speed_au_per_day": 0.005733720479158999,
+          "engine_speed_km_per_s": 9.927689523971875,
+          "position_au": {
+            "x": 7.598233734395695,
+            "y": 5.321797494223588,
+            "z": -0.39541678338824005
+          },
+          "distance_au": 9.284989977626164,
+          "horizons_status": "no_frozen_vector"
+        }
+      }
+    },
+    "uranus": {
+      "epochs": {
+        "epoch_1900": {
+          "engine_vx_au_per_day": 0.0036744410215305834,
+          "engine_vy_au_per_day": -0.0015281137686429247,
+          "engine_vz_au_per_day": -5.3516682415599703e-05,
+          "engine_speed_au_per_day": 0.003979888509232334,
+          "engine_speed_km_per_s": 6.891005169034195,
+          "position_au": {
+            "x": -6.477615352380272,
+            "y": -17.854146349929255,
+            "z": 0.0177427068176263
+          },
+          "distance_au": 18.992902815044623,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.00019841531099159287,
+          "position_error_km": 26174.20855195618,
+          "horizons_vx_au_per_day": 0.003674343189775259,
+          "horizons_vy_au_per_day": -0.0015280541145023,
+          "horizons_vz_au_per_day": -5.351519420539504e-05
+        },
+        "j2000": {
+          "engine_vx_au_per_day": 0.0026781354081606423,
+          "engine_vy_au_per_day": 0.0026726714447988797,
+          "engine_vz_au_per_day": -2.4772506306280917e-05,
+          "engine_speed_au_per_day": 0.0037836748794466734,
+          "engine_speed_km_per_s": 6.551269738267378,
+          "position_au": {
+            "x": 14.431746695988128,
+            "y": -13.734454588847603,
+            "z": -0.23814108348029692
+          },
+          "distance_au": 19.924037410272106,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0001991628424996581,
+          "position_error_km": 25469.085203076098,
+          "horizons_vx_au_per_day": 0.00267824875360718,
+          "horizons_vy_au_per_day": 0.002672661611566135,
+          "horizons_vz_au_per_day": -2.47894514022138e-05
+        },
+        "oracle_epoch": {
+          "engine_vx_au_per_day": -0.000531386449722504,
+          "engine_vy_au_per_day": 0.00371971010409311,
+          "engine_vz_au_per_day": 2.0752010250202346e-05,
+          "engine_speed_au_per_day": 0.0037575318313183307,
+          "engine_speed_km_per_s": 6.506004178850623,
+          "position_au": {
+            "x": 19.896042487874016,
+            "y": 2.5339631073802473,
+            "z": -0.24830581513019873
+          },
+          "distance_au": 20.058293334346263,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.00023213346772967767,
+          "position_error_km": 33940.34189785306,
+          "horizons_vx_au_per_day": -0.0005313893910304981,
+          "horizons_vy_au_per_day": 0.00371969061335242,
+          "horizons_vz_au_per_day": 2.061939890932111e-05
+        },
+        "winter_solstice_2012": {
+          "engine_vx_au_per_day": -0.0005313864471645502,
+          "engine_vy_au_per_day": 0.0037197102080099853,
+          "engine_vz_au_per_day": 2.0752009890490086e-05,
+          "engine_speed_au_per_day": 0.0037575319338254928,
+          "engine_speed_km_per_s": 6.50600435633735,
+          "position_au": {
+            "x": 19.8960424840178,
+            "y": 2.5339631343738427,
+            "z": -0.2483058149796043
+          },
+          "distance_au": 20.058293333929473,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.00023215917491672836,
+          "position_error_km": 33936.32455102775,
+          "horizons_vx_au_per_day": -0.0005313893910304981,
+          "horizons_vy_au_per_day": 0.00371969061335242,
+          "horizons_vz_au_per_day": 2.061939890932111e-05
+        },
+        "blue_moon_2026": {
+          "engine_vx_au_per_day": -0.00348389249481329,
+          "engine_vy_au_per_day": 0.0017068003509734808,
+          "engine_vz_au_per_day": 5.1526765434406485e-05,
+          "engine_speed_au_per_day": 0.0038798620286107726,
+          "engine_speed_km_per_s": 6.717813635300393,
+          "position_au": {
+            "x": 9.360972109202308,
+            "y": 17.064353310603185,
+            "z": -0.05800329131352488
+          },
+          "distance_au": 19.463384009985536,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 7.918740167766602e-05,
+          "position_error_km": 39482.73427260749,
+          "horizons_vx_au_per_day": -0.003483873642727341,
+          "horizons_vy_au_per_day": 0.001706763070572936,
+          "horizons_vz_au_per_day": 5.154537779001209e-05
+        },
+        "epoch_2030": {
+          "engine_vx_au_per_day": -0.003848206284828848,
+          "engine_vy_au_per_day": 0.0007391043604343395,
+          "engine_vz_au_per_day": 5.259310039973375e-05,
+          "engine_speed_au_per_day": 0.0039188943466772555,
+          "engine_speed_km_per_s": 6.785396409272975,
+          "position_au": {
+            "x": 4.527164183424343,
+            "y": 18.67918275624929,
+            "z": 0.010668568679057905
+          },
+          "distance_au": 19.21996872534913,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 9.425767626215901e-05,
+          "position_error_km": 40743.09875879399,
+          "horizons_vx_au_per_day": -0.003848216766504802,
+          "horizons_vy_au_per_day": 0.0007390551968530235,
+          "horizons_vz_au_per_day": 5.261399566562124e-05
+        },
+        "epoch_2100": {
+          "engine_vx_au_per_day": -0.0013177251571505622,
+          "engine_vy_au_per_day": 0.0035244467562023374,
+          "engine_vz_au_per_day": 3.017135009830696e-05,
+          "engine_speed_au_per_day": 0.0037628492977342855,
+          "engine_speed_km_per_s": 6.515211142431013,
+          "position_au": {
+            "x": 18.86449433418964,
+            "y": 6.550558367584105,
+            "z": -0.21964596358345037
+          },
+          "distance_au": 19.97065862111507,
+          "horizons_status": "no_frozen_vector"
+        },
+        "epoch_2200": {
+          "engine_vx_au_per_day": -0.003944551904631055,
+          "engine_vy_au_per_day": 0.00017266672699634,
+          "engine_vz_au_per_day": 5.146995590732395e-05,
+          "engine_speed_au_per_day": 0.003948664670911068,
+          "engine_speed_km_per_s": 6.836942440701528,
+          "position_au": {
+            "x": 1.7037616123345576,
+            "y": 19.004415141565236,
+            "z": 0.0481407674421977
+          },
+          "distance_au": 19.080694852077812,
+          "horizons_status": "no_frozen_vector"
+        },
+        "epoch_2500": {
+          "engine_vx_au_per_day": 0.0033566778476767922,
+          "engine_vy_au_per_day": 0.0018105713664340328,
+          "engine_vz_au_per_day": -3.655086107778871e-05,
+          "engine_speed_au_per_day": 0.003814025538912978,
+          "engine_speed_km_per_s": 6.603820595101869,
+          "position_au": {
+            "x": 10.019442536377612,
+            "y": -16.989319141717,
+            "z": -0.19003263939257037
+          },
+          "distance_au": 19.724662380961536,
+          "horizons_status": "no_frozen_vector"
+        }
+      }
+    },
+    "neptune": {
+      "epochs": {
+        "epoch_1900": {
+          "engine_vx_au_per_day": -0.0031458485506163925,
+          "engine_vy_au_per_day": 0.00017597969161897709,
+          "engine_vz_au_per_day": 6.875959769558904e-05,
+          "engine_speed_au_per_day": 0.0031515170692148924,
+          "engine_speed_km_per_s": 5.456715775801532,
+          "position_au": {
+            "x": 1.5133332528064993,
+            "y": 29.82562854705643,
+            "z": -0.6490710737195271
+          },
+          "distance_au": 29.871049345809343,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0009145288321030972,
+          "position_error_km": 6411.968402105714,
+          "horizons_vx_au_per_day": -0.003146368299196604,
+          "horizons_vy_au_per_day": 0.0001758876292504442,
+          "horizons_vz_au_per_day": 6.877870011691866e-05
+        },
+        "j2000": {
+          "engine_vx_au_per_day": 0.0025792650575340303,
+          "engine_vy_au_per_day": 0.0017769097092923403,
+          "engine_vz_au_per_day": -9.590697398254022e-05,
+          "engine_speed_au_per_day": 0.003133562589075237,
+          "engine_speed_km_per_s": 5.425628368412436,
+          "position_au": {
+            "x": 16.81209838684866,
+            "y": -24.991674863697007,
+            "z": 0.12721990845733996
+          },
+          "distance_au": 30.12053534661912,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.000920823229849869,
+          "position_error_km": 15261.131943991655,
+          "horizons_vx_au_per_day": 0.002578912216196369,
+          "horizons_vy_au_per_day": 0.001776527203227005,
+          "horizons_vz_au_per_day": -9.601663037170053e-05
+        },
+        "oracle_epoch": {
+          "engine_vx_au_per_day": 0.0014337662040020405,
+          "engine_vy_au_per_day": 0.0027985881055769823,
+          "engine_vz_au_per_day": -9.065343100189693e-05,
+          "engine_speed_au_per_day": 0.0031457906727828853,
+          "engine_speed_km_per_s": 5.446800767549075,
+          "position_au": {
+            "x": 26.545764218685758,
+            "y": -13.952505438770784,
+            "z": -0.32432193523525055
+          },
+          "distance_au": 29.990918470274632,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0008950592771257418,
+          "position_error_km": 23172.04719460063,
+          "horizons_vx_au_per_day": 0.001433398923484991,
+          "horizons_vy_au_per_day": 0.002798650560509419,
+          "horizons_vz_au_per_day": -9.029505779584964e-05
+        },
+        "winter_solstice_2012": {
+          "engine_vx_au_per_day": 0.0014337662423713482,
+          "engine_vy_au_per_day": 0.0027985881503411747,
+          "engine_vz_au_per_day": -9.06534313616092e-05,
+          "engine_speed_au_per_day": 0.0031457907301044876,
+          "engine_speed_km_per_s": 5.446800866798955,
+          "position_au": {
+            "x": 26.545764229090377,
+            "y": -13.952505418461827,
+            "z": -0.32432193589311
+          },
+          "distance_au": 29.990918470042935,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0008950975509829148,
+          "position_error_km": 23175.204704664277,
+          "horizons_vx_au_per_day": 0.001433398923484991,
+          "horizons_vy_au_per_day": 0.002798650560509419,
+          "horizons_vz_au_per_day": -9.029505779584964e-05
+        },
+        "blue_moon_2026": {
+          "engine_vx_au_per_day": -0.00013115393954876708,
+          "engine_vy_au_per_day": 0.0031543897828179013,
+          "engine_vz_au_per_day": -6.198709409765968e-05,
+          "engine_speed_au_per_day": 0.0031577236512462265,
+          "engine_speed_km_per_s": 5.467462204692881,
+          "position_au": {
+            "x": 29.856038232892182,
+            "y": 0.9936546112925942,
+            "z": -0.7084699975530084
+          },
+          "distance_au": 29.880968829472305,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0009279218715383242,
+          "position_error_km": 30342.675683008118,
+          "horizons_vx_au_per_day": -0.0001307877185885883,
+          "horizons_vy_au_per_day": 0.003154775489630705,
+          "horizons_vz_au_per_day": -6.19213490267739e-05
+        },
+        "epoch_2030": {
+          "engine_vx_au_per_day": -0.0005541406054021536,
+          "engine_vy_au_per_day": 0.0031076976038946214,
+          "engine_vz_au_per_day": -5.128107306795471e-05,
+          "engine_speed_au_per_day": 0.0031571325528496324,
+          "engine_speed_km_per_s": 5.466438743332873,
+          "position_au": {
+            "x": 29.405923490565343,
+            "y": 5.103340845666166,
+            "z": -0.7828323467448103
+          },
+          "distance_au": 29.85574066411914,
+          "horizons_status": "compared",
+          "velocity_error_km_per_s": 0.0009391984532849147,
+          "position_error_km": 32671.456432660078,
+          "horizons_vx_au_per_day": -0.0005536791111316686,
+          "horizons_vy_au_per_day": 0.003107907394471759,
+          "horizons_vz_au_per_day": -5.147406002219643e-05
+        },
+        "epoch_2100": {
+          "engine_vx_au_per_day": -0.0008720096874981209,
+          "engine_vy_au_per_day": -0.0030081407854254394,
+          "engine_vz_au_per_day": 8.19296921505952e-05,
+          "engine_speed_au_per_day": 0.0031330535192502598,
+          "engine_speed_km_per_s": 5.424746935983568,
+          "position_au": {
+            "x": -29.059753626218438,
+            "y": 8.233361536574687,
+            "z": 0.50023501040144
+          },
+          "distance_au": 30.207743346269588,
+          "horizons_status": "no_frozen_vector"
+        },
+        "epoch_2200": {
+          "engine_vx_au_per_day": -0.0011607928416879076,
+          "engine_vy_au_per_day": 0.002951434199758296,
+          "engine_vz_au_per_day": -3.3918608322025534e-05,
+          "engine_speed_au_per_day": 0.0031716800483036246,
+          "engine_speed_km_per_s": 5.491627103795086,
+          "position_au": {
+            "x": 27.774942828206985,
+            "y": 10.858176416537539,
+            "z": -0.864036173031424
+          },
+          "distance_au": 29.83444322777158,
+          "horizons_status": "no_frozen_vector"
+        },
+        "epoch_2500": {
+          "engine_vx_au_per_day": 0.0021539215927646183,
+          "engine_vy_au_per_day": 0.0022761034247764655,
+          "engine_vz_au_per_day": -9.656374080346808e-05,
+          "engine_speed_au_per_day": 0.003135179354374289,
+          "engine_speed_km_per_s": 5.42842772774299,
+          "position_au": {
+            "x": 21.604266871171216,
+            "y": -20.90514396501188,
+            "z": -0.06763535371273705
+          },
+          "distance_au": 30.062833628580833,
+          "horizons_status": "no_frozen_vector"
+        }
+      }
+    }
+  }
+}

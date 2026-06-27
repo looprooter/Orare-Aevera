@@ -1,0 +1,39 @@
+{
+  "id": "winter_solstice_2012",
+  "label": "December 2012 Winter Solstice",
+  "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+  "description": "Geocentric apparent winter solstice (Sun ecliptic longitude = 270°). External reference from NASA/JPL Horizons. Used to verify Core Engine — never used to calibrate orbital constants.",
+  "sources": [
+    {
+      "name": "NASA/JPL Horizons On-Line Ephemeris System",
+      "ephemeris": "DE430/DE441",
+      "url": "https://ssd.jpl.nasa.gov/horizons/",
+      "quantities": "31 (observer ecliptic lon/lat), 20 (range AU)",
+      "reference_plane": "ECLIPTIC (ecliptic-of-date, apparent)",
+      "center": "geocentric (500@399)",
+      "notes": "Sun λ = 270° at 2012-12-21 11:11:37.627 UTC (Horizons 1-min interpolation)"
+    },
+    {
+      "name": "survival.org.au JPL Horizons analysis",
+      "url": "http://www.survival.org.au/solstice2012.php",
+      "notes": "Independent Horizons interpolation yielding 11:11:37.627 UTC"
+    }
+  ],
+  "phase_constraint": {
+    "sun_ecliptic_longitude_deg": 270.0,
+    "definition": "At December solstice, geocentric apparent ecliptic longitude of Sun equals 270 degrees.",
+    "tolerance_deg": 0.01
+  },
+  "bodies": {
+    "sun": {
+      "ecliptic_longitude_deg": 270.0,
+      "ecliptic_latitude_deg": 0.000175,
+      "distance_au": 0.983999,
+      "frame": "ECLIPTIC_OF_DATE"
+    }
+  },
+  "derived_from_external": {
+    "sun_longitude_constraint_deg": 270.0,
+    "note": "Solstice instant from JPL Horizons ecliptic longitude interpolation."
+  }
+}

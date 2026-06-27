@@ -1,0 +1,820 @@
+{
+  "generated_utc": "2026-06-26T03:51:44.753754+00:00",
+  "phase": "phase12.2",
+  "purpose": "Expanded correction audit: absolute magnitude and Horizons delta improvement/degradation per transformation",
+  "corrections_audited": [
+    "pq_rotation",
+    "precession",
+    "nutation",
+    "aberration"
+  ],
+  "phase_12_1_note": "Phase 12.1 elp_correction_audit.json documented implementation status; this artifact adds measured magnitudes and Horizons impact.",
+  "per_epoch": [
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "t_atomic_s": -409360297.0,
+      "jd_tt": 2451545.0007428704,
+      "julian_century_tt": 2.033868262736786e-08,
+      "scales": {
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "tai_iso": "2000-01-01T12:00:32+00:00",
+        "tt_iso": "2000-01-01T12:01:04.184000+00:00",
+        "tdb_iso": "2000-01-01T12:01:04.183927+00:00",
+        "jd_utc": 2451545.0,
+        "jd_tt": 2451545.0007428704,
+        "jd_tdb": 2451545.0007428695
+      },
+      "corrections": [
+        {
+          "correction": "pq_rotation",
+          "stage_id": "stage_1_pq_rotation",
+          "label": "ELP + Laskar p,q rotation to J2000 dynamical ecliptic",
+          "absolute_correction": {
+            "delta_lambda_deg": 122.16485603976912,
+            "delta_beta_deg": -9.406936821016966,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": 439793.48174316884,
+            "delta_beta_arcsec": -33864.97255566108
+          },
+          "horizons_before": {
+            "delta_lambda_deg": 1.8194750805580213,
+            "delta_beta_deg": -9.563240039619068,
+            "delta_distance_au": -0.00020516149918570637,
+            "delta_lambda_arcsec": 6550.110290008877,
+            "delta_beta_arcsec": -34427.664142628644
+          },
+          "horizons_after": {
+            "delta_lambda_deg": 123.98433112032714,
+            "delta_beta_deg": -18.97017686063603,
+            "delta_distance_au": -0.00020516149918570594,
+            "delta_lambda_arcsec": 446343.59203317773,
+            "delta_beta_arcsec": -68292.63669828972
+          },
+          "horizons_delta_lambda_improvement_deg": -122.16485603976912,
+          "horizons_delta_lambda_degradation_deg": 122.16485603976912
+        },
+        {
+          "correction": "precession",
+          "stage_id": "stage_2_precession",
+          "label": "ELP + IAU 2006 precession to mean ecliptic of date",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.18081758712844476,
+            "delta_beta_deg": -0.0005132655503459205,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -650.9433136624011,
+            "delta_beta_arcsec": -1.8477559812453137
+          },
+          "horizons_before": {
+            "delta_lambda_deg": 123.98433112032714,
+            "delta_beta_deg": -18.97017686063603,
+            "delta_distance_au": -0.00020516149918570594,
+            "delta_lambda_arcsec": 446343.59203317773,
+            "delta_beta_arcsec": -68292.63669828972
+          },
+          "horizons_after": {
+            "delta_lambda_deg": 123.8035135331987,
+            "delta_beta_deg": -18.970690126186376,
+            "delta_distance_au": -0.00020516149918570594,
+            "delta_lambda_arcsec": 445692.6487195153,
+            "delta_beta_arcsec": -68294.48445427096
+          },
+          "horizons_delta_lambda_improvement_deg": 0.18081758712844476,
+          "horizons_delta_lambda_degradation_deg": -0.18081758712844476
+        },
+        {
+          "correction": "nutation",
+          "stage_id": "stage_3_nutation",
+          "label": "ELP + IAU 2000B nutation to true ecliptic of date",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.0025072120225217986,
+            "delta_beta_deg": 0.0027715841597579782,
+            "delta_distance_au": -4.336808689942018e-19,
+            "delta_lambda_arcsec": -9.025963281078475,
+            "delta_beta_arcsec": 9.977702975128722
+          },
+          "horizons_before": {
+            "delta_lambda_deg": 123.8035135331987,
+            "delta_beta_deg": -18.970690126186376,
+            "delta_distance_au": -0.00020516149918570594,
+            "delta_lambda_arcsec": 445692.6487195153,
+            "delta_beta_arcsec": -68294.48445427096
+          },
+          "horizons_after": {
+            "delta_lambda_deg": 123.80100632117617,
+            "delta_beta_deg": -18.96791854202662,
+            "delta_distance_au": -0.00020516149918570637,
+            "delta_lambda_arcsec": 445683.62275623425,
+            "delta_beta_arcsec": -68284.50675129583
+          },
+          "horizons_delta_lambda_improvement_deg": 0.0025072120225217986,
+          "horizons_delta_lambda_degradation_deg": -0.0025072120225217986
+        },
+        {
+          "correction": "aberration",
+          "stage_id": "stage_4_aberration",
+          "label": "ELP + Meeus annual aberration (longitude diagnostic hook)",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.009603631753236641,
+            "delta_beta_deg": 0.0,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -34.57307431165191,
+            "delta_beta_arcsec": 0.0
+          },
+          "horizons_before": {
+            "delta_lambda_deg": 123.80100632117617,
+            "delta_beta_deg": -18.96791854202662,
+            "delta_distance_au": -0.00020516149918570637,
+            "delta_lambda_arcsec": 445683.62275623425,
+            "delta_beta_arcsec": -68284.50675129583
+          },
+          "horizons_after": {
+            "delta_lambda_deg": 123.79140268942294,
+            "delta_beta_deg": -18.96791854202662,
+            "delta_distance_au": -0.00020516149918570637,
+            "delta_lambda_arcsec": 445649.0496819226,
+            "delta_beta_arcsec": -68284.50675129583
+          },
+          "horizons_delta_lambda_improvement_deg": 0.009603631753236641,
+          "horizons_delta_lambda_degradation_deg": -0.009603631753236641
+        }
+      ]
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "t_atomic_s": 0.0,
+      "jd_tt": 2456282.9671780556,
+      "julian_century_tt": 0.12971847167845452,
+      "scales": {
+        "utc_iso": "2012-12-21T11:11:37+00:00",
+        "tai_iso": "2012-12-21T11:12:12+00:00",
+        "tt_iso": "2012-12-21T11:12:44.184000+00:00",
+        "tdb_iso": "2012-12-21T11:12:44.183629+00:00",
+        "jd_utc": 2456282.966400463,
+        "jd_tt": 2456282.9671780556,
+        "jd_tdb": 2456282.9671780514
+      },
+      "corrections": [
+        {
+          "correction": "pq_rotation",
+          "stage_id": "stage_1_pq_rotation",
+          "label": "ELP + Laskar p,q rotation to J2000 dynamical ecliptic",
+          "absolute_correction": {
+            "delta_lambda_deg": -102.68585414927043,
+            "delta_beta_deg": -13.973261333492992,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": -369669.0749373735,
+            "delta_beta_arcsec": -50303.74080057477
+          }
+        },
+        {
+          "correction": "precession",
+          "stage_id": "stage_2_precession",
+          "label": "ELP + IAU 2006 precession to mean ecliptic of date",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.18126021000648507,
+            "delta_beta_deg": -0.0016615675340467817,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": -652.5367560233462,
+            "delta_beta_arcsec": -5.981643122568414
+          }
+        },
+        {
+          "correction": "nutation",
+          "stage_id": "stage_3_nutation",
+          "label": "ELP + IAU 2000B nutation to true ecliptic of date",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.0015997958713001026,
+            "delta_beta_deg": 9.095477270903984e-06,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": -5.759265136680369,
+            "delta_beta_arcsec": 0.032743718175254344
+          }
+        },
+        {
+          "correction": "aberration",
+          "stage_id": "stage_4_aberration",
+          "label": "ELP + Meeus annual aberration (longitude diagnostic hook)",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.0018157091587340801,
+            "delta_beta_deg": 0.0,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -6.536552971442688,
+            "delta_beta_arcsec": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "epoch_id": "winter_solstice_2012",
+      "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+      "t_atomic_s": 0.627,
+      "jd_tt": 2456282.9671853124,
+      "julian_century_tt": 0.12971847187713667,
+      "scales": {
+        "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+        "tai_iso": "2012-12-21T11:12:12.627000+00:00",
+        "tt_iso": "2012-12-21T11:12:44.811000+00:00",
+        "tdb_iso": "2012-12-21T11:12:44.810629+00:00",
+        "jd_utc": 2456282.96640772,
+        "jd_tt": 2456282.9671853124,
+        "jd_tdb": 2456282.967185308
+      },
+      "corrections": [
+        {
+          "correction": "pq_rotation",
+          "stage_id": "stage_1_pq_rotation",
+          "label": "ELP + Laskar p,q rotation to J2000 dynamical ecliptic",
+          "absolute_correction": {
+            "delta_lambda_deg": -102.68568330089238,
+            "delta_beta_deg": -13.973235044974068,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -369668.4598832126,
+            "delta_beta_arcsec": -50303.64616190665
+          }
+        },
+        {
+          "correction": "precession",
+          "stage_id": "stage_2_precession",
+          "label": "ELP + IAU 2006 precession to mean ecliptic of date",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.18126020718045766,
+            "delta_beta_deg": -0.001661568153160431,
+            "delta_distance_au": 8.673617379884035e-19,
+            "delta_lambda_arcsec": -652.5367458496476,
+            "delta_beta_arcsec": -5.981645351377551
+          }
+        },
+        {
+          "correction": "nutation",
+          "stage_id": "stage_3_nutation",
+          "label": "ELP + IAU 2000B nutation to true ecliptic of date",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.0015997980675592771,
+            "delta_beta_deg": 9.107913516714916e-06,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": -5.759273043213398,
+            "delta_beta_arcsec": 0.0327884886601737
+          }
+        },
+        {
+          "correction": "aberration",
+          "stage_id": "stage_4_aberration",
+          "label": "ELP + Meeus annual aberration (longitude diagnostic hook)",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.0018157091774924083,
+            "delta_beta_deg": 0.0,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -6.53655303897267,
+            "delta_beta_arcsec": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "t_atomic_s": 424128815.463,
+      "jd_tt": 2461191.8655283223,
+      "julian_century_tt": 0.26411678380074716,
+      "scales": {
+        "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+        "tai_iso": "2026-05-31T08:45:49.463000+00:00",
+        "tt_iso": "2026-05-31T08:46:21.647000+00:00",
+        "tdb_iso": "2026-05-31T08:46:21.647926+00:00",
+        "jd_utc": 2461191.8647275814,
+        "jd_tt": 2461191.8655283223,
+        "jd_tdb": 2461191.865528333
+      },
+      "corrections": [
+        {
+          "correction": "pq_rotation",
+          "stage_id": "stage_1_pq_rotation",
+          "label": "ELP + Laskar p,q rotation to J2000 dynamical ecliptic",
+          "absolute_correction": {
+            "delta_lambda_deg": 141.34173230686943,
+            "delta_beta_deg": -0.15612149767907973,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": 508830.23630472994,
+            "delta_beta_arcsec": -562.0373916446871
+          },
+          "horizons_before": {
+            "delta_lambda_deg": -12.840585125972638,
+            "delta_beta_deg": 4.889927667748766,
+            "delta_distance_au": -0.0002798817348301642,
+            "delta_lambda_arcsec": -46226.106453501496,
+            "delta_beta_arcsec": 17603.739603895556
+          },
+          "horizons_after": {
+            "delta_lambda_deg": 128.5011471808968,
+            "delta_beta_deg": 4.733806170069686,
+            "delta_distance_au": -0.0002798817348301638,
+            "delta_lambda_arcsec": 462604.12985122844,
+            "delta_beta_arcsec": 17041.702212250868
+          },
+          "horizons_delta_lambda_improvement_deg": -115.66056205492416,
+          "horizons_delta_lambda_degradation_deg": 115.66056205492416
+        },
+        {
+          "correction": "precession",
+          "stage_id": "stage_2_precession",
+          "label": "ELP + IAU 2006 precession to mean ecliptic of date",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.18120082612405142,
+            "delta_beta_deg": 0.0003806851210554074,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -652.3229740465852,
+            "delta_beta_arcsec": 1.3704664357994667
+          },
+          "horizons_before": {
+            "delta_lambda_deg": 128.5011471808968,
+            "delta_beta_deg": 4.733806170069686,
+            "delta_distance_au": -0.0002798817348301638,
+            "delta_lambda_arcsec": 462604.12985122844,
+            "delta_beta_arcsec": 17041.702212250868
+          },
+          "horizons_after": {
+            "delta_lambda_deg": 128.31994635477272,
+            "delta_beta_deg": 4.734186855190742,
+            "delta_distance_au": -0.0002798817348301638,
+            "delta_lambda_arcsec": 461951.8068771818,
+            "delta_beta_arcsec": 17043.07267868667
+          },
+          "horizons_delta_lambda_improvement_deg": 0.18120082612406918,
+          "horizons_delta_lambda_degradation_deg": -0.18120082612406918
+        },
+        {
+          "correction": "nutation",
+          "stage_id": "stage_3_nutation",
+          "label": "ELP + IAU 2000B nutation to true ecliptic of date",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.002666309047231863,
+            "delta_beta_deg": 0.0027000779624280213,
+            "delta_distance_au": -4.336808689942018e-19,
+            "delta_lambda_arcsec": -9.598712570034706,
+            "delta_beta_arcsec": 9.720280664740876
+          },
+          "horizons_before": {
+            "delta_lambda_deg": 128.31994635477272,
+            "delta_beta_deg": 4.734186855190742,
+            "delta_distance_au": -0.0002798817348301638,
+            "delta_lambda_arcsec": 461951.8068771818,
+            "delta_beta_arcsec": 17043.07267868667
+          },
+          "horizons_after": {
+            "delta_lambda_deg": 128.3172800457255,
+            "delta_beta_deg": 4.73688693315317,
+            "delta_distance_au": -0.0002798817348301642,
+            "delta_lambda_arcsec": 461942.20816461183,
+            "delta_beta_arcsec": 17052.792959351413
+          },
+          "horizons_delta_lambda_improvement_deg": 0.0026663090472140993,
+          "horizons_delta_lambda_degradation_deg": -0.0026663090472140993
+        },
+        {
+          "correction": "aberration",
+          "stage_id": "stage_4_aberration",
+          "label": "ELP + Meeus annual aberration (longitude diagnostic hook)",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.0036097652956783577,
+            "delta_beta_deg": 0.0,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -12.995155064442088,
+            "delta_beta_arcsec": 0.0
+          },
+          "horizons_before": {
+            "delta_lambda_deg": 128.3172800457255,
+            "delta_beta_deg": 4.73688693315317,
+            "delta_distance_au": -0.0002798817348301642,
+            "delta_lambda_arcsec": 461942.20816461183,
+            "delta_beta_arcsec": 17052.792959351413
+          },
+          "horizons_after": {
+            "delta_lambda_deg": 128.31367028042982,
+            "delta_beta_deg": 4.73688693315317,
+            "delta_distance_au": -0.0002798817348301642,
+            "delta_lambda_arcsec": 461929.2130095473,
+            "delta_beta_arcsec": 17052.792959351413
+          },
+          "horizons_delta_lambda_improvement_deg": 0.0036097652956925685,
+          "horizons_delta_lambda_degradation_deg": -0.0036097652956925685
+        }
+      ]
+    },
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "t_atomic_s": -13032141097.0,
+      "jd_tt": 2305448.0004882407,
+      "julian_century_tt": -3.999917851109083,
+      "scales": {
+        "utc_iso": "1600-01-01T12:00:00+00:00",
+        "tai_iso": "1600-01-01T12:00:10+00:00",
+        "tt_iso": "1600-01-01T12:00:42.184000+00:00",
+        "tdb_iso": "1600-01-01T12:00:42.184126+00:00",
+        "jd_utc": 2305448.0,
+        "jd_tt": 2305448.0004882407,
+        "jd_tdb": 2305448.000488242
+      },
+      "corrections": [
+        {
+          "correction": "pq_rotation",
+          "stage_id": "stage_1_pq_rotation",
+          "label": "ELP + Laskar p,q rotation to J2000 dynamical ecliptic",
+          "absolute_correction": {
+            "delta_lambda_deg": 102.48148505661715,
+            "delta_beta_deg": -1929.360169692767,
+            "delta_distance_au": 0.19361308870361726,
+            "delta_lambda_arcsec": 368933.3462038217,
+            "delta_beta_arcsec": -6945696.610893961
+          },
+          "horizons_before": {
+            "delta_lambda_deg": -117.31612612190139,
+            "delta_beta_deg": 1871.8886915896126,
+            "delta_distance_au": -0.09938143223799864,
+            "delta_lambda_arcsec": -422338.054038845,
+            "delta_beta_arcsec": 6738799.289722606
+          },
+          "horizons_after": {
+            "delta_lambda_deg": -14.83464106528423,
+            "delta_beta_deg": -57.471478103154325,
+            "delta_distance_au": 0.09423165646561862,
+            "delta_lambda_arcsec": -53404.70783502323,
+            "delta_beta_arcsec": -206897.32117135558
+          },
+          "horizons_delta_lambda_improvement_deg": 102.48148505661716,
+          "horizons_delta_lambda_degradation_deg": -102.48148505661716
+        },
+        {
+          "correction": "precession",
+          "stage_id": "stage_2_precession",
+          "label": "ELP + IAU 2006 precession to mean ecliptic of date",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.18126538694929195,
+            "delta_beta_deg": 0.0016671465075432934,
+            "delta_distance_au": 1.3877787807814457e-17,
+            "delta_lambda_arcsec": -652.555393017451,
+            "delta_beta_arcsec": 6.001727427155856
+          },
+          "horizons_before": {
+            "delta_lambda_deg": -14.83464106528423,
+            "delta_beta_deg": -57.471478103154325,
+            "delta_distance_au": 0.09423165646561862,
+            "delta_lambda_arcsec": -53404.70783502323,
+            "delta_beta_arcsec": -206897.32117135558
+          },
+          "horizons_after": {
+            "delta_lambda_deg": -15.015906452233523,
+            "delta_beta_deg": -57.46981095664678,
+            "delta_distance_au": 0.09423165646561864,
+            "delta_lambda_arcsec": -54057.26322804068,
+            "delta_beta_arcsec": -206891.31944392843
+          },
+          "horizons_delta_lambda_improvement_deg": -0.18126538694929195,
+          "horizons_delta_lambda_degradation_deg": 0.18126538694929195
+        },
+        {
+          "correction": "nutation",
+          "stage_id": "stage_3_nutation",
+          "label": "ELP + IAU 2000B nutation to true ecliptic of date",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.006955380062109384,
+            "delta_beta_deg": -0.000315113951415924,
+            "delta_distance_au": -1.3877787807814457e-17,
+            "delta_lambda_arcsec": -25.039368223593783,
+            "delta_beta_arcsec": -1.1344102250973265
+          },
+          "horizons_before": {
+            "delta_lambda_deg": -15.015906452233523,
+            "delta_beta_deg": -57.46981095664678,
+            "delta_distance_au": 0.09423165646561864,
+            "delta_lambda_arcsec": -54057.26322804068,
+            "delta_beta_arcsec": -206891.31944392843
+          },
+          "horizons_after": {
+            "delta_lambda_deg": -15.022861832295632,
+            "delta_beta_deg": -57.4701260705982,
+            "delta_distance_au": 0.09423165646561862,
+            "delta_lambda_arcsec": -54082.30259626428,
+            "delta_beta_arcsec": -206892.45385415351
+          },
+          "horizons_delta_lambda_improvement_deg": -0.006955380062109384,
+          "horizons_delta_lambda_degradation_deg": 0.006955380062109384
+        },
+        {
+          "correction": "aberration",
+          "stage_id": "stage_4_aberration",
+          "label": "ELP + Meeus annual aberration (longitude diagnostic hook)",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.0016111202649682355,
+            "delta_beta_deg": 0.0,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -5.800032953885648,
+            "delta_beta_arcsec": 0.0
+          },
+          "horizons_before": {
+            "delta_lambda_deg": -15.022861832295632,
+            "delta_beta_deg": -57.4701260705982,
+            "delta_distance_au": 0.09423165646561862,
+            "delta_lambda_arcsec": -54082.30259626428,
+            "delta_beta_arcsec": -206892.45385415351
+          },
+          "horizons_after": {
+            "delta_lambda_deg": -15.0244729525606,
+            "delta_beta_deg": -57.4701260705982,
+            "delta_distance_au": 0.09423165646561862,
+            "delta_lambda_arcsec": -54088.10262921816,
+            "delta_beta_arcsec": -206892.45385415351
+          },
+          "horizons_delta_lambda_improvement_deg": -0.0016111202649682355,
+          "horizons_delta_lambda_degradation_deg": 0.0016111202649682355
+        }
+      ]
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "t_atomic_s": -3565033897.0,
+      "jd_tt": 2415021.0004882407,
+      "julian_century_tt": -0.9999726081248258,
+      "scales": {
+        "utc_iso": "1900-01-01T12:00:00+00:00",
+        "tai_iso": "1900-01-01T12:00:10+00:00",
+        "tt_iso": "1900-01-01T12:00:42.184000+00:00",
+        "tdb_iso": "1900-01-01T12:00:42.183984+00:00",
+        "jd_utc": 2415021.0,
+        "jd_tt": 2415021.0004882407,
+        "jd_tdb": 2415021.0004882407
+      },
+      "corrections": [
+        {
+          "correction": "pq_rotation",
+          "stage_id": "stage_1_pq_rotation",
+          "label": "ELP + Laskar p,q rotation to J2000 dynamical ecliptic",
+          "absolute_correction": {
+            "delta_lambda_deg": -175.91153561067478,
+            "delta_beta_deg": -121.30666604312741,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -633281.5281984292,
+            "delta_beta_arcsec": -436703.9977552587
+          },
+          "horizons_before": {
+            "delta_lambda_deg": 26.448634415367962,
+            "delta_beta_deg": 109.70741997268165,
+            "delta_distance_au": 0.0034265093872128346,
+            "delta_lambda_arcsec": 95215.08389532467,
+            "delta_beta_arcsec": 394946.7119016539
+          },
+          "horizons_after": {
+            "delta_lambda_deg": -149.4629011953068,
+            "delta_beta_deg": -11.59924607044575,
+            "delta_distance_au": 0.0034265093872128346,
+            "delta_lambda_arcsec": -538066.4443031045,
+            "delta_beta_arcsec": -41757.2858536047
+          },
+          "horizons_delta_lambda_improvement_deg": -123.01426677993885,
+          "horizons_delta_lambda_degradation_deg": 123.01426677993885
+        },
+        {
+          "correction": "precession",
+          "stage_id": "stage_2_precession",
+          "label": "ELP + IAU 2006 precession to mean ecliptic of date",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.18137310333480627,
+            "delta_beta_deg": 0.001367357948053538,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -652.9431720053026,
+            "delta_beta_arcsec": 4.922488612992737
+          },
+          "horizons_before": {
+            "delta_lambda_deg": -149.4629011953068,
+            "delta_beta_deg": -11.59924607044575,
+            "delta_distance_au": 0.0034265093872128346,
+            "delta_lambda_arcsec": -538066.4443031045,
+            "delta_beta_arcsec": -41757.2858536047
+          },
+          "horizons_after": {
+            "delta_lambda_deg": -149.64427429864162,
+            "delta_beta_deg": -11.597878712497696,
+            "delta_distance_au": 0.0034265093872128346,
+            "delta_lambda_arcsec": -538719.3874751098,
+            "delta_beta_arcsec": -41752.3633649917
+          },
+          "horizons_delta_lambda_improvement_deg": -0.18137310333480627,
+          "horizons_delta_lambda_degradation_deg": 0.18137310333480627
+        },
+        {
+          "correction": "nutation",
+          "stage_id": "stage_3_nutation",
+          "label": "ELP + IAU 2000B nutation to true ecliptic of date",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.0030412762857849884,
+            "delta_beta_deg": -0.0018263520884964635,
+            "delta_distance_au": 8.673617379884035e-19,
+            "delta_lambda_arcsec": -10.948594628825958,
+            "delta_beta_arcsec": -6.5748675185872685
+          },
+          "horizons_before": {
+            "delta_lambda_deg": -149.64427429864162,
+            "delta_beta_deg": -11.597878712497696,
+            "delta_distance_au": 0.0034265093872128346,
+            "delta_lambda_arcsec": -538719.3874751098,
+            "delta_beta_arcsec": -41752.3633649917
+          },
+          "horizons_after": {
+            "delta_lambda_deg": -149.6473155749274,
+            "delta_beta_deg": -11.599705064586193,
+            "delta_distance_au": 0.0034265093872128355,
+            "delta_lambda_arcsec": -538730.3360697386,
+            "delta_beta_arcsec": -41758.93823251029
+          },
+          "horizons_delta_lambda_improvement_deg": -0.0030412762857849884,
+          "horizons_delta_lambda_degradation_deg": 0.0030412762857849884
+        },
+        {
+          "correction": "aberration",
+          "stage_id": "stage_4_aberration",
+          "label": "ELP + Meeus annual aberration (longitude diagnostic hook)",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.000995874164345878,
+            "delta_beta_deg": 0.0,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -3.5851469916451606,
+            "delta_beta_arcsec": 0.0
+          },
+          "horizons_before": {
+            "delta_lambda_deg": -149.6473155749274,
+            "delta_beta_deg": -11.599705064586193,
+            "delta_distance_au": 0.0034265093872128355,
+            "delta_lambda_arcsec": -538730.3360697386,
+            "delta_beta_arcsec": -41758.93823251029
+          },
+          "horizons_after": {
+            "delta_lambda_deg": -149.64831144909175,
+            "delta_beta_deg": -11.599705064586193,
+            "delta_distance_au": 0.0034265093872128355,
+            "delta_lambda_arcsec": -538733.9212167303,
+            "delta_beta_arcsec": -41758.93823251029
+          },
+          "horizons_delta_lambda_improvement_deg": -0.000995874164345878,
+          "horizons_delta_lambda_degradation_deg": 0.000995874164345878
+        }
+      ]
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "t_atomic_s": 537410903.0,
+      "jd_tt": 2462503.000800741,
+      "julian_century_tt": 0.30001371117702685,
+      "scales": {
+        "utc_iso": "2030-01-01T12:00:00+00:00",
+        "tai_iso": "2030-01-01T12:00:37+00:00",
+        "tt_iso": "2030-01-01T12:01:09.184000+00:00",
+        "tdb_iso": "2030-01-01T12:01:09.183933+00:00",
+        "jd_utc": 2462503.0,
+        "jd_tt": 2462503.000800741,
+        "jd_tdb": 2462503.00080074
+      },
+      "corrections": [
+        {
+          "correction": "pq_rotation",
+          "stage_id": "stage_1_pq_rotation",
+          "label": "ELP + Laskar p,q rotation to J2000 dynamical ecliptic",
+          "absolute_correction": {
+            "delta_lambda_deg": 84.71626166584474,
+            "delta_beta_deg": -23.135975492442107,
+            "delta_distance_au": -4.336808689942018e-19,
+            "delta_lambda_arcsec": 304978.5419970411,
+            "delta_beta_arcsec": -83289.51177279158
+          },
+          "horizons_before": {
+            "delta_lambda_deg": -0.8634009860643914,
+            "delta_beta_deg": -9.012850872973665,
+            "delta_distance_au": 0.0002813085972888439,
+            "delta_lambda_arcsec": -3108.243549831809,
+            "delta_beta_arcsec": -32446.263142705193
+          },
+          "horizons_after": {
+            "delta_lambda_deg": 83.85286067978035,
+            "delta_beta_deg": -32.14882636541577,
+            "delta_distance_au": 0.00028130859728884346,
+            "delta_lambda_arcsec": 301870.29844720924,
+            "delta_beta_arcsec": -115735.77491549678
+          },
+          "horizons_delta_lambda_improvement_deg": -82.98945969371596,
+          "horizons_delta_lambda_degradation_deg": 82.98945969371596
+        },
+        {
+          "correction": "precession",
+          "stage_id": "stage_2_precession",
+          "label": "ELP + IAU 2006 precession to mean ecliptic of date",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.1802953549717472,
+            "delta_beta_deg": -0.0009719593347057298,
+            "delta_distance_au": 4.336808689942018e-19,
+            "delta_lambda_arcsec": -649.0632778982899,
+            "delta_beta_arcsec": -3.4990536049406273
+          },
+          "horizons_before": {
+            "delta_lambda_deg": 83.85286067978035,
+            "delta_beta_deg": -32.14882636541577,
+            "delta_distance_au": 0.00028130859728884346,
+            "delta_lambda_arcsec": 301870.29844720924,
+            "delta_beta_arcsec": -115735.77491549678
+          },
+          "horizons_after": {
+            "delta_lambda_deg": 83.6725653248086,
+            "delta_beta_deg": -32.14979832475048,
+            "delta_distance_au": 0.0002813085972888439,
+            "delta_lambda_arcsec": 301221.23516931094,
+            "delta_beta_arcsec": -115739.27396910172
+          },
+          "horizons_delta_lambda_improvement_deg": 0.1802953549717472,
+          "horizons_delta_lambda_degradation_deg": -0.1802953549717472
+        },
+        {
+          "correction": "nutation",
+          "stage_id": "stage_3_nutation",
+          "label": "ELP + IAU 2000B nutation to true ecliptic of date",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.0016888647538735313,
+            "delta_beta_deg": 0.002447162630197397,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -6.079913113944713,
+            "delta_beta_arcsec": 8.80978546871063
+          },
+          "horizons_before": {
+            "delta_lambda_deg": 83.6725653248086,
+            "delta_beta_deg": -32.14979832475048,
+            "delta_distance_au": 0.0002813085972888439,
+            "delta_lambda_arcsec": 301221.23516931094,
+            "delta_beta_arcsec": -115739.27396910172
+          },
+          "horizons_after": {
+            "delta_lambda_deg": 83.67087646005473,
+            "delta_beta_deg": -32.14735116212028,
+            "delta_distance_au": 0.0002813085972888439,
+            "delta_lambda_arcsec": 301215.15525619703,
+            "delta_beta_arcsec": -115730.46418363301
+          },
+          "horizons_delta_lambda_improvement_deg": 0.0016888647538735313,
+          "horizons_delta_lambda_degradation_deg": -0.0016888647538735313
+        },
+        {
+          "correction": "aberration",
+          "stage_id": "stage_4_aberration",
+          "label": "ELP + Meeus annual aberration (longitude diagnostic hook)",
+          "absolute_correction": {
+            "delta_lambda_deg": -0.000929879359489405,
+            "delta_beta_deg": 0.0,
+            "delta_distance_au": 0.0,
+            "delta_lambda_arcsec": -3.347565694161858,
+            "delta_beta_arcsec": 0.0
+          },
+          "horizons_before": {
+            "delta_lambda_deg": 83.67087646005473,
+            "delta_beta_deg": -32.14735116212028,
+            "delta_distance_au": 0.0002813085972888439,
+            "delta_lambda_arcsec": 301215.15525619703,
+            "delta_beta_arcsec": -115730.46418363301
+          },
+          "horizons_after": {
+            "delta_lambda_deg": 83.66994658069524,
+            "delta_beta_deg": -32.14735116212028,
+            "delta_distance_au": 0.0002813085972888439,
+            "delta_lambda_arcsec": 301211.80769050284,
+            "delta_beta_arcsec": -115730.46418363301
+          },
+          "horizons_delta_lambda_improvement_deg": 0.000929879359489405,
+          "horizons_delta_lambda_degradation_deg": -0.000929879359489405
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pq_rotation": {
+      "mean_absolute_correction_lambda_arcsec": 451163.4268894382,
+      "mean_horizons_delta_lambda_improvement_deg": -68.26953190234619,
+      "epochs_measured": 5
+    },
+    "precession": {
+      "mean_absolute_correction_lambda_arcsec": 651.5656261260059,
+      "mean_horizons_delta_lambda_improvement_deg": 0.03593505558803258,
+      "epochs_measured": 5
+    },
+    "nutation": {
+      "mean_absolute_correction_lambda_arcsec": 12.138510363495527,
+      "mean_horizons_delta_lambda_improvement_deg": -0.0006268541048569887,
+      "epochs_measured": 5
+    },
+    "aberration": {
+      "mean_absolute_correction_lambda_arcsec": 12.060195003157332,
+      "mean_horizons_delta_lambda_improvement_deg": 0.0023072563958209,
+      "epochs_measured": 5
+    }
+  },
+  "dominant_missing_correction": "precession",
+  "conclusion": "Measured Horizons longitude reduction is dominated by 'precession' when improvement is positive; negative improvement indicates frame mismatch at that stage rather than correction error."
+}

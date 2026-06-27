@@ -1,0 +1,1584 @@
+{
+  "generated_utc": "2026-06-26T03:51:44.318657+00:00",
+  "phase": "phase12.2",
+  "purpose": "Measured ELP validity vs Horizons across drift-validation epochs",
+  "horizons_reference": "JPL Horizons DE441 (ECLIPTIC_OF_DATE apparent)",
+  "evaluation_stages": {
+    "imcce_parity": "stage_0_raw_elp",
+    "horizons_comparison": "stage_0_raw_elp",
+    "iau_pipeline_reference": "stage_5_apparent"
+  },
+  "classification_criteria": {
+    "imcce_parity": {
+      "RECOMMENDED": {
+        "description": "Cosmology_v1 matches IMCCE within 2 arcsec at raw ELP; |T| \u2264 0.3 cy; finite coords",
+        "rules": {
+          "max_abs_julian_century_tt": 0.3,
+          "max_oracle_imcce_delta_lambda_arcsec": 2.0,
+          "require_finite_distance": true,
+          "require_abs_latitude_below_deg": 90.0
+        }
+      },
+      "ACCEPTABLE": {
+        "description": "Cosmology_v1 matches IMCCE within 5 arcsec at raw ELP; |T| \u2264 1.0 cy; finite coords",
+        "rules": {
+          "max_abs_julian_century_tt": 1.0,
+          "max_oracle_imcce_delta_lambda_arcsec": 5.0,
+          "require_finite_distance": true,
+          "require_abs_latitude_below_deg": 90.0
+        }
+      },
+      "UNSUPPORTED": {
+        "description": "Outside ACCEPTABLE IMCCE parity rules or catastrophic series output",
+        "rules": {}
+      }
+    },
+    "horizons_raw": {
+      "RECOMMENDED": {
+        "description": "Raw ELP vs Horizons |\u0394\u03bb| < 3\u00b0 and |\u0394\u03b2| < 10\u00b0 at |T| \u2264 0.3 cy (documents residual theory/frame gap, not sub-arcsec accuracy)",
+        "rules": {
+          "max_abs_julian_century_tt": 0.3,
+          "max_horizons_delta_lambda_deg": 3.0,
+          "max_abs_horizons_delta_beta_deg": 10.0,
+          "require_finite_distance": true,
+          "require_abs_latitude_below_deg": 90.0
+        }
+      },
+      "ACCEPTABLE": {
+        "description": "Raw ELP vs Horizons |\u0394\u03bb| < 15\u00b0 at |T| \u2264 1.0 cy; finite coords",
+        "rules": {
+          "max_abs_julian_century_tt": 1.0,
+          "max_horizons_delta_lambda_deg": 15.0,
+          "max_abs_horizons_delta_beta_deg": 15.0,
+          "require_finite_distance": true,
+          "require_abs_latitude_below_deg": 90.0
+        }
+      },
+      "UNSUPPORTED": {
+        "description": "Catastrophic raw output or |T| > 1 cy with large Horizons divergence",
+        "rules": {}
+      }
+    }
+  },
+  "tier_counts": {
+    "imcce_parity": {
+      "RECOMMENDED": 3,
+      "ACCEPTABLE": 1,
+      "UNSUPPORTED": 8
+    },
+    "horizons_raw": {
+      "RECOMMENDED": 2,
+      "ACCEPTABLE": 2,
+      "UNSUPPORTED": 8
+    }
+  },
+  "per_epoch": [
+    {
+      "epoch_id": "epoch_1600",
+      "utc_iso": "1600-01-01T12:00:00+00:00",
+      "julian_century_tt": -3.999917851109083,
+      "jd_tt": 2305448.0004882407,
+      "classification_imcce_parity": "UNSUPPORTED",
+      "classification_horizons_raw": "UNSUPPORTED",
+      "stage_0_raw_elp": {
+        "coordinates": {
+          "longitude_deg": 354.0667940780986,
+          "latitude_deg": 1872.7129886896125,
+          "distance_au": -0.09680654435180865,
+          "frame": "ELP_INTERNAL_REFERENCE"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": -73940.0434258394,
+          "delta_beta_arcsec": -2773.761775762523,
+          "delta_distance_au": -0.0007069004179671434
+        },
+        "horizons": {
+          "delta_lambda_deg": -117.31612612190139,
+          "delta_beta_deg": 1871.8886915896126,
+          "delta_distance_au": -0.09938143223799864,
+          "delta_lambda_arcsec": -422338.054038845,
+          "delta_beta_arcsec": 6738799.289722606
+        }
+      },
+      "stage_5_apparent": {
+        "coordinates": {
+          "longitude_deg": 96.3584472474394,
+          "latitude_deg": -56.645828970598195,
+          "distance_au": 0.09680654435180862,
+          "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": -232092.80363339055,
+          "delta_beta_arcsec": -8564.840832823447,
+          "delta_distance_au": 0.0007069004179671295
+        },
+        "horizons": {
+          "delta_lambda_deg": -15.0244729525606,
+          "delta_beta_deg": -57.4701260705982,
+          "delta_distance_au": 0.09423165646561862,
+          "delta_lambda_arcsec": -54088.10262921816,
+          "delta_beta_arcsec": -206892.45385415351
+        }
+      },
+      "error_growth": {
+        "raw_delta_lambda_deg": -117.31612612190139,
+        "apparent_delta_lambda_deg": -15.0244729525606,
+        "raw_parity_delta_lambda_arcsec": -73940.0434258394,
+        "stage5_parity_delta_lambda_arcsec": -232092.80363339055
+      }
+    },
+    {
+      "epoch_id": "epoch_1700",
+      "utc_iso": "1700-01-01T12:00:00+00:00",
+      "julian_century_tt": -2.999917851109083,
+      "jd_tt": 2341973.0004882407,
+      "classification_imcce_parity": "UNSUPPORTED",
+      "classification_horizons_raw": "UNSUPPORTED",
+      "stage_0_raw_elp": {
+        "coordinates": {
+          "longitude_deg": 305.22623547469266,
+          "latitude_deg": -519.7597858358555,
+          "distance_au": -0.11928387735888012,
+          "frame": "ELP_INTERNAL_REFERENCE"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": -2270.78006984666,
+          "delta_beta_arcsec": -408.7916951828447,
+          "delta_distance_au": -7.933282688549204e-05
+        },
+        "horizons": {
+          "delta_lambda_deg": -101.69643332530734,
+          "delta_beta_deg": -515.3364990358555,
+          "delta_distance_au": -0.12177703873407011,
+          "delta_lambda_arcsec": -366107.15997110645,
+          "delta_beta_arcsec": -1855211.3965290796
+        }
+      },
+      "stage_5_apparent": {
+        "coordinates": {
+          "longitude_deg": 216.78429552859976,
+          "latitude_deg": -12.90262325878742,
+          "distance_au": 0.11928387735888012,
+          "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": -7135.371153929555,
+          "delta_beta_arcsec": -1280.6889600249556,
+          "delta_distance_au": 7.933282688553367e-05
+        },
+        "horizons": {
+          "delta_lambda_deg": 169.86162672859976,
+          "delta_beta_deg": -8.47933645878742,
+          "delta_distance_au": 0.11679071598369012,
+          "delta_lambda_arcsec": 611501.8562229591,
+          "delta_beta_arcsec": -30525.611251634713
+        }
+      },
+      "error_growth": {
+        "raw_delta_lambda_deg": -101.69643332530734,
+        "apparent_delta_lambda_deg": 169.86162672859976,
+        "raw_parity_delta_lambda_arcsec": -2270.78006984666,
+        "stage5_parity_delta_lambda_arcsec": -7135.371153929555
+      }
+    },
+    {
+      "epoch_id": "epoch_1800",
+      "utc_iso": "1800-01-01T12:00:00+00:00",
+      "julian_century_tt": -1.9999452296169544,
+      "jd_tt": 2378497.0004882407,
+      "classification_imcce_parity": "UNSUPPORTED",
+      "classification_horizons_raw": "UNSUPPORTED",
+      "stage_0_raw_elp": {
+        "coordinates": {
+          "longitude_deg": 242.7549968167441,
+          "latitude_deg": -247.83540132966533,
+          "distance_au": 0.00825178485073228,
+          "frame": "ELP_INTERNAL_REFERENCE"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": 2725.875450577587,
+          "delta_beta_arcsec": -106.23093368402579,
+          "delta_distance_au": 5.29140310127213e-07
+        },
+        "horizons": {
+          "delta_lambda_deg": -111.9447498832559,
+          "delta_beta_deg": -244.60159972966534,
+          "delta_distance_au": 0.00560995616014228,
+          "delta_lambda_arcsec": -403001.0995797212,
+          "delta_beta_arcsec": -880565.7590267952
+        }
+      },
+      "stage_5_apparent": {
+        "coordinates": {
+          "longitude_deg": 332.6571670788599,
+          "latitude_deg": -58.60626216595584,
+          "distance_au": 0.00825178485073228,
+          "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": 8566.343873052097,
+          "delta_beta_arcsec": -329.7455350203336,
+          "delta_distance_au": 5.291403101254782e-07
+        },
+        "horizons": {
+          "delta_lambda_deg": -22.042579621140078,
+          "delta_beta_deg": -55.37246056595584,
+          "delta_distance_au": 0.00560995616014228,
+          "delta_lambda_arcsec": -79353.28663610428,
+          "delta_beta_arcsec": -199340.85803744104
+        }
+      },
+      "error_growth": {
+        "raw_delta_lambda_deg": -111.9447498832559,
+        "apparent_delta_lambda_deg": -22.042579621140078,
+        "raw_parity_delta_lambda_arcsec": 2725.875450577587,
+        "stage5_parity_delta_lambda_arcsec": 8566.343873052097
+      }
+    },
+    {
+      "epoch_id": "epoch_1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "julian_century_tt": -0.9999726081248258,
+      "jd_tt": 2415021.0004882407,
+      "classification_imcce_parity": "UNSUPPORTED",
+      "classification_horizons_raw": "UNSUPPORTED",
+      "stage_0_raw_elp": {
+        "coordinates": {
+          "longitude_deg": 306.06478581536794,
+          "latitude_deg": 111.45168177268165,
+          "distance_au": 0.005877028237602834,
+          "frame": "ELP_INTERNAL_REFERENCE"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": 133.5785779170692,
+          "delta_beta_arcsec": 5.5934803884724715,
+          "delta_distance_au": 7.932251422631403e-08
+        },
+        "horizons": {
+          "delta_lambda_deg": 26.448634415367962,
+          "delta_beta_deg": 109.70741997268165,
+          "delta_distance_au": 0.0034265093872128346,
+          "delta_lambda_arcsec": 95215.08389532467,
+          "delta_beta_arcsec": 394946.7119016539
+        }
+      },
+      "stage_5_apparent": {
+        "coordinates": {
+          "longitude_deg": 129.96783995090823,
+          "latitude_deg": -9.855443264586192,
+          "distance_au": 0.005877028237602835,
+          "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": 419.64219107043164,
+          "delta_beta_arcsec": 17.48184916575113,
+          "delta_distance_au": 7.93225142271814e-08
+        },
+        "horizons": {
+          "delta_lambda_deg": -149.64831144909175,
+          "delta_beta_deg": -11.599705064586193,
+          "delta_distance_au": 0.0034265093872128355,
+          "delta_lambda_arcsec": -538733.9212167303,
+          "delta_beta_arcsec": -41758.93823251029
+        }
+      },
+      "error_growth": {
+        "raw_delta_lambda_deg": 26.448634415367962,
+        "apparent_delta_lambda_deg": -149.64831144909175,
+        "raw_parity_delta_lambda_arcsec": 133.5785779170692,
+        "stage5_parity_delta_lambda_arcsec": 419.64219107043164
+      }
+    },
+    {
+      "epoch_id": "j2000",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "julian_century_tt": 2.033868262736786e-08,
+      "jd_tt": 2451545.0007428704,
+      "classification_imcce_parity": "RECOMMENDED",
+      "classification_horizons_raw": "RECOMMENDED",
+      "stage_0_raw_elp": {
+        "coordinates": {
+          "longitude_deg": 225.14312198055802,
+          "latitude_deg": -4.392495839619067,
+          "distance_au": 0.0024848275402342937,
+          "frame": "ELP_INTERNAL_REFERENCE"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": -1.8212631403002888e-08,
+          "delta_beta_arcsec": -7.45004058444465e-10,
+          "delta_distance_au": 1.951563910473908e-17
+        },
+        "horizons": {
+          "delta_lambda_deg": 1.8194750805580213,
+          "delta_beta_deg": -9.563240039619068,
+          "delta_distance_au": -0.00020516149918570637,
+          "delta_lambda_arcsec": 6550.110290008877,
+          "delta_beta_arcsec": -34427.664142628644
+        }
+      },
+      "stage_5_apparent": {
+        "coordinates": {
+          "longitude_deg": 347.11504958942294,
+          "latitude_deg": -13.79717434202662,
+          "distance_au": 0.0024848275402342937,
+          "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": -5.709352990379557e-08,
+          "delta_beta_arcsec": -2.334132886971929e-09,
+          "delta_distance_au": 1.951563910473908e-17
+        },
+        "horizons": {
+          "delta_lambda_deg": 123.79140268942294,
+          "delta_beta_deg": -18.96791854202662,
+          "delta_distance_au": -0.00020516149918570637,
+          "delta_lambda_arcsec": 445649.0496819226,
+          "delta_beta_arcsec": -68284.50675129583
+        }
+      },
+      "error_growth": {
+        "raw_delta_lambda_deg": 1.8194750805580213,
+        "apparent_delta_lambda_deg": 123.79140268942294,
+        "raw_parity_delta_lambda_arcsec": -1.8212631403002888e-08,
+        "stage5_parity_delta_lambda_arcsec": -5.709352990379557e-08
+      }
+    },
+    {
+      "epoch_id": "oracle_epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "julian_century_tt": 0.12971847167845452,
+      "jd_tt": 2456282.9671780556,
+      "classification_imcce_parity": "RECOMMENDED",
+      "classification_horizons_raw": "RECOMMENDED",
+      "stage_0_raw_elp": {
+        "coordinates": {
+          "longitude_deg": 13.051214887178503,
+          "latitude_deg": -6.525492484358853,
+          "distance_au": 0.0026217241358073417,
+          "frame": "ELP_INTERNAL_REFERENCE"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": -0.2607751521281898,
+          "delta_beta_arcsec": 0.041608891548250426,
+          "delta_distance_au": -3.277817615422729e-09
+        },
+        "horizons": null
+      },
+      "stage_5_apparent": {
+        "coordinates": {
+          "longitude_deg": 270.18068502287156,
+          "latitude_deg": -20.50040628990862,
+          "distance_au": 0.002621724135807343,
+          "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": -0.8192556819949459,
+          "delta_beta_arcsec": 0.13068189065279512,
+          "delta_distance_au": -3.2778176145553672e-09
+        },
+        "horizons": null
+      },
+      "error_growth": {
+        "raw_delta_lambda_deg": null,
+        "apparent_delta_lambda_deg": null,
+        "raw_parity_delta_lambda_arcsec": -0.2607751521281898,
+        "stage5_parity_delta_lambda_arcsec": -0.8192556819949459
+      }
+    },
+    {
+      "epoch_id": "blue_moon_2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "julian_century_tt": 0.26411678380074716,
+      "jd_tt": 2461191.8655283223,
+      "classification_imcce_parity": "RECOMMENDED",
+      "classification_horizons_raw": "ACCEPTABLE",
+      "stage_0_raw_elp": {
+        "coordinates": {
+          "longitude_deg": 237.08865727402736,
+          "latitude_deg": -0.07225473225123379,
+          "distance_au": 0.002434961795689836,
+          "frame": "ELP_INTERNAL_REFERENCE"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": 1.2722738378215581,
+          "delta_beta_arcsec": -0.2320479117357499,
+          "delta_distance_au": 2.408879568038813e-09
+        },
+        "horizons": {
+          "delta_lambda_deg": -12.840585125972638,
+          "delta_beta_deg": 4.889927667748766,
+          "delta_distance_au": -0.0002798817348301642,
+          "delta_lambda_arcsec": -46226.106453501496,
+          "delta_beta_arcsec": 17603.739603895556
+        }
+      },
+      "stage_5_apparent": {
+        "coordinates": {
+          "longitude_deg": 18.242912680429814,
+          "latitude_deg": -0.22529546684683008,
+          "distance_au": 0.002434961795689836,
+          "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": 3.996934821732623,
+          "delta_beta_arcsec": -0.7291691958510094,
+          "delta_distance_au": 2.4088795676051322e-09
+        },
+        "horizons": {
+          "delta_lambda_deg": 128.31367028042982,
+          "delta_beta_deg": 4.73688693315317,
+          "delta_distance_au": -0.0002798817348301642,
+          "delta_lambda_arcsec": 461929.2130095473,
+          "delta_beta_arcsec": 17052.792959351413
+        }
+      },
+      "error_growth": {
+        "raw_delta_lambda_deg": -12.840585125972638,
+        "apparent_delta_lambda_deg": 128.31367028042982,
+        "raw_parity_delta_lambda_arcsec": 1.2722738378215581,
+        "stage5_parity_delta_lambda_arcsec": 3.996934821732623
+      }
+    },
+    {
+      "epoch_id": "epoch_2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "julian_century_tt": 0.30001371117702685,
+      "jd_tt": 2462503.000800741,
+      "classification_imcce_parity": "ACCEPTABLE",
+      "classification_horizons_raw": "ACCEPTABLE",
+      "stage_0_raw_elp": {
+        "coordinates": {
+          "longitude_deg": 244.8659752139356,
+          "latitude_deg": -10.803942472973665,
+          "distance_au": 0.002716133190008844,
+          "frame": "ELP_INTERNAL_REFERENCE"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": 0.45898788375779986,
+          "delta_beta_arcsec": -0.020902851935744593,
+          "delta_distance_au": -1.0292086127360739e-08
+        },
+        "horizons": {
+          "delta_lambda_deg": -0.8634009860643914,
+          "delta_beta_deg": -9.012850872973665,
+          "delta_distance_au": 0.0002813085972888439,
+          "delta_lambda_arcsec": -3108.243549831809,
+          "delta_beta_arcsec": -32446.263142705193
+        }
+      },
+      "stage_5_apparent": {
+        "coordinates": {
+          "longitude_deg": 329.39932278069523,
+          "latitude_deg": -33.93844276212028,
+          "distance_au": 0.002716133190008844,
+          "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": 1.4418981777907902,
+          "delta_beta_arcsec": -0.06568687914239035,
+          "delta_distance_au": -1.029208612779442e-08
+        },
+        "horizons": {
+          "delta_lambda_deg": 83.66994658069524,
+          "delta_beta_deg": -32.14735116212028,
+          "delta_distance_au": 0.0002813085972888439,
+          "delta_lambda_arcsec": 301211.80769050284,
+          "delta_beta_arcsec": -115730.46418363301
+        }
+      },
+      "error_growth": {
+        "raw_delta_lambda_deg": -0.8634009860643914,
+        "apparent_delta_lambda_deg": 83.66994658069524,
+        "raw_parity_delta_lambda_arcsec": 0.45898788375779986,
+        "stage5_parity_delta_lambda_arcsec": 1.4418981777907902
+      }
+    },
+    {
+      "epoch_id": "epoch_2100",
+      "utc_iso": "2100-01-01T12:00:00+00:00",
+      "julian_century_tt": 1.0000000219230911,
+      "jd_tt": 2488070.000800741,
+      "classification_imcce_parity": "UNSUPPORTED",
+      "classification_horizons_raw": "UNSUPPORTED",
+      "stage_0_raw_elp": {
+        "coordinates": {
+          "longitude_deg": 137.0172099727206,
+          "latitude_deg": -31.943037729184322,
+          "distance_au": 0.004753405754523394,
+          "frame": "ELP_INTERNAL_REFERENCE"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": 44.844797370024025,
+          "delta_beta_arcsec": 9.27686303986519,
+          "delta_distance_au": -2.846664043541433e-07
+        },
+        "horizons": {
+          "delta_lambda_deg": -27.406378327279413,
+          "delta_beta_deg": -32.421362829184325,
+          "delta_distance_au": 0.0022723924088033937,
+          "delta_lambda_arcsec": -98662.96197820589,
+          "delta_beta_arcsec": -116716.90618506358
+        }
+      },
+      "stage_5_apparent": {
+        "coordinates": {
+          "longitude_deg": 1.5773005566969043,
+          "latitude_deg": -79.64687252939692,
+          "distance_au": 0.004753405754523394,
+          "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": 140.6901860764271,
+          "delta_beta_arcsec": -29.17203548016687,
+          "delta_distance_au": -2.846664043541433e-07
+        },
+        "horizons": {
+          "delta_lambda_deg": -162.8462877433031,
+          "delta_beta_deg": -80.12519762939692,
+          "delta_distance_au": 0.0022723924088033937,
+          "delta_lambda_arcsec": -586246.6358758912,
+          "delta_beta_arcsec": -288450.71146582894
+        }
+      },
+      "error_growth": {
+        "raw_delta_lambda_deg": -27.406378327279413,
+        "apparent_delta_lambda_deg": -162.8462877433031,
+        "raw_parity_delta_lambda_arcsec": 44.844797370024025,
+        "stage5_parity_delta_lambda_arcsec": 140.6901860764271
+      }
+    },
+    {
+      "epoch_id": "epoch_2200",
+      "utc_iso": "2200-01-01T12:00:00+00:00",
+      "julian_century_tt": 1.9999726434152199,
+      "jd_tt": 2524594.000800741,
+      "classification_imcce_parity": "UNSUPPORTED",
+      "classification_horizons_raw": "UNSUPPORTED",
+      "stage_0_raw_elp": {
+        "coordinates": {
+          "longitude_deg": 293.36215392744634,
+          "latitude_deg": 339.66351325443077,
+          "distance_au": 0.007976507812493398,
+          "frame": "ELP_INTERNAL_REFERENCE"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": 2976.010515075177,
+          "delta_beta_arcsec": -142.21826118393892,
+          "delta_distance_au": -1.2407987982413632e-05
+        },
+        "horizons": {
+          "delta_lambda_deg": -169.12662367255365,
+          "delta_beta_deg": 344.20961945443077,
+          "delta_distance_au": 0.005268892756303397,
+          "delta_lambda_arcsec": -608855.8452211932,
+          "delta_beta_arcsec": 1239154.6300359508
+        }
+      },
+      "stage_5_apparent": {
+        "coordinates": {
+          "longitude_deg": 271.2695688828087,
+          "latitude_deg": -12.891329014099892,
+          "distance_au": 0.007976507812493403,
+          "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": 9348.510456005442,
+          "delta_beta_arcsec": -446.77946720663186,
+          "delta_distance_au": -1.2407987982411897e-05
+        },
+        "horizons": {
+          "delta_lambda_deg": 168.7807912828087,
+          "delta_beta_deg": -8.345222814099891,
+          "delta_distance_au": 0.0052688927563034026,
+          "delta_lambda_arcsec": 607610.8486181113,
+          "delta_beta_arcsec": -30042.80213075961
+        }
+      },
+      "error_growth": {
+        "raw_delta_lambda_deg": -169.12662367255365,
+        "apparent_delta_lambda_deg": 168.7807912828087,
+        "raw_parity_delta_lambda_arcsec": 2976.010515075177,
+        "stage5_parity_delta_lambda_arcsec": 9348.510456005442
+      }
+    },
+    {
+      "epoch_id": "epoch_2500",
+      "utc_iso": "2500-01-01T12:00:00+00:00",
+      "julian_century_tt": 4.999917886399477,
+      "jd_tt": 2634167.000800741,
+      "classification_imcce_parity": "UNSUPPORTED",
+      "classification_horizons_raw": "UNSUPPORTED",
+      "stage_0_raw_elp": {
+        "coordinates": {
+          "longitude_deg": 10.268475770484656,
+          "latitude_deg": 3758.0465162000455,
+          "distance_au": 0.14135149885358309,
+          "frame": "ELP_INTERNAL_REFERENCE"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": -327755.2899962291,
+          "delta_beta_arcsec": 977.1739762505604,
+          "delta_distance_au": -0.000967483127831209
+        },
+        "horizons": {
+          "delta_lambda_deg": 91.23910757048463,
+          "delta_beta_deg": 3753.2012545000457,
+          "delta_distance_au": 0.1389644292135531,
+          "delta_lambda_arcsec": 328460.78725374467,
+          "delta_beta_arcsec": 13511524.516200164
+        }
+      },
+      "stage_5_apparent": {
+        "coordinates": {
+          "longitude_deg": 340.23619801483034,
+          "latitude_deg": -73.73190951800102,
+          "distance_au": 0.14135149885358306,
+          "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": 265585.55341822625,
+          "delta_beta_arcsec": 2902.9844871542878,
+          "delta_distance_au": -0.000967483127831209
+        },
+        "horizons": {
+          "delta_lambda_deg": 61.206829814830314,
+          "delta_beta_deg": -78.57717121800101,
+          "delta_distance_au": 0.13896442921355306,
+          "delta_lambda_arcsec": 220344.58733338912,
+          "delta_beta_arcsec": -282877.8163848036
+        }
+      },
+      "error_growth": {
+        "raw_delta_lambda_deg": 91.23910757048463,
+        "apparent_delta_lambda_deg": 61.206829814830314,
+        "raw_parity_delta_lambda_arcsec": -327755.2899962291,
+        "stage5_parity_delta_lambda_arcsec": 265585.55341822625
+      }
+    },
+    {
+      "epoch_id": "epoch_3000",
+      "utc_iso": "3000-01-01T12:00:00+00:00",
+      "julian_century_tt": 9.999808372367992,
+      "jd_tt": 2816788.000800741,
+      "classification_imcce_parity": "UNSUPPORTED",
+      "classification_horizons_raw": "UNSUPPORTED",
+      "stage_0_raw_elp": {
+        "coordinates": {
+          "longitude_deg": 23.252727328799665,
+          "latitude_deg": -38903.148749617176,
+          "distance_au": -10.174949607737302,
+          "frame": "ELP_INTERNAL_REFERENCE"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": 583167.4552258104,
+          "delta_beta_arcsec": 769039.6319111256,
+          "delta_distance_au": 0.07891616229994547
+        },
+        "horizons": {
+          "delta_lambda_deg": 63.40083822879967,
+          "delta_beta_deg": -38908.220895717175,
+          "delta_distance_au": -10.177630205763892,
+          "delta_lambda_arcsec": 228243.0176236788,
+          "delta_beta_arcsec": -140069595.22458184
+        }
+      },
+      "stage_5_apparent": {
+        "coordinates": {
+          "longitude_deg": 297.39491712558555,
+          "latitude_deg": 2.2594518545953357,
+          "distance_au": 10.174949607737304,
+          "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+        },
+        "oracle_vs_imcce": {
+          "delta_lambda_arcsec": -187027.06253579428,
+          "delta_beta_arcsec": -175642.92398771504,
+          "delta_distance_au": -0.07891616229994547
+        },
+        "horizons": {
+          "delta_lambda_deg": -22.456971974414444,
+          "delta_beta_deg": -2.8126942454046646,
+          "delta_distance_au": 10.172269009710714,
+          "delta_lambda_arcsec": -80845.09910789199,
+          "delta_beta_arcsec": -10125.699283456792
+        }
+      },
+      "error_growth": {
+        "raw_delta_lambda_deg": 63.40083822879967,
+        "apparent_delta_lambda_deg": -22.456971974414444,
+        "raw_parity_delta_lambda_arcsec": 583167.4552258104,
+        "stage5_parity_delta_lambda_arcsec": -187027.06253579428
+      }
+    }
+  ],
+  "explicit_failures": {
+    "imcce_parity_unsupported": [
+      {
+        "epoch_id": "epoch_1600",
+        "utc_iso": "1600-01-01T12:00:00+00:00",
+        "julian_century_tt": -3.999917851109083,
+        "jd_tt": 2305448.0004882407,
+        "classification_imcce_parity": "UNSUPPORTED",
+        "classification_horizons_raw": "UNSUPPORTED",
+        "stage_0_raw_elp": {
+          "coordinates": {
+            "longitude_deg": 354.0667940780986,
+            "latitude_deg": 1872.7129886896125,
+            "distance_au": -0.09680654435180865,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -73940.0434258394,
+            "delta_beta_arcsec": -2773.761775762523,
+            "delta_distance_au": -0.0007069004179671434
+          },
+          "horizons": {
+            "delta_lambda_deg": -117.31612612190139,
+            "delta_beta_deg": 1871.8886915896126,
+            "delta_distance_au": -0.09938143223799864,
+            "delta_lambda_arcsec": -422338.054038845,
+            "delta_beta_arcsec": 6738799.289722606
+          }
+        },
+        "stage_5_apparent": {
+          "coordinates": {
+            "longitude_deg": 96.3584472474394,
+            "latitude_deg": -56.645828970598195,
+            "distance_au": 0.09680654435180862,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -232092.80363339055,
+            "delta_beta_arcsec": -8564.840832823447,
+            "delta_distance_au": 0.0007069004179671295
+          },
+          "horizons": {
+            "delta_lambda_deg": -15.0244729525606,
+            "delta_beta_deg": -57.4701260705982,
+            "delta_distance_au": 0.09423165646561862,
+            "delta_lambda_arcsec": -54088.10262921816,
+            "delta_beta_arcsec": -206892.45385415351
+          }
+        },
+        "error_growth": {
+          "raw_delta_lambda_deg": -117.31612612190139,
+          "apparent_delta_lambda_deg": -15.0244729525606,
+          "raw_parity_delta_lambda_arcsec": -73940.0434258394,
+          "stage5_parity_delta_lambda_arcsec": -232092.80363339055
+        }
+      },
+      {
+        "epoch_id": "epoch_1700",
+        "utc_iso": "1700-01-01T12:00:00+00:00",
+        "julian_century_tt": -2.999917851109083,
+        "jd_tt": 2341973.0004882407,
+        "classification_imcce_parity": "UNSUPPORTED",
+        "classification_horizons_raw": "UNSUPPORTED",
+        "stage_0_raw_elp": {
+          "coordinates": {
+            "longitude_deg": 305.22623547469266,
+            "latitude_deg": -519.7597858358555,
+            "distance_au": -0.11928387735888012,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -2270.78006984666,
+            "delta_beta_arcsec": -408.7916951828447,
+            "delta_distance_au": -7.933282688549204e-05
+          },
+          "horizons": {
+            "delta_lambda_deg": -101.69643332530734,
+            "delta_beta_deg": -515.3364990358555,
+            "delta_distance_au": -0.12177703873407011,
+            "delta_lambda_arcsec": -366107.15997110645,
+            "delta_beta_arcsec": -1855211.3965290796
+          }
+        },
+        "stage_5_apparent": {
+          "coordinates": {
+            "longitude_deg": 216.78429552859976,
+            "latitude_deg": -12.90262325878742,
+            "distance_au": 0.11928387735888012,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -7135.371153929555,
+            "delta_beta_arcsec": -1280.6889600249556,
+            "delta_distance_au": 7.933282688553367e-05
+          },
+          "horizons": {
+            "delta_lambda_deg": 169.86162672859976,
+            "delta_beta_deg": -8.47933645878742,
+            "delta_distance_au": 0.11679071598369012,
+            "delta_lambda_arcsec": 611501.8562229591,
+            "delta_beta_arcsec": -30525.611251634713
+          }
+        },
+        "error_growth": {
+          "raw_delta_lambda_deg": -101.69643332530734,
+          "apparent_delta_lambda_deg": 169.86162672859976,
+          "raw_parity_delta_lambda_arcsec": -2270.78006984666,
+          "stage5_parity_delta_lambda_arcsec": -7135.371153929555
+        }
+      },
+      {
+        "epoch_id": "epoch_1800",
+        "utc_iso": "1800-01-01T12:00:00+00:00",
+        "julian_century_tt": -1.9999452296169544,
+        "jd_tt": 2378497.0004882407,
+        "classification_imcce_parity": "UNSUPPORTED",
+        "classification_horizons_raw": "UNSUPPORTED",
+        "stage_0_raw_elp": {
+          "coordinates": {
+            "longitude_deg": 242.7549968167441,
+            "latitude_deg": -247.83540132966533,
+            "distance_au": 0.00825178485073228,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 2725.875450577587,
+            "delta_beta_arcsec": -106.23093368402579,
+            "delta_distance_au": 5.29140310127213e-07
+          },
+          "horizons": {
+            "delta_lambda_deg": -111.9447498832559,
+            "delta_beta_deg": -244.60159972966534,
+            "delta_distance_au": 0.00560995616014228,
+            "delta_lambda_arcsec": -403001.0995797212,
+            "delta_beta_arcsec": -880565.7590267952
+          }
+        },
+        "stage_5_apparent": {
+          "coordinates": {
+            "longitude_deg": 332.6571670788599,
+            "latitude_deg": -58.60626216595584,
+            "distance_au": 0.00825178485073228,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 8566.343873052097,
+            "delta_beta_arcsec": -329.7455350203336,
+            "delta_distance_au": 5.291403101254782e-07
+          },
+          "horizons": {
+            "delta_lambda_deg": -22.042579621140078,
+            "delta_beta_deg": -55.37246056595584,
+            "delta_distance_au": 0.00560995616014228,
+            "delta_lambda_arcsec": -79353.28663610428,
+            "delta_beta_arcsec": -199340.85803744104
+          }
+        },
+        "error_growth": {
+          "raw_delta_lambda_deg": -111.9447498832559,
+          "apparent_delta_lambda_deg": -22.042579621140078,
+          "raw_parity_delta_lambda_arcsec": 2725.875450577587,
+          "stage5_parity_delta_lambda_arcsec": 8566.343873052097
+        }
+      },
+      {
+        "epoch_id": "epoch_1900",
+        "utc_iso": "1900-01-01T12:00:00+00:00",
+        "julian_century_tt": -0.9999726081248258,
+        "jd_tt": 2415021.0004882407,
+        "classification_imcce_parity": "UNSUPPORTED",
+        "classification_horizons_raw": "UNSUPPORTED",
+        "stage_0_raw_elp": {
+          "coordinates": {
+            "longitude_deg": 306.06478581536794,
+            "latitude_deg": 111.45168177268165,
+            "distance_au": 0.005877028237602834,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 133.5785779170692,
+            "delta_beta_arcsec": 5.5934803884724715,
+            "delta_distance_au": 7.932251422631403e-08
+          },
+          "horizons": {
+            "delta_lambda_deg": 26.448634415367962,
+            "delta_beta_deg": 109.70741997268165,
+            "delta_distance_au": 0.0034265093872128346,
+            "delta_lambda_arcsec": 95215.08389532467,
+            "delta_beta_arcsec": 394946.7119016539
+          }
+        },
+        "stage_5_apparent": {
+          "coordinates": {
+            "longitude_deg": 129.96783995090823,
+            "latitude_deg": -9.855443264586192,
+            "distance_au": 0.005877028237602835,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 419.64219107043164,
+            "delta_beta_arcsec": 17.48184916575113,
+            "delta_distance_au": 7.93225142271814e-08
+          },
+          "horizons": {
+            "delta_lambda_deg": -149.64831144909175,
+            "delta_beta_deg": -11.599705064586193,
+            "delta_distance_au": 0.0034265093872128355,
+            "delta_lambda_arcsec": -538733.9212167303,
+            "delta_beta_arcsec": -41758.93823251029
+          }
+        },
+        "error_growth": {
+          "raw_delta_lambda_deg": 26.448634415367962,
+          "apparent_delta_lambda_deg": -149.64831144909175,
+          "raw_parity_delta_lambda_arcsec": 133.5785779170692,
+          "stage5_parity_delta_lambda_arcsec": 419.64219107043164
+        }
+      },
+      {
+        "epoch_id": "epoch_2100",
+        "utc_iso": "2100-01-01T12:00:00+00:00",
+        "julian_century_tt": 1.0000000219230911,
+        "jd_tt": 2488070.000800741,
+        "classification_imcce_parity": "UNSUPPORTED",
+        "classification_horizons_raw": "UNSUPPORTED",
+        "stage_0_raw_elp": {
+          "coordinates": {
+            "longitude_deg": 137.0172099727206,
+            "latitude_deg": -31.943037729184322,
+            "distance_au": 0.004753405754523394,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 44.844797370024025,
+            "delta_beta_arcsec": 9.27686303986519,
+            "delta_distance_au": -2.846664043541433e-07
+          },
+          "horizons": {
+            "delta_lambda_deg": -27.406378327279413,
+            "delta_beta_deg": -32.421362829184325,
+            "delta_distance_au": 0.0022723924088033937,
+            "delta_lambda_arcsec": -98662.96197820589,
+            "delta_beta_arcsec": -116716.90618506358
+          }
+        },
+        "stage_5_apparent": {
+          "coordinates": {
+            "longitude_deg": 1.5773005566969043,
+            "latitude_deg": -79.64687252939692,
+            "distance_au": 0.004753405754523394,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 140.6901860764271,
+            "delta_beta_arcsec": -29.17203548016687,
+            "delta_distance_au": -2.846664043541433e-07
+          },
+          "horizons": {
+            "delta_lambda_deg": -162.8462877433031,
+            "delta_beta_deg": -80.12519762939692,
+            "delta_distance_au": 0.0022723924088033937,
+            "delta_lambda_arcsec": -586246.6358758912,
+            "delta_beta_arcsec": -288450.71146582894
+          }
+        },
+        "error_growth": {
+          "raw_delta_lambda_deg": -27.406378327279413,
+          "apparent_delta_lambda_deg": -162.8462877433031,
+          "raw_parity_delta_lambda_arcsec": 44.844797370024025,
+          "stage5_parity_delta_lambda_arcsec": 140.6901860764271
+        }
+      },
+      {
+        "epoch_id": "epoch_2200",
+        "utc_iso": "2200-01-01T12:00:00+00:00",
+        "julian_century_tt": 1.9999726434152199,
+        "jd_tt": 2524594.000800741,
+        "classification_imcce_parity": "UNSUPPORTED",
+        "classification_horizons_raw": "UNSUPPORTED",
+        "stage_0_raw_elp": {
+          "coordinates": {
+            "longitude_deg": 293.36215392744634,
+            "latitude_deg": 339.66351325443077,
+            "distance_au": 0.007976507812493398,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 2976.010515075177,
+            "delta_beta_arcsec": -142.21826118393892,
+            "delta_distance_au": -1.2407987982413632e-05
+          },
+          "horizons": {
+            "delta_lambda_deg": -169.12662367255365,
+            "delta_beta_deg": 344.20961945443077,
+            "delta_distance_au": 0.005268892756303397,
+            "delta_lambda_arcsec": -608855.8452211932,
+            "delta_beta_arcsec": 1239154.6300359508
+          }
+        },
+        "stage_5_apparent": {
+          "coordinates": {
+            "longitude_deg": 271.2695688828087,
+            "latitude_deg": -12.891329014099892,
+            "distance_au": 0.007976507812493403,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 9348.510456005442,
+            "delta_beta_arcsec": -446.77946720663186,
+            "delta_distance_au": -1.2407987982411897e-05
+          },
+          "horizons": {
+            "delta_lambda_deg": 168.7807912828087,
+            "delta_beta_deg": -8.345222814099891,
+            "delta_distance_au": 0.0052688927563034026,
+            "delta_lambda_arcsec": 607610.8486181113,
+            "delta_beta_arcsec": -30042.80213075961
+          }
+        },
+        "error_growth": {
+          "raw_delta_lambda_deg": -169.12662367255365,
+          "apparent_delta_lambda_deg": 168.7807912828087,
+          "raw_parity_delta_lambda_arcsec": 2976.010515075177,
+          "stage5_parity_delta_lambda_arcsec": 9348.510456005442
+        }
+      },
+      {
+        "epoch_id": "epoch_2500",
+        "utc_iso": "2500-01-01T12:00:00+00:00",
+        "julian_century_tt": 4.999917886399477,
+        "jd_tt": 2634167.000800741,
+        "classification_imcce_parity": "UNSUPPORTED",
+        "classification_horizons_raw": "UNSUPPORTED",
+        "stage_0_raw_elp": {
+          "coordinates": {
+            "longitude_deg": 10.268475770484656,
+            "latitude_deg": 3758.0465162000455,
+            "distance_au": 0.14135149885358309,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -327755.2899962291,
+            "delta_beta_arcsec": 977.1739762505604,
+            "delta_distance_au": -0.000967483127831209
+          },
+          "horizons": {
+            "delta_lambda_deg": 91.23910757048463,
+            "delta_beta_deg": 3753.2012545000457,
+            "delta_distance_au": 0.1389644292135531,
+            "delta_lambda_arcsec": 328460.78725374467,
+            "delta_beta_arcsec": 13511524.516200164
+          }
+        },
+        "stage_5_apparent": {
+          "coordinates": {
+            "longitude_deg": 340.23619801483034,
+            "latitude_deg": -73.73190951800102,
+            "distance_au": 0.14135149885358306,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 265585.55341822625,
+            "delta_beta_arcsec": 2902.9844871542878,
+            "delta_distance_au": -0.000967483127831209
+          },
+          "horizons": {
+            "delta_lambda_deg": 61.206829814830314,
+            "delta_beta_deg": -78.57717121800101,
+            "delta_distance_au": 0.13896442921355306,
+            "delta_lambda_arcsec": 220344.58733338912,
+            "delta_beta_arcsec": -282877.8163848036
+          }
+        },
+        "error_growth": {
+          "raw_delta_lambda_deg": 91.23910757048463,
+          "apparent_delta_lambda_deg": 61.206829814830314,
+          "raw_parity_delta_lambda_arcsec": -327755.2899962291,
+          "stage5_parity_delta_lambda_arcsec": 265585.55341822625
+        }
+      },
+      {
+        "epoch_id": "epoch_3000",
+        "utc_iso": "3000-01-01T12:00:00+00:00",
+        "julian_century_tt": 9.999808372367992,
+        "jd_tt": 2816788.000800741,
+        "classification_imcce_parity": "UNSUPPORTED",
+        "classification_horizons_raw": "UNSUPPORTED",
+        "stage_0_raw_elp": {
+          "coordinates": {
+            "longitude_deg": 23.252727328799665,
+            "latitude_deg": -38903.148749617176,
+            "distance_au": -10.174949607737302,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 583167.4552258104,
+            "delta_beta_arcsec": 769039.6319111256,
+            "delta_distance_au": 0.07891616229994547
+          },
+          "horizons": {
+            "delta_lambda_deg": 63.40083822879967,
+            "delta_beta_deg": -38908.220895717175,
+            "delta_distance_au": -10.177630205763892,
+            "delta_lambda_arcsec": 228243.0176236788,
+            "delta_beta_arcsec": -140069595.22458184
+          }
+        },
+        "stage_5_apparent": {
+          "coordinates": {
+            "longitude_deg": 297.39491712558555,
+            "latitude_deg": 2.2594518545953357,
+            "distance_au": 10.174949607737304,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -187027.06253579428,
+            "delta_beta_arcsec": -175642.92398771504,
+            "delta_distance_au": -0.07891616229994547
+          },
+          "horizons": {
+            "delta_lambda_deg": -22.456971974414444,
+            "delta_beta_deg": -2.8126942454046646,
+            "delta_distance_au": 10.172269009710714,
+            "delta_lambda_arcsec": -80845.09910789199,
+            "delta_beta_arcsec": -10125.699283456792
+          }
+        },
+        "error_growth": {
+          "raw_delta_lambda_deg": 63.40083822879967,
+          "apparent_delta_lambda_deg": -22.456971974414444,
+          "raw_parity_delta_lambda_arcsec": 583167.4552258104,
+          "stage5_parity_delta_lambda_arcsec": -187027.06253579428
+        }
+      }
+    ],
+    "horizons_raw_unsupported": [
+      {
+        "epoch_id": "epoch_1600",
+        "utc_iso": "1600-01-01T12:00:00+00:00",
+        "julian_century_tt": -3.999917851109083,
+        "jd_tt": 2305448.0004882407,
+        "classification_imcce_parity": "UNSUPPORTED",
+        "classification_horizons_raw": "UNSUPPORTED",
+        "stage_0_raw_elp": {
+          "coordinates": {
+            "longitude_deg": 354.0667940780986,
+            "latitude_deg": 1872.7129886896125,
+            "distance_au": -0.09680654435180865,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -73940.0434258394,
+            "delta_beta_arcsec": -2773.761775762523,
+            "delta_distance_au": -0.0007069004179671434
+          },
+          "horizons": {
+            "delta_lambda_deg": -117.31612612190139,
+            "delta_beta_deg": 1871.8886915896126,
+            "delta_distance_au": -0.09938143223799864,
+            "delta_lambda_arcsec": -422338.054038845,
+            "delta_beta_arcsec": 6738799.289722606
+          }
+        },
+        "stage_5_apparent": {
+          "coordinates": {
+            "longitude_deg": 96.3584472474394,
+            "latitude_deg": -56.645828970598195,
+            "distance_au": 0.09680654435180862,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -232092.80363339055,
+            "delta_beta_arcsec": -8564.840832823447,
+            "delta_distance_au": 0.0007069004179671295
+          },
+          "horizons": {
+            "delta_lambda_deg": -15.0244729525606,
+            "delta_beta_deg": -57.4701260705982,
+            "delta_distance_au": 0.09423165646561862,
+            "delta_lambda_arcsec": -54088.10262921816,
+            "delta_beta_arcsec": -206892.45385415351
+          }
+        },
+        "error_growth": {
+          "raw_delta_lambda_deg": -117.31612612190139,
+          "apparent_delta_lambda_deg": -15.0244729525606,
+          "raw_parity_delta_lambda_arcsec": -73940.0434258394,
+          "stage5_parity_delta_lambda_arcsec": -232092.80363339055
+        }
+      },
+      {
+        "epoch_id": "epoch_1700",
+        "utc_iso": "1700-01-01T12:00:00+00:00",
+        "julian_century_tt": -2.999917851109083,
+        "jd_tt": 2341973.0004882407,
+        "classification_imcce_parity": "UNSUPPORTED",
+        "classification_horizons_raw": "UNSUPPORTED",
+        "stage_0_raw_elp": {
+          "coordinates": {
+            "longitude_deg": 305.22623547469266,
+            "latitude_deg": -519.7597858358555,
+            "distance_au": -0.11928387735888012,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -2270.78006984666,
+            "delta_beta_arcsec": -408.7916951828447,
+            "delta_distance_au": -7.933282688549204e-05
+          },
+          "horizons": {
+            "delta_lambda_deg": -101.69643332530734,
+            "delta_beta_deg": -515.3364990358555,
+            "delta_distance_au": -0.12177703873407011,
+            "delta_lambda_arcsec": -366107.15997110645,
+            "delta_beta_arcsec": -1855211.3965290796
+          }
+        },
+        "stage_5_apparent": {
+          "coordinates": {
+            "longitude_deg": 216.78429552859976,
+            "latitude_deg": -12.90262325878742,
+            "distance_au": 0.11928387735888012,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -7135.371153929555,
+            "delta_beta_arcsec": -1280.6889600249556,
+            "delta_distance_au": 7.933282688553367e-05
+          },
+          "horizons": {
+            "delta_lambda_deg": 169.86162672859976,
+            "delta_beta_deg": -8.47933645878742,
+            "delta_distance_au": 0.11679071598369012,
+            "delta_lambda_arcsec": 611501.8562229591,
+            "delta_beta_arcsec": -30525.611251634713
+          }
+        },
+        "error_growth": {
+          "raw_delta_lambda_deg": -101.69643332530734,
+          "apparent_delta_lambda_deg": 169.86162672859976,
+          "raw_parity_delta_lambda_arcsec": -2270.78006984666,
+          "stage5_parity_delta_lambda_arcsec": -7135.371153929555
+        }
+      },
+      {
+        "epoch_id": "epoch_1800",
+        "utc_iso": "1800-01-01T12:00:00+00:00",
+        "julian_century_tt": -1.9999452296169544,
+        "jd_tt": 2378497.0004882407,
+        "classification_imcce_parity": "UNSUPPORTED",
+        "classification_horizons_raw": "UNSUPPORTED",
+        "stage_0_raw_elp": {
+          "coordinates": {
+            "longitude_deg": 242.7549968167441,
+            "latitude_deg": -247.83540132966533,
+            "distance_au": 0.00825178485073228,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 2725.875450577587,
+            "delta_beta_arcsec": -106.23093368402579,
+            "delta_distance_au": 5.29140310127213e-07
+          },
+          "horizons": {
+            "delta_lambda_deg": -111.9447498832559,
+            "delta_beta_deg": -244.60159972966534,
+            "delta_distance_au": 0.00560995616014228,
+            "delta_lambda_arcsec": -403001.0995797212,
+            "delta_beta_arcsec": -880565.7590267952
+          }
+        },
+        "stage_5_apparent": {
+          "coordinates": {
+            "longitude_deg": 332.6571670788599,
+            "latitude_deg": -58.60626216595584,
+            "distance_au": 0.00825178485073228,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 8566.343873052097,
+            "delta_beta_arcsec": -329.7455350203336,
+            "delta_distance_au": 5.291403101254782e-07
+          },
+          "horizons": {
+            "delta_lambda_deg": -22.042579621140078,
+            "delta_beta_deg": -55.37246056595584,
+            "delta_distance_au": 0.00560995616014228,
+            "delta_lambda_arcsec": -79353.28663610428,
+            "delta_beta_arcsec": -199340.85803744104
+          }
+        },
+        "error_growth": {
+          "raw_delta_lambda_deg": -111.9447498832559,
+          "apparent_delta_lambda_deg": -22.042579621140078,
+          "raw_parity_delta_lambda_arcsec": 2725.875450577587,
+          "stage5_parity_delta_lambda_arcsec": 8566.343873052097
+        }
+      },
+      {
+        "epoch_id": "epoch_1900",
+        "utc_iso": "1900-01-01T12:00:00+00:00",
+        "julian_century_tt": -0.9999726081248258,
+        "jd_tt": 2415021.0004882407,
+        "classification_imcce_parity": "UNSUPPORTED",
+        "classification_horizons_raw": "UNSUPPORTED",
+        "stage_0_raw_elp": {
+          "coordinates": {
+            "longitude_deg": 306.06478581536794,
+            "latitude_deg": 111.45168177268165,
+            "distance_au": 0.005877028237602834,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 133.5785779170692,
+            "delta_beta_arcsec": 5.5934803884724715,
+            "delta_distance_au": 7.932251422631403e-08
+          },
+          "horizons": {
+            "delta_lambda_deg": 26.448634415367962,
+            "delta_beta_deg": 109.70741997268165,
+            "delta_distance_au": 0.0034265093872128346,
+            "delta_lambda_arcsec": 95215.08389532467,
+            "delta_beta_arcsec": 394946.7119016539
+          }
+        },
+        "stage_5_apparent": {
+          "coordinates": {
+            "longitude_deg": 129.96783995090823,
+            "latitude_deg": -9.855443264586192,
+            "distance_au": 0.005877028237602835,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 419.64219107043164,
+            "delta_beta_arcsec": 17.48184916575113,
+            "delta_distance_au": 7.93225142271814e-08
+          },
+          "horizons": {
+            "delta_lambda_deg": -149.64831144909175,
+            "delta_beta_deg": -11.599705064586193,
+            "delta_distance_au": 0.0034265093872128355,
+            "delta_lambda_arcsec": -538733.9212167303,
+            "delta_beta_arcsec": -41758.93823251029
+          }
+        },
+        "error_growth": {
+          "raw_delta_lambda_deg": 26.448634415367962,
+          "apparent_delta_lambda_deg": -149.64831144909175,
+          "raw_parity_delta_lambda_arcsec": 133.5785779170692,
+          "stage5_parity_delta_lambda_arcsec": 419.64219107043164
+        }
+      },
+      {
+        "epoch_id": "epoch_2100",
+        "utc_iso": "2100-01-01T12:00:00+00:00",
+        "julian_century_tt": 1.0000000219230911,
+        "jd_tt": 2488070.000800741,
+        "classification_imcce_parity": "UNSUPPORTED",
+        "classification_horizons_raw": "UNSUPPORTED",
+        "stage_0_raw_elp": {
+          "coordinates": {
+            "longitude_deg": 137.0172099727206,
+            "latitude_deg": -31.943037729184322,
+            "distance_au": 0.004753405754523394,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 44.844797370024025,
+            "delta_beta_arcsec": 9.27686303986519,
+            "delta_distance_au": -2.846664043541433e-07
+          },
+          "horizons": {
+            "delta_lambda_deg": -27.406378327279413,
+            "delta_beta_deg": -32.421362829184325,
+            "delta_distance_au": 0.0022723924088033937,
+            "delta_lambda_arcsec": -98662.96197820589,
+            "delta_beta_arcsec": -116716.90618506358
+          }
+        },
+        "stage_5_apparent": {
+          "coordinates": {
+            "longitude_deg": 1.5773005566969043,
+            "latitude_deg": -79.64687252939692,
+            "distance_au": 0.004753405754523394,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 140.6901860764271,
+            "delta_beta_arcsec": -29.17203548016687,
+            "delta_distance_au": -2.846664043541433e-07
+          },
+          "horizons": {
+            "delta_lambda_deg": -162.8462877433031,
+            "delta_beta_deg": -80.12519762939692,
+            "delta_distance_au": 0.0022723924088033937,
+            "delta_lambda_arcsec": -586246.6358758912,
+            "delta_beta_arcsec": -288450.71146582894
+          }
+        },
+        "error_growth": {
+          "raw_delta_lambda_deg": -27.406378327279413,
+          "apparent_delta_lambda_deg": -162.8462877433031,
+          "raw_parity_delta_lambda_arcsec": 44.844797370024025,
+          "stage5_parity_delta_lambda_arcsec": 140.6901860764271
+        }
+      },
+      {
+        "epoch_id": "epoch_2200",
+        "utc_iso": "2200-01-01T12:00:00+00:00",
+        "julian_century_tt": 1.9999726434152199,
+        "jd_tt": 2524594.000800741,
+        "classification_imcce_parity": "UNSUPPORTED",
+        "classification_horizons_raw": "UNSUPPORTED",
+        "stage_0_raw_elp": {
+          "coordinates": {
+            "longitude_deg": 293.36215392744634,
+            "latitude_deg": 339.66351325443077,
+            "distance_au": 0.007976507812493398,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 2976.010515075177,
+            "delta_beta_arcsec": -142.21826118393892,
+            "delta_distance_au": -1.2407987982413632e-05
+          },
+          "horizons": {
+            "delta_lambda_deg": -169.12662367255365,
+            "delta_beta_deg": 344.20961945443077,
+            "delta_distance_au": 0.005268892756303397,
+            "delta_lambda_arcsec": -608855.8452211932,
+            "delta_beta_arcsec": 1239154.6300359508
+          }
+        },
+        "stage_5_apparent": {
+          "coordinates": {
+            "longitude_deg": 271.2695688828087,
+            "latitude_deg": -12.891329014099892,
+            "distance_au": 0.007976507812493403,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 9348.510456005442,
+            "delta_beta_arcsec": -446.77946720663186,
+            "delta_distance_au": -1.2407987982411897e-05
+          },
+          "horizons": {
+            "delta_lambda_deg": 168.7807912828087,
+            "delta_beta_deg": -8.345222814099891,
+            "delta_distance_au": 0.0052688927563034026,
+            "delta_lambda_arcsec": 607610.8486181113,
+            "delta_beta_arcsec": -30042.80213075961
+          }
+        },
+        "error_growth": {
+          "raw_delta_lambda_deg": -169.12662367255365,
+          "apparent_delta_lambda_deg": 168.7807912828087,
+          "raw_parity_delta_lambda_arcsec": 2976.010515075177,
+          "stage5_parity_delta_lambda_arcsec": 9348.510456005442
+        }
+      },
+      {
+        "epoch_id": "epoch_2500",
+        "utc_iso": "2500-01-01T12:00:00+00:00",
+        "julian_century_tt": 4.999917886399477,
+        "jd_tt": 2634167.000800741,
+        "classification_imcce_parity": "UNSUPPORTED",
+        "classification_horizons_raw": "UNSUPPORTED",
+        "stage_0_raw_elp": {
+          "coordinates": {
+            "longitude_deg": 10.268475770484656,
+            "latitude_deg": 3758.0465162000455,
+            "distance_au": 0.14135149885358309,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -327755.2899962291,
+            "delta_beta_arcsec": 977.1739762505604,
+            "delta_distance_au": -0.000967483127831209
+          },
+          "horizons": {
+            "delta_lambda_deg": 91.23910757048463,
+            "delta_beta_deg": 3753.2012545000457,
+            "delta_distance_au": 0.1389644292135531,
+            "delta_lambda_arcsec": 328460.78725374467,
+            "delta_beta_arcsec": 13511524.516200164
+          }
+        },
+        "stage_5_apparent": {
+          "coordinates": {
+            "longitude_deg": 340.23619801483034,
+            "latitude_deg": -73.73190951800102,
+            "distance_au": 0.14135149885358306,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 265585.55341822625,
+            "delta_beta_arcsec": 2902.9844871542878,
+            "delta_distance_au": -0.000967483127831209
+          },
+          "horizons": {
+            "delta_lambda_deg": 61.206829814830314,
+            "delta_beta_deg": -78.57717121800101,
+            "delta_distance_au": 0.13896442921355306,
+            "delta_lambda_arcsec": 220344.58733338912,
+            "delta_beta_arcsec": -282877.8163848036
+          }
+        },
+        "error_growth": {
+          "raw_delta_lambda_deg": 91.23910757048463,
+          "apparent_delta_lambda_deg": 61.206829814830314,
+          "raw_parity_delta_lambda_arcsec": -327755.2899962291,
+          "stage5_parity_delta_lambda_arcsec": 265585.55341822625
+        }
+      },
+      {
+        "epoch_id": "epoch_3000",
+        "utc_iso": "3000-01-01T12:00:00+00:00",
+        "julian_century_tt": 9.999808372367992,
+        "jd_tt": 2816788.000800741,
+        "classification_imcce_parity": "UNSUPPORTED",
+        "classification_horizons_raw": "UNSUPPORTED",
+        "stage_0_raw_elp": {
+          "coordinates": {
+            "longitude_deg": 23.252727328799665,
+            "latitude_deg": -38903.148749617176,
+            "distance_au": -10.174949607737302,
+            "frame": "ELP_INTERNAL_REFERENCE"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": 583167.4552258104,
+            "delta_beta_arcsec": 769039.6319111256,
+            "delta_distance_au": 0.07891616229994547
+          },
+          "horizons": {
+            "delta_lambda_deg": 63.40083822879967,
+            "delta_beta_deg": -38908.220895717175,
+            "delta_distance_au": -10.177630205763892,
+            "delta_lambda_arcsec": 228243.0176236788,
+            "delta_beta_arcsec": -140069595.22458184
+          }
+        },
+        "stage_5_apparent": {
+          "coordinates": {
+            "longitude_deg": 297.39491712558555,
+            "latitude_deg": 2.2594518545953357,
+            "distance_au": 10.174949607737304,
+            "frame": "ECLIPTIC_OF_DATE_APPARENT_DIAGNOSTIC"
+          },
+          "oracle_vs_imcce": {
+            "delta_lambda_arcsec": -187027.06253579428,
+            "delta_beta_arcsec": -175642.92398771504,
+            "delta_distance_au": -0.07891616229994547
+          },
+          "horizons": {
+            "delta_lambda_deg": -22.456971974414444,
+            "delta_beta_deg": -2.8126942454046646,
+            "delta_distance_au": 10.172269009710714,
+            "delta_lambda_arcsec": -80845.09910789199,
+            "delta_beta_arcsec": -10125.699283456792
+          }
+        },
+        "error_growth": {
+          "raw_delta_lambda_deg": 63.40083822879967,
+          "apparent_delta_lambda_deg": -22.456971974414444,
+          "raw_parity_delta_lambda_arcsec": 583167.4552258104,
+          "stage5_parity_delta_lambda_arcsec": -187027.06253579428
+        }
+      }
+    ]
+  },
+  "note": "IMCCE RECOMMENDED means implementation parity, not Horizons accuracy. Raw ELP (stage 0) is the meaningful Horizons comparison frame; applying the IAU p,q\u2192precession\u2192nutation ladder increases Horizons divergence (see ladder audit). Distant epochs (|T| > 1) show Poisson-series catastrophic growth \u2014 failures are shown."
+}

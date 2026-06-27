@@ -1,0 +1,979 @@
+{
+  "generated_utc": "2026-06-06T17:39:23.877181+00:00",
+  "reference_ephemeris": "NASA/JPL Horizons DE441 (frozen JSON)",
+  "comparison_note": "Validation only \u2014 no calibration. Sun uses Observatory frame harmonization (J2000 \u2192 apparent ecliptic of date) where applicable.",
+  "epochs": {
+    "j2000": {
+      "label": "J2000.0",
+      "utc_iso": "2000-01-01T12:00:00+00:00",
+      "horizons_file": "horizons_j2000.json"
+    },
+    "oracle_epoch": {
+      "label": "Mayan Epoch",
+      "utc_iso": "2012-12-21T11:11:37+00:00",
+      "horizons_file": "horizons_oracle_epoch.json"
+    },
+    "winter_solstice_2012": {
+      "label": "Winter Solstice 2012",
+      "utc_iso": "2012-12-21T11:11:37.627000+00:00",
+      "horizons_file": "horizons_winter_solstice_2012.json"
+    },
+    "blue_moon_2026": {
+      "label": "Blue Moon 2026",
+      "utc_iso": "2026-05-31T08:45:12.463000+00:00",
+      "horizons_file": "horizons_blue_moon_2026.json"
+    },
+    "epoch_1900": {
+      "label": "Historical 1900",
+      "utc_iso": "1900-01-01T12:00:00+00:00",
+      "horizons_file": "horizons_epoch_1900.json"
+    },
+    "epoch_2030": {
+      "label": "Near future 2030",
+      "utc_iso": "2030-01-01T12:00:00+00:00",
+      "horizons_file": "horizons_epoch_2030.json"
+    }
+  },
+  "bodies": {
+    "sun": {
+      "epochs": {
+        "j2000": {
+          "delta_lambda": -0.004606155368833242,
+          "delta_beta": -4.886532187213345e-05,
+          "delta_distance": -6.257500371531499e-06,
+          "delta_ra": 281.27769750368583,
+          "delta_dec": -23.034099395834435,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "oracle_epoch": {
+          "delta_lambda": 0.02165621090921377,
+          "delta_beta": -1.735334271101035e-05,
+          "delta_distance": 4.659086927039091e-06,
+          "delta_ra": 269.8381957874953,
+          "delta_dec": -23.43737712410288,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "winter_solstice_2012": {
+          "delta_lambda": 0.021663600553154083,
+          "delta_beta": -1.7353518766031036e-05,
+          "delta_distance": 4.65856960862876e-06,
+          "delta_ra": 269.83820384147396,
+          "delta_dec": -23.437377132576444,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "blue_moon_2026": {
+          "delta_lambda": 0.07270122104792165,
+          "delta_beta": 1.9713734594348166e-05,
+          "delta_distance": 4.854575922808024e-06,
+          "delta_ra": 68.0016180919678,
+          "delta_dec": 21.896162993108305,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_1900": {
+          "delta_lambda": -0.12492101906912012,
+          "delta_beta": 1.6242003446606524e-05,
+          "delta_distance": -5.578896059565963e-07,
+          "delta_ra": 282.8440462010185,
+          "delta_dec": -22.926500054649324,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_2030": {
+          "delta_lambda": 0.04578236362658572,
+          "delta_beta": -1.7580818469107062e-05,
+          "delta_distance": -1.966810404652186e-06,
+          "delta_ra": 281.7111226022452,
+          "delta_dec": -22.99884312623334,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        }
+      },
+      "statistics": {
+        "delta_lambda": {
+          "mean": 0.005379370283153643,
+          "rms": 0.06317472212511895,
+          "max_abs": 0.12492101906912012,
+          "n": 6
+        },
+        "delta_beta": {
+          "mean": -1.0866210629554534e-05,
+          "rms": 2.5663274616124255e-05,
+          "max_abs": 4.886532187213345e-05,
+          "n": 6
+        },
+        "delta_distance": {
+          "mean": 8.983386793892656e-07,
+          "rms": 4.2878153734828024e-06,
+          "max_abs": 6.257500371531499e-06,
+          "n": 6
+        },
+        "delta_ra": {
+          "mean": 242.2518140046478,
+          "rms": 254.53506058548052,
+          "max_abs": 282.8440462010185,
+          "n": 6
+        },
+        "delta_dec": {
+          "mean": -15.656338973381352,
+          "rms": 22.96085136346542,
+          "max_abs": 23.437377132576444,
+          "n": 6
+        }
+      },
+      "notes": []
+    },
+    "moon": {
+      "epochs": {
+        "j2000": {
+          "delta_lambda": 0.003994273543383997,
+          "delta_beta": 0.00040359548690016567,
+          "delta_distance": 2.021510439086452e-07,
+          "delta_ra": 222.45583261471788,
+          "delta_dec": -10.902472734487807,
+          "conversion_applied": false,
+          "engine_frame": "MEAN_ECLIPTIC_OF_DATE",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "oracle_epoch": {
+          "delta_lambda": -0.003267294951577071,
+          "delta_beta": 8.665456669687543e-05,
+          "delta_distance": -2.737482544014347e-07,
+          "delta_ra": 11.751300898418926,
+          "delta_dec": 8.802242809186602,
+          "conversion_applied": false,
+          "engine_frame": "MEAN_ECLIPTIC_OF_DATE",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "winter_solstice_2012": {
+          "delta_lambda": -0.0031782723767399546,
+          "delta_beta": 8.056446227167058e-05,
+          "delta_distance": -2.735392272950471e-07,
+          "delta_ra": 11.751386096978143,
+          "delta_dec": 8.802271868267455,
+          "conversion_applied": false,
+          "engine_frame": "MEAN_ECLIPTIC_OF_DATE",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "blue_moon_2026": {
+          "delta_lambda": -0.0023851438607778164,
+          "delta_beta": -0.00010091438717552137,
+          "delta_distance": -1.9000143828065696e-09,
+          "delta_ra": 247.46656941813245,
+          "delta_dec": -26.841711898199836,
+          "conversion_applied": false,
+          "engine_frame": "MEAN_ECLIPTIC_OF_DATE",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_1900": {
+          "delta_lambda": 0.0031216313272466323,
+          "delta_beta": 0.0008181845205734728,
+          "delta_distance": 1.2977244461323534e-08,
+          "delta_ra": 280.3316043929615,
+          "delta_dec": -21.36250060630332,
+          "conversion_applied": false,
+          "engine_frame": "MEAN_ECLIPTIC_OF_DATE",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_2030": {
+          "delta_lambda": -0.004949156438129876,
+          "delta_beta": -7.97271028525337e-05,
+          "delta_distance": 1.4698144776845515e-07,
+          "delta_ra": 243.48204718691323,
+          "delta_dec": -23.0198540598285,
+          "conversion_applied": false,
+          "engine_frame": "MEAN_ECLIPTIC_OF_DATE",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        }
+      },
+      "statistics": {
+        "delta_lambda": {
+          "mean": -0.0011106604594323481,
+          "rms": 0.003574411270164237,
+          "max_abs": 0.004949156438129876,
+          "n": 6
+        },
+        "delta_beta": {
+          "mean": 0.0002013929244023549,
+          "rms": 0.0003792217903661483,
+          "max_abs": 0.0008181845205734728,
+          "n": 6
+        },
+        "delta_distance": {
+          "mean": -3.1179626656810747e-08,
+          "rms": 1.88149951336221e-07,
+          "max_abs": 2.737482544014347e-07,
+          "n": 6
+        },
+        "delta_ra": {
+          "mean": 169.53979010135367,
+          "rms": 203.6630404678908,
+          "max_abs": 280.3316043929615,
+          "n": 6
+        },
+        "delta_dec": {
+          "mean": -10.753670770227567,
+          "rms": 18.168521270579944,
+          "max_abs": 26.841711898199836,
+          "n": 6
+        }
+      },
+      "notes": []
+    },
+    "mercury": {
+      "epochs": {
+        "j2000": {
+          "delta_lambda": 0.011532025608971708,
+          "delta_beta": -0.0007658664541952964,
+          "delta_distance": 4.95720142599243e-05,
+          "delta_ra": 272.09156301654684,
+          "delta_dec": -24.42103581089392,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "oracle_epoch": {
+          "delta_lambda": 0.01939954301408875,
+          "delta_beta": -0.0004234913933997553,
+          "delta_distance": -2.9612349555563355e-05,
+          "delta_ra": 253.28397848761784,
+          "delta_dec": -22.13919579624467,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "winter_solstice_2012": {
+          "delta_lambda": 0.019410279285949628,
+          "delta_beta": -0.0004244029832469187,
+          "delta_distance": -2.952396468969276e-05,
+          "delta_ra": 253.2839898893203,
+          "delta_dec": -22.139197930104263,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "blue_moon_2026": {
+          "delta_lambda": 0.06750328142928197,
+          "delta_beta": -0.0013378890977366886,
+          "delta_distance": 0.0004252021612014545,
+          "delta_ra": 87.53781150380354,
+          "delta_dec": 25.556728810787924,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_1900": {
+          "delta_lambda": -0.07134286974752513,
+          "delta_beta": -0.004660449899075214,
+          "delta_distance": 0.0016678584177820532,
+          "delta_ra": 260.1133008993401,
+          "delta_dec": -22.086969439140116,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_2030": {
+          "delta_lambda": 0.07277076784248493,
+          "delta_beta": -0.0008486118337280857,
+          "delta_distance": -5.1860625155275564e-05,
+          "delta_ra": 279.02322840985187,
+          "delta_dec": -20.419168091932676,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        }
+      },
+      "statistics": {
+        "delta_lambda": {
+          "mean": 0.019878837905541975,
+          "rms": 0.0513617424835484,
+          "max_abs": 0.07277076784248493,
+          "n": 6
+        },
+        "delta_beta": {
+          "mean": -0.0014101186102303265,
+          "rms": 0.0020484098231762786,
+          "max_abs": 0.004660449899075214,
+          "n": 6
+        },
+        "delta_distance": {
+          "mean": 0.0003386059423071501,
+          "rms": 0.0007034965108221129,
+          "max_abs": 0.0016678584177820532,
+          "n": 6
+        },
+        "delta_ra": {
+          "mean": 234.22231203441342,
+          "rms": 243.41840922488427,
+          "max_abs": 279.02322840985187,
+          "n": 6
+        },
+        "delta_dec": {
+          "mean": -14.274806376254618,
+          "rms": 22.85679365691968,
+          "max_abs": 25.556728810787924,
+          "n": 6
+        }
+      },
+      "notes": []
+    },
+    "venus": {
+      "epochs": {
+        "j2000": {
+          "delta_lambda": 0.006725856166411859,
+          "delta_beta": -0.0001849698596623206,
+          "delta_distance": 0.00010233228224199031,
+          "delta_ra": 239.90337391890444,
+          "delta_dec": -18.452588476724795,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "oracle_epoch": {
+          "delta_lambda": 0.014797860251348993,
+          "delta_beta": 0.0003887650206926274,
+          "delta_distance": -0.0001347658917474348,
+          "delta_ra": 244.77233314196354,
+          "delta_dec": -20.288705303420944,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "winter_solstice_2012": {
+          "delta_lambda": 0.01480692895367497,
+          "delta_beta": 0.00038850347164509635,
+          "delta_distance": -0.0001347363846748717,
+          "delta_ra": 244.77234262130526,
+          "delta_dec": -20.288707098550212,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "blue_moon_2026": {
+          "delta_lambda": 0.04419880851411051,
+          "delta_beta": -0.002012397908605301,
+          "delta_distance": 0.0009259719871848038,
+          "delta_ra": 105.80304109722995,
+          "delta_dec": 24.563622674341335,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_1900": {
+          "delta_lambda": -0.02114830393304601,
+          "delta_beta": -0.0033323974639936083,
+          "delta_distance": -0.0019873368853884354,
+          "delta_ra": 311.13990255013033,
+          "delta_dec": -19.843643191632758,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_2030": {
+          "delta_lambda": 0.24428665144034767,
+          "delta_beta": -0.012447355193681897,
+          "delta_distance": 0.00017898430310853142,
+          "delta_ra": 290.2175015942318,
+          "delta_dec": -18.83126802898886,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        }
+      },
+      "statistics": {
+        "delta_lambda": {
+          "mean": 0.05061130023214133,
+          "rms": 0.10211122404799444,
+          "max_abs": 0.24428665144034767,
+          "n": 6
+        },
+        "delta_beta": {
+          "mean": -0.002866641988934234,
+          "rms": 0.005329595928336525,
+          "max_abs": 0.012447355193681897,
+          "n": 6
+        },
+        "delta_distance": {
+          "mean": -0.0001749250982125694,
+          "rms": 0.0009023815742022346,
+          "max_abs": 0.0019873368853884354,
+          "n": 6
+        },
+        "delta_ra": {
+          "mean": 239.4347491539609,
+          "rms": 248.1965431862688,
+          "max_abs": 311.13990255013033,
+          "n": 6
+        },
+        "delta_dec": {
+          "mean": -12.190214904162707,
+          "rms": 20.475675038506246,
+          "max_abs": 24.563622674341335,
+          "n": 6
+        }
+      },
+      "notes": []
+    },
+    "earth": {
+      "epochs": {
+        "j2000": {
+          "status": "skipped",
+          "reason": "Geocentric Earth comparison not defined vs Horizons observer"
+        },
+        "oracle_epoch": {
+          "status": "skipped",
+          "reason": "Geocentric Earth comparison not defined vs Horizons observer"
+        },
+        "winter_solstice_2012": {
+          "status": "skipped",
+          "reason": "Geocentric Earth comparison not defined vs Horizons observer"
+        },
+        "blue_moon_2026": {
+          "status": "skipped",
+          "reason": "Geocentric Earth comparison not defined vs Horizons observer"
+        },
+        "epoch_1900": {
+          "status": "skipped",
+          "reason": "Geocentric Earth comparison not defined vs Horizons observer"
+        },
+        "epoch_2030": {
+          "status": "skipped",
+          "reason": "Geocentric Earth comparison not defined vs Horizons observer"
+        }
+      },
+      "statistics": {},
+      "notes": []
+    },
+    "mars": {
+      "epochs": {
+        "j2000": {
+          "delta_lambda": 0.006839999962494403,
+          "delta_beta": 5.296844539537382e-05,
+          "delta_distance": -7.166177347683877e-05,
+          "delta_ra": 330.52741043372527,
+          "delta_dec": -13.179511315043008,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "oracle_epoch": {
+          "delta_lambda": 0.006398262129096111,
+          "delta_beta": 0.0008517657558129166,
+          "delta_distance": 0.00021044792918134547,
+          "delta_ra": 298.50919734616275,
+          "delta_dec": -22.03935060822769,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "winter_solstice_2012": {
+          "delta_lambda": 0.006403929604630321,
+          "delta_beta": 0.0008517701234924679,
+          "delta_distance": 0.00021046582788253332,
+          "delta_ra": 298.50920334689596,
+          "delta_dec": -22.039349528017237,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "blue_moon_2026": {
+          "delta_lambda": 0.01797617840625776,
+          "delta_beta": -0.00106667851022757,
+          "delta_distance": -0.0008549548108351956,
+          "delta_ra": 36.78721753932327,
+          "delta_dec": 13.884073902614292,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_1900": {
+          "delta_lambda": 0.025229403947093942,
+          "delta_beta": -0.0072449633946714,
+          "delta_distance": -0.0002897590430817054,
+          "delta_ra": 286.9958405378689,
+          "delta_dec": -23.474058216990333,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_2030": {
+          "delta_lambda": 0.0030734676073507217,
+          "delta_beta": 0.0012059378300750545,
+          "delta_distance": 0.0006728142875735976,
+          "delta_ra": 317.52749610347223,
+          "delta_dec": -17.52861085558709,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        }
+      },
+      "statistics": {
+        "delta_lambda": {
+          "mean": 0.01098687360948721,
+          "rms": 0.013526798641297768,
+          "max_abs": 0.025229403947093942,
+          "n": 6
+        },
+        "delta_beta": {
+          "mean": -0.0008915332916871929,
+          "rms": 0.0030696201335717287,
+          "max_abs": 0.0072449633946714,
+          "n": 6
+        },
+        "delta_distance": {
+          "mean": -2.044126379271057e-05,
+          "rms": 0.00047632389235370104,
+          "max_abs": 0.0008549548108351956,
+          "n": 6
+        },
+        "delta_ra": {
+          "mean": 261.47606088457474,
+          "rms": 280.4780077751602,
+          "max_abs": 330.52741043372527,
+          "n": 6
+        },
+        "delta_dec": {
+          "mean": -14.062801103541844,
+          "rms": 19.13206966147137,
+          "max_abs": 23.474058216990333,
+          "n": 6
+        }
+      },
+      "notes": []
+    },
+    "jupiter": {
+      "epochs": {
+        "j2000": {
+          "delta_lambda": 0.0007616884421146608,
+          "delta_beta": 0.0001756389146974069,
+          "delta_distance": -2.4523544537302655e-05,
+          "delta_ra": 23.871910128429395,
+          "delta_dec": 8.59675328330619,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "oracle_epoch": {
+          "delta_lambda": -0.025314340659164714,
+          "delta_beta": -0.0018704399003625083,
+          "delta_distance": 0.00022131656643153974,
+          "delta_ra": 67.10693169296675,
+          "delta_dec": 21.01660577753737,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "winter_solstice_2012": {
+          "delta_lambda": -0.025315199247046394,
+          "delta_beta": -0.0018704165392074978,
+          "delta_distance": 0.00022136114730919587,
+          "delta_ra": 67.10693078031584,
+          "delta_dec": 21.016605667742226,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "blue_moon_2026": {
+          "delta_lambda": -0.011788217436404125,
+          "delta_beta": -0.0025070199759003042,
+          "delta_distance": 0.001264366097949221,
+          "delta_ra": 115.53342034054899,
+          "delta_dec": 21.777859126436205,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_1900": {
+          "delta_lambda": 0.08943604171986408,
+          "delta_beta": -0.01035535129980969,
+          "delta_distance": 0.0026294896735281625,
+          "delta_ra": 240.69863512306011,
+          "delta_dec": -19.90260069674625,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_2030": {
+          "delta_lambda": -0.021717319147825265,
+          "delta_beta": 0.0027851159210998677,
+          "delta_distance": -0.000996188085792049,
+          "delta_ra": 228.09014193191592,
+          "delta_dec": -16.838184772456756,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        }
+      },
+      "statistics": {
+        "delta_lambda": {
+          "mean": 0.0010104422785897071,
+          "rms": 0.04060308876802038,
+          "max_abs": 0.08943604171986408,
+          "n": 6
+        },
+        "delta_beta": {
+          "mean": -0.0022737454799137877,
+          "rms": 0.004624268822840402,
+          "max_abs": 0.01035535129980969,
+          "n": 6
+        },
+        "delta_distance": {
+          "mean": 0.0005526369758147945,
+          "rms": 0.0012651621410884042,
+          "max_abs": 0.0026294896735281625,
+          "n": 6
+        },
+        "delta_ra": {
+          "mean": 123.73466166620615,
+          "rms": 148.820622196315,
+          "max_abs": 240.69863512306011,
+          "n": 6
+        },
+        "delta_dec": {
+          "mean": 5.944506397636499,
+          "rms": 18.75816590302406,
+          "max_abs": 21.777859126436205,
+          "n": 6
+        }
+      },
+      "notes": []
+    },
+    "saturn": {
+      "epochs": {
+        "j2000": {
+          "delta_lambda": 0.0034926577664933234,
+          "delta_beta": 0.000525752531897794,
+          "delta_distance": -3.5332321029812874e-05,
+          "delta_ra": 38.77210319220768,
+          "delta_dec": 12.618542921059353,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "oracle_epoch": {
+          "delta_lambda": -0.005925023340239477,
+          "delta_beta": 0.0010575880155889728,
+          "delta_distance": -0.0003014563681826843,
+          "delta_ra": 216.86645060751607,
+          "delta_dec": -12.143292842327691,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "winter_solstice_2012": {
+          "delta_lambda": -0.005924371784203686,
+          "delta_beta": 0.0010576077665787054,
+          "delta_distance": -0.000301550750508639,
+          "delta_ra": 216.86645124505816,
+          "delta_dec": -12.14329303089019,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "blue_moon_2026": {
+          "delta_lambda": -0.019386443571230316,
+          "delta_beta": -0.0010361344860339017,
+          "delta_distance": -0.001409373555237181,
+          "delta_ra": 11.762645097872467,
+          "delta_dec": 2.596643808002613,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_1900": {
+          "delta_lambda": 0.11003482856483515,
+          "delta_beta": -0.012203492362603208,
+          "delta_distance": 0.0010159390261339496,
+          "delta_ra": 269.09205912202304,
+          "delta_dec": -22.454319780041335,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_2030": {
+          "delta_lambda": -0.04115145722068547,
+          "delta_beta": -0.0028371266330009526,
+          "delta_distance": 0.0010862780773202019,
+          "delta_ra": 46.162112561204516,
+          "delta_dec": 14.937961425203884,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        }
+      },
+      "statistics": {
+        "delta_lambda": {
+          "mean": 0.006856698402494921,
+          "rms": 0.04874994506648659,
+          "max_abs": 0.11003482856483515,
+          "n": 6
+        },
+        "delta_beta": {
+          "mean": -0.002239300861262098,
+          "rms": 0.005173031515665143,
+          "max_abs": 0.012203492362603208,
+          "n": 6
+        },
+        "delta_distance": {
+          "mean": 9.084018082639034e-06,
+          "rms": 0.0008545489213858127,
+          "max_abs": 0.001409373555237181,
+          "n": 6
+        },
+        "delta_ra": {
+          "mean": 133.2536369709803,
+          "rms": 168.44644440643282,
+          "max_abs": 269.09205912202304,
+          "n": 6
+        },
+        "delta_dec": {
+          "mean": -2.7646262498322276,
+          "rms": 14.072600325514847,
+          "max_abs": 22.454319780041335,
+          "n": 6
+        }
+      },
+      "notes": []
+    },
+    "uranus": {
+      "epochs": {
+        "j2000": {
+          "delta_lambda": 0.005542327858165663,
+          "delta_beta": 2.911203587452338e-05,
+          "delta_distance": 3.6550679638480688e-06,
+          "delta_ra": 317.4845672802149,
+          "delta_dec": -17.01862097134326,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "oracle_epoch": {
+          "delta_lambda": -0.015017258470839678,
+          "delta_beta": -0.0002784161341278235,
+          "delta_distance": 0.0005861259182360357,
+          "delta_ra": 4.372458828948881,
+          "delta_dec": 1.1163760583886357,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "winter_solstice_2012": {
+          "delta_lambda": -0.015017207935883903,
+          "delta_beta": -0.0002784112534010008,
+          "delta_distance": 0.0005862506633143028,
+          "delta_ra": 4.372458873269432,
+          "delta_dec": 1.1163760828507436,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "blue_moon_2026": {
+          "delta_lambda": -0.019464981186267494,
+          "delta_beta": -0.0030040948865791006,
+          "delta_distance": -0.00024519508946951873,
+          "delta_ra": 59.59402326723917,
+          "delta_dec": 20.333073483612438,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_1900": {
+          "delta_lambda": 0.11118522680797582,
+          "delta_beta": -0.012085325233628978,
+          "delta_distance": 0.0021698374950815946,
+          "delta_ra": 250.02698734076205,
+          "delta_dec": -22.130255972867946,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_2030": {
+          "delta_lambda": -0.043142620840256996,
+          "delta_beta": -0.004063994692603948,
+          "delta_distance": 0.0005500855963802564,
+          "delta_ra": 73.83087086697057,
+          "delta_dec": 22.63681420964282,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        }
+      },
+      "statistics": {
+        "delta_lambda": {
+          "mean": 0.004014247705482236,
+          "rms": 0.05013993396842137,
+          "max_abs": 0.11118522680797582,
+          "n": 6
+        },
+        "delta_beta": {
+          "mean": -0.0032801883607443878,
+          "rms": 0.005350258573690135,
+          "max_abs": 0.012085325233628978,
+          "n": 6
+        },
+        "delta_distance": {
+          "mean": 0.0006084599419177531,
+          "rms": 0.000979639078274347,
+          "max_abs": 0.0021698374950815946,
+          "n": 6
+        },
+        "delta_ra": {
+          "mean": 118.28022774290082,
+          "rms": 169.48482073367893,
+          "max_abs": 317.4845672802149,
+          "n": 6
+        },
+        "delta_dec": {
+          "mean": 1.008960481713905,
+          "rms": 16.870751391609073,
+          "max_abs": 22.63681420964282,
+          "n": 6
+        }
+      },
+      "notes": []
+    },
+    "neptune": {
+      "epochs": {
+        "j2000": {
+          "delta_lambda": 0.006527770900845553,
+          "delta_beta": -4.677521075091562e-05,
+          "delta_distance": -6.867070643679085e-05,
+          "delta_ra": 305.4438747967748,
+          "delta_dec": -19.21218719725787,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "oracle_epoch": {
+          "delta_lambda": -0.010375879195805737,
+          "delta_beta": 0.0006755595128258296,
+          "delta_distance": 0.0004079085143793293,
+          "delta_ra": 332.9136435917472,
+          "delta_dec": -11.818716977283135,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "winter_solstice_2012": {
+          "delta_lambda": -0.010375718789362054,
+          "delta_beta": 0.00067556046459194,
+          "delta_distance": 0.00040801809766577435,
+          "delta_ra": 332.9136437445089,
+          "delta_dec": -11.818716919641357,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "blue_moon_2026": {
+          "delta_lambda": -0.025482498355277272,
+          "delta_beta": -0.0006224054330952189,
+          "delta_distance": -0.001673078070737688,
+          "delta_ra": 3.911803084691651,
+          "delta_dec": 0.23322208772150288,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_1900": {
+          "delta_lambda": 0.11933025374457884,
+          "delta_beta": 0.013511302616152632,
+          "delta_distance": -0.0011491622319788064,
+          "delta_ra": 86.33063918255597,
+          "delta_dec": 22.122802033229394,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        },
+        "epoch_2030": {
+          "delta_lambda": -0.03295970064751508,
+          "delta_beta": -0.0008049871393400743,
+          "delta_distance": 0.0012101514262461421,
+          "delta_ra": 7.902775799421298,
+          "delta_dec": 1.7777891496413898,
+          "conversion_applied": true,
+          "engine_frame": "ECLIPTIC_J2000",
+          "external_frame": "ECLIPTIC_OF_DATE"
+        }
+      },
+      "statistics": {
+        "delta_lambda": {
+          "mean": 0.007777371276244042,
+          "rms": 0.05201495818570188,
+          "max_abs": 0.11933025374457884,
+          "n": 6
+        },
+        "delta_beta": {
+          "mean": 0.0022313758017306986,
+          "rms": 0.005545353035349091,
+          "max_abs": 0.013511302616152632,
+          "n": 6
+        },
+        "delta_distance": {
+          "mean": -0.00014413882847700657,
+          "rms": 0.0009934631624343119,
+          "max_abs": 0.001673078070737688,
+          "n": 6
+        },
+        "delta_ra": {
+          "mean": 178.23606336661666,
+          "rms": 231.83675444229593,
+          "max_abs": 332.9136437445089,
+          "n": 6
+        },
+        "delta_dec": {
+          "mean": -3.1193013039316795,
+          "rms": 13.790731030432838,
+          "max_abs": 22.122802033229394,
+          "n": 6
+        }
+      },
+      "notes": []
+    },
+    "pluto": {
+      "epochs": {
+        "j2000": {
+          "status": "not_implemented",
+          "reason": "No engine ephemeris for this body"
+        },
+        "oracle_epoch": {
+          "status": "not_implemented",
+          "reason": "No engine ephemeris for this body"
+        },
+        "winter_solstice_2012": {
+          "status": "not_implemented",
+          "reason": "No engine ephemeris for this body"
+        },
+        "blue_moon_2026": {
+          "status": "not_implemented",
+          "reason": "No engine ephemeris for this body"
+        },
+        "epoch_1900": {
+          "status": "not_implemented",
+          "reason": "No engine ephemeris for this body"
+        },
+        "epoch_2030": {
+          "status": "not_implemented",
+          "reason": "No engine ephemeris for this body"
+        }
+      },
+      "statistics": {},
+      "notes": [
+        "Engine ephemeris not available",
+        "Engine ephemeris not available",
+        "Engine ephemeris not available",
+        "Engine ephemeris not available",
+        "Engine ephemeris not available",
+        "Engine ephemeris not available"
+      ]
+    }
+  }
+}

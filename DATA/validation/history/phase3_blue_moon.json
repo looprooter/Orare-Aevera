@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-06-01T00:00:00Z",
+  "phase": "phase3",
+  "moon_error_deg": -78.1,
+  "sun_error_deg": -0.27,
+  "frame": "engine ECLIPTIC_J2000 / J2000 lunar vs JPL ECLIPTIC_OF_DATE",
+  "notes": "Lunar periodic terms applied to mean anomaly M′ instead of mean longitude L′; truncated series."
+}
