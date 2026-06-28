@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Orae Aevara
+Comment=Deterministic Aevaran Observatory and Calendar
+Exec=orae-aevara
+Icon=org.oraeaevara.OraeAevara
+Categories=Science;Education;
+Terminal=true
+StartupNotify=true

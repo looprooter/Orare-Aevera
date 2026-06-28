@@ -125,10 +125,16 @@ def validate_environment(*, for_start: bool = True) -> ValidationResult:
     if LAYOUT.is_embedded:
         LAYOUT.ensure_embedded_runtime_path()
         if not _embedded_python_ready():
-            errors.append(
-                f"Embedded Python not found: {LAYOUT.python_exe}. "
-                "Rebuild with: poetry run python scripts/build_orae_aevara_package.py"
-            )
+            if LAYOUT.mode == "linux_bundled":
+                errors.append(
+                    f"Bundled Python venv missing: {LAYOUT.python_exe}. "
+                    "Rebuild with: python3 scripts/build_linux_package.py"
+                )
+            else:
+                errors.append(
+                    f"Embedded Python not found: {LAYOUT.python_exe}. "
+                    "Rebuild with: poetry run python scripts/build_orae_aevara_package.py"
+                )
         else:
             py_check = _python_import_check([str(LAYOUT.python_exe)])
             if py_check.returncode != 0:
@@ -263,7 +269,51 @@ def _wait_for_static_ui() -> bool:
     return False
 
 
+def _ui_mode() -> str:
+    return os.environ.get("ORAE_UI_MODE", "").strip().lower()
+
+
+def _should_open_external_browser() -> bool:
+    return _ui_mode() != "tauri"
+
+
+def _tauri_project_dir() -> Path:
+    return PACKAGE_ROOT / "tauri"
+
+
+def _launch_tauri_shell() -> bool:
+    """Start native Tauri window (requires npm + Rust toolchain in tauri/)."""
+    tauri_dir = _tauri_project_dir()
+    config = tauri_dir / "src-tauri" / "tauri.conf.json"
+    if not config.is_file():
+        print(f"warning: Tauri project not found at {tauri_dir}")
+        return False
+
+    npx = shutil.which("npx")
+    if npx:
+        cmd = [npx, "tauri", "run"]
+    elif shutil.which("npm"):
+        cmd = ["npm", "run", "tauri:run"]
+    else:
+        print("warning: npm/npx not found — install Node.js to launch Tauri shell")
+        return False
+
+    try:
+        subprocess.Popen(
+            cmd,
+            cwd=tauri_dir,
+            env=os.environ.copy(),
+            **_popen_kwargs(),
+        )
+        return True
+    except OSError as exc:
+        print(f"warning: failed to start Tauri shell: {exc}")
+        return False
+
+
 def _open_browser(url: str) -> None:
+    if not _should_open_external_browser():
+        return
     try:
         webbrowser.open(url, new=2)
     except OSError:
@@ -352,7 +402,12 @@ def _print_validation_errors(result: ValidationResult) -> None:
 
 
 def _print_summary(*, api_ready: bool, frontend_ready: bool) -> None:
-    runtime_label = "embedded Python" if LAYOUT.is_embedded else "Poetry Python"
+    if LAYOUT.mode == "linux_bundled":
+        runtime_label = "bundled Python venv"
+    elif LAYOUT.is_embedded:
+        runtime_label = "embedded Python"
+    else:
+        runtime_label = "Poetry Python"
     print()
     print("Calendar Artifact:")
     print(f"  {ARTIFACT_ID} ✓")
@@ -437,7 +492,13 @@ def cmd_start() -> int:
         return 1
 
     print("Static frontend ready.")
-    _open_browser(OBSERVATORY_URL)
+    if _ui_mode() == "tauri":
+        print("Tauri mode: opening native desktop window...")
+        if not _launch_tauri_shell():
+            print("       Manual: cd tauri && npm install && npm run tauri:run")
+            print(f"       Fallback URL: {OBSERVATORY_URL}")
+    else:
+        _open_browser(OBSERVATORY_URL)
 
     _write_runtime(
         {
@@ -446,6 +507,7 @@ def cmd_start() -> int:
             "api_url": API_URL,
             "frontend_url": OBSERVATORY_URL,
             "runtime_mode": LAYOUT.mode,
+            "ui_mode": _ui_mode() or "browser",
             "static_frontend_dir": str(LAYOUT.static_frontend_dir),
             "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }

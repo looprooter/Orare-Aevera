@@ -1,0 +1,36 @@
+app-id: org.oraeaevara.OraeAevara
+runtime: org.freedesktop.Platform
+runtime-version: "23.08"
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.python3.10
+command: orae-aevara
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+
+modules:
+  - name: orae-aevara
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/python3.10/bin
+    build-commands:
+      - python3.10 scripts/build_linux_package.py --output-dir /app/opt/OraeAevara --python python3.10
+      - install -Dm755 packaging/linux/flatpak/orae-aevara-wrapper.sh /app/bin/orae-aevara
+      - install -Dm644 packaging/linux/flatpak/org.oraeaevara.OraeAevara.desktop /app/share/applications/org.oraeaevara.OraeAevara.desktop
+      - install -Dm644 AstroApp/assets/images/icon.png /app/share/icons/hicolor/256x256/apps/org.oraeaevara.OraeAevara.png
+      - install -Dm644 LICENSE.txt /app/share/doc/org.oraeaevara.OraeAevara/LICENSE.txt
+    sources:
+      - type: dir
+        path: .
+        exclude:
+          - dist
+          - embedded_python
+          - .venv
+          - node_modules
+          - AstroApp/node_modules
+          - __pycache__

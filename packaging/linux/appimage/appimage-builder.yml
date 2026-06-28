@@ -1,0 +1,20 @@
+# Optional appimage-builder recipe (Phase 23)
+# Primary build path: scripts/build_linux_appimage.py + appimagetool
+#
+# If using appimage-builder instead of appimagetool directly:
+#   appimage-builder --recipe packaging/linux/appimage/appimage-builder.yml
+
+version: 1
+script:
+  - python3 scripts/build_linux_appimage.py --output-dir "$TARGET_DIR"
+AppDir:
+  path: ./dist/OraeAevara_v1.0.1_linux/OraeAevara.AppDir
+  app_info:
+    id: org.oraeaevara.OraeAevara
+    name: Orae Aevara
+    icon: oraeaevara
+    version: "1.0.1"
+    exec: AppRun
+  files:
+    include:
+      - dist/OraeAevara_v1.0.1_linux/OraeAevara.AppDir/**

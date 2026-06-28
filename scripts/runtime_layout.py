@@ -11,6 +11,28 @@ from pathlib import Path
 ARTIFACT_ID = "calendar_v1-1-1"
 PRODUCT_VERSION = "1.0.1"
 STATIC_UI_PAGES = ("index.html", "observatory.html", "calendar.html")
+PACKAGED_MODES = frozenset({"embedded", "embedded_dev", "linux_bundled"})
+
+
+def _embedded_python_executable(python_root: Path) -> Path:
+    if sys.platform == "win32":
+        return python_root / "python.exe"
+    return python_root / "bin" / "python3"
+
+
+def _embedded_python_exists(python_dir: Path) -> bool:
+    return _embedded_python_executable(python_dir).is_file()
+
+
+def _site_packages_dir(python_exe: Path) -> Path:
+    if sys.platform == "win32":
+        return python_exe.parent / "Lib" / "site-packages"
+    embed_root = python_exe.parent.parent
+    matches = sorted(embed_root.glob("lib/python*/site-packages"))
+    if matches:
+        return matches[-1]
+    version = f"{sys.version_info.major}.{sys.version_info.minor}"
+    return embed_root / "lib" / f"python{version}" / "site-packages"
 
 
 @dataclass(frozen=True)
@@ -20,7 +42,11 @@ class RuntimeLayout:
 
     @property
     def is_embedded(self) -> bool:
-        return self.mode in ("embedded", "embedded_dev")
+        return self.mode in PACKAGED_MODES
+
+    @property
+    def is_packaged(self) -> bool:
+        return self.mode in ("embedded", "linux_bundled")
 
     @property
     def runtime_src(self) -> Path:
@@ -31,9 +57,11 @@ class RuntimeLayout:
     @property
     def python_exe(self) -> Path | None:
         if self.mode == "embedded":
-            return self.package_root / "runtime" / "python" / "python.exe"
+            return _embedded_python_executable(self.package_root / "runtime" / "python")
+        if self.mode == "linux_bundled":
+            return self.package_root / "runtime" / "venv" / "bin" / "python"
         if self.mode == "embedded_dev":
-            return self.package_root / "embedded_python" / "python.exe"
+            return _embedded_python_executable(self.package_root / "embedded_python")
         return None
 
     @property
@@ -54,7 +82,7 @@ class RuntimeLayout:
 
     @property
     def runtime_state_dir(self) -> Path:
-        if self.mode == "embedded":
+        if self.mode in ("embedded", "linux_bundled"):
             return self.package_root / "user" / ".orae_aevara"
         return self.package_root / ".orae_aevara"
 
@@ -78,9 +106,9 @@ class RuntimeLayout:
 
     def ensure_embedded_runtime_path(self) -> None:
         """Register runtime source on embedded interpreter sys.path via .pth."""
-        if not self.is_embedded or self.python_exe is None:
+        if self.mode == "linux_bundled" or not self.is_embedded or self.python_exe is None:
             return
-        site_packages = self.python_exe.parent / "Lib" / "site-packages"
+        site_packages = _site_packages_dir(self.python_exe)
         site_packages.mkdir(parents=True, exist_ok=True)
         pth = site_packages / "orae_aevara_runtime.pth"
         runtime = str(self.runtime_src.resolve())
@@ -93,6 +121,9 @@ def resolve_layout(script_path: Path) -> RuntimeLayout:
     script_dir = script_path.resolve().parent
     if script_dir.name == "launcher":
         package_root = script_dir.parent
+        venv_python = package_root / "runtime" / "venv" / "bin" / "python"
+        if venv_python.is_file():
+            return RuntimeLayout(package_root=package_root, mode="linux_bundled")
         if _embedded_python_exists(package_root / "runtime" / "python"):
             return RuntimeLayout(package_root=package_root, mode="embedded")
     package_root = script_dir.parent
@@ -101,9 +132,3 @@ def resolve_layout(script_path: Path) -> RuntimeLayout:
     if script_dir.name == "launcher" and _embedded_python_exists(package_root / "runtime" / "python"):
         return RuntimeLayout(package_root=package_root, mode="embedded")
     return RuntimeLayout(package_root=package_root, mode="dev")
-
-
-def _embedded_python_exists(python_dir: Path) -> bool:
-    if sys.platform == "win32":
-        return (python_dir / "python.exe").is_file()
-    return (python_dir / "bin" / "python3").is_file()
