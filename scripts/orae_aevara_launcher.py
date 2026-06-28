@@ -308,22 +308,72 @@ def _ensure_tauri_npm_deps(tauri_dir: Path) -> bool:
     return _tauri_cli_executable(tauri_dir) is not None
 
 
-def _tauri_run_command(tauri_dir: Path) -> list[str] | None:
+def _product_runtime() -> str:
+    raw = os.environ.get("ORAE_PRODUCT_RUNTIME", "dev").strip().lower()
+    return raw if raw in ("dev", "release") else "dev"
+
+
+def _python_command_prefix() -> list[str]:
+    if LAYOUT.python_exe is not None:
+        return [str(LAYOUT.python_exe)]
+    return ["poetry", "run", "python"]
+
+
+def _engine_environment(*, product_runtime: str) -> dict[str, str]:
+    env = os.environ.copy()
+    env["ORACLE_CALENDAR_MODE"] = "artifact"
+    env["ORAE_PACKAGE_ROOT"] = str(LAYOUT.package_root.resolve())
+    env["ORAE_PRODUCT_RUNTIME"] = product_runtime
+    env["PYTHONPATH"] = str(LAYOUT.api_working_directory().resolve())
+    if LAYOUT.python_exe is not None:
+        env["ORAE_ENGINE_PYTHON"] = str(LAYOUT.python_exe)
+    return env
+
+
+def _verify_embedded_engine(env: dict[str, str]) -> bool:
+    cmd = [*_python_command_prefix(), "-m", "engine.query"]
+    try:
+        proc = subprocess.run(
+            cmd,
+            cwd=LAYOUT.api_working_directory(),
+            env=env,
+            input='{"op":"health"}',
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=120,
+        )
+    except subprocess.TimeoutExpired:
+        print("error: embedded engine health check timed out")
+        return False
+    if proc.returncode != 0:
+        print(f"error: embedded engine health check failed:\n{proc.stderr or proc.stdout}")
+        return False
+    try:
+        body = json.loads(proc.stdout)
+        return bool(body.get("ok")) and body.get("result", {}).get("status") == "ok"
+    except json.JSONDecodeError:
+        print(f"error: invalid engine health response: {proc.stdout!r}")
+        return False
+
+
+def _tauri_run_command(tauri_dir: Path, *, release: bool) -> list[str] | None:
     """Resolve command to launch the native Tauri window."""
+    subcommand = "run" if release else "dev"
     cli = _tauri_cli_executable(tauri_dir)
     if cli is not None:
-        return [str(cli), "run"]
+        return [str(cli), subcommand]
     npx = shutil.which("npx")
     if npx:
-        # Fallback when local install is unavailable (downloads CLI once).
-        return [npx, "--yes", "@tauri-apps/cli@2", "run"]
+        return [npx, "--yes", "@tauri-apps/cli@2", subcommand]
     npm = shutil.which("npm")
     if npm:
-        return [npm, "run", "tauri:run"]
+        script = "tauri:run" if release else "tauri:dev"
+        return [npm, "run", script]
     return None
 
 
-def _launch_tauri_shell() -> bool:
+def _launch_tauri_shell(*, env: dict[str, str] | None = None, release: bool = False) -> bool:
     """Start native Tauri window (requires npm + Rust toolchain in tauri/)."""
     tauri_dir = _tauri_project_dir()
     config = tauri_dir / "src-tauri" / "tauri.conf.json"
@@ -334,16 +384,17 @@ def _launch_tauri_shell() -> bool:
     if not _ensure_tauri_npm_deps(tauri_dir):
         return False
 
-    cmd = _tauri_run_command(tauri_dir)
+    cmd = _tauri_run_command(tauri_dir, release=release)
     if not cmd:
         print("warning: npm/npx not found — install Node.js to launch Tauri shell")
         return False
 
+    launch_env = env if env is not None else os.environ.copy()
     try:
         subprocess.Popen(
             cmd,
             cwd=tauri_dir,
-            env=os.environ.copy(),
+            env=launch_env,
             **_popen_kwargs(),
         )
         return True
@@ -483,8 +534,61 @@ def cmd_validate() -> int:
     return 0
 
 
-def cmd_start() -> int:
+def cmd_start_release() -> int:
+    """Release mode — embedded engine + Tauri static UI (no FastAPI)."""
     _print_banner()
+    print("Product runtime: release (embedded engine, FastAPI not started)\n")
+
+    result = validate_environment(for_start=True)
+    if not result.ok:
+        _print_validation_errors(result)
+        return 1
+
+    for warn in result.warnings:
+        print(f"warning: {warn}")
+
+    if _is_runtime_active():
+        print("error: Orae Aevara appears to be already running.")
+        return 1
+
+    if not _static_frontend_ready():
+        print("error: static frontend missing — run scripts/build_static_frontend.py --runtime-mode release")
+        return 1
+
+    if _ui_mode() != "tauri":
+        print("error: release mode requires Tauri — set ORAE_UI_MODE=tauri")
+        return 1
+
+    LAYOUT.ensure_embedded_runtime_path()
+    env = _engine_environment(product_runtime="release")
+    if not _verify_embedded_engine(env):
+        return 1
+
+    print("Embedded engine ready.")
+    if not _launch_tauri_shell(env=env, release=True):
+        print("error: failed to launch Tauri shell")
+        return 1
+
+    _write_runtime(
+        {
+            "artifact_id": ARTIFACT_ID,
+            "product_runtime": "release",
+            "engine": "embedded",
+            "ui_mode": "tauri",
+            "static_frontend_dir": str(LAYOUT.static_frontend_dir),
+            "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        }
+    )
+    print("Tauri shell launched (offline-first, no HTTP backend).")
+    return 0
+
+
+def cmd_start() -> int:
+    if _product_runtime() == "release":
+        return cmd_start_release()
+
+    _print_banner()
+    print("Product runtime: dev (FastAPI allowed)\n")
     result = validate_environment(for_start=True)
     if not result.ok:
         _print_validation_errors(result)
@@ -534,8 +638,8 @@ def cmd_start() -> int:
 
     print("Static frontend ready.")
     if _ui_mode() == "tauri":
-        print("Tauri mode: opening native desktop window...")
-        if not _launch_tauri_shell():
+        print("Tauri mode: opening native desktop window (dev → FastAPI)...")
+        if not _launch_tauri_shell(release=False):
             print("       Manual: cd tauri && npm install && npm run tauri:run")
             print(f"       Fallback URL: {OBSERVATORY_URL}")
     else:
@@ -548,6 +652,7 @@ def cmd_start() -> int:
             "api_url": API_URL,
             "frontend_url": OBSERVATORY_URL,
             "runtime_mode": LAYOUT.mode,
+            "product_runtime": "dev",
             "ui_mode": _ui_mode() or "browser",
             "static_frontend_dir": str(LAYOUT.static_frontend_dir),
             "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

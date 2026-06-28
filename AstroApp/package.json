@@ -1,7 +1,7 @@
 {
   "name": "astroapp",
   "main": "expo-router/entry",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "dependencies": {
     "@expo/ui": "~56.0.15",
     "expo": "~56.0.8",
@@ -17,6 +17,8 @@
     "expo-symbols": "~56.0.5",
     "expo-system-ui": "~56.0.5",
     "expo-web-browser": "~56.0.5",
+    "orae-engine": "file:./modules/orae-engine",
+    "@tauri-apps/api": "^2.2.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-native": "0.85.3",
@@ -35,9 +37,12 @@
     "start": "expo start",
     "api": "cd .. && poetry run python -m api.server",
     "android": "expo start --android",
+    "run:android": "expo run:android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "build:android:apk": "eas build --platform android --profile preview",
+    "build:android:aab": "eas build --platform android --profile production"
   },
   "private": true
 }

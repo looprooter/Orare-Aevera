@@ -29,7 +29,7 @@ def _resolve_npx() -> str:
     return resolved
 
 
-def build(*, api_url: str, output_dir: Path) -> None:
+def build(*, api_url: str | None, runtime_mode: str, output_dir: Path) -> None:
     if not ASTRO_APP.is_dir():
         print(f"error: AstroApp not found: {ASTRO_APP}")
         sys.exit(1)
@@ -40,12 +40,18 @@ def build(*, api_url: str, output_dir: Path) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
 
     env = os.environ.copy()
-    env["EXPO_PUBLIC_COSMIC_API_URL"] = api_url
-
+    env["EXPO_PUBLIC_RUNTIME_MODE"] = runtime_mode
+    if runtime_mode == "dev":
+        env["EXPO_PUBLIC_COSMIC_API_URL"] = api_url or DEFAULT_API_URL
+        print(f"  EXPO_PUBLIC_COSMIC_API_URL={env['EXPO_PUBLIC_COSMIC_API_URL']}")
+    else:
+        env.pop("EXPO_PUBLIC_COSMIC_API_URL", None)
+        env.pop("EXPO_PUBLIC_API_URL", None)
+        print("  release export — no API URL baked in (embedded engine only)")
+    print(f"  EXPO_PUBLIC_RUNTIME_MODE={runtime_mode}")
     npx = _resolve_npx()
     cmd = [npx, "expo", "export", "-p", "web", "--output-dir", str(output_dir.resolve())]
     print(f"Building static frontend → {output_dir.relative_to(ROOT)}")
-    print(f"  EXPO_PUBLIC_COSMIC_API_URL={api_url}")
     result = subprocess.run(cmd, cwd=ASTRO_APP, env=env, check=False)
     if result.returncode != 0:
         sys.exit(result.returncode)
@@ -66,9 +72,15 @@ def build(*, api_url: str, output_dir: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build Orae Aevara static web frontend")
     parser.add_argument(
+        "--runtime-mode",
+        choices=("dev", "release"),
+        default=os.environ.get("EXPO_PUBLIC_RUNTIME_MODE", "release"),
+        help="dev bakes FastAPI URL; release uses embedded engine only (default: release)",
+    )
+    parser.add_argument(
         "--api-url",
         default=os.environ.get("EXPO_PUBLIC_COSMIC_API_URL", DEFAULT_API_URL),
-        help="API base URL baked into the export (default: http://127.0.0.1:8000)",
+        help="Dev-only API URL (ignored when --runtime-mode=release)",
     )
     parser.add_argument(
         "--output-dir",
@@ -77,7 +89,11 @@ def main() -> int:
         help="Export destination (default: frontend/dist)",
     )
     args = parser.parse_args()
-    build(api_url=args.api_url, output_dir=args.output_dir.resolve())
+    build(
+        api_url=args.api_url if args.runtime_mode == "dev" else None,
+        runtime_mode=args.runtime_mode,
+        output_dir=args.output_dir.resolve(),
+    )
     return 0
 
 

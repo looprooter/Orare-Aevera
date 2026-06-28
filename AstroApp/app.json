@@ -1,14 +1,15 @@
 {
   "expo": {
     "name": "Orae Aevara",
-    "slug": "AstroApp",
-    "version": "1.0.0",
+    "slug": "orae-aevara",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "astroapp",
+    "scheme": "oraeaevara",
     "userInterfaceStyle": "dark",
     "ios": {
       "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.oraeaevara.mobile",
       "infoPlist": {
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
@@ -16,6 +17,8 @@
       }
     },
     "android": {
+      "package": "com.oraeaevara.mobile",
+      "versionCode": 101,
       "usesCleartextTraffic": true,
       "adaptiveIcon": {
         "backgroundColor": "#040406",
@@ -45,6 +48,11 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "orae-aevara-mobile"
+      }
     }
   }
 }

@@ -102,6 +102,9 @@ class RuntimeLayout:
         env["PYTHONPATH"] = str(self.runtime_src.resolve())
         env["ORAE_PACKAGE_ROOT"] = str(self.package_root.resolve())
         env["ORAE_RUNTIME_MODE"] = self.mode
+        env["ORAE_PRODUCT_RUNTIME"] = os.environ.get("ORAE_PRODUCT_RUNTIME", "dev")
+        if env["ORAE_PRODUCT_RUNTIME"] != "release":
+            env["ORAE_STARTING_API_SERVER"] = "1"
         return env
 
     def ensure_embedded_runtime_path(self) -> None:

@@ -3,6 +3,18 @@ module.exports = ({ config }) => ({
   ...config,
   extra: {
     ...config.extra,
-    cosmicApiUrl: process.env.EXPO_PUBLIC_COSMIC_API_URL ?? null,
+    runtimeMode: process.env.EXPO_PUBLIC_RUNTIME_MODE ?? "dev",
+    apiUrl:
+      process.env.EXPO_PUBLIC_RUNTIME_MODE === "release"
+        ? null
+        : (process.env.EXPO_PUBLIC_API_URL ??
+          process.env.EXPO_PUBLIC_COSMIC_API_URL ??
+          null),
+    cosmicApiUrl:
+      process.env.EXPO_PUBLIC_RUNTIME_MODE === "release"
+        ? null
+        : (process.env.EXPO_PUBLIC_COSMIC_API_URL ??
+          process.env.EXPO_PUBLIC_API_URL ??
+          null),
   },
 });
