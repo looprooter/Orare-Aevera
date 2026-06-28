@@ -66,12 +66,16 @@ orae_aevara_launcher.py start
 
 ## Quick start
 
-### 1. Install Tauri CLI dependencies
+### 1. Install Tauri CLI dependencies (required once)
 
 ```bash
 cd tauri
 npm install
 ```
+
+Or double-click **`tauri.bat`** / **`start_orae_aevara_tauri.bat`** in the repo root — they run `npm install` automatically on first launch.
+
+Without this step, you may see: `npm error could not determine executable to run`.
 
 ### 2. Generate icons (once, or after icon change)
 
@@ -203,6 +207,7 @@ tauri/
 
 | Issue | Action |
 |-------|--------|
+| `npm error could not determine executable to run` | Run `cd tauri && npm install`, or use `tauri.bat` which installs automatically |
 | Tauri fails to build | Install Rust + platform WebView deps |
 | Blank window | Ensure API is running: `curl http://127.0.0.1:8000/health` |
 | API unreachable in UI | Rebuild static frontend with `127.0.0.1:8000` URL |

@@ -281,6 +281,48 @@ def _tauri_project_dir() -> Path:
     return PACKAGE_ROOT / "tauri"
 
 
+def _tauri_cli_executable(tauri_dir: Path) -> Path | None:
+    """Local @tauri-apps/cli binary after npm install."""
+    bin_name = "tauri.cmd" if sys.platform == "win32" else "tauri"
+    candidate = tauri_dir / "node_modules" / ".bin" / bin_name
+    return candidate if candidate.is_file() else None
+
+
+def _ensure_tauri_npm_deps(tauri_dir: Path) -> bool:
+    """Install tauri/package.json devDependencies when node_modules is missing."""
+    if _tauri_cli_executable(tauri_dir) is not None:
+        return True
+    npm = shutil.which("npm")
+    if not npm:
+        print("warning: npm not found — install Node.js 18+ for the Tauri shell")
+        return False
+    print("Installing Tauri CLI (first run: npm install in tauri/)...")
+    result = subprocess.run(
+        [npm, "install", "--no-audit", "--no-fund"],
+        cwd=tauri_dir,
+        check=False,
+    )
+    if result.returncode != 0:
+        print("error: npm install failed in tauri/ — run manually: cd tauri && npm install")
+        return False
+    return _tauri_cli_executable(tauri_dir) is not None
+
+
+def _tauri_run_command(tauri_dir: Path) -> list[str] | None:
+    """Resolve command to launch the native Tauri window."""
+    cli = _tauri_cli_executable(tauri_dir)
+    if cli is not None:
+        return [str(cli), "run"]
+    npx = shutil.which("npx")
+    if npx:
+        # Fallback when local install is unavailable (downloads CLI once).
+        return [npx, "--yes", "@tauri-apps/cli@2", "run"]
+    npm = shutil.which("npm")
+    if npm:
+        return [npm, "run", "tauri:run"]
+    return None
+
+
 def _launch_tauri_shell() -> bool:
     """Start native Tauri window (requires npm + Rust toolchain in tauri/)."""
     tauri_dir = _tauri_project_dir()
@@ -289,12 +331,11 @@ def _launch_tauri_shell() -> bool:
         print(f"warning: Tauri project not found at {tauri_dir}")
         return False
 
-    npx = shutil.which("npx")
-    if npx:
-        cmd = [npx, "tauri", "run"]
-    elif shutil.which("npm"):
-        cmd = ["npm", "run", "tauri:run"]
-    else:
+    if not _ensure_tauri_npm_deps(tauri_dir):
+        return False
+
+    cmd = _tauri_run_command(tauri_dir)
+    if not cmd:
         print("warning: npm/npx not found — install Node.js to launch Tauri shell")
         return False
 
