@@ -6,11 +6,19 @@ Copyright (c) 2026 Orae Aevara Project. All rights reserved.
 Product: Orae Aevara v1.0.1
 
 This repository publishes the source code of Orae Aevara for transparency
-and inspection. Viewing the source code is permitted.
+and inspection.
 
-NO PERMISSION IS GRANTED to copy, redistribute, modify, fork, sublicense,
-commercialize, or create derivative works from this software, in whole or
-in part, without prior explicit written permission from the copyright holder.
+Permission is granted solely to access and view this repository through
+repository hosting services (such as GitHub) for the purpose of inspection
+and transparency. This limited permission includes only those temporary
+reproductions or transmissions that are technically necessary for ordinary
+repository viewing and operation.
+
+Except for the limited permission described above, no license or permission
+is granted to copy, reproduce, modify, distribute, sublicense, commercialize,
+create derivative works from, or otherwise exploit this software, in whole
+or in part, without prior explicit written permission from the copyright
+holder.
 
 The software is provided "as is", without warranty of any kind, express or
 implied, including but not limited to warranties of merchantability, fitness

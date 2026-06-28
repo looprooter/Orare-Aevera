@@ -2,7 +2,7 @@
 
 **Release:** v1.0.1 · **Platform:** Windows x64 (portable + installer) · **Status:** First public release candidate
 
-> **Publication notice.** Orae Aevara is published under a **source-available, all-rights-reserved** model. The repository is public to provide transparency into the implementation. Viewing the source code is permitted. Modification, redistribution, derivative works, and commercial use are **not** currently authorized without explicit written permission. See [LICENSE](LICENSE).
+> **Publication notice.** Orae Aevara is published under a **source-available, all-rights-reserved** model. The repository is public to provide transparency into the implementation. You may access and inspect the source through ordinary repository hosting (including the temporary copies that entails). Modification, redistribution, derivative works, and commercial use are **not** currently authorized without explicit written permission. See [LICENSE](LICENSE).
 
 ---
 
@@ -159,7 +159,7 @@ See [docs/ORAE_AEVARA_PHASE20_7_DISTRIBUTION.md](docs/ORAE_AEVARA_PHASE20_7_DIST
 | [LICENSE](LICENSE) | Orae Aevara source-available, all-rights-reserved terms |
 | [docs/ORAE_AEVARA_THIRD_PARTY_LICENSES.md](docs/ORAE_AEVARA_THIRD_PARTY_LICENSES.md) | Attribution for embedded CPython, Python packages, Expo/React, and reference data |
 
-**Summary:** Copyright © 2026 Orae Aevara Project. All rights reserved. Source is published for inspection. No permission is granted to copy, redistribute, modify, fork, sublicense, commercialize, or create derivative works without explicit written permission.
+**Summary:** Copyright © 2026 Orae Aevara Project. All rights reserved. Source is published for inspection via repository hosting only. No other permission is granted to copy, reproduce, modify, distribute, sublicense, commercialize, create derivative works from, or otherwise exploit this software without explicit written permission.
 
 ---
 
