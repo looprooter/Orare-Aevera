@@ -44,9 +44,11 @@ def _write_apprun(appdir: Path) -> None:
     apprun = """#!/bin/bash
 set -euo pipefail
 HERE="$(dirname "$(readlink -f "${0}")")"
-export PATH="$HERE/opt/OraeAevara/runtime/venv/bin:$PATH"
+export ORAE_PRODUCT_RUNTIME=release
+export ORAE_UI_MODE=tauri
+export ORAE_PACKAGE_ROOT="$HERE/opt/OraeAevara"
 cd "$HERE/opt/OraeAevara"
-exec ./OraeAevara.sh "$@"
+exec ./tauri/OraeAevara "$@"
 """
     path = appdir / "AppRun"
     path.write_text(apprun, encoding="utf-8")

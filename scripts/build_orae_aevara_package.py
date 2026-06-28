@@ -1,220 +1,132 @@
 #!/usr/bin/env python3
 """
-Phase 20.6 — assemble the OraeAevara distributable runtime package.
+Phase 26D.1 — assemble self-contained Orae Aevara desktop installer package.
 
-Copies only runtime assets from the repository into a self-contained layout.
-Developer tooling (Poetry, Node, tests, certification) stays outside the package.
+Sealed layout (WASM + Tauri only — no api/, no Python engine, no npm at runtime):
+  tauri/OraeAevara[.exe]
+  frontend/dist/
+  assets/engine.wasm + wasmManifest.json
+  release/release_manifest.json + signature + wasm/
+  OFFLINE_ONLY.flag
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACT_ID = "calendar_v1-1-1"
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from tauri_bundle import (  # noqa: E402
+    UNIX_BIN_NAME,
+    WINDOWS_EXE_NAME,
+    copy_desktop_tree_into,
+    verify_desktop_tree,
+)
+
 PRODUCT_VERSION = "1.0.1"
-
-CALENDAR_IGNORE = {
-    "__pycache__",
-    ".pytest_cache",
-    "validation",
-    "_archive",
-    "calendar_v1-1-12",
-}
-COSMOLOGY_IGNORE = {"__pycache__", ".pytest_cache"}
-DATA_IGNORE = {"__pycache__", ".pytest_cache"}
-
-
-def _ignore_factory(skip_names: set[str]):
-    def _ignore(_path: str, names: list[str]) -> set[str]:
-        return {name for name in names if name in skip_names}
-
-    return _ignore
-
-
-def _copy_tree(src: Path, dest: Path, *, ignore: set[str] | None = None) -> None:
-    if not src.is_dir():
-        raise FileNotFoundError(src)
-    if dest.exists():
-        shutil.rmtree(dest)
-    shutil.copytree(src, dest, ignore=_ignore_factory(ignore or set()))
-
-
-def _copy_file(src: Path, dest: Path) -> None:
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(src, dest)
-
-
-def _ensure_embedded_python(dest: Path, *, force_embedded: bool) -> None:
-    embedded_src = ROOT / "embedded_python"
-    if not embedded_src.is_dir() or not (embedded_src / "python.exe").is_file():
-        print("Embedded Python missing — building...")
-        cmd = [sys.executable, str(ROOT / "scripts" / "build_embedded_python.py"), "--output-dir", str(embedded_src)]
-        if force_embedded:
-            cmd.append("--force")
-        subprocess.run(cmd, check=True, cwd=ROOT)
-    _copy_tree(embedded_src, dest)
-
-
-def _ensure_static_frontend(package_root: Path) -> None:
-    frontend_dist = package_root / "frontend" / "dist"
-    src = ROOT / "frontend" / "dist"
-    if not src.is_dir() or not (src / "index.html").is_file():
-        raise FileNotFoundError(
-            "Static frontend export missing. Run: poetry run python scripts/build_static_frontend.py"
-        )
-    _copy_tree(src, frontend_dist)
-
-
-def _mirror_artifacts(package_root: Path) -> None:
-    """Top-level artifacts/ mirror for packaging manifest (runtime reads CALENDAR path)."""
-    src_root = package_root / "runtime" / "CALENDAR" / "models" / "artifacts"
-    dest_root = package_root / "artifacts"
-    if dest_root.exists():
-        shutil.rmtree(dest_root)
-    dest_root.mkdir(parents=True)
-    _copy_file(src_root / "registry.json", dest_root / "registry.json")
-    _copy_tree(src_root / ARTIFACT_ID, dest_root / ARTIFACT_ID)
 
 
 def _write_entrypoints(package_root: Path) -> None:
-    bat = f"""@echo off
+    if sys.platform == "win32":
+        bat = f"""@echo off
 setlocal EnableExtensions
 title Orae Aevara v{PRODUCT_VERSION}
 cd /d "%~dp0"
 
 set ORAE_PRODUCT_RUNTIME=release
 set ORAE_UI_MODE=tauri
+set ORAE_PACKAGE_ROOT=%~dp0
 
 echo.
-echo Starting Orae Aevara (WASM release)...
+echo Starting Orae Aevara (offline WASM desktop)...
 echo.
 
-"runtime\\python\\python.exe" "launcher\\orae_aevara_launcher.py" start %*
-set EXITCODE=%ERRORLEVEL%
-if not "%EXITCODE%"=="0" pause
-exit /b %EXITCODE%
+start "" "%~dp0tauri\\{WINDOWS_EXE_NAME}"
+exit /b 0
 """
-    stop_bat = f"""@echo off
+        stop_bat = f"""@echo off
 setlocal EnableExtensions
-cd /d "%~dp0"
-"runtime\\python\\python.exe" "launcher\\orae_aevara_launcher.py" stop
+taskkill /IM {WINDOWS_EXE_NAME} /F >nul 2>&1
+taskkill /IM orae-aevara.exe /F >nul 2>&1
+echo Orae Aevara stopped.
 pause
 """
-    (package_root / "OraeAevara.bat").write_text(bat, encoding="utf-8")
-    (package_root / "stop_orae_aevara.bat").write_text(stop_bat, encoding="utf-8")
-
-    sh = f"""#!/usr/bin/env sh
+        (package_root / "OraeAevara.bat").write_text(bat, encoding="utf-8")
+        (package_root / "stop_orae_aevara.bat").write_text(stop_bat, encoding="utf-8")
+    else:
+        start_sh = f"""#!/usr/bin/env sh
 set -e
 cd "$(dirname "$0")"
 export ORAE_PRODUCT_RUNTIME=release
 export ORAE_UI_MODE=tauri
-exec runtime/python/bin/python3 launcher/orae_aevara_launcher.py start "$@"
+export ORAE_PACKAGE_ROOT="$(pwd)"
+exec ./tauri/{UNIX_BIN_NAME} "$@"
 """
-    stop_sh = """#!/usr/bin/env sh
+        stop_sh = """#!/usr/bin/env sh
 set -e
-cd "$(dirname "$0")"
-exec runtime/python/bin/python3 launcher/orae_aevara_launcher.py stop
+pkill -x OraeAevara 2>/dev/null || true
+pkill -x orae-aevara 2>/dev/null || true
+echo Orae Aevara stopped.
 """
-    (package_root / "OraeAevara.sh").write_text(sh, encoding="utf-8")
-    (package_root / "stop_orae_aevara.sh").write_text(stop_sh, encoding="utf-8")
-
-    _try_build_product_exe(package_root)
-
-
-def _try_build_product_exe(package_root: Path) -> None:
-    """Build OraeAevara.exe with product metadata (Phase 20.7)."""
-    if sys.platform != "win32":
-        return
-    ico = ROOT / "packaging" / "windows" / "OraeAevara.ico"
-    if not ico.is_file():
-        try:
-            subprocess.run(
-                [sys.executable, str(ROOT / "scripts" / "build_app_icon_ico.py")],
-                check=True,
-                cwd=ROOT,
-                capture_output=True,
-            )
-        except (FileNotFoundError, subprocess.CalledProcessError):
-            return
-    try:
-        subprocess.run(
-            [
-                sys.executable,
-                str(ROOT / "scripts" / "build_orae_aevara_exe.py"),
-                "--output",
-                str(package_root / "OraeAevara.exe"),
-            ],
-            check=True,
-            cwd=ROOT,
-            capture_output=True,
-        )
-        print("Built product executable: OraeAevara.exe")
-    except (FileNotFoundError, subprocess.CalledProcessError):
-        pass
+        (package_root / "OraeAevara.sh").write_text(start_sh, encoding="utf-8")
+        (package_root / "stop_orae_aevara_packaged.sh").write_text(stop_sh, encoding="utf-8")
+        for path in (package_root / "OraeAevara.sh", package_root / "stop_orae_aevara_packaged.sh"):
+            path.chmod(0o755)
 
 
-def build_package(*, output_dir: Path, force_embedded: bool) -> Path:
+def build_package(*, output_dir: Path, force_embedded: bool = False) -> Path:
+    del force_embedded  # legacy flag — sealed packages do not embed Python runtime
+
     package_root = output_dir.resolve()
     if package_root.exists():
         shutil.rmtree(package_root)
     package_root.mkdir(parents=True)
 
-    runtime = package_root / "runtime"
-    runtime.mkdir()
-    (package_root / "launcher").mkdir()
     (package_root / "logs").mkdir()
     (package_root / "user").mkdir()
-    (package_root / "frontend").mkdir()
 
-    print("Copying embedded Python...")
-    _ensure_embedded_python(runtime / "python", force_embedded=force_embedded)
-
-    print("Copying runtime source (release — no api/ FastAPI stack)...")
-    _copy_tree(ROOT / "COSMOLOGY", runtime / "COSMOLOGY", ignore=COSMOLOGY_IGNORE)
-    _copy_tree(ROOT / "CALENDAR", runtime / "CALENDAR", ignore=CALENDAR_IGNORE)
-    _copy_tree(ROOT / "CALENDAR_UI_GRID_ADAPTER", runtime / "CALENDAR_UI_GRID_ADAPTER")
-    data_root = runtime / "DATA"
-    data_root.mkdir(parents=True, exist_ok=True)
-    _copy_file(ROOT / "DATA" / "__init__.py", data_root / "__init__.py")
-    _copy_file(ROOT / "DATA" / "paths.py", data_root / "paths.py")
-    _copy_tree(ROOT / "DATA" / "reference" / "elp82b", data_root / "reference" / "elp82b", ignore=DATA_IGNORE)
-
-    print("Copying static frontend...")
-    _ensure_static_frontend(package_root)
-
-    print("Copying launcher...")
-    _copy_file(ROOT / "scripts" / "orae_aevara_launcher.py", package_root / "launcher" / "orae_aevara_launcher.py")
-    _copy_file(ROOT / "scripts" / "runtime_layout.py", package_root / "launcher" / "runtime_layout.py")
-
-    print("Mirroring artifacts manifest layout...")
-    _mirror_artifacts(package_root)
+    print("Staging self-contained desktop Tauri + WASM tree...")
+    copy_desktop_tree_into(package_root)
 
     _write_entrypoints(package_root)
 
     if (ROOT / "README_FIRST_RUN.md").is_file():
-        _copy_file(ROOT / "README_FIRST_RUN.md", package_root / "README_FIRST_RUN.md")
+        shutil.copy2(ROOT / "README_FIRST_RUN.md", package_root / "README_FIRST_RUN.md")
 
-    print(f"\nOrae Aevara package ready: {package_root}")
+    errors = verify_desktop_tree(package_root)
+    if errors:
+        raise RuntimeError(
+            "Sealed desktop package verification failed:\n  " + "\n  ".join(errors)
+        )
+
+    print(f"\nOrae Aevara sealed package ready: {package_root}")
     return package_root
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build OraeAevara distributable package")
+    parser = argparse.ArgumentParser(description="Build OraeAevara self-contained desktop package")
     parser.add_argument(
         "--output-dir",
         type=Path,
         default=ROOT / "dist" / "OraeAevara",
         help="Package output directory (default: dist/OraeAevara)",
     )
-    parser.add_argument("--force-embedded", action="store_true", help="Rebuild embedded Python")
+    parser.add_argument(
+        "--force-embedded",
+        action="store_true",
+        help="ignored (legacy) — sealed packages no longer embed Python",
+    )
     args = parser.parse_args()
-    build_package(output_dir=args.output_dir, force_embedded=args.force_embedded)
+    try:
+        build_package(output_dir=args.output_dir, force_embedded=args.force_embedded)
+    except Exception as exc:  # noqa: BLE001
+        print(f"Package build failed: {exc}", file=sys.stderr)
+        return 1
     return 0
 
 

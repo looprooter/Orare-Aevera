@@ -1,11 +1,36 @@
 # Orae Aevara — Public Release Checklist
 
-**Phase:** 21.3  
-**Product version:** v1.0.1  
-**Date:** 2026-06-27  
-**Purpose:** Pre-flight checklist before making the GitHub repository public and publishing the first release
+**Phase:** 26D.3  
+**Product release:** 1.0.1  
+**Engine contract:** v1  
+**WASM engine:** 1.0.0  
+**Calendar artifact:** calendar_v1-1-1  
+**Purpose:** Pre-flight checklist before publishing a certified release
 
 Use this document as a gate before `git push` to a public remote and before creating GitHub Release `v1.0.1`.
+
+---
+
+## Release certification pipeline
+
+Every public release must pass the **certification gate** in order:
+
+| Step | Command | Output |
+|------|---------|--------|
+| 1. Build | `poetry run python scripts/build_release_all.py` | Platform artifacts under `dist/` |
+| 2. Offline seal | `poetry run python scripts/verify_release_offline_seal.py --write-report --strict` | Validates `dist/release/` |
+| 3. Reproducibility | `poetry run python scripts/verify_release_reproducibility.py` | Manifest stability |
+| 4. CI gate | `poetry run python scripts/ci_release_gate.py --skip-build` | Staged certification |
+| 5. Documentation | `poetry run python scripts/verify_documentation_sync.py` | Doc sync audit |
+
+**Certification artifacts (required):**
+
+- [ ] `dist/release/release_certification.json`
+- [ ] `dist/release/RELEASE_REPORT.md`
+- [ ] `dist/release/v1.0.1/manifest.json`
+- [ ] `dist/release/v1.0.1/signature.txt`
+
+Release is **certified** only when `release_certification.json` reports `"certified": true`.
 
 ---
 
@@ -13,37 +38,62 @@ Use this document as a gate before `git push` to a public remote and before crea
 
 | Item | Status | Notes |
 |------|--------|-------|
-| **README.md** | ✓ Ready | Publication notice, licensing summary, build/run instructions — Phase 21.3 |
-| **LICENSE** | ✓ Ready | Source-available, all-rights-reserved — not OSI open source |
-| **LICENSE.txt** | ✓ Ready | Mirrored for installer / release bundle (Inno Setup `LicenseFile`) |
-| **Release notes** | ✓ Ready | [ORAE_AEVARA_v1_0_1_RELEASE.md](ORAE_AEVARA_v1_0_1_RELEASE.md) |
+| **README.md** | ☐ Verify | Universal WASM architecture, sealed installers, certification pipeline |
+| **README_FIRST_RUN.md** | ☐ Verify | Dev vs end-user modes; no production FastAPI path |
+| **LICENSE** | ✓ Ready | Source-available, all-rights-reserved |
+| **LICENSE.txt** | ✓ Ready | Mirrored for installer bundles |
+| **Release notes** | ☐ Verify | [ORAE_AEVARA_v1_0_1_RELEASE.md](ORAE_AEVARA_v1_0_1_RELEASE.md) |
+| **Architecture history** | ☐ Verify | [ARCHITECTURE_HISTORY.md](ARCHITECTURE_HISTORY.md) |
 | **Third-party attribution** | ✓ Ready | [ORAE_AEVARA_THIRD_PARTY_LICENSES.md](ORAE_AEVARA_THIRD_PARTY_LICENSES.md) |
-| **Documentation index** | ✓ Ready | README links to architecture, packaging, and phase docs |
-| **Screenshots** | ☐ Placeholder | Add Observatory / Calendar screenshots to README or `docs/assets/` before marketing push |
-| **README_FIRST_RUN.md** | ✓ Present | End-user troubleshooting guide |
-| **.gitignore** | ✓ Verified | Ignores `embedded_python/`, `dist/`, embed zip, root scratch |
-| **.gitattributes** | ✓ Added | Line ending normalization (Phase 21.3) |
-| **No secrets in tree** | ☐ Verify | Scan for `.env`, API keys, credentials before public push |
-| **No nested `.git`** | ✓ Resolved | Phase 21.2 removed `AstroApp/.git` |
+| **Documentation sync audit** | ☐ Run | `scripts/verify_documentation_sync.py` |
+| **No secrets in tree** | ☐ Verify | Scan for `.env`, API keys, credentials |
+| **No nested `.git`** | ✓ Resolved | `AstroApp/.git` removed in Phase 21.2 |
 
 ---
 
-## Code
+## Build and verification
 
 | Item | Status | Notes |
 |------|--------|-------|
-| **Builds (source)** | ☐ Run on maintainer host | `poetry install --with api` |
-| **Builds (embedded)** | ☐ Run on Windows host | `packaging/build/build_embedded_python.bat` |
-| **Builds (static UI)** | ☐ Verify present | `frontend/dist/index.html` + observatory + calendar pages |
-| **Builds (package)** | ☐ Run on Windows host | `packaging/build/build_orae_aevara_package.bat` |
-| **Builds (release)** | ☐ Run on Windows host | `packaging/build/build_orae_aevara_release.bat` |
-| **Tests — launcher** | ☐ Run | `poetry run pytest tests/test_orae_aevara_launcher.py -q` |
-| **Tests — static UI** | ☐ Run | `poetry run pytest tests/test_static_ui.py -q` |
-| **Tests — release bundle** | ☐ Run | `poetry run pytest tests/test_release_bundle.py -q` |
-| **Tests — embedded smoke** | ☐ Run | `poetry run python scripts/verify_embedded_runtime.py dist/OraeAevara_staging` |
-| **Package verification** | ☐ Run | `poetry run python scripts/verify_portable_release.py` (when ZIP built) |
-| **Calendar certification** | ✓ Unchanged | Active artifact `calendar_v1-1-1`; no logic changes in 21.3 |
-| **Runtime behavior** | ✓ Unchanged | Phase 21.3 is documentation and legal only |
+| **build_release_all.py** | ☐ Run | Master release orchestrator |
+| **verify_release_offline_seal.py** | ☐ Run | Offline seal + `--write-report` |
+| **verify_release_reproducibility.py** | ☐ Run | Manifest reproducibility |
+| **ci_release_gate.py** | ☐ Run | Full certification gate |
+| **WASM engine built** | ☐ Verify | `dist/wasm/engine.wasm` |
+| **Mobile WASM staged** | ☐ Verify | `AstroApp/assets/wasm/engine.wasm` |
+| **Static frontend (release)** | ☐ Verify | `frontend/dist/` with WASM assets |
+| **Tauri desktop bundle** | ☐ Verify | `dist/desktop-tauri/tauri/OraeAevara[.exe]` |
+| **Windows installer** | ☐ Run (Windows host) | `scripts/build_windows_installer.py` |
+| **Linux AppImage** | ☐ Run (Linux host) | `scripts/build_linux_release.py` |
+| **Android release** | ☐ Run | `scripts/build_android_release.py` |
+| **Release tree staged** | ☐ Verify | `dist/release/v1.0.1/` |
+
+### Deprecated — do not use for v1.0.1 certification
+
+| Deprecated approach | Replacement |
+|---------------------|-------------|
+| Legacy Windows release builder (pre-26D) | `build_release_all.py` |
+| Legacy platform wrapper (`build_all_platforms.py`) | `build_release_all.py` |
+| Legacy packaging manifest under `packaging/` | `dist/release/v1.0.1/manifest.json` |
+| Embedded Python production desktop path | Sealed Tauri + WASM installers |
+| FastAPI-first end-user flow | Offline WASM production runtime |
+
+---
+
+## Tests (certification gate includes)
+
+| Suite | Included in gate |
+|-------|------------------|
+| Engine contract / manifest | ✓ ENGINE CONTRACT stage |
+| Universal WASM runtime | ✓ RUNTIME stage |
+| Installer seal (26D.1) | ✓ PACKAGING / INSTALLER SEAL |
+| Offline seal (26D.2) | ✓ OFFLINE SEAL stage |
+| WASM parity | Optional (skipped when wasmtime unavailable) |
+
+```bash
+poetry run python scripts/ci_release_gate.py --skip-build
+poetry run pytest tests/test_phase26d2_offline_seal.py tests/test_phase26c_p0_universal_wasm.py -q
+```
 
 ---
 
@@ -51,14 +101,24 @@ Use this document as a gate before `git push` to a public remote and before crea
 
 | Item | Status | Notes |
 |------|--------|-------|
-| **Windows Portable** | ☐ Build | `dist/OraeAevara_v1.0.1/OraeAevara_Portable.zip` |
-| **Windows Installer** | ☐ Build | `OraeAevara_Setup.exe` via Inno Setup 6 |
-| **SHA256 checksums** | ☐ Generate | Produced by release builder into release directory |
-| **Version — manifest** | ✓ `1.0.1` | `packaging/runtime_manifest.json` |
-| **Version — installer** | ✓ `1.0.1` | `packaging/windows/OraeAevara.iss` |
-| **Version — release notes** | ✓ v1.0.1 | `docs/ORAE_AEVARA_v1_0_1_RELEASE.md` |
-| **LICENSE.txt in bundle** | ✓ Automated | `scripts/build_orae_aevara_release.py` |
-| **Code signing** | ☐ Optional | Not required for v1.0.1; see [ORAE_AEVARA_CODE_SIGNING.md](ORAE_AEVARA_CODE_SIGNING.md) |
+| **Windows Setup** | ☐ Build | `dist/windows/OraeAevara_Setup.exe` |
+| **Windows Portable** | ☐ Build | `dist/windows/OraeAevara_Portable.zip` |
+| **Linux AppImage** | ☐ Build | `dist/linux/OraeAevara-v1.0.1-x86_64.AppImage` |
+| **Android APK/AAB** | ☐ Build | `dist/android/` |
+| **iOS IPA** | ☐ Build | `dist/ios/` |
+| **SHA256 checksums** | ☐ Verify | `dist/windows/SHA256SUMS.txt` |
+| **Release certification** | ☐ Verify | `dist/release/release_certification.json` |
+| **Human release report** | ☐ Verify | `dist/release/RELEASE_REPORT.md` |
+| **Code signing** | ☐ Optional | See [ORAE_AEVARA_CODE_SIGNING.md](ORAE_AEVARA_CODE_SIGNING.md) |
+
+### Version identity (must match everywhere)
+
+| Field | Value |
+|-------|-------|
+| Product release | **1.0.1** |
+| Engine contract | **v1** |
+| WASM engine | **1.0.0** |
+| Calendar artifact | **calendar_v1-1-1** |
 
 ---
 
@@ -67,65 +127,33 @@ Use this document as a gate before `git push` to a public remote and before crea
 | Item | Status | Notes |
 |------|--------|-------|
 | **Repository visibility** | ☐ Set public | After checklist complete |
-| **Repository description** | ☐ Set | Suggested: *Deterministic Aevaran Observatory and Calendar — source-available v1.0.1* |
-| **Topics** | ☐ Add | Suggested: `astronomy`, `calendar`, `ephemeris`, `fastapi`, `expo`, `windows` |
-| **Default branch** | ☐ Confirm | `master` or `main` — document choice |
-| **Release tag** | ☐ Create | `v1.0.1` annotated tag matching product version |
-| **GitHub Release** | ☐ Publish | Attach portable ZIP, installer, SHA256SUMS, release notes |
-| **Branch protection** | ☐ Document | Recommendations below — configure in GitHub settings |
-| **Issue templates** | ☐ Optional | Future phase |
-| **SECURITY.md** | ☐ Optional | Future phase |
+| **Release tag** | ☐ Create | `v1.0.1` annotated tag |
+| **GitHub Release** | ☐ Publish | Attach platform bundles + `RELEASE_REPORT.md` + certification JSON |
+| **Release description** | ☐ Write | Summarize offline WASM runtime, platforms built, certification status |
 
-### Branch protection recommendations (documentation only)
-
-For the default branch after public launch:
-
-1. **Require pull request reviews** before merge (1 reviewer minimum when collaborators exist)
-2. **Require status checks** — CI pytest + packaging smoke when CI is added
-3. **Restrict force pushes** to default branch
-4. **Do not** allow deletion of default branch
-5. **Signed commits** — optional; not required for v1.0.1 solo maintainer workflow
-
----
-
-## Website
-
-| Item | Status | Notes |
-|------|--------|-------|
-| **Dedicated domain** | ☐ Future | Placeholder — TBD |
-| **GitHub Pages** | ☐ Future | Candidate for documentation mirror |
-| **Cloudflare Pages** | ☐ Future | Candidate for static docs + download redirect |
-| **Release downloads** | ✓ GitHub Releases | Primary distribution channel for v1.0.1 |
-
----
-
-## Legal and licensing
-
-| Item | Status | Notes |
-|------|--------|-------|
-| **Custom LICENSE (not OSI)** | ✓ | [LICENSE](../LICENSE) |
-| **Third-party audit** | ✓ | [ORAE_AEVARA_THIRD_PARTY_LICENSES.md](ORAE_AEVARA_THIRD_PARTY_LICENSES.md) |
-| **Publication notice in README** | ✓ | Source-available, all-rights-reserved |
-| **No accidental OSS license** | ☐ Verify | Ensure no `MIT`/`Apache`/`GPL` file replaces root LICENSE |
+Suggested topics: `astronomy`, `calendar`, `ephemeris`, `wasm`, `tauri`, `expo`, `offline-first`
 
 ---
 
 ## Pre-push command summary
 
 ```bash
-# From repository root (OraeAevara)
+# From repository root
 
-# 1. Targeted verification (Phase 21.3)
-poetry run pytest tests/test_orae_aevara_launcher.py tests/test_static_ui.py tests/test_release_bundle.py -q
+# 1. Full release build (maintainer host)
+poetry run python scripts/build_release_all.py
 
-# 2. Optional full suite (expect live-mode failures under artifact default)
-poetry run pytest tests -q
+# 2. Offline seal + certification report
+poetry run python scripts/verify_release_offline_seal.py --write-report --strict
 
-# 3. Launcher validate (dev tree)
-poetry run python scripts/orae_aevara_launcher.py validate
+# 3. Reproducibility
+poetry run python scripts/verify_release_reproducibility.py
 
-# 4. Windows release build (maintainer host)
-# packaging\build\build_orae_aevara_release.bat
+# 4. CI certification gate
+poetry run python scripts/ci_release_gate.py --skip-build
+
+# 5. Documentation sync audit
+poetry run python scripts/verify_documentation_sync.py
 ```
 
 ---
@@ -141,6 +169,7 @@ poetry run python scripts/orae_aevara_launcher.py validate
 
 ## Related documents
 
-- [ORAE_AEVARA_PHASE21_3_PUBLICATION_AND_LICENSING.md](ORAE_AEVARA_PHASE21_3_PUBLICATION_AND_LICENSING.md)
+- [ARCHITECTURE_HISTORY.md](ARCHITECTURE_HISTORY.md)
 - [ORAE_AEVARA_v1_0_1_RELEASE.md](ORAE_AEVARA_v1_0_1_RELEASE.md)
-- [ORAE_AEVARA_PHASE20_7_DISTRIBUTION.md](ORAE_AEVARA_PHASE20_7_DISTRIBUTION.md)
+- [ORAE_AEVARA_BUILD_PIPELINE.md](ORAE_AEVARA_BUILD_PIPELINE.md)
+- [README.md](../README.md)

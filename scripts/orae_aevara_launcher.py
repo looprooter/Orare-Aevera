@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Phase 20.3 / 20.5 / 20.6 — Orae Aevara product launcher.
+Phase 20.3 / 26D.1 — Orae Aevara product launcher.
 
-Orchestrates embedded (or dev) Python API + static web UI startup/shutdown.
+Dev mode: FastAPI + static UI (and optional Tauri dev shell via npm).
+Release mode: embedded Tauri binary + bundled WASM only (no npm, no Python engine).
 """
 
 from __future__ import annotations
@@ -33,6 +34,11 @@ from runtime_layout import (  # noqa: E402
     STATIC_UI_PAGES,
     RuntimeLayout,
     resolve_layout,
+)
+from tauri_bundle import (  # noqa: E402
+    UNIX_BIN_NAME,
+    WINDOWS_EXE_NAME,
+    resolve_release_launch_binary,
 )
 
 LAYOUT = resolve_layout(_SCRIPT)
@@ -89,6 +95,21 @@ def _static_frontend_wasm_ready() -> bool:
     return wasm.is_file()
 
 
+def _bundled_tauri_exe_name() -> str:
+    return WINDOWS_EXE_NAME if sys.platform == "win32" else UNIX_BIN_NAME
+
+
+def _is_sealed_desktop_package() -> bool:
+    """True when package ships prebuilt Tauri + WASM (no embedded Python runtime)."""
+    binary = LAYOUT.package_root / "tauri" / _bundled_tauri_exe_name()
+    if not binary.is_file():
+        return False
+    embedded_py = LAYOUT.package_root / "runtime" / (
+        "python" if sys.platform == "win32" else "venv"
+    )
+    return not embedded_py.exists()
+
+
 def _embedded_python_ready() -> bool:
     exe = LAYOUT.python_exe
     return exe is not None and exe.is_file()
@@ -127,6 +148,25 @@ def validate_environment(*, for_start: bool = True) -> ValidationResult:
     errors: list[str] = []
     warnings: list[str] = []
     release_runtime = os.environ.get("ORAE_PRODUCT_RUNTIME", "dev").strip().lower() == "release"
+
+    if release_runtime and _is_sealed_desktop_package():
+        if not _static_frontend_ready():
+            errors.append(
+                "Static frontend export missing in sealed package (frontend/dist)."
+            )
+        if not _static_frontend_wasm_ready():
+            errors.append("WASM engine missing from sealed package frontend/dist/assets/wasm/")
+        binary = resolve_release_launch_binary(package_root=LAYOUT.package_root)
+        if binary is None:
+            errors.append(
+                f"Bundled Tauri binary missing: tauri/{_bundled_tauri_exe_name()}"
+            )
+        if for_start and _is_runtime_active():
+            warnings.append(
+                "Orae Aevara may already be running (runtime pid file present). "
+                "Run stop script first if needed."
+            )
+        return ValidationResult(ok=not errors, errors=errors, warnings=warnings)
 
     if LAYOUT.is_embedded:
         LAYOUT.ensure_embedded_runtime_path()
@@ -367,8 +407,35 @@ def _tauri_run_command(tauri_dir: Path, *, release: bool) -> list[str] | None:
     return None
 
 
+def _launch_embedded_tauri_binary(*, env: dict[str, str] | None = None) -> bool:
+    """Launch prebuilt Tauri executable (release installers — no npm/cargo)."""
+    binary = resolve_release_launch_binary(package_root=LAYOUT.package_root)
+    if binary is None:
+        return False
+
+    launch_env = (env if env is not None else os.environ.copy()).copy()
+    launch_env["ORAE_PRODUCT_RUNTIME"] = "release"
+    launch_env["ORAE_UI_MODE"] = "tauri"
+    launch_env["ORAE_PACKAGE_ROOT"] = str(LAYOUT.package_root.resolve())
+
+    try:
+        subprocess.Popen(
+            [str(binary)],
+            cwd=LAYOUT.package_root,
+            env=launch_env,
+            **_popen_kwargs(),
+        )
+        return True
+    except OSError as exc:
+        print(f"error: failed to start bundled Tauri binary: {exc}")
+        return False
+
+
 def _launch_tauri_shell(*, env: dict[str, str] | None = None, release: bool = False) -> bool:
-    """Start native Tauri window (requires npm + Rust toolchain in tauri/)."""
+    """Start native Tauri window."""
+    if release:
+        return _launch_embedded_tauri_binary(env=env)
+
     tauri_dir = _tauri_project_dir()
     config = tauri_dir / "src-tauri" / "tauri.conf.json"
     if not config.is_file():
@@ -529,9 +596,9 @@ def cmd_validate() -> int:
 
 
 def cmd_start_release() -> int:
-    """Release mode — Tauri shell + bundled WASM engine (no FastAPI, no Python engine)."""
+    """Release mode — embedded Tauri binary + bundled WASM (no FastAPI, no npm)."""
     _print_banner()
-    print("Product runtime: release (WASM engine, FastAPI not started)\n")
+    print("Product runtime: release (WASM engine, embedded Tauri binary)\n")
 
     result = validate_environment(for_start=True)
     if not result.ok:
@@ -545,22 +612,20 @@ def cmd_start_release() -> int:
         print("error: Orae Aevara appears to be already running.")
         return 1
 
-    if not _static_frontend_ready():
-        print("error: static frontend missing — run scripts/build_static_frontend.py --runtime-mode release")
-        return 1
-
     if _ui_mode() != "tauri":
         print("error: release mode requires Tauri — set ORAE_UI_MODE=tauri")
         return 1
 
-    LAYOUT.ensure_embedded_runtime_path()
     env = _engine_environment(product_runtime="release")
     if not _verify_wasm_frontend_assets():
         return 1
 
     print("WASM engine assets ready.")
-    if not _launch_tauri_shell(env=env, release=True):
-        print("error: failed to launch Tauri shell")
+    if not _launch_embedded_tauri_binary(env=env):
+        print(
+            "error: bundled Tauri binary not found — rebuild installer with "
+            "scripts/build_tauri_release.py"
+        )
         return 1
 
     _write_runtime(

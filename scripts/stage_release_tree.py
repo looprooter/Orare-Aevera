@@ -16,6 +16,7 @@ from release.artifact_signer import embed_signature_targets
 from release.constants import DIST_MANIFEST, product_release_version, release_tree_root
 from release.installer_config import (
     android_output_dir,
+    desktop_tauri_output_dir,
     ios_output_dir,
     linux_output_dir,
     load_installer_config,
@@ -81,7 +82,13 @@ def stage_release_tree(*, version: str | None = None) -> Path:
             _copy_if_exists(item, ios_dir / item.name)
 
     desktop_dir = root / "desktop-tauri"
-    _copy_if_exists(ROOT / "frontend" / "dist", desktop_dir / "frontend")
+    desktop_src = desktop_tauri_output_dir()
+    if desktop_src.is_dir():
+        _copy_if_exists(desktop_src, desktop_dir)
+    else:
+        desktop_dir.mkdir(parents=True, exist_ok=True)
+        _copy_if_exists(ROOT / "frontend" / "dist", desktop_dir / "frontend" / "dist")
+        _copy_if_exists(ROOT / "dist" / "wasm" / "engine.wasm", desktop_dir / "engine.wasm")
 
     windows_dir = root / "windows"
     windows_src = windows_output_dir()

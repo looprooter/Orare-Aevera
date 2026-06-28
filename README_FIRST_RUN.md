@@ -1,252 +1,188 @@
 # Orae Aevara — First Run Guide
 
-Welcome to **Orae Aevara v1.0.1**, a deterministic astronomy, calendar, and observatory application.
+Welcome to **Orae Aevara v1.0.1** — a deterministic, offline-first astronomy, calendar, and observatory application.
 
-This guide assumes you have never used this repository before.
+This guide covers **two modes only**: developers working from source, and end users running a certified release.
 
 ---
 
-## What you are running
+## Version identity
 
-Orae Aevara is a **Python API** plus a **pre-built static web UI**:
+| Field | Value |
+|-------|-------|
+| Product release | **1.0.1** |
+| Engine contract | **v1** |
+| WASM engine | **1.0.0** |
+| Calendar artifact | **calendar_v1-1-1** |
 
-| Component | Role |
-|-----------|------|
-| **Python API (FastAPI)** | Cosmology engine + certified calendar artifact (`calendar_v1-1-1`) + static frontend host |
-| **Static frontend** | Observatory and Calendar tabs in your system browser |
+---
 
-The unified launcher starts the API (which serves the UI) and opens your browser.
+## End user (production release)
+
+### What you get
+
+A **sealed desktop or mobile application** that runs entirely offline:
+
+- Embedded **Tauri** native shell (desktop) or **Expo** native shell (mobile)
+- Bundled **`engine.wasm`** — universal production runtime
+- Static UI with Observatory and Calendar tabs
+- Certified calendar artifact `calendar_v1-1-1` baked into the WASM golden-replay path
+
+No Python. No FastAPI. No local web server. No npm. No network required.
+
+### Requirements
+
+**None.** Install the release bundle for your platform and launch the application.
+
+| Platform | Launch |
+|----------|--------|
+| **Windows** | `OraeAevara.exe` or Start Menu shortcut after installer |
+| **Linux** | AppImage or `OraeAevara.sh` inside the package |
+| **Android / iOS** | Install the release APK/IPA from GitHub Releases |
+
+### First launch
+
+1. Install or extract the release artifact.
+2. Double-click / tap **Orae Aevara**.
+3. The Observatory opens in a native window. Switch to the Calendar tab in the UI.
+
+The application validates bundled WASM assets and release signatures at startup. If verification fails, reinstall from the official release bundle.
+
+### Stopping the application
+
+- **Windows:** Close the window, or run `stop_orae_aevara.bat` in the install folder.
+- **Linux:** Close the window, or run `stop_orae_aevara_packaged.sh`.
+- **Mobile:** Close the app normally.
+
+### Troubleshooting (end user)
+
+| Issue | Action |
+|-------|--------|
+| Application does not start | Reinstall from the official release; do not mix files from different versions |
+| “Desktop runtime missing” | Reinstall — the Tauri binary must ship inside `tauri/` |
+| “WASM engine missing” | Reinstall — `engine.wasm` must be bundled in the release |
+| Offline features unavailable | Ensure you installed a **release** build, not a developer source tree |
+
+For release notes see [docs/ORAE_AEVARA_v1_0_1_RELEASE.md](docs/ORAE_AEVARA_v1_0_1_RELEASE.md).
+
+---
+
+## Developer (from source)
+
+### What you are running
+
+Developers use the **Python reference engine** behind **FastAPI** for iteration, plus optional **Expo** / **Tauri dev shell** for UI work. This is **not** the production runtime path.
 
 ```
-Launcher → FastAPI (127.0.0.1:8000) → Static UI + Calendar Artifact + Cosmology
+Dev launcher → FastAPI → Python reference engine → COSMOLOGY / CALENDAR
+                      ↘ static UI (browser or Tauri dev window)
 ```
 
-**No Expo, Metro, or Node.js is required at runtime.**
+Production builds use `engine.wasm` only. See [README.md](README.md) for the production architecture diagram.
 
----
+### Requirements
 
-## Prerequisites (end users)
+| Tool | Purpose |
+|------|---------|
+| **Python 3.10+** | Reference engine, build scripts |
+| **Poetry** | Dependency management |
+| **Node.js 18+** | AstroApp / static frontend rebuild |
+| **Rust** (optional) | Tauri shell build on build host only |
 
-| Tool | Minimum | Install |
-|------|---------|---------|
-| **Python** | 3.10+ | https://www.python.org/downloads/ |
-| **Poetry** | 1.2+ | https://python-poetry.org/docs/#installation |
-
-The release includes a production web export at `frontend/dist/`. You do **not** need Node.js unless you are rebuilding the UI from source.
-
----
-
-## Installation (one time)
-
-### 1. Get the repository
-
-Clone or copy the full `OraeAevara` repository folder to your machine.
-
-### 2. Install Python dependencies
-
-From the repository root:
+### One-time setup
 
 ```bash
+git clone <repository-url>
+cd OraeAevara
 poetry install --with api
 ```
 
-### 3. Verify certified artifact (should already be present)
-
-The release includes a pre-built calendar artifact at:
+Certified calendar artifact (already in tree):
 
 ```
 CALENDAR/models/artifacts/calendar_v1-1-1/
-```
-
-Registry pointer:
-
-```
 CALENDAR/models/artifacts/registry.json  →  "current": "calendar_v1-1-1"
 ```
 
-You do **not** need to rebuild artifacts or run certification tests to use the app.
-
-### 4. Optional — validate before launch
+Validate the dev environment:
 
 ```bash
 poetry run python scripts/orae_aevara_launcher.py validate
 ```
 
----
+### Launch (development)
 
-## First launch
-
-### Windows
-
-Double-click:
-
-```
-start_orae_aevara.bat
-```
-
-Or from Command Prompt / PowerShell in the repo root:
-
-```bat
-start_orae_aevara.bat
-```
-
-### macOS / Linux
+**Browser + FastAPI (default dev):**
 
 ```bash
-chmod +x start_orae_aevara.sh stop_orae_aevara.sh
+# Windows
+start_orae_aevara.bat
+
+# Linux / macOS
 ./start_orae_aevara.sh
 ```
 
-### What happens
-
-1. Validates Poetry, static frontend export, artifact bundle, and reference data
-2. Sets calendar mode to **artifact**
-3. Starts the Python API on `http://127.0.0.1:8000` with the static UI mounted
-4. Waits until `GET /health` succeeds
-5. Verifies `GET /observatory` and opens your system browser
-
-You should see a startup summary similar to:
-
-```
-Orae Aevara v1.0.1
-
-Calendar Artifact:
-  calendar_v1-1-1 ✓
-
-Calendar Mode:
-  artifact ✓
-
-Python API:
-  running ✓
-
-Observatory:
-  ready ✓
-
-Frontend:
-  static UI ready ✓
-```
-
-### Using the app
-
-| URL | Purpose |
-|-----|---------|
-| http://127.0.0.1:8000/observatory | Aevaran Observatory (default) |
-| http://127.0.0.1:8000/calendar | Aevaran Calendar |
-| http://127.0.0.1:8000/health | API health check |
-
----
-
-## Stopping the application
-
-### Windows
-
-Double-click `stop_orae_aevara.bat`  
-—or— press `Ctrl+C` in the launcher window.
-
-### macOS / Linux
+**Native Tauri dev window (FastAPI backend still required in dev):**
 
 ```bash
-./stop_orae_aevara.sh
+start_orae_aevara_tauri.bat    # Windows
+./start_orae_aevara_tauri.sh   # Linux / macOS
 ```
 
-The stop script terminates only processes started by the Orae Aevara launcher (tracked in `.orae_aevara/runtime.json`).
-
----
-
-## Rebuilding the frontend (developers only)
-
-If you change UI code under `AstroApp/`, rebuild the static export before launching:
+**Expo mobile dev:**
 
 ```bash
-cd AstroApp && npm install && cd ..
-poetry run python scripts/build_static_frontend.py
+cd AstroApp
+npm install
+npx expo start
 ```
 
-Or use `packaging/build/build_static_frontend.bat` / `packaging/build/build_static_frontend.sh`.
+Set `EXPO_PUBLIC_RUNTIME_MODE=dev` for HTTP transport to the FastAPI reference engine.
 
-The build bakes `EXPO_PUBLIC_COSMIC_API_URL` into the bundle (default `http://127.0.0.1:8000`). Override at build time:
+### Stop (development)
 
 ```bash
-EXPO_PUBLIC_COSMIC_API_URL=http://127.0.0.1:8000 poetry run python scripts/build_static_frontend.py
+stop_orae_aevara.bat    # Windows
+./stop_orae_aevara.sh   # Linux / macOS
 ```
 
----
+Or press `Ctrl+C` in the launcher window.
 
-## Troubleshooting
-
-### “Poetry is not installed or not on PATH”
-
-Install Poetry and restart your terminal. Verify:
+### Rebuild static frontend (after UI changes)
 
 ```bash
-poetry --version
+poetry run python scripts/build_static_frontend.py --runtime-mode release
 ```
 
-### “Python API dependencies missing”
+Release-mode export bakes WASM paths for production/Tauri — use this before packaging.
+
+### Release build (maintainers)
 
 ```bash
-poetry install --with api
+poetry run python scripts/build_release_all.py
+poetry run python scripts/verify_release_offline_seal.py --write-report --strict
+poetry run python scripts/ci_release_gate.py --skip-build
 ```
 
-### “Static frontend export missing”
+Outputs certification artifacts under `dist/release/`. See [docs/ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md](docs/ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md).
 
-Run the developer build (requires Node.js 18+):
+### Troubleshooting (developer)
 
-```bash
-cd AstroApp && npm install && cd ..
-poetry run python scripts/build_static_frontend.py
-```
-
-### “Certified artifact folder missing”
-
-The `calendar_v1-1-1` bundle must be present under `CALENDAR/models/artifacts/`.  
-Contact your distributor or rebuild using ops scripts (not required for normal users).
-
-### “Artifact registry current is … expected calendar_v1-1-1”
-
-```bash
-poetry run python scripts/promote_calendar_artifact.py calendar_v1-1-1
-```
-
-### “API did not become healthy in time”
-
-- Port **8000** may be in use by another application.
-- Stop other servers or run `stop_orae_aevara.bat` / `.sh` first.
-- Check firewall settings for local connections.
-
-### Calendar or Observatory shows “Cannot reach Cosmic API”
-
-The static UI is built with `EXPO_PUBLIC_COSMIC_API_URL=http://127.0.0.1:8000`.  
-If you serve the API on a different host or port, rebuild the frontend with the matching URL.
-
-### “Orae Aevara appears to be already running”
-
-```bash
-poetry run python scripts/orae_aevara_launcher.py stop
-```
-
-Then start again.
-
----
-
-## Manual startup (advanced)
-
-**Single process — API + static UI**
-
-```bash
-export ORACLE_CALENDAR_MODE=artifact
-export ORAE_STATIC_FRONTEND_DIR="$(pwd)/frontend/dist"
-poetry run uvicorn api.server:app --host 127.0.0.1 --port 8000
-```
-
-Open http://127.0.0.1:8000/observatory in your browser.
+| Issue | Action |
+|-------|--------|
+| Poetry not found | Install from https://python-poetry.org/ |
+| Missing API dependencies | `poetry install --with api` |
+| Static frontend missing | `poetry run python scripts/build_static_frontend.py` |
+| Tauri dev shell fails | Install Rust + run `cd tauri && npm install` (build host only) |
+| Port conflict in dev | Run stop script first; another process may hold the dev API port |
+| Already running | `poetry run python scripts/orae_aevara_launcher.py stop` |
 
 ---
 
 ## More documentation
 
-- [Phase 20.5 static frontend packaging](docs/ORAE_AEVARA_PHASE20_5_STATIC_FRONTEND.md)
-- [Runtime dependencies](docs/ORAE_AEVARA_RUNTIME_DEPENDENCIES.md)
-- [Packaging inventory](docs/ORAE_AEVARA_PACKAGING_INVENTORY.md)
-- [Build pipeline](docs/ORAE_AEVARA_BUILD_PIPELINE.md)
-- [AstroApp README](AstroApp/README.md)
+- [README.md](README.md) — project overview and architecture
+- [docs/ARCHITECTURE_HISTORY.md](docs/ARCHITECTURE_HISTORY.md) — legacy FastAPI-first evolution
+- [tauri/README_TAURI.md](tauri/README_TAURI.md) — Tauri native shell
+- [mobile/README.md](mobile/README.md) — Android / iOS WASM runtime
+- [docs/ORAE_AEVARA_BUILD_PIPELINE.md](docs/ORAE_AEVARA_BUILD_PIPELINE.md) — build pipeline

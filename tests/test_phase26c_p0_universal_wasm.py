@@ -59,7 +59,9 @@ class UniversalWasmRuntimeP0Tests(unittest.TestCase):
         text = (ROOT / "scripts" / "orae_aevara_launcher.py").read_text(encoding="utf-8")
         self.assertNotIn('"-m", "engine.query"', text)
         self.assertIn("_verify_wasm_frontend_assets", text)
-        self.assertIn("engine.wasm", text)
+        self.assertIn("_launch_embedded_tauri_binary", text)
+        release_block = text.split("def cmd_start_release")[1].split("def cmd_start")[0]
+        self.assertNotIn("_ensure_tauri_npm_deps", release_block)
 
     def test_static_frontend_stages_wasm_for_desktop(self) -> None:
         text = (ROOT / "scripts" / "build_static_frontend.py").read_text(encoding="utf-8")

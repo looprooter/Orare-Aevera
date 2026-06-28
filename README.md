@@ -1,14 +1,24 @@
 # Orae Aevara
 
-**Release:** v1.0.1 · **Platform:** Windows x64 (portable + installer) · **Status:** First public release candidate
+**Product release:** v1.0.1 · **Engine contract:** v1 · **WASM engine:** 1.0.0 · **Calendar artifact:** `calendar_v1-1-1`
 
-> **Publication notice.** Orae Aevara is published under a **source-available, all-rights-reserved** model. The repository is public to provide transparency into the implementation. You may access and inspect the source through ordinary repository hosting (including the temporary copies that entails). Modification, redistribution, derivative works, and commercial use are **not** currently authorized without explicit written permission. See [LICENSE](LICENSE).
+> **Publication notice.** Orae Aevara is published under a **source-available, all-rights-reserved** model. The repository is public to provide transparency into the implementation. Modification, redistribution, derivative works, and commercial use are **not** currently authorized without explicit written permission. See [LICENSE](LICENSE).
 
 ---
 
 ## What Orae Aevara is
 
-**Orae Aevara** is a deterministic **Aevaran Observatory and Calendar** platform. Given a single continuous atomic time coordinate (seconds since the Mayan epoch), the system computes a coherent astronomical state — solar and lunar positions, Earth orientation, planetary ephemerides — and derives a certified calendar presentation from that physics layer.
+**Orae Aevara** is a deterministic **Aevaran Observatory and Calendar** platform — an offline-first desktop and mobile application built on a **universal WASM production runtime** and **Engine Contract v1**.
+
+Given a single continuous atomic time coordinate (seconds since the Mayan epoch), the system computes a coherent astronomical state — solar and lunar positions, Earth orientation, planetary ephemerides — and derives a certified calendar presentation from that physics layer.
+
+| Property | Description |
+|----------|-------------|
+| **Deterministic engine** | Same input → same output; golden-replay WASM in production |
+| **Offline-first** | Production builds require no network, no local server, no toolchain |
+| **Engine Contract v1** | `{ "op", "params" }` JSON envelope — frozen public API |
+| **Cross-platform releases** | Windows, Linux, Android, iOS, sealed desktop Tauri shell |
+| **Release certification** | Signed manifests, offline seal, CI release gate |
 
 The product is **not** a generic calendar app or a fitted ephemeris lookup table. It is a **time-to-cosmos mapping engine** with a frozen, certified calendar artifact for end-user performance.
 
@@ -16,93 +26,99 @@ The product is **not** a generic calendar app or a fitted ephemeris lookup table
 |-------|---------|------|
 | **Cosmology** | `COSMOLOGY/` | Physical state engine (VSOP87B, ELP lunar theory, IAU precession/nutation) |
 | **Calendar** | `CALENDAR/` | Structure compiler: events → cycles → panels → certified artifact |
+| **Engine** | `engine/` + `wasm/` | Contract v1 routing; production = `engine.wasm` |
+| **UI** | `AstroApp/` → `frontend/dist/` | Expo/React source; static export for desktop; native mobile shells |
+| **API** | `api/` | **Development only** — FastAPI reference host for debugging |
 | **Data** | `DATA/` | Reference ephemeris coefficients, Horizons validation vectors |
-| **API** | `api/` | FastAPI server — cosmology live routes, calendar artifact routes, static UI host |
-| **UI** | `AstroApp/` → `frontend/dist/` | Expo/React source; production builds export static web UI |
 | **Divination** | `DIVINATION/` | Future symbolic layer (skeleton; not on v1.0.1 runtime path) |
 
-Scientific focus: **reproducible astronomical computation** from first principles, with explicit separation between physics (COSMOLOGY), calendar policy (CALENDAR), and presentation (AstroApp). Observatory cross-checks compare engine output against frozen NASA/JPL Horizons exports without modifying engine math.
+Scientific focus: **reproducible astronomical computation** from first principles, with explicit separation between physics (COSMOLOGY), calendar policy (CALENDAR), and presentation (AstroApp).
 
 ---
 
-## Repository philosophy
+## Architecture
 
-This repository is **public for transparency**, not as an open-source grant of rights.
+Orae Aevara has two distinct runtime modes. **Production** never executes Python engine code or FastAPI. **Development** uses the Python reference engine behind FastAPI for iteration and parity testing.
 
-| Goal | Status |
-|------|--------|
-| Public source code | ✓ This repository |
-| Public documentation | ✓ `docs/` |
-| Public binaries | ✓ GitHub Releases (Windows portable + installer) |
-| Full implementation transparency | ✓ Certified artifact, engine, and UI source inspectable |
-
-Orae Aevara is **not** released under an OSI-approved open-source license at this stage. Future relicensing remains possible. Third-party libraries embedded in release builds retain their own licenses — see [docs/ORAE_AEVARA_THIRD_PARTY_LICENSES.md](docs/ORAE_AEVARA_THIRD_PARTY_LICENSES.md).
-
----
-
-## Platform support
-
-| Platform | v1.0.1 | Notes |
-|----------|--------|-------|
-| **Windows x64** | ✓ Supported | Portable ZIP + Inno Setup installer; embedded CPython runtime |
-| **macOS / Linux (dev)** | Partial | Source runs via Poetry; launcher scripts provided; no packaged release |
-| **Android** | Planned | Expo source present; APK packaging deferred |
-
-**System requirements (Windows release):** Windows 10+ (64-bit), ~200 MB disk, local loopback (`127.0.0.1:8000`). No internet required for normal use.
-
----
-
-## Architecture overview
+### Development
 
 ```
-atomic time t (Mayan epoch)
-    → COSMOLOGY.compute_state(t)  → CosmicState
-    → CALENDAR (artifact mode)      → certified month panels (calendar_v1-1-1)
-    → AstroApp (static export)      → Observatory + Calendar tabs
+UI (Expo / static export / Tauri dev shell)
+        ↓
+   FastAPI (api/)
+        ↓
+Python Reference Engine (engine/)
+        ↓
+     COSMOLOGY
+        ↓
+     CALENDAR
 ```
 
-**Certified runtime path (v1.0.1):** The launcher sets `ORACLE_CALENDAR_MODE=artifact`. The UI reads pre-compiled calendar panels from `CALENDAR/models/artifacts/calendar_v1-1-1/` (444 dynamic month panels). Live cosmology computation powers the Observatory tab via `/cosmology/live`.
+Set `ORAE_PRODUCT_RUNTIME=dev` (default in dev scripts). Requires Poetry, Node.js, and optionally Rust for Tauri shell builds.
 
-**Top-level layout:**
+### Production
 
 ```
-OraeAevara/                    ← repository root on disk
-├── COSMOLOGY/                 The Aevaran Engine — physical state
-├── CALENDAR/                  Calendar compiler + certified artifact
-├── DIVINATION/                Meaning layers (future)
-├── DATA/                      ELP coefficients, Horizons snapshots
-├── AstroApp/                  UI source (Expo / React Native)
-├── api/                       HTTP API + static UI mount
-├── frontend/dist/             Production static web export
-├── packaging/                 Release manifest, build wrappers, installer
-├── scripts/                   Launcher, builders, verification
-├── tests/                     Regression + certification tests
-├── docs/                      Architecture, phase reports, publication docs
-└── legacy/                    Archived phase docs, historical artifacts
+UI (Tauri / Expo native / static export)
+        ↓
+   engine.wasm
+        ↓
+  Engine Contract v1
+        ↓
+COSMOLOGY (golden reference)
+        ↓
+     CALENDAR
 ```
 
-For the current directory map after Phase 21.2 stabilization, see [docs/ORAE_AEVARA_REPOSITORY_STRUCTURE.md](docs/ORAE_AEVARA_REPOSITORY_STRUCTURE.md).
+Set `ORAE_PRODUCT_RUNTIME=release`. End-user installers ship **embedded Tauri binary + WASM + static frontend**. Mobile ships **bundled `engine.wasm`**. No HTTP backend, no Python subprocess, no npm at runtime.
+
+### Sealed desktop installer layout
+
+```
+OraeAevara/
+├── tauri/OraeAevara[.exe]     ← embedded native shell
+├── frontend/dist/             ← static WASM UI
+├── assets/engine.wasm
+├── release/release_manifest.json
+├── release/signature.txt
+└── OFFLINE_ONLY.flag
+```
+
+See [docs/ARCHITECTURE_HISTORY.md](docs/ARCHITECTURE_HISTORY.md) for the evolution from FastAPI-first packaging to universal WASM and release certification.
 
 ---
 
-## Quick start — end users (Windows release)
+## Platform support (v1.0.1)
 
-Download **OraeAevara_Portable.zip** or **OraeAevara_Setup.exe** from [GitHub Releases](https://github.com/PLACEHOLDER/orae-aevara/releases) *(update URL when published)*.
+| Platform | Status | Runtime |
+|----------|--------|---------|
+| **Windows x64** | Supported | Sealed installer + portable ZIP (Tauri + WASM) |
+| **Linux x64** | Supported | AppImage / Flatpak (Tauri + WASM) |
+| **Android** | Supported | Expo + bundled `engine.wasm` |
+| **iOS** | Supported | Expo + bundled `engine.wasm` |
+| **macOS (dev)** | Partial | Source runs via Poetry; no certified release bundle |
 
-1. **Portable:** Extract the ZIP and double-click `OraeAevara.exe`
-2. **Installed:** Run the installer, then launch from the Start Menu
-3. Your browser opens the **Observatory** at `http://127.0.0.1:8000/observatory`
-4. Switch to the **Calendar** tab at `/calendar`
-
-No Poetry, pip, Node.js, or Expo is required for the release build.
-
-See [README_FIRST_RUN.md](README_FIRST_RUN.md) for troubleshooting and [docs/ORAE_AEVARA_v1_0_1_RELEASE.md](docs/ORAE_AEVARA_v1_0_1_RELEASE.md) for release notes.
+**End-user requirements:** None beyond the installed application. No Python, Node.js, Rust, or network connection required for normal use.
 
 ---
 
-## Quick start — developers (from source)
+## Quick start — end users
 
-**Prerequisites:** Python 3.10+, Poetry 1.2+. Node.js 18+ only if rebuilding the UI.
+Download **OraeAevara_Setup.exe**, **OraeAevara_Portable.zip**, or platform bundle from [GitHub Releases](https://github.com/PLACEHOLDER/orae-aevara/releases) *(update URL when published)*.
+
+1. Install or extract the release bundle.
+2. Launch **Orae Aevara** (Start Menu, desktop shortcut, or `OraeAevara.exe` / `OraeAevara.sh`).
+3. The application opens offline — Observatory and Calendar tabs run entirely from bundled WASM.
+
+No server setup, no browser URL, no dependency installation.
+
+See [README_FIRST_RUN.md](README_FIRST_RUN.md) for troubleshooting.
+
+---
+
+## Quick start — developers
+
+**Prerequisites:** Python 3.10+, [Poetry](https://python-poetry.org/), Node.js 18+ (UI rebuild), Rust optional (Tauri/WASM build host).
 
 ```bash
 git clone https://github.com/PLACEHOLDER/orae-aevara.git
@@ -111,11 +127,12 @@ cd OraeAevara
 poetry install --with api
 poetry run python scripts/orae_aevara_launcher.py validate
 
-# Windows
-start_orae_aevara.bat
+# Dev mode — FastAPI + browser or Tauri dev shell
+start_orae_aevara.bat          # Windows
+./start_orae_aevara.sh         # Linux / macOS
 
-# macOS / Linux
-./start_orae_aevara.sh
+# Tauri dev shell (native window, FastAPI backend)
+start_orae_aevara_tauri.bat
 ```
 
 **Run tests:**
@@ -127,28 +144,55 @@ poetry run pytest tests -q
 **Rebuild static UI** (after editing `AstroApp/`):
 
 ```bash
-cd AstroApp && npm install && cd ..
-poetry run python scripts/build_static_frontend.py
+poetry run python scripts/build_static_frontend.py --runtime-mode release
 ```
-
-Build wrappers are under `packaging/build/`. See [docs/ORAE_AEVARA_BUILD_PIPELINE.md](docs/ORAE_AEVARA_BUILD_PIPELINE.md).
 
 ---
 
-## Build a Windows release (maintainers)
+## Build pipeline (maintainers)
 
-From a Windows build host with Poetry, Node.js, .NET Framework (`csc.exe`), and optionally Inno Setup 6:
+Single authoritative release orchestrator:
 
-```bat
-packaging\build\build_embedded_python.bat
-packaging\build\build_static_frontend.bat
-packaging\build\build_orae_aevara_package.bat
-packaging\build\build_orae_aevara_release.bat
+```
+scripts/build_release_all.py
+        ↓
+scripts/verify_release_offline_seal.py
+        ↓
+scripts/verify_release_reproducibility.py
+        ↓
+scripts/ci_release_gate.py
+        ↓
+Signed Release
+  ├── dist/release/v1.0.1/
+  ├── dist/release/release_certification.json
+  └── dist/release/RELEASE_REPORT.md
 ```
 
-Output: `dist/OraeAevara_v1.0.1/` — portable ZIP, SHA256 checksums, release notes, and installer (when ISCC is available).
+```bash
+# Full release build (platform-specific steps run on matching host)
+poetry run python scripts/build_release_all.py
 
-See [docs/ORAE_AEVARA_PHASE20_7_DISTRIBUTION.md](docs/ORAE_AEVARA_PHASE20_7_DISTRIBUTION.md).
+# Verify offline seal + write certification report
+poetry run python scripts/verify_release_offline_seal.py --write-report --strict
+
+# CI certification gate
+poetry run python scripts/ci_release_gate.py --skip-build
+```
+
+See [docs/ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md](docs/ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md) and [docs/ORAE_AEVARA_BUILD_PIPELINE.md](docs/ORAE_AEVARA_BUILD_PIPELINE.md).
+
+---
+
+## Version identity
+
+| Field | Value |
+|-------|-------|
+| Product release | **1.0.1** |
+| Engine contract | **v1** |
+| WASM engine | **1.0.0** |
+| Calendar artifact | **calendar_v1-1-1** |
+
+Authoritative constants: `engine/engine_version.py`.
 
 ---
 
@@ -157,24 +201,9 @@ See [docs/ORAE_AEVARA_PHASE20_7_DISTRIBUTION.md](docs/ORAE_AEVARA_PHASE20_7_DIST
 | Document | Purpose |
 |----------|---------|
 | [LICENSE](LICENSE) | Orae Aevara source-available, all-rights-reserved terms |
-| [docs/ORAE_AEVARA_THIRD_PARTY_LICENSES.md](docs/ORAE_AEVARA_THIRD_PARTY_LICENSES.md) | Attribution for embedded CPython, Python packages, Expo/React, and reference data |
+| [docs/ORAE_AEVARA_THIRD_PARTY_LICENSES.md](docs/ORAE_AEVARA_THIRD_PARTY_LICENSES.md) | Attribution for embedded runtimes, Expo/React, reference data |
 
-**Summary:** Copyright © 2026 Orae Aevara Project. All rights reserved. Source is published for inspection via repository hosting only. No other permission is granted to copy, reproduce, modify, distribute, sublicense, commercialize, create derivative works from, or otherwise exploit this software without explicit written permission.
-
----
-
-## Naming conventions
-
-| Form | Usage |
-|------|-------|
-| **Orae Aevara** | Product name, user-facing strings, installer, documentation titles |
-| **OraeAevara** | File and executable names (`OraeAevara.exe`, `OraeAevara_Portable.zip`), GitHub repo slug candidate |
-| **Orae_Aevara** | Documentation filenames (`ORAE_AEVARA_*.md`), internal phase identifiers |
-| **OraeAevara** (folder) | Repository root on disk (renamed from historical `Oracle_LLM/`) |
-| **oracle-llm** | Poetry package name in `pyproject.toml` (historical; not renamed in v1.0.1) |
-| **Aevara / Aevaran** | Architectural lineage terms (engine, calendar, epoch) |
-
-Folder renames are deferred to a future phase. See [docs/ORAE_AEVARA_PHASE21_3_PUBLICATION_AND_LICENSING.md](docs/ORAE_AEVARA_PHASE21_3_PUBLICATION_AND_LICENSING.md) § Naming.
+**Summary:** Copyright © 2026 Orae Aevara Project. All rights reserved.
 
 ---
 
@@ -182,15 +211,13 @@ Folder renames are deferred to a future phase. See [docs/ORAE_AEVARA_PHASE21_3_P
 
 | Topic | Document |
 |-------|----------|
-| Repository layout | [ORAE_AEVARA_REPOSITORY_STRUCTURE.md](docs/ORAE_AEVARA_REPOSITORY_STRUCTURE.md) |
-| Runtime dependencies | [ORAE_AEVARA_RUNTIME_DEPENDENCIES.md](docs/ORAE_AEVARA_RUNTIME_DEPENDENCIES.md) |
-| Packaging inventory | [ORAE_AEVARA_PACKAGING_INVENTORY.md](docs/ORAE_AEVARA_PACKAGING_INVENTORY.md) |
-| Build pipeline | [ORAE_AEVARA_BUILD_PIPELINE.md](docs/ORAE_AEVARA_BUILD_PIPELINE.md) |
-| Embedded runtime | [ORAE_AEVARA_PHASE20_6_EMBEDDED_RUNTIME.md](docs/ORAE_AEVARA_PHASE20_6_EMBEDDED_RUNTIME.md) |
-| Static frontend | [ORAE_AEVARA_PHASE20_5_STATIC_FRONTEND.md](docs/ORAE_AEVARA_PHASE20_5_STATIC_FRONTEND.md) |
-| Release notes v1.0.1 | [ORAE_AEVARA_v1_0_1_RELEASE.md](docs/ORAE_AEVARA_v1_0_1_RELEASE.md) |
+| First run (dev + end user) | [README_FIRST_RUN.md](README_FIRST_RUN.md) |
+| Architecture history | [ARCHITECTURE_HISTORY.md](docs/ARCHITECTURE_HISTORY.md) |
 | Public release checklist | [ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md](docs/ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md) |
-| Phase 21.3 (publication) | [ORAE_AEVARA_PHASE21_3_PUBLICATION_AND_LICENSING.md](docs/ORAE_AEVARA_PHASE21_3_PUBLICATION_AND_LICENSING.md) |
+| Build pipeline | [ORAE_AEVARA_BUILD_PIPELINE.md](docs/ORAE_AEVARA_BUILD_PIPELINE.md) |
+| Tauri desktop shell | [tauri/README_TAURI.md](tauri/README_TAURI.md) |
+| Mobile (Android/iOS) | [mobile/README.md](mobile/README.md) |
+| Release notes v1.0.1 | [ORAE_AEVARA_v1_0_1_RELEASE.md](docs/ORAE_AEVARA_v1_0_1_RELEASE.md) |
 | Cosmology engine | [COSMOLOGY/README.md](COSMOLOGY/README.md) |
 | Calendar compiler | [CALENDAR/README.md](CALENDAR/README.md) |
 | UI source | [AstroApp/README.md](AstroApp/README.md) |
@@ -199,10 +226,4 @@ Folder renames are deferred to a future phase. See [docs/ORAE_AEVARA_PHASE21_3_P
 
 ## Website
 
-A dedicated project website is **planned** (domain TBD). GitHub Pages or Cloudflare Pages may host documentation mirrors in a future phase. Release binaries are distributed via **GitHub Releases** for v1.0.1.
-
----
-
-## Version
-
-**Product version:** v1.0.1 · **Certified artifact:** `calendar_v1-1-1` · **Manifest:** [packaging/runtime_manifest.json](packaging/runtime_manifest.json)
+A dedicated project website is **planned** (domain TBD). Release binaries are distributed via **GitHub Releases** for v1.0.1.

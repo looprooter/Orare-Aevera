@@ -84,5 +84,9 @@ def ios_output_dir() -> Path:
     return ROOT / "dist" / "ios"
 
 
+def desktop_tauri_output_dir() -> Path:
+    return ROOT / "dist" / "desktop-tauri"
+
+
 def windows_staging_dir() -> Path:
     return ROOT / "dist" / "OraeAevara_staging"

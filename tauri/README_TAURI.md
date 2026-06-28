@@ -1,112 +1,101 @@
-# Orae Aevara — Tauri Native Desktop Shell (Phase 24 / 26B)
+# Orae Aevara — Tauri Native Desktop Shell
 
-**Product version:** v1.0.1  
-**Scope:** Native window — production engine runtime is **WASM only** (Phase 26B)
-
----
-
-## What this is
-
-The `tauri/` directory adds a **native desktop shell** around the Orae Aevara UI. The certified calendar artifact and Engine Contract v1 are unchanged.
-
-| Layer | Role |
-|-------|------|
-| **Static UI** (`frontend/dist/`) | Expo export — loads bundled `engine.wasm` in release mode |
-| **WASM engine** (`dist/wasm/engine.wasm`) | Production execution layer (Contract v1) |
-| **Tauri** (`tauri/src-tauri/`) | Native window hosting the static UI |
-
-**Dev mode** may still use FastAPI on `127.0.0.1:8000` for debugging. **Release builds** do not depend on HTTP or FastAPI.
+**Product release:** 1.0.1 · **Engine contract:** v1 · **WASM engine:** 1.0.0
 
 ---
 
-## Architecture (release)
+## What Tauri is (and is not)
+
+Tauri is a **native window shell only**. It hosts the static frontend and loads bundled WASM. It does **not** execute engine logic, spawn Python, call FastAPI, or provide IPC to a backend engine.
+
+| Tauri does | Tauri does not |
+|------------|----------------|
+| Open a native desktop window | Run `python -m engine.query` |
+| Load `frontend/dist/` | Start FastAPI or uvicorn |
+| Host WebView for WASM UI | Ship npm dependencies to end users |
+| Launch as embedded binary in installers | Require Rust/Node at end-user runtime |
+
+---
+
+## Production architecture
 
 ```
-build_release_all.py
+Tauri (native shell)
         ↓
-frontend/dist/  +  engine.wasm  +  release_manifest.json
+Static frontend (frontend/dist/)
         ↓
-Tauri native window (optional shell)
+engine.wasm
         ↓
-wasmMobileRuntime → engine.wasm (offline)
+Engine Contract v1
+        ↓
+COSMOLOGY (golden reference) + CALENDAR
 ```
 
-### Engine entry (production)
+End-user installers ship a **prebuilt Tauri binary** at `tauri/OraeAevara.exe` (Windows) or `tauri/OraeAevara` (Linux). Launch sets:
 
-- Contract v1: `{ op, params }` → WASM `engine_query`
-- No FastAPI, no Python mobile subprocess, no staged Python tree
+```
+ORAE_PRODUCT_RUNTIME=release
+ORAE_UI_MODE=tauri
+```
+
+No HTTP. No IPC engine bridge. No Python subprocess.
 
 ---
 
-## Prerequisites
+## Development architecture
 
-### Runtime (same as dev install)
+Developers may use Tauri as a **dev shell** with the FastAPI reference backend for UI iteration:
 
-- Python 3.10+ with Poetry dependencies (`poetry install --with api`)
-- Static frontend export at `frontend/dist/`
-- Certified artifact `calendar_v1-1-1`
+```
+Tauri dev window
+        ↓
+Static frontend (dev export)
+        ↓
+FastAPI (dev only) → Python reference engine
+```
 
-### Tauri toolchain (shell only)
+This path requires Node.js + Rust on the **build host** and is **not** shipped to end users.
 
-- [Node.js](https://nodejs.org/) 18+
-- [Rust](https://www.rust-lang.org/tools/install) (stable)
-- Platform WebView dependencies:
-  - **Windows:** WebView2 (usually preinstalled on Windows 10+)
-  - **Linux:** `webkit2gtk`, `libayatana-appindicator` (distro packages)
+```bash
+start_orae_aevara_tauri.bat    # Windows
+./start_orae_aevara_tauri.sh   # Linux / macOS
+```
 
 ---
 
-## Quick start
+## Build host prerequisites (not end-user)
 
-### 1. Install Tauri CLI dependencies (required once)
+| Tool | Purpose |
+|------|---------|
+| Node.js 18+ | Tauri CLI (`npm run tauri:build`) |
+| Rust (stable) | Compile Tauri binary |
+| WebView2 (Windows) | Runtime WebView (usually preinstalled) |
+| webkit2gtk (Linux) | Build-time dependency |
 
-```bash
-cd tauri
-npm install
-```
+---
 
-Or double-click **`tauri.bat`** / **`start_orae_aevara_tauri.bat`** in the repo root — they run `npm install` automatically on first launch.
+## Building the sealed desktop bundle
 
-Without this step, you may see: `npm error could not determine executable to run`.
-
-### 2. Generate icons (once, or after icon change)
-
-From repository root:
+From repository root (after WASM + static frontend are built):
 
 ```bash
-poetry run python scripts/generate_tauri_icons.py
+poetry run python scripts/build_static_frontend.py --runtime-mode release
+poetry run python scripts/build_tauri_release.py
 ```
 
-### 3. Launch with native window
+Stages output to `dist/desktop-tauri/`:
 
-From repository root:
-
-```bash
-# Windows
-start_orae_aevara_tauri.bat
-
-# Linux / macOS
-chmod +x start_orae_aevara_tauri.sh
-./start_orae_aevara_tauri.sh
+```
+dist/desktop-tauri/
+├── tauri/OraeAevara[.exe]
+├── frontend/dist/
+├── assets/engine.wasm
+├── release/release_manifest.json
+├── release/signature.txt
+└── OFFLINE_ONLY.flag
 ```
 
-This sets `ORAE_UI_MODE=tauri`, starts the API, waits for readiness, then opens the Tauri window.
-
-### Manual Tauri (API already running)
-
-```bash
-cd tauri
-npm run tauri:run
-```
-
-### Development iteration
-
-With API already running on port 8000:
-
-```bash
-cd tauri
-npm run tauri:dev
-```
+Windows/Linux installers copy this tree via `build_release_all.py`.
 
 ---
 
@@ -118,52 +107,10 @@ Authoritative config: [`src-tauri/tauri.conf.json`](src-tauri/tauri.conf.json)
 |---------|-------|
 | Window title | Orae Aevara |
 | Initial size | 1200 × 800 (resizable) |
-| Entry URL | `http://127.0.0.1:8000/` |
-| `frontendDist` | `../../frontend/dist` (build reference) |
+| `frontendDist` | `../../frontend/dist` |
 | App ID | `org.oraeaevara.OraeAevara` |
 
-The window loads the UI **through FastAPI** so assets (`/_expo/…`) and API calls share the same origin behavior as the browser workflow.
-
----
-
-## Launcher integration
-
-| Variable | Effect |
-|----------|--------|
-| `ORAE_UI_MODE=tauri` | Skip `webbrowser.open()`; launch Tauri after API ready |
-| *(unset or other)* | Existing browser-based behavior unchanged |
-
-Scripts:
-
-- `start_orae_aevara_tauri.bat` / `.sh` — convenience wrappers
-- `start_orae_aevara.bat` / `.sh` — unchanged browser mode
-
----
-
-## Frontend compatibility
-
-The static export in `frontend/dist/` is used as-is. API calls resolve to `http://localhost:8000` (baked at build time) or `EXPO_PUBLIC_COSMIC_API_URL`. FastAPI CORS already allows all origins.
-
-No `window.open` usage was found in AstroApp source. Tauri webview supports standard `fetch` to loopback.
-
-If the UI fails to reach the API inside Tauri, rebuild the static frontend with an explicit URL:
-
-```bash
-EXPO_PUBLIC_COSMIC_API_URL=http://127.0.0.1:8000 poetry run python scripts/build_static_frontend.py
-```
-
----
-
-## Build native installer (optional)
-
-```bash
-cd tauri
-npm run tauri:run -- --release
-```
-
-Release binaries appear under `tauri/src-tauri/target/release/`.
-
-Future packaging phases may bundle Tauri alongside the existing Windows/Linux distributables.
+In **production**, the WebView loads bundled static assets — not a remote or loopback URL.
 
 ---
 
@@ -171,27 +118,15 @@ Future packaging phases may bundle Tauri alongside the existing Windows/Linux di
 
 ```
 tauri/
-├── package.json              npm scripts + @tauri-apps/cli
-├── tauri.conf.json           pointer stub (authoritative: src-tauri/)
+├── package.json              npm scripts + @tauri-apps/cli (build host only)
 ├── README_TAURI.md           this file
 └── src-tauri/
     ├── tauri.conf.json
     ├── Cargo.toml
-    ├── build.rs
     ├── capabilities/default.json
-    ├── icons/                generated from AstroApp icon
-    └── src/main.rs
+    ├── icons/
+    └── src/main.rs           WASM-only shell (no Python IPC)
 ```
-
----
-
-## What was NOT changed (Phase 24)
-
-- Calendar logic and `calendar_v1-1-1` certification
-- Cosmology engine
-- FastAPI routes and response schemas
-- Existing launcher scripts (browser mode)
-- Windows / Linux packaging pipelines
 
 ---
 
@@ -199,17 +134,17 @@ tauri/
 
 | Issue | Action |
 |-------|--------|
-| `npm error could not determine executable to run` | Run `cd tauri && npm install`, or use `tauri.bat` which installs automatically |
-| Tauri fails to build | Install Rust + platform WebView deps |
-| Blank window | Ensure API is running: `curl http://127.0.0.1:8000/health` |
-| API unreachable in UI | Rebuild static frontend with `127.0.0.1:8000` URL |
-| Port 8000 in use | Run `stop_orae_aevara.bat` / `.sh` first |
-| Falls back to browser | `ORAE_UI_MODE` not set — use `start_orae_aevara_tauri.*` |
+| Tauri build fails on dev machine | Install Rust + platform WebView deps |
+| `npm error could not determine executable to run` | Run `cd tauri && npm install` (build host only) |
+| Release install missing binary | Rebuild installer — `tauri/OraeAevara[.exe]` must be bundled |
+| Blank window in **release** | Verify `frontend/dist/` and `engine.wasm` are present in install folder |
+| Dev shell needs backend | Expected in dev — run `start_orae_aevara_tauri.bat` which starts FastAPI first |
 
 ---
 
 ## Related documents
 
-- [README_FIRST_RUN.md](../README_FIRST_RUN.md)
-- [ORAE_AEVARA_PHASE23_LINUX_DISTRIBUTION.md](../docs/ORAE_AEVARA_PHASE23_LINUX_DISTRIBUTION.md)
-- [ORAE_AEVARA_PHASE20_5_STATIC_FRONTEND.md](../docs/ORAE_AEVARA_PHASE20_5_STATIC_FRONTEND.md)
+- [README.md](../README.md) — production vs development architecture
+- [README_FIRST_RUN.md](../README_FIRST_RUN.md) — end user vs developer modes
+- [mobile/README.md](../mobile/README.md) — mobile WASM runtime
+- [docs/ARCHITECTURE_HISTORY.md](../docs/ARCHITECTURE_HISTORY.md) — historical Tauri + FastAPI integration

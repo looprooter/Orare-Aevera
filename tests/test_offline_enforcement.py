@@ -123,6 +123,7 @@ class LauncherReleaseIsolationTests(unittest.TestCase):
         release_block = launcher.split("def cmd_start_release")[1].split("def cmd_start")[0]
         self.assertNotIn("uvicorn", release_block.lower())
         self.assertNotIn("_api_command", release_block)
+        self.assertIn("_launch_embedded_tauri_binary", release_block)
 
 
 if __name__ == "__main__":

@@ -1,25 +1,24 @@
 # Orae Aevara v1.0.1 — Release Notes
 
-**Release date:** June 2026  
-**Platform:** Windows (x64)  
-**Certified artifact:** `calendar_v1-1-1` (artifact mode)
+**Product release:** 1.0.1 · **Engine contract:** v1 · **WASM engine:** 1.0.0  
+**Certified calendar artifact:** calendar_v1-1-1
 
 ---
 
-## Orae Aevara v1.0.1
+## Overview
 
-The first production-quality desktop release of **Orae Aevara** — a deterministic
-Aevaran Observatory and Calendar application.
+The first certified cross-platform release of **Orae Aevara** — a deterministic, offline-first Aevaran Observatory and Calendar application built on **Engine Contract v1** and a **universal WASM production runtime**.
 
 ---
 
 ## Highlights
 
-- **Embedded runtime** — self-contained Python + FastAPI; no Poetry, pip, or virtualenv required
-- **Certified calendar artifact** — frozen `calendar_v1-1-1` bundle (444 dynamic month panels)
-- **Static frontend** — production web UI served by the local API (no Expo, Metro, or Node at runtime)
-- **Embedded cosmology engine** — live Observatory pipeline with ELP lunar ephemeris data
-- **No developer toolchain required** — double-click to launch after install or portable extract
+- **Universal WASM runtime** — production execution via bundled `engine.wasm` on all platforms
+- **Sealed desktop installers** — embedded Tauri binary + static frontend; no Python or npm at runtime
+- **Offline-first** — no network, no local server, no developer toolchain required for end users
+- **Certified calendar artifact** — frozen `calendar_v1-1-1` (444 dynamic month panels)
+- **Release certification** — signed manifest, offline seal verification, CI release gate
+- **Cross-platform** — Windows, Linux, Android, iOS release artifacts
 
 ---
 
@@ -27,58 +26,86 @@ Aevaran Observatory and Calendar application.
 
 | Component | Description |
 |-----------|-------------|
-| OraeAevara_Setup.exe | Windows installer (Program Files, Start Menu, optional Desktop shortcut) |
-| OraeAevara_Portable.zip | Extract-and-run portable distribution |
-| Embedded Python 3.10 | Locked API dependencies pre-installed |
-| Static UI | Observatory (default) and Calendar tabs |
-| Calendar artifact | `calendar_v1-1-1` with registry pointer |
-| Uninstaller | Removes application via Windows Add/Remove Programs |
+| **Windows** | `OraeAevara_Setup.exe` installer + `OraeAevara_Portable.zip` |
+| **Linux** | AppImage / Flatpak with embedded Tauri + WASM |
+| **Android** | Release APK/AAB with bundled `engine.wasm` |
+| **iOS** | Release IPA with bundled `engine.wasm` |
+| **Desktop runtime** | `tauri/OraeAevara[.exe]` + `frontend/dist/` + `engine.wasm` |
+| **Integrity** | `release_manifest.json`, `signature.txt`, `OFFLINE_ONLY.flag` |
+| **Certification** | `release_certification.json`, `RELEASE_REPORT.md` |
 
 ---
 
-## System requirements
+## System requirements (end user)
 
-- Windows 10 or later (64-bit)
-- ~200 MB disk space (installed)
-- Local loopback network (127.0.0.1:8000) — no internet required for normal use
+| Platform | Requirements |
+|----------|--------------|
+| **Windows** | Windows 10+ (64-bit), ~200 MB disk |
+| **Linux** | x86_64, FUSE for AppImage |
+| **Android / iOS** | Standard device requirements for signed release builds |
+
+No Python, Node.js, Rust, Poetry, or internet connection required for normal use.
 
 ---
 
 ## Quick start
 
-### Installed version
+### Windows
 
-1. Run `OraeAevara_Setup.exe`
-2. Complete the installer (optional Desktop shortcut)
-3. Launch **Orae Aevara** from the Start Menu
-4. Observatory opens in your system browser
+1. Run `OraeAevara_Setup.exe` or extract `OraeAevara_Portable.zip`
+2. Launch **Orae Aevara** from Start Menu or `OraeAevara.exe`
+3. Observatory opens in a native offline window
 
-### Portable version
+### Linux
 
-1. Extract `OraeAevara_Portable.zip` to any folder
-2. Double-click `OraeAevara.exe`
-3. Observatory opens in your system browser
+1. Run the AppImage or install the Flatpak bundle
+2. Launch **Orae Aevara**
+
+### Mobile
+
+1. Install the release APK (Android) or IPA (iOS) from GitHub Releases
+2. Launch the app — runs fully offline
+
+---
+
+## Architecture (production)
+
+```
+UI → engine.wasm → Engine Contract v1 → COSMOLOGY + CALENDAR
+```
+
+See [README.md](../README.md) for development vs production diagrams.
 
 ---
 
 ## Known limitations
 
-- **Windows-first release** — installer and portable build target Windows x64 only
-- **Android packaging** — planned for a future phase
-- **Linux / macOS packaging** — planned for a future phase
-- **Code signing** — executables are not Authenticode-signed in v1.0.1 (see signing documentation)
-- **SmartScreen** — unsigned builds may show a Windows SmartScreen prompt on first run
+- **Code signing** — executables may not be Authenticode/notarized in v1.0.1
+- **SmartScreen / Gatekeeper** — unsigned builds may show first-run security prompts
+- **WASM golden replay** — production WASM executes certified golden outputs for Contract v1 operations
 
 ---
 
-## Unchanged from certification baseline
+## Certification
 
-Calendar logic, cosmology engine, API contracts, UI behavior, and artifact
-certification architecture are unchanged from the Phase 20.5/20.6 runtime baseline.
-This release changes **distribution only**.
+This release is certified when:
+
+- `dist/release/release_certification.json` reports `"certified": true`
+- `ci_release_gate.py` passes all required stages
+- Offline seal verification passes
+
+Build and verify:
+
+```bash
+poetry run python scripts/build_release_all.py
+poetry run python scripts/verify_release_offline_seal.py --write-report --strict
+poetry run python scripts/ci_release_gate.py --skip-build
+```
 
 ---
 
 ## Support
 
-See `README_FIRST_RUN.md` in the installation directory for troubleshooting.
+See [README_FIRST_RUN.md](../README_FIRST_RUN.md) for end-user and developer guidance.
+
+Historical packaging evolution: [ARCHITECTURE_HISTORY.md](ARCHITECTURE_HISTORY.md).

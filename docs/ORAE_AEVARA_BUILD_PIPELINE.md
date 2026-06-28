@@ -1,180 +1,123 @@
-# Orae Aevara — Build Pipeline (Phase 20.2)
+# Orae Aevara — Build Pipeline
 
-**Date:** 2026-06-25  
-**Product:** Orae Aevara v1
-
----
-
-## Stack overview
-
-| Layer | Technology | Entry |
-|-------|------------|-------|
-| Frontend | Expo SDK 56, React Native 0.85, React 19, expo-router | `AstroApp/` |
-| Backend | FastAPI, Uvicorn, Python ≥3.10 | `api/server.py` |
-| Calendar runtime | Certified artifact `calendar_v1-1-1` | `CALENDAR/runtime/get_calendar_api()` |
-| Cosmology runtime | Live `CosmicEngine` + VSOP87/ELP | `COSMOLOGY/` |
+**Product release:** 1.0.1 · **Engine contract:** v1 · **WASM engine:** 1.0.0
 
 ---
 
-## Frontend — Expo / React Native
+## Overview
 
-### Development commands
+Orae Aevara uses a **single release orchestrator** that produces cross-platform, offline-certified artifacts. Production runtime is **universal WASM** (`engine.wasm`). FastAPI and the Python reference engine are **development-only**.
 
-| Command | Location | Purpose |
-|---------|----------|---------|
-| `npm install` | `AstroApp/` | Install Node dependencies |
-| `npm start` / `npx expo start` | `AstroApp/` | Metro bundler + dev client |
-| `npm run web` / `npx expo start --web` | `AstroApp/` | Web dev target |
-| `npm run android` | `AstroApp/` | Android emulator via Expo Go |
-| `npm run ios` | `AstroApp/` | iOS simulator via Expo Go |
-| `npm run api` | `AstroApp/` | Starts backend from repo root |
+---
 
-### Release / export commands (documented, not configured)
+## Release pipeline (authoritative)
 
-| Command | Status | Notes |
-|---------|--------|-------|
-| `npx expo export --platform web` | **Available** | Static web export (`app.json` → `web.output: "static"`) |
-| `npx expo prebuild` | **Not run / no native dirs** | Would generate `android/` and `ios/` |
-| `eas build --platform android` | **Not configured** | No `eas.json` in repository |
-| `eas build --platform ios` | **Not configured** | No `eas.json` |
-| `npx expo run:android` | **Blocked** | Requires `expo prebuild` + Android SDK |
-| `npx expo run:ios` | **Blocked** | Requires `expo prebuild` + Xcode |
-
-### Frontend build configuration
-
-| Setting | Value |
-|---------|-------|
-| Product name | `Orae Aevara` (`app.json`) |
-| Slug | `AstroApp` |
-| Version | `1.0.0` |
-| Scheme | `astroapp` |
-| User interface style | `dark` |
-| Web output | `static` |
-| App icon | `./assets/images/icon.png` |
-| Android adaptive icon | Phase 20.1 JWST assets, `#040406` background |
-| iOS icon | `./assets/expo.icon` (legacy — not yet swapped to Phase 20.1 master) |
-
-### Environment injection
-
-`app.config.js` exposes:
-
-```javascript
-extra: { cosmicApiUrl: process.env.EXPO_PUBLIC_COSMIC_API_URL ?? null }
+```
+scripts/build_release_all.py
+        ↓
+scripts/verify_release_offline_seal.py --write-report --strict
+        ↓
+scripts/verify_release_reproducibility.py
+        ↓
+scripts/ci_release_gate.py
+        ↓
+Signed certified release
 ```
 
-Rebuild/restart Metro after `.env` changes.
-
----
-
-## Backend — FastAPI / Uvicorn
-
-### Development commands
-
-| Command | Purpose |
-|---------|---------|
-| `poetry install --with api` | Install Python + API deps |
-| `poetry run uvicorn api.server:app --host 0.0.0.0 --port 8000` | Recommended dev server |
-| `poetry run uvicorn api.server:app --reload` | Hot reload (dev) |
-
-### Artifact-mode server
+### Master command
 
 ```bash
-export ORACLE_CALENDAR_MODE=artifact   # Windows: $env:ORACLE_CALENDAR_MODE='artifact'
-poetry run uvicorn api.server:app --host 0.0.0.0 --port 8000
+poetry run python scripts/build_release_all.py
 ```
 
-`SETTINGS.mode` is already `artifact` in `calendar_settings.py`; env var remains the explicit packaging contract.
+### Build stages (inside `build_release_all.py`)
 
-### API surface used by UI
+| Stage | Script | Output |
+|-------|--------|--------|
+| WASM engine | `build_wasm_engine.py` | `dist/wasm/engine.wasm` |
+| Mobile WASM staging | `stage_mobile_wasm.py` | `AstroApp/assets/wasm/` |
+| Static frontend (release) | `build_static_frontend.py --runtime-mode release` | `frontend/dist/` |
+| Tauri desktop bundle | `build_tauri_release.py` | `dist/desktop-tauri/` |
+| Windows installer | `build_windows_installer.py` | `dist/windows/` |
+| Linux release | `build_linux_release.py` | `dist/linux/` |
+| Android | `build_android_release.py` | `dist/android/` |
+| iOS | `build_ios_release.py` | `dist/ios/` |
+| Release tree | `stage_release_tree.py` | `dist/release/v1.0.1/` |
+| CI gate | `ci_release_gate.py` | Certification pass/fail |
 
-| Endpoint | Consumer |
-|----------|----------|
-| `GET /cosmology/live` | Observatory tab |
-| `GET /cosmology/metadata/fields` | Observatory field tooltips |
-| `GET /calendar/now` | Calendar tab initial load |
-| `GET /calendar/month` | Calendar month panels |
-| `GET /calendar/navigate/month` | Calendar navigation |
-| `GET /calendar/registry` | Calendar year/month selectors |
-| `GET /calendar/snapshot` | Calendar snapshot reads |
-| `GET /calendar/range` | Calendar range queries |
-| `GET /health` | Health check |
-
-### Release backend commands (not implemented)
-
-| Target | Status |
-|--------|--------|
-| PyInstaller / cx_Freeze bundle | **Not present** |
-| Docker image | **Not present** |
-| systemd service unit | **Not present** |
-| Windows service installer | **Not present** |
+Skip flags: `--skip-windows`, `--skip-linux`, `--skip-android`, `--skip-ios`, `--skip-wasm`, `--skip-frontend`, `--skip-gate`.
 
 ---
 
-## Artifact build pipeline (ops — not end-user)
+## Runtime modes
 
-| Command | Purpose |
-|---------|---------|
-| `poetry run python scripts/build_calendar_artifact.py --artifact-id calendar_v1-1-1` | Compile frozen bundle from live engine |
-| `poetry run python scripts/promote_calendar_artifact.py calendar_v1-1-1` | Set registry `current` pointer |
+| Mode | Environment | Engine |
+|------|-------------|--------|
+| **Development** | `ORAE_PRODUCT_RUNTIME=dev` | FastAPI → Python reference engine |
+| **Production** | `ORAE_PRODUCT_RUNTIME=release` | `engine.wasm` (Contract v1) |
 
-**End-user installs must not run these.** Certified `calendar_v1-1-1` is pre-shipped.
+Mobile: `EXPO_PUBLIC_RUNTIME_MODE=dev|wasm` mirrors the same split.
 
 ---
 
-## Certification pipeline (CI — not end-user)
+## Development commands
+
+### Python / reference engine
 
 ```bash
-poetry run python -m pytest \
-  tests/test_calendar_phase14_artifact_certification.py \
-  tests/test_calendar_phase18d3_artifact_purity.py \
-  tests/test_calendar_phase18d4_ast_boundary.py \
-  tests/test_calendar_phase18d5b_calendar_service.py \
-  -q
+poetry install --with api
+poetry run python scripts/orae_aevara_launcher.py validate
+start_orae_aevara.bat          # Windows — FastAPI dev
+./start_orae_aevara.sh         # Linux / macOS
 ```
 
-End-user runtime does **not** require running certification.
+### Frontend
+
+```bash
+cd AstroApp && npm install
+npx expo start                 # Mobile dev
+poetry run python scripts/build_static_frontend.py --runtime-mode release
+```
+
+### Tauri (build host)
+
+```bash
+cd tauri && npm install
+poetry run python scripts/build_tauri_release.py
+start_orae_aevara_tauri.bat    # Dev shell + FastAPI
+```
 
 ---
 
-## Platform-specific notes
+## Certification outputs
 
-### Web
+After verification:
 
-- **Dev:** `npx expo start --web` → `http://localhost:8081`
-- **Static export:** `npx expo export -p web` → output directory (typically `dist/`)
-- **Still requires** running API server unless URL points to hosted backend
-
-### Android
-
-- **Dev:** Expo Go + `EXPO_PUBLIC_COSMIC_API_URL` LAN IP
-- **APK:** No `eas.json`, no `android.package`, no `expo prebuild` output
-- **`usesCleartextTraffic: true`** — allows HTTP to local API (required for current dev URL scheme)
-
-### iOS
-
-- **Dev:** Expo Go with LAN API URL
-- **Store build:** Not configured; iOS icon path still legacy `expo.icon`
-
-### Windows desktop
-
-- **Expo web** in browser: works today with local API
-- **Electron:** not in repository
-- **Tauri:** not in repository
-- **Standalone desktop binary:** not implemented
+| Artifact | Path |
+|----------|------|
+| Release tree | `dist/release/v1.0.1/` |
+| Certification JSON | `dist/release/release_certification.json` |
+| Release report | `dist/release/RELEASE_REPORT.md` |
+| Manifest | `dist/release/v1.0.1/manifest.json` |
+| Signature | `dist/release/v1.0.1/signature.txt` |
 
 ---
 
-## Recommended Phase 20.3 build targets (out of scope for 20.2)
+## Version identity
 
-1. `eas.json` + Android `applicationId` + release signing
-2. Hosted API or embedded Python sidecar
-3. iOS icon migration to Phase 20.1 master
-4. Production `EXPO_PUBLIC_COSMIC_API_URL` injection per build profile
-5. Optional Docker image for API + artifact volume
+| Field | Value |
+|-------|-------|
+| Product release | **1.0.1** |
+| Engine contract | **v1** |
+| WASM engine | **1.0.0** |
+| Calendar artifact | **calendar_v1-1-1** |
+
+Constants: `engine/engine_version.py`.
 
 ---
 
 ## Related documents
 
-- [Packaging inventory](ORAE_AEVARA_PACKAGING_INVENTORY.md)
-- [Phase 20.2 release readiness](ORAE_AEVARA_PHASE20_2_RELEASE_READINESS.md)
+- [ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md](ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md)
+- [ARCHITECTURE_HISTORY.md](ARCHITECTURE_HISTORY.md)
+- [README.md](../README.md)

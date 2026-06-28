@@ -8,6 +8,7 @@ Single entry point for full cross-platform installer production.
 from __future__ import annotations
 
 import argparse
+import os
 import platform
 import subprocess
 import sys
@@ -74,6 +75,12 @@ def build_release_all(
                 "release",
             ]
         )
+
+    if not skip_windows or not skip_linux:
+        tauri_cmd = [sys.executable, str(ROOT / "scripts" / "build_tauri_release.py")]
+        if os.environ.get("ORAE_SKIP_TAURI_BUILD") == "1":
+            tauri_cmd.append("--skip-build")
+        _run(tauri_cmd, optional=True)
 
     system = platform.system().lower()
 
