@@ -39,7 +39,8 @@ This document describes the **current** top-level layout after Phase 21.2. For t
 | **`README.md`** | Project overview. |
 | **`README_FIRST_RUN.md`** | Operator guide for dev and release builds. |
 | **`pyproject.toml` / `poetry.lock`** | Developer dependency lock (not shipped to end users). |
-| **`LICENSE.txt`** | Product license. |
+| **`LICENSE`** | Source-available, all-rights-reserved terms (authoritative). |
+| **`LICENSE.txt`** | Distribution copy for installer and release bundle. |
 | **`.gitignore`** | Ignores embedded runtime, `dist/`, embed zip downloads, and root scratch patterns. |
 
 Build wrappers were consolidated under **`packaging/build/`** (see stabilization doc). Root wrappers were removed to keep the repository root clean; documentation references the new paths.

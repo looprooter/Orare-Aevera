@@ -1,0 +1,24 @@
+Orae Aevara — Source-Available License
+========================================
+
+Copyright (c) 2026 Orae Aevara Project. All rights reserved.
+
+Product: Orae Aevara v1.0.1
+
+This repository publishes the source code of Orae Aevara for transparency
+and inspection. Viewing the source code is permitted.
+
+NO PERMISSION IS GRANTED to copy, redistribute, modify, fork, sublicense,
+commercialize, or create derivative works from this software, in whole or
+in part, without prior explicit written permission from the copyright holder.
+
+The software is provided "as is", without warranty of any kind, express or
+implied, including but not limited to warranties of merchantability, fitness
+for a particular purpose, and non-infringement. In no event shall the
+copyright holder be liable for any claim, damages, or other liability arising
+from use of or inability to use this software.
+
+Third-party components bundled with Orae Aevara distributions retain their
+respective licenses. See docs/ORAE_AEVARA_THIRD_PARTY_LICENSES.md.
+
+For licensing inquiries, contact the Orae Aevara Project maintainers.

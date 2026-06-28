@@ -1,6 +1,6 @@
 # Orae Aevara — First Run Guide
 
-Welcome to **Orae Aevara v1**, a deterministic astronomy, calendar, and observatory application.
+Welcome to **Orae Aevara v1.0.1**, a deterministic astronomy, calendar, and observatory application.
 
 This guide assumes you have never used this repository before.
 
@@ -40,7 +40,7 @@ The release includes a production web export at `frontend/dist/`. You do **not**
 
 ### 1. Get the repository
 
-Clone or copy the full `Oracle_LLM` project folder to your machine.
+Clone or copy the full `OraeAevara` repository folder to your machine.
 
 ### 2. Install Python dependencies
 
@@ -108,7 +108,7 @@ chmod +x start_orae_aevara.sh stop_orae_aevara.sh
 You should see a startup summary similar to:
 
 ```
-Orae Aevara v1
+Orae Aevara v1.0.1
 
 Calendar Artifact:
   calendar_v1-1-1 ✓

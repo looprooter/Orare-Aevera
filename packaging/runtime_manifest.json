@@ -22,7 +22,7 @@
     "validate_command": "poetry run python scripts/orae_aevara_launcher.py validate",
     "api_url_default": "http://127.0.0.1:8000",
     "frontend_url_default": "http://127.0.0.1:8000/observatory",
-    "phase": "21.2"
+    "phase": "21.3"
   },
   "toolchain": {
     "python": {
