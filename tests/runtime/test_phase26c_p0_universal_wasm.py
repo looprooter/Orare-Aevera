@@ -48,12 +48,16 @@ class UniversalWasmRuntimeP0Tests(unittest.TestCase):
         self.assertNotIn('_copy_tree(ROOT / "api"', linux_pkg)
 
     def test_packaged_entrypoints_force_release_wasm(self) -> None:
+        bat = (ROOT / "packaging" / "launchers" / "OraeAevara.bat").read_text(encoding="utf-8")
+        sh = (ROOT / "packaging" / "launchers" / "OraeAevara.sh").read_text(encoding="utf-8")
         win_pkg = (ROOT / "scripts" / "build_orae_aevara_package.py").read_text(encoding="utf-8")
         linux_pkg = (ROOT / "scripts" / "linux_package_common.py").read_text(encoding="utf-8")
-        self.assertIn("ORAE_PRODUCT_RUNTIME=release", win_pkg)
-        self.assertIn("ORAE_UI_MODE=tauri", win_pkg)
-        self.assertIn("ORAE_PRODUCT_RUNTIME=release", linux_pkg)
-        self.assertIn("ORAE_UI_MODE=tauri", linux_pkg)
+        self.assertIn("ORAE_PRODUCT_RUNTIME=release", bat)
+        self.assertIn("ORAE_UI_MODE=tauri", bat)
+        self.assertIn("ORAE_PRODUCT_RUNTIME=release", sh)
+        self.assertIn("ORAE_UI_MODE=tauri", sh)
+        self.assertIn("write_sealed_entrypoints", win_pkg)
+        self.assertIn("write_sealed_entrypoints", linux_pkg)
 
     def test_launcher_release_does_not_invoke_engine_query(self) -> None:
         text = (ROOT / "scripts" / "orae_aevara_launcher.py").read_text(encoding="utf-8")

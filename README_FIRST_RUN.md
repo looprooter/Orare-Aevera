@@ -116,17 +116,17 @@ poetry run python scripts/orae_aevara_launcher.py validate
 
 ```bash
 # Windows
-start_orae_aevara.bat
+scripts\launchers\start_orae_aevara.bat
 
 # Linux / macOS
-./start_orae_aevara.sh
+./scripts/launchers/start_orae_aevara.sh
 ```
 
 **Native Tauri dev window (FastAPI backend still required in dev):**
 
 ```bash
-start_orae_aevara_tauri.bat    # Windows
-./start_orae_aevara_tauri.sh   # Linux / macOS
+scripts\launchers\start_orae_aevara_tauri.bat    # Windows
+./scripts/launchers/start_orae_aevara_tauri.sh   # Linux / macOS
 ```
 
 **Expo mobile dev:**
@@ -142,8 +142,8 @@ Set `EXPO_PUBLIC_RUNTIME_MODE=dev` for HTTP transport to the FastAPI reference e
 ### Stop (development)
 
 ```bash
-stop_orae_aevara.bat    # Windows
-./stop_orae_aevara.sh   # Linux / macOS
+scripts\launchers\stop_orae_aevara.bat    # Windows
+./scripts/launchers/stop_orae_aevara.sh   # Linux / macOS
 ```
 
 Or press `Ctrl+C` in the launcher window.

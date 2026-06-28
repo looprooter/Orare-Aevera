@@ -67,8 +67,8 @@ Mobile: `EXPO_PUBLIC_RUNTIME_MODE=dev|wasm` mirrors the same split.
 ```bash
 poetry install --with api
 poetry run python scripts/orae_aevara_launcher.py validate
-start_orae_aevara.bat          # Windows — FastAPI dev
-./start_orae_aevara.sh         # Linux / macOS
+scripts\launchers\start_orae_aevara.bat          # Windows — FastAPI dev
+./scripts/launchers/start_orae_aevara.sh         # Linux / macOS
 ```
 
 ### Frontend
@@ -84,7 +84,7 @@ poetry run python scripts/build_static_frontend.py --runtime-mode release
 ```bash
 cd tauri && npm install
 poetry run python scripts/build_tauri_release.py
-start_orae_aevara_tauri.bat    # Dev shell + FastAPI
+scripts\launchers\start_orae_aevara_tauri.bat    # Dev shell + FastAPI
 ```
 
 ---

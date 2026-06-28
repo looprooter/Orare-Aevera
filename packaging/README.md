@@ -29,3 +29,12 @@ scripts/build_linux_release.py
 
 - Inno Setup: `packaging/windows/`
 - Build orchestration: `scripts/build_windows_installer.py`
+
+## Launcher templates (sealed installers)
+
+Canonical `.bat` / `.sh` entrypoints copied into install bundles:
+
+- `packaging/launchers/` — `OraeAevara.bat`, `OraeAevara.sh`, stop scripts, release smoke launcher
+- Staging: `scripts/packaged_launchers.py` (used by `build_orae_aevara_package.py` and `linux_package_common.py`)
+
+Developer wrappers live under `scripts/launchers/` (see `docs/REPOSITORY_CONSTITUTION.md` §10).

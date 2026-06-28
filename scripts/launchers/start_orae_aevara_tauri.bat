@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions
 set ORAE_UI_MODE=tauri
-cd /d "%~dp0"
+cd /d "%~dp0\..\.."
 
 echo.
 echo Orae Aevara — Tauri desktop shell
@@ -32,4 +32,4 @@ if not exist "tauri\node_modules\.bin\tauri.cmd" (
   popd
 )
 
-call start_orae_aevara.bat %*
+call "%~dp0start_orae_aevara.bat" %*

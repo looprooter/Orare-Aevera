@@ -35,11 +35,13 @@ class InstallerSealD1Tests(unittest.TestCase):
         self.assertNotIn("_launch_tauri_shell", release_block)
 
     def test_packaged_bat_launches_tauri_binary(self) -> None:
+        bat = (ROOT / "packaging" / "launchers" / "OraeAevara.bat").read_text(encoding="utf-8")
         win_pkg = (ROOT / "scripts" / "build_orae_aevara_package.py").read_text(encoding="utf-8")
-        self.assertIn("ORAE_PRODUCT_RUNTIME=release", win_pkg)
-        self.assertIn("ORAE_UI_MODE=tauri", win_pkg)
-        self.assertIn("WINDOWS_EXE_NAME", win_pkg)
-        self.assertIn('tauri\\\\{WINDOWS_EXE_NAME}', win_pkg)
+        self.assertIn("ORAE_PRODUCT_RUNTIME=release", bat)
+        self.assertIn("ORAE_UI_MODE=tauri", bat)
+        self.assertIn("WINDOWS_EXE_NAME", bat)
+        self.assertIn('tauri\\{WINDOWS_EXE_NAME}', bat)
+        self.assertIn("write_sealed_entrypoints", win_pkg)
 
     def test_verify_installer_seal_accepts_minimal_tree(self) -> None:
         import sys

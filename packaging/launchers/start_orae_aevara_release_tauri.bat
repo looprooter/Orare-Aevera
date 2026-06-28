@@ -2,7 +2,7 @@
 setlocal EnableExtensions
 set ORAE_UI_MODE=tauri
 set ORAE_PRODUCT_RUNTIME=release
-cd /d "%~dp0"
+cd /d "%~dp0\..\.."
 
 echo.
 echo Orae Aevara — Release mode (sealed Tauri binary, WASM-only)

@@ -128,11 +128,11 @@ poetry install --with api
 poetry run python scripts/orae_aevara_launcher.py validate
 
 # Dev mode — FastAPI + browser or Tauri dev shell
-start_orae_aevara.bat          # Windows
-./start_orae_aevara.sh         # Linux / macOS
+scripts\launchers\start_orae_aevara.bat          # Windows
+./scripts/launchers/start_orae_aevara.sh         # Linux / macOS
 
 # Tauri dev shell (native window, FastAPI backend)
-start_orae_aevara_tauri.bat
+scripts\launchers\start_orae_aevara_tauri.bat
 ```
 
 **Run tests:**

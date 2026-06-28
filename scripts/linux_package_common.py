@@ -12,29 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from release.installer_seal import UNIX_BIN_NAME, verify_installer_seal
+from packaged_launchers import write_sealed_entrypoints
+from release.installer_seal import verify_installer_seal
 from tauri_bundle import copy_desktop_tree_into
-
-
-def _write_unix_entrypoints(package_root: Path) -> None:
-    start_sh = f"""#!/usr/bin/env sh
-set -e
-cd "$(dirname "$0")"
-export ORAE_PRODUCT_RUNTIME=release
-export ORAE_UI_MODE=tauri
-export ORAE_PACKAGE_ROOT="$(pwd)"
-exec ./tauri/{UNIX_BIN_NAME} "$@"
-"""
-    stop_sh = """#!/usr/bin/env sh
-set -e
-pkill -x OraeAevara 2>/dev/null || true
-pkill -x orae-aevara 2>/dev/null || true
-echo Orae Aevara stopped.
-"""
-    (package_root / "OraeAevara.sh").write_text(start_sh, encoding="utf-8")
-    (package_root / "stop_orae_aevara_packaged.sh").write_text(stop_sh, encoding="utf-8")
-    for path in (package_root / "OraeAevara.sh", package_root / "stop_orae_aevara_packaged.sh"):
-        path.chmod(0o755)
 
 
 def build_linux_package(*, output_dir: Path, python_bin: str | None = None) -> Path:
@@ -52,7 +32,7 @@ def build_linux_package(*, output_dir: Path, python_bin: str | None = None) -> P
     print("Staging self-contained desktop Tauri + WASM tree...")
     copy_desktop_tree_into(package_root)
 
-    _write_unix_entrypoints(package_root)
+    write_sealed_entrypoints(package_root)
 
     seal_errors = verify_installer_seal(package_root)
     if seal_errors:

@@ -16,6 +16,7 @@ This directory holds **frozen historical artifacts** moved out of the active wor
 | `artifacts/` | Archived calendar bundles (`calendar_v1-1-12`, refresh workspace) |
 | `astroapp/` | Archived AstroApp experiments (`calendar_ui_v1/`, `calendar_ui_v1_diagnostics/`) |
 | `tools/` | Obsolete embedded-Python builders and FastAPI-era verifiers (Phase 26E.4) |
+| `launchers/` | Historical bootstrap entrypoints (Phase 26E.5 governance) |
 | `packaging/` | Historical `runtime_manifest.json` (Phase 20–21) |
 | `archive/packaging/` | Superseded packaging sources (`orae_aevara.c`) |
 | `ui/cosmology_tab/` | Removed Cosmology tab UI (superseded by Observatory) |

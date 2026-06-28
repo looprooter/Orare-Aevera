@@ -145,6 +145,8 @@ Every top-level directory has **one owner**. The owner approves structural chang
 
 **Active verification scripts:** `verify_release_offline_seal.py`, `verify_release_reproducibility.py`, `verify_documentation_sync.py`, `verify_android_offline_mode.py`, `ci_release_gate.py`.
 
+**Developer launcher wrappers:** `scripts/launchers/` (see §10).
+
 **Obsolete scripts** live under `legacy/tools/` (embedded Python era).
 
 ---
@@ -158,7 +160,8 @@ Every top-level directory has **one owner**. The owner approves structural chang
 | Windows Inno Setup (`.iss`), C# launcher sources | Authoritative `runtime_manifest.json` (archived) |
 | Linux AppImage templates and desktop files | Engine implementation |
 | Build wrapper shell scripts (one canonical per platform) | Duplicated verification |
-| Icons and platform-specific resources | Application runtime code |
+| Sealed installer launcher templates (`launchers/`) | Application runtime code |
+| Icons and platform-specific resources | |
 
 **Authoritative manifests:** `release/manifest_builder.py` → `dist/release_manifest.json` and versioned `dist/release/v*/manifest.json`.
 
@@ -444,6 +447,7 @@ When adding new work, use this table **before** creating files:
 | New engineering doc | `docs/` | Archive superseded docs to `docs/archive/` |
 | Obsolete script or experiment | `legacy/` | Move, do not delete if historically valuable |
 | Reference coefficient or vector | `DATA/` | Document provenance |
+| Shell/batch entrypoint (`.bat` / `.sh`) | See **§10** | Never build logic; not persistent at repo root |
 
 **Anti-pattern:** `miscellaneous.py`, `helpers_v2.py`, or verification logic in `scripts/` — if it does not fit the table, discuss a constitution amendment first.
 
@@ -551,7 +555,36 @@ Production paths must never require: Poetry, Node.js, Rust, Python subprocess, l
 
 ---
 
-## 10. Related documents
+## 10. Root entrypoint scripts (`.bat` / `.sh`)
+
+Root-level shell and batch files are **entrypoint adapters only**, not build logic or runtime orchestration.
+
+### Classification
+
+| Type | Canonical location | Purpose |
+| --- | --- | --- |
+| End-user / sealed installer launchers | `packaging/launchers/` | Single-click entrypoints copied into install bundles (`OraeAevara.bat`, `OraeAevara.sh`, release Tauri smoke launcher) |
+| Developer convenience scripts | `scripts/launchers/` | Poetry/npm/python dev wrappers; not shipped to end users |
+| Legacy or pre–Phase 26 entrypoints | `legacy/launchers/` | Historical bootstrap artifacts (read-only archive) |
+
+### Allowed at repository root (transitional only)
+
+Until installer UX is fully standardized, thin forwarders may remain at root **only** if they delegate to a canonical path with no build logic. Prefer documenting `scripts/launchers/` paths in README instead.
+
+### Forbidden at repository root
+
+- Scripts calling `npm`, `python`, `poetry`, or dev servers as persistent launcher logic
+- Build orchestration duplicated from `scripts/`
+- FastAPI or localhost startup wrappers
+- Duplication of `scripts/` functionality beyond one-line delegation
+
+### Migration expectation
+
+Root entrypoint scripts are **transitional**. New launcher work belongs under `packaging/launchers/` or `scripts/launchers/`. The repository root must not accumulate persistent launcher logic after installer sealing is complete.
+
+---
+
+## 11. Related documents
 
 | Topic | Document |
 | --- | --- |

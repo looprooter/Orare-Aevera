@@ -57,8 +57,8 @@ FastAPI (dev only) → Python reference engine
 This path requires Node.js + Rust on the **build host** and is **not** shipped to end users.
 
 ```bash
-start_orae_aevara_tauri.bat    # Windows
-./start_orae_aevara_tauri.sh   # Linux / macOS
+scripts\launchers\start_orae_aevara_tauri.bat    # Windows
+./scripts/launchers/start_orae_aevara_tauri.sh   # Linux / macOS
 ```
 
 ---
@@ -138,7 +138,7 @@ tauri/
 | `npm error could not determine executable to run` | Run `cd tauri && npm install` (build host only) |
 | Release install missing binary | Rebuild installer — `tauri/OraeAevara[.exe]` must be bundled |
 | Blank window in **release** | Verify `frontend/dist/` and `engine.wasm` are present in install folder |
-| Dev shell needs backend | Expected in dev — run `start_orae_aevara_tauri.bat` which starts FastAPI first |
+| Dev shell needs backend | Expected in dev — run `scripts/launchers/start_orae_aevara_tauri.bat` which starts FastAPI first |
 
 ---
 
