@@ -1,7 +1,7 @@
 import Constants from "expo-constants";
 import { Platform } from "react-native";
 
-import { getRuntimeMode, isDevRuntime } from "@/config/runtimeMode";
+import { getRuntimeMode, isDevRuntime, isOfflineRuntime, isWasmRuntime } from "@/config/runtimeMode";
 
 /** Canonical API route paths — DEV MODE ONLY (FastAPI). */
 export const API_PATHS = {
@@ -12,11 +12,17 @@ export const API_PATHS = {
 
 /**
  * FastAPI base URL — **dev mode only**.
- * Release builds must not call this; use @/engine embedded transport.
+ * WASM and release builds must not call this.
  */
 export function getApiBaseUrl(): string {
+  if (isOfflineRuntime()) {
+    throw new Error(
+      `getApiBaseUrl() is disabled in ${isWasmRuntimeLabel()} mode (local engine only)`,
+    );
+  }
+
   if (!isDevRuntime()) {
-    throw new Error("getApiBaseUrl() is disabled in release mode (embedded engine only)");
+    throw new Error("getApiBaseUrl() is disabled outside dev mode");
   }
 
   const extra = Constants.expoConfig?.extra as
@@ -37,4 +43,8 @@ export function getApiBaseUrl(): string {
   return "http://localhost:8000";
 }
 
-export { getRuntimeMode };
+export { getRuntimeMode, isWasmRuntime };
+
+function isWasmRuntimeLabel(): string {
+  return isWasmRuntime() ? "wasm" : "release";
+}

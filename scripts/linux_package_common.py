@@ -14,8 +14,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACT_ID = "calendar_v1-1-1"
-PRODUCT_VERSION = "1.0.1"
+sys.path.insert(0, str(ROOT))
+
+from release.installer_assets import embed_installer_assets, verify_embedded_assets
+from release.installer_config import load_installer_config
+
+_config = load_installer_config()
+ARTIFACT_ID = _config.calendar_artifact_id
+PRODUCT_VERSION = _config.version
 
 CALENDAR_IGNORE = {
     "__pycache__",
@@ -176,6 +182,12 @@ def build_linux_package(*, output_dir: Path, python_bin: str | None = None) -> P
 
     _write_unix_entrypoints(package_root)
     _write_manifest(package_root)
+
+    print("Embedding release WASM + signed manifest...")
+    embed_installer_assets(package_root)
+    asset_errors = verify_embedded_assets(package_root)
+    if asset_errors:
+        raise RuntimeError("Linux package release asset verification failed:\n  " + "\n  ".join(asset_errors))
 
     if (ROOT / "LICENSE.txt").is_file():
         _copy_file(ROOT / "LICENSE.txt", package_root / "LICENSE.txt")

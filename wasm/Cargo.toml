@@ -1,0 +1,17 @@
+[package]
+name = "orae-engine-wasm"
+version = "1.0.0"
+edition = "2021"
+description = "Orae Aevara deterministic WASM engine bridge (Phase 25.C4)"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

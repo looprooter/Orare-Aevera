@@ -10,10 +10,15 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from release.installer_config import load_installer_config
+
 FLATPAK_DIR = ROOT / "packaging" / "linux" / "flatpak"
 MANIFEST = FLATPAK_DIR / "org.oraeaevara.OraeAevara.yml"
 DEFAULT_REPO = ROOT / "dist" / "flatpak-repo"
-DEFAULT_BUNDLE = ROOT / "dist" / "OraeAevara_v1.0.1_linux" / "org.oraeaevara.OraeAevara.flatpak"
+_config = load_installer_config()
+DEFAULT_BUNDLE = ROOT / "dist" / "linux" / _config.linux_flatpak_name()
 
 
 def build_flatpak(*, build_dir: Path, repo_dir: Path, bundle_path: Path) -> None:

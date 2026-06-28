@@ -1,4 +1,4 @@
-import { isReleaseRuntime } from "@/config/runtimeMode";
+import { isReleaseRuntime, isWasmRuntime } from "@/config/runtimeMode";
 import {
   assertNativeBridgeOnly,
   assertReleaseTransportAllowed,
@@ -68,6 +68,11 @@ export class EmbeddedEngineTransport implements EngineTransport {
   }
 
   async query<T>(op: string, params: Record<string, unknown> = {}): Promise<T> {
+    if (isWasmRuntime()) {
+      throw new Error(
+        "EmbeddedEngineTransport is disabled in wasm mode — use wasmMobileRuntime",
+      );
+    }
     if (!isReleaseRuntime()) {
       throw new Error("EmbeddedEngineTransport is release-only");
     }

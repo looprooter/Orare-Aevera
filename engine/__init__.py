@@ -25,10 +25,18 @@ from engine.cosmology import (
     get_cosmology_state,
 )
 from engine.runtime import get_health, product_runtime_mode
+from engine.engine_version import (
+    CERTIFIED_ARTIFACT_ID,
+    ENGINE_CONTRACT_VERSION,
+    ENGINE_IMPLEMENTATION_VERSION,
+)
 
 __all__ = [
     "get_health",
     "product_runtime_mode",
+    "ENGINE_CONTRACT_VERSION",
+    "ENGINE_IMPLEMENTATION_VERSION",
+    "CERTIFIED_ARTIFACT_ID",
     "get_cosmology_state",
     "get_cosmology_live",
     "get_cosmology_field_metadata",

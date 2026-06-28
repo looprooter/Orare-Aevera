@@ -17,6 +17,8 @@
     "expo-symbols": "~56.0.5",
     "expo-system-ui": "~56.0.5",
     "expo-web-browser": "~56.0.5",
+    "expo-file-system": "~19.0.21",
+    "expo-asset": "~12.0.12",
     "orae-engine": "file:./modules/orae-engine",
     "@tauri-apps/api": "^2.2.0",
     "react": "19.2.3",
@@ -31,11 +33,14 @@
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
+    "tsx": "^4.20.5",
     "typescript": "~6.0.3"
   },
   "scripts": {
     "start": "expo start",
     "api": "cd .. && poetry run python -m api.server",
+    "stage:wasm": "cd .. && poetry run python scripts/stage_mobile_wasm.py",
+    "test:wasm": "tsx tests/test_mobile_wasm_parity.ts",
     "android": "expo start --android",
     "run:android": "expo run:android",
     "ios": "expo start --ios",

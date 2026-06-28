@@ -1,0 +1,112 @@
+{
+  "contract_version": "v1",
+  "wasm_bridge_version": "c3-stub",
+  "engine_contract_reference": "engine/ENGINE_CONTRACT_v1.md",
+  "entrypoint": {
+    "function": "wasm_call_engine",
+    "module": "engine.wasm_bridge",
+    "signature": "wasm_call_engine(input_json: str) -> str",
+    "description": "Canonical JSON string in, canonical JSON envelope out"
+  },
+  "input": {
+    "description": "Mirrors Engine Contract v1 input schema exactly",
+    "required": ["operation"],
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": [
+          "health",
+          "calendar.now",
+          "calendar.snapshot",
+          "calendar.month",
+          "calendar.registry",
+          "calendar.zodiac",
+          "cosmology.live",
+          "cosmology.state",
+          "state.query",
+          "cosmology.metadata.fields"
+        ]
+      },
+      "timestamp": {
+        "type": ["number", "null"],
+        "description": "Optional Mayan atomic seconds override (maps to params.t)"
+      },
+      "context": {
+        "type": "object",
+        "description": "Deterministic parameters only; no I/O hints or secrets",
+        "additionalProperties": true
+      }
+    },
+    "legacy_bridge": {
+      "description": "Phase 25 native bridge form accepted at Python boundary only",
+      "properties": {
+        "op": { "type": "string" },
+        "params": { "type": "object" }
+      }
+    }
+  },
+  "output": {
+    "description": "Mirrors Engine Contract v1 output envelope exactly",
+    "required": ["status", "result", "metadata"],
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": ["ok", "error"]
+      },
+      "result": {
+        "type": "object"
+      },
+      "metadata": {
+        "type": "object",
+        "required": ["engine_contract_version", "engine_version", "deterministic_flag"],
+        "properties": {
+          "engine_contract_version": { "type": "string", "const": "v1" },
+          "engine_version": { "type": "string" },
+          "deterministic_flag": { "type": "boolean", "const": true },
+          "artifact_version": {
+            "type": "string",
+            "description": "Present for calendar operations; must be calendar_v1-1-1 when set"
+          }
+        }
+      },
+      "ok": {
+        "type": "boolean",
+        "description": "Legacy bridge field retained until Contract v2"
+      },
+      "error": {
+        "type": "string",
+        "description": "Present when status is error"
+      }
+    }
+  },
+  "forbidden_capabilities": [
+    "filesystem_access",
+    "filesystem_write",
+    "http_access",
+    "dns_lookup",
+    "socket_connect",
+    "subprocess_spawn",
+    "ctypes_native_calls",
+    "unseeded_randomness",
+    "environment_secret_reads",
+    "direct_cosmology_import",
+    "direct_calendar_import",
+    "fastapi_transport",
+    "python_engine_fallback_in_wasm_mode"
+  ],
+  "determinism_rules": [
+    "Same (operation, timestamp, context) MUST produce identical result JSON",
+    "No unseeded randomness; optional context.seed integer only",
+    "COSMOLOGY and CALENDAR are frozen read-only libraries inside WASM",
+    "Certified artifact calendar_v1-1-1 for calendar operations in production"
+  ],
+  "serialization": {
+    "description": "Canonical JSON rules for cross-runtime parity (Python reference + WASM)",
+    "sort_keys": true,
+    "separators": [",", ":"],
+    "compact": true,
+    "stable_floats": true,
+    "ensure_ascii": true,
+    "python_reference": "engine.json_serializer.canonicalize_json"
+  }
+}

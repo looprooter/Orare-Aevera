@@ -1,0 +1,101 @@
+{
+  "contract_version": "v1",
+  "description": "Deterministic Engine Contract v1 test vectors (Option C)",
+  "vectors": [
+    {
+      "id": "health",
+      "input": {
+        "operation": "health"
+      },
+      "assertions": {
+        "status": "ok",
+        "result_keys": ["status"],
+        "metadata": {
+          "engine_contract_version": "v1",
+          "deterministic_flag": true
+        }
+      }
+    },
+    {
+      "id": "calendar_snapshot_fixed_t",
+      "input": {
+        "operation": "calendar.snapshot",
+        "timestamp": 631152000.0
+      },
+      "assertions": {
+        "status": "ok",
+        "deterministic_repeat": true,
+        "metadata": {
+          "artifact_version": "calendar_v1-1-1",
+          "deterministic_flag": true
+        }
+      }
+    },
+    {
+      "id": "cosmology_live_fixed_t",
+      "input": {
+        "operation": "cosmology.live",
+        "timestamp": 631152000.0
+      },
+      "assertions": {
+        "status": "ok",
+        "deterministic_repeat": true,
+        "result_path_equals": {
+          "path": ["view_model", "layer"],
+          "value": "view_model"
+        }
+      }
+    },
+    {
+      "id": "calendar_zodiac_fixed_t",
+      "input": {
+        "operation": "calendar.zodiac",
+        "timestamp": 631152000.0
+      },
+      "assertions": {
+        "status": "ok",
+        "deterministic_repeat": true,
+        "result_keys": ["zodiac_window_index"]
+      }
+    },
+    {
+      "id": "artifact_registry_calendar_v1_1_1",
+      "input": {
+        "operation": "calendar.registry"
+      },
+      "assertions": {
+        "status": "ok",
+        "metadata": {
+          "artifact_version": "calendar_v1-1-1"
+        },
+        "result_equals": {
+          "mode": "artifact"
+        }
+      }
+    },
+    {
+      "id": "state_query_alias",
+      "input": {
+        "operation": "state.query",
+        "timestamp": 631152000.0
+      },
+      "assertions": {
+        "status": "ok",
+        "deterministic_repeat": true
+      }
+    },
+    {
+      "id": "legacy_op_bridge",
+      "input": {
+        "op": "health",
+        "params": {}
+      },
+      "assertions": {
+        "status": "ok",
+        "metadata": {
+          "engine_contract_version": "v1"
+        }
+      }
+    }
+  ]
+}

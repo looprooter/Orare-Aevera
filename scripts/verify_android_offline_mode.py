@@ -17,6 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ASTRO_APP = ROOT / "AstroApp"
 STAGE = ASTRO_APP / "assets" / "orae-engine-stage"
+WASM_ASSET = ASTRO_APP / "assets" / "wasm" / "engine.wasm"
+WASM_RUNTIME_TS = ASTRO_APP / "src" / "engine" / "wasmMobileRuntime.ts"
 EMBEDDED_TS = ASTRO_APP / "src" / "engine" / "embeddedTransport.ts"
 DEV_TS = ASTRO_APP / "src" / "engine" / "devTransport.ts"
 EAS_JSON = ASTRO_APP / "eas.json"
@@ -58,10 +60,13 @@ def verify_eas_release_env(errors: list[str]) -> None:
     data = json.loads(EAS_JSON.read_text(encoding="utf-8"))
     for profile in ("preview", "production"):
         env = data.get("build", {}).get(profile, {}).get("env", {})
-        if env.get("EXPO_PUBLIC_RUNTIME_MODE") != "release":
-            errors.append(f"eas.json build.{profile} must set EXPO_PUBLIC_RUNTIME_MODE=release")
+        mode = env.get("EXPO_PUBLIC_RUNTIME_MODE")
+        if mode not in ("release", "wasm"):
+            errors.append(
+                f"eas.json build.{profile} must set EXPO_PUBLIC_RUNTIME_MODE=wasm or release"
+            )
         else:
-            _ok(f"eas.json {profile} -> release mode")
+            _ok(f"eas.json {profile} -> {mode} mode")
         if "EXPO_PUBLIC_API_URL" in env or "EXPO_PUBLIC_COSMIC_API_URL" in env:
             errors.append(f"eas.json build.{profile} must not bake API URL")
 
@@ -98,10 +103,26 @@ def verify_app_config_release(errors: list[str]) -> None:
     text = APP_CONFIG.read_text(encoding="utf-8")
     if "EXPO_PUBLIC_RUNTIME_MODE" not in text:
         errors.append("app.config.js must read EXPO_PUBLIC_RUNTIME_MODE")
-    if '=== "release"' not in text and "=== 'release'" not in text:
-        errors.append("app.config.js must null API URL when runtime mode is release")
+    if "offline" not in text and '=== "release"' not in text:
+        errors.append("app.config.js must null API URL for offline runtime modes")
     else:
-        _ok("app.config.js strips API URL in release")
+        _ok("app.config.js strips API URL in offline modes")
+
+
+def verify_wasm_asset(errors: list[str]) -> None:
+    if not WASM_RUNTIME_TS.is_file():
+        errors.append("missing wasmMobileRuntime.ts")
+        return
+    text = WASM_RUNTIME_TS.read_text(encoding="utf-8")
+    for token in ("fetch(", "getApiBaseUrl", "DevHttpTransport"):
+        if token in text:
+            errors.append(f"wasmMobileRuntime.ts must not contain {token!r}")
+    if WASM_ASSET.is_file():
+        _ok("WASM engine asset staged for mobile bundle")
+    else:
+        errors.append(
+            f"missing {WASM_ASSET.relative_to(ROOT)} — run scripts/stage_mobile_wasm.py"
+        )
 
 
 def verify_engine_staging(errors: list[str]) -> None:
@@ -148,6 +169,7 @@ def main() -> int:
     verify_embedded_transport(errors)
     verify_dev_transport_isolated(errors)
     verify_app_config_release(errors)
+    verify_wasm_asset(errors)
     verify_engine_staging(errors)
     verify_static_export_offline(errors)
     print()

@@ -1,5 +1,6 @@
 embedded_python/
 dist/
+wasm/target/
 python-*.zip
 packaging/windows/OraeAevara.ico
 

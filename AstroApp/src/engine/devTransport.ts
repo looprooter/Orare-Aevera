@@ -154,5 +154,3 @@ export function createDevEngine(): EngineFacade {
     apiGet: (op, params) => transport.query(op, params),
   };
 }
-
-export { parseEngineResponse };

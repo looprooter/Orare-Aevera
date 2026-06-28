@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""
+Phase 25.C7 — Windows installer and portable bundle builder.
+
+Outputs:
+  dist/windows/OraeAevara_Setup.exe
+  dist/windows/OraeAevara_Portable.zip
+  dist/windows/release_manifest.json
+  dist/windows/signature.txt
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import os
+import shutil
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from release.installer_assets import copy_release_metadata_to, embed_installer_assets, verify_embedded_assets
+from release.installer_config import (
+    load_installer_config,
+    windows_output_dir,
+    windows_staging_dir,
+)
+
+INNO_ISS = ROOT / "packaging" / "windows" / "OraeAevara.iss"
+INNO_CANDIDATES = (
+    Path(r"C:\Program Files (x86)\Inno Setup 6\ISCC.exe"),
+    Path(r"C:\Program Files\Inno Setup 6\ISCC.exe"),
+)
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _find_inno() -> Path | None:
+    for path in INNO_CANDIDATES:
+        if path.is_file():
+            return path
+    resolved = shutil.which("ISCC") or shutil.which("iscc")
+    return Path(resolved) if resolved else None
+
+
+def _run(cmd: list[str], *, cwd: Path | None = None) -> None:
+    print("+", " ".join(cmd))
+    subprocess.run(cmd, cwd=cwd or ROOT, check=True)
+
+
+def _safe_rmtree(path: Path) -> None:
+    if not path.exists():
+        return
+    try:
+        shutil.rmtree(path)
+    except PermissionError:
+        backup = path.with_name(path.name + "_old")
+        if backup.exists():
+            shutil.rmtree(backup, ignore_errors=True)
+        path.rename(backup)
+
+
+def build_staging(*, force_embedded: bool) -> Path:
+    staging = windows_staging_dir()
+    _safe_rmtree(staging)
+    cmd = [
+        sys.executable,
+        str(ROOT / "scripts" / "build_orae_aevara_package.py"),
+        "--output-dir",
+        str(staging),
+    ]
+    if force_embedded:
+        cmd.append("--force-embedded")
+    _run(cmd)
+    _run([sys.executable, str(ROOT / "scripts" / "build_app_icon_ico.py")])
+    _run(
+        [
+            sys.executable,
+            str(ROOT / "scripts" / "build_orae_aevara_exe.py"),
+            "--output",
+            str(staging / "OraeAevara.exe"),
+        ]
+    )
+    release_notes = ROOT / "docs" / "ORAE_AEVARA_v1_0_1_RELEASE.md"
+    if release_notes.is_file():
+        shutil.copy2(release_notes, staging / "RELEASE_NOTES.md")
+
+    embed_installer_assets(staging)
+    errors = verify_embedded_assets(staging)
+    if errors:
+        raise RuntimeError("staging release asset verification failed:\n  " + "\n  ".join(errors))
+    return staging
+
+
+def build_portable_zip(staging: Path, output_zip: Path) -> Path:
+    output_zip.parent.mkdir(parents=True, exist_ok=True)
+    if output_zip.exists():
+        output_zip.unlink()
+    with zipfile.ZipFile(output_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        for path in sorted(staging.rglob("*")):
+            if path.is_file():
+                zf.write(path, path.relative_to(staging).as_posix())
+    print(f"Portable ZIP: {output_zip}")
+    return output_zip
+
+
+def build_installer_exe(*, config_version: str, staging: Path, output_dir: Path) -> Path | None:
+    iscc = _find_inno()
+    if iscc is None:
+        print("warning: Inno Setup (ISCC.exe) not found — skipping OraeAevara_Setup.exe")
+        print("         Install Inno Setup 6: https://jrsoftware.org/isinfo.php")
+        return None
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    iss_parent = INNO_ISS.parent
+    staging_rel = Path(os_path_rel(staging, iss_parent))
+    output_rel = Path(os_path_rel(output_dir, iss_parent))
+
+    _run(
+        [
+            str(iscc),
+            f"/DMyAppVersion={config_version}",
+            f"/DOutputDirRel={output_rel.as_posix()}",
+            f"/DStagingDirRel={staging_rel.as_posix()}",
+            str(INNO_ISS.name),
+        ],
+        cwd=iss_parent,
+    )
+    setup = output_dir / "OraeAevara_Setup.exe"
+    return setup if setup.is_file() else None
+
+
+def os_path_rel(path: Path, base: Path) -> str:
+    return Path(os.path.relpath(path.resolve(), base.resolve())).as_posix()
+
+
+def build_windows_installer(*, force_embedded: bool = False, skip_installer: bool = False) -> Path:
+    config = load_installer_config()
+    output_dir = windows_output_dir()
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    staging = build_staging(force_embedded=force_embedded)
+    portable = build_portable_zip(staging, output_dir / config.windows_portable_name())
+
+    setup_exe = None
+    if not skip_installer:
+        setup_exe = build_installer_exe(
+            config_version=config.version,
+            staging=staging,
+            output_dir=output_dir,
+        )
+
+    copy_release_metadata_to(output_dir)
+
+    checksum_lines: list[str] = []
+    for path in sorted(output_dir.iterdir()):
+        if path.is_file() and path.name != "SHA256SUMS.txt":
+            checksum_lines.append(f"{_sha256(path)}  {path.name}")
+    (output_dir / "SHA256SUMS.txt").write_text("\n".join(checksum_lines) + "\n", encoding="utf-8")
+
+    print(f"\nWindows release artifacts -> {output_dir.relative_to(ROOT)}")
+    if setup_exe:
+        print(f"  Setup: {setup_exe.name}")
+    print(f"  Portable: {portable.name}")
+    return output_dir
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Build Orae Aevara Windows installer bundle")
+    parser.add_argument("--force-embedded", action="store_true")
+    parser.add_argument("--skip-installer", action="store_true")
+    args = parser.parse_args()
+    try:
+        build_windows_installer(force_embedded=args.force_embedded, skip_installer=args.skip_installer)
+    except Exception as exc:  # noqa: BLE001
+        print(f"Windows installer build failed: {exc}", file=sys.stderr)
+        return 1
+    print("BUILD_WINDOWS_INSTALLER_OK")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -47,11 +47,21 @@ def build(*, api_url: str | None, runtime_mode: str, output_dir: Path) -> None:
     else:
         env.pop("EXPO_PUBLIC_COSMIC_API_URL", None)
         env.pop("EXPO_PUBLIC_API_URL", None)
+        env["EXPO_NO_DOTENV"] = "1"
         print("  release export — no API URL baked in (embedded engine only)")
     print(f"  EXPO_PUBLIC_RUNTIME_MODE={runtime_mode}")
     npx = _resolve_npx()
-    cmd = [npx, "expo", "export", "-p", "web", "--output-dir", str(output_dir.resolve())]
-    print(f"Building static frontend → {output_dir.relative_to(ROOT)}")
+    cmd = [
+        npx,
+        "expo",
+        "export",
+        "-p",
+        "web",
+        "--clear",
+        "--output-dir",
+        str(output_dir.resolve()),
+    ]
+    print(f"Building static frontend -> {output_dir.relative_to(ROOT)}")
     result = subprocess.run(cmd, cwd=ASTRO_APP, env=env, check=False)
     if result.returncode != 0:
         sys.exit(result.returncode)

@@ -1,4 +1,4 @@
-import { isReleaseRuntime } from "@/config/runtimeMode";
+import { isOfflineRuntime, isReleaseRuntime } from "@/config/runtimeMode";
 
 /**
  * Phase 25.2 — release-mode transport firewall.
@@ -12,18 +12,18 @@ export const RELEASE_FORBIDDEN_MODULES = [
   "requests",
 ] as const;
 
-export function assertReleaseTransportAllowed(transport: "embedded" | "http"): void {
-  if (isReleaseRuntime() && transport === "http") {
+export function assertReleaseTransportAllowed(transport: "embedded" | "http" | "wasm"): void {
+  if (isOfflineRuntime() && transport === "http") {
     throw new Error(
-      "Release mode forbids HTTP transport. Use embedded engine bridge only (engine.query).",
+      "Offline runtime forbids HTTP transport. Use WASM or embedded engine only.",
     );
   }
 }
 
 export function assertReleaseNoNetworkFetch(caller: string): void {
-  if (isReleaseRuntime()) {
+  if (isOfflineRuntime()) {
     throw new Error(
-      `${caller}: fetch/network is forbidden in release mode. Route through embedded engine.`,
+      `${caller}: fetch/network is forbidden in offline runtime. Route through local WASM engine.`,
     );
   }
 }
@@ -32,7 +32,7 @@ export function assertNativeBridgeOnly(hasBridge: boolean, platform: string): vo
   if (isReleaseRuntime() && !hasBridge) {
     throw new Error(
       `Release ${platform} requires native engine bridge (orae-engine / Tauri engine_query). ` +
-        "No HTTP fallback is permitted.",
+        "WASM mode uses bundled engine.wasm instead.",
     );
   }
 }

@@ -11,11 +11,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from linux_package_common import PRODUCT_VERSION, build_linux_package  # noqa: E402
+from linux_package_common import build_linux_package  # noqa: E402
+from release.installer_config import load_installer_config  # noqa: E402
 
-APPIMAGE_NAME = f"OraeAevara-v{PRODUCT_VERSION}-x86_64.AppImage"
+_config = load_installer_config()
+APPIMAGE_NAME = _config.linux_appimage_name()
 APPIMAGE_DIR = ROOT / "packaging" / "linux" / "appimage"
 ICON_SRC = ROOT / "AstroApp" / "assets" / "images" / "icon.png"
 
@@ -98,7 +101,7 @@ def build_appimage(*, staging: Path, output_dir: Path, python_bin: str | None) -
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build Orae Aevara AppImage")
     parser.add_argument("--staging-dir", type=Path, default=ROOT / "dist" / "OraeAevara_linux_staging")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "dist" / "OraeAevara_v1.0.1_linux")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "dist" / "linux")
     parser.add_argument("--python", dest="python_bin", default=None)
     args = parser.parse_args()
     build_appimage(staging=args.staging_dir, output_dir=args.output_dir, python_bin=args.python_bin)
