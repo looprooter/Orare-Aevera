@@ -84,6 +84,11 @@ def _static_frontend_ready() -> bool:
     return all((LAYOUT.static_frontend_dir / name).is_file() for name in STATIC_UI_PAGES)
 
 
+def _static_frontend_wasm_ready() -> bool:
+    wasm = LAYOUT.static_frontend_dir / "assets" / "wasm" / "engine.wasm"
+    return wasm.is_file()
+
+
 def _embedded_python_ready() -> bool:
     exe = LAYOUT.python_exe
     return exe is not None and exe.is_file()
@@ -121,6 +126,7 @@ def _calendar_mode_check(cmd_prefix: list[str]) -> subprocess.CompletedProcess[s
 def validate_environment(*, for_start: bool = True) -> ValidationResult:
     errors: list[str] = []
     warnings: list[str] = []
+    release_runtime = os.environ.get("ORAE_PRODUCT_RUNTIME", "dev").strip().lower() == "release"
 
     if LAYOUT.is_embedded:
         LAYOUT.ensure_embedded_runtime_path()
@@ -135,14 +141,14 @@ def validate_environment(*, for_start: bool = True) -> ValidationResult:
                     f"Embedded Python not found: {LAYOUT.python_exe}. "
                     "Rebuild with: poetry run python scripts/build_orae_aevara_package.py"
                 )
-        else:
+        elif not release_runtime:
             py_check = _python_import_check([str(LAYOUT.python_exe)])
             if py_check.returncode != 0:
                 errors.append(
                     "Embedded Python API dependencies missing. "
                     f"{py_check.stderr.strip() or py_check.stdout.strip()}"
                 )
-    else:
+    elif not release_runtime:
         if not _tool_on_path("poetry"):
             errors.append("Poetry is not installed or not on PATH. Install: https://python-poetry.org/")
         else:
@@ -158,6 +164,11 @@ def validate_environment(*, for_start: bool = True) -> ValidationResult:
             "Static frontend export missing. "
             "Run: poetry run python scripts/build_static_frontend.py "
             "(requires Node.js — developers only)"
+        )
+    if release_runtime and not _static_frontend_wasm_ready():
+        errors.append(
+            "WASM engine missing from static frontend export. "
+            "Run: poetry run python scripts/build_static_frontend.py --runtime-mode release"
         )
 
     if not LAYOUT.artifact_dir.is_dir():
@@ -330,31 +341,14 @@ def _engine_environment(*, product_runtime: str) -> dict[str, str]:
     return env
 
 
-def _verify_embedded_engine(env: dict[str, str]) -> bool:
-    cmd = [*_python_command_prefix(), "-m", "engine.query"]
-    try:
-        proc = subprocess.run(
-            cmd,
-            cwd=LAYOUT.api_working_directory(),
-            env=env,
-            input='{"op":"health"}',
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=120,
-        )
-    except subprocess.TimeoutExpired:
-        print("error: embedded engine health check timed out")
-        return False
-    if proc.returncode != 0:
-        print(f"error: embedded engine health check failed:\n{proc.stderr or proc.stdout}")
-        return False
-    try:
-        body = json.loads(proc.stdout)
-        return bool(body.get("ok")) and body.get("result", {}).get("status") == "ok"
-    except json.JSONDecodeError:
-        print(f"error: invalid engine health response: {proc.stdout!r}")
-        return False
+def _verify_wasm_frontend_assets() -> bool:
+    if _static_frontend_wasm_ready():
+        return True
+    print(
+        "error: bundled WASM engine missing — rebuild static frontend with:\n"
+        "  poetry run python scripts/build_static_frontend.py --runtime-mode release"
+    )
+    return False
 
 
 def _tauri_run_command(tauri_dir: Path, *, release: bool) -> list[str] | None:
@@ -535,9 +529,9 @@ def cmd_validate() -> int:
 
 
 def cmd_start_release() -> int:
-    """Release mode — embedded engine + Tauri static UI (no FastAPI)."""
+    """Release mode — Tauri shell + bundled WASM engine (no FastAPI, no Python engine)."""
     _print_banner()
-    print("Product runtime: release (embedded engine, FastAPI not started)\n")
+    print("Product runtime: release (WASM engine, FastAPI not started)\n")
 
     result = validate_environment(for_start=True)
     if not result.ok:
@@ -561,10 +555,10 @@ def cmd_start_release() -> int:
 
     LAYOUT.ensure_embedded_runtime_path()
     env = _engine_environment(product_runtime="release")
-    if not _verify_embedded_engine(env):
+    if not _verify_wasm_frontend_assets():
         return 1
 
-    print("Embedded engine ready.")
+    print("WASM engine assets ready.")
     if not _launch_tauri_shell(env=env, release=True):
         print("error: failed to launch Tauri shell")
         return 1
@@ -573,13 +567,13 @@ def cmd_start_release() -> int:
         {
             "artifact_id": ARTIFACT_ID,
             "product_runtime": "release",
-            "engine": "embedded",
+            "engine": "wasm",
             "ui_mode": "tauri",
             "static_frontend_dir": str(LAYOUT.static_frontend_dir),
             "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }
     )
-    print("Tauri shell launched (offline-first, no HTTP backend).")
+    print("Tauri shell launched (WASM-only, no HTTP backend).")
     return 0
 
 

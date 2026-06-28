@@ -1,9 +1,7 @@
-//! Phase 25.2 — Tauri release shell guard.
-//! Only ``engine_query`` IPC is permitted; no HTTP/localhost in release mode.
+//! Phase 26C P0 — Tauri release shell guard (validation/logging only).
+//! Engine execution is WASM in the bundled frontend — no Python subprocess.
 
 use std::env;
-
-pub const ALLOWED_COMMAND: &str = "engine_query";
 
 pub fn is_release_runtime() -> bool {
     env::var("ORAE_PRODUCT_RUNTIME")
@@ -13,10 +11,11 @@ pub fn is_release_runtime() -> bool {
 
 pub fn assert_release_shell() {
     if is_release_runtime() {
-        eprintln!("Orae Aevara: release shell — embedded engine only (no FastAPI/HTTP)");
+        eprintln!("Orae Aevara: release shell — WASM engine only (no FastAPI, no Python engine)");
     }
 }
 
+/// Optional Contract v1 input sanitization (for future diagnostics; not wired to IPC).
 pub fn validate_engine_request(request: &str) -> Result<(), String> {
     if request.trim().is_empty() {
         return Err("engine request must not be empty".into());
@@ -26,12 +25,13 @@ pub fn validate_engine_request(request: &str) -> Result<(), String> {
     let obj = value
         .as_object()
         .ok_or_else(|| "engine request must be a JSON object".to_string())?;
-    let op = obj
-        .get("op")
+    let has_op = obj.get("op").and_then(|v| v.as_str()).filter(|s| !s.is_empty());
+    let has_operation = obj
+        .get("operation")
         .and_then(|v| v.as_str())
-        .ok_or_else(|| "engine request missing string field: op".to_string())?;
-    if op.trim().is_empty() {
-        return Err("engine op must not be empty".to_string());
+        .filter(|s| !s.is_empty());
+    if has_op.is_none() && has_operation.is_none() {
+        return Err("engine request missing operation or op".to_string());
     }
     for forbidden in ["http://", "https://", "localhost", "127.0.0.1"] {
         if request.contains(forbidden) {
@@ -39,15 +39,6 @@ pub fn validate_engine_request(request: &str) -> Result<(), String> {
                 "release engine request must not contain network reference: {forbidden}"
             ));
         }
-    }
-    Ok(())
-}
-
-pub fn reject_disallowed_command(command: &str) -> Result<(), String> {
-    if command != ALLOWED_COMMAND {
-        return Err(format!(
-            "release shell allows only '{ALLOWED_COMMAND}', got '{command}'"
-        ));
     }
     Ok(())
 }

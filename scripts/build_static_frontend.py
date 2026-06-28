@@ -48,7 +48,7 @@ def build(*, api_url: str | None, runtime_mode: str, output_dir: Path) -> None:
         env.pop("EXPO_PUBLIC_COSMIC_API_URL", None)
         env.pop("EXPO_PUBLIC_API_URL", None)
         env["EXPO_NO_DOTENV"] = "1"
-        print("  release export — no API URL baked in (embedded engine only)")
+        print("  release export — no API URL baked in (WASM engine only)")
     print(f"  EXPO_PUBLIC_RUNTIME_MODE={runtime_mode}")
     npx = _resolve_npx()
     cmd = [
@@ -76,7 +76,34 @@ def build(*, api_url: str | None, runtime_mode: str, output_dir: Path) -> None:
         print(f"error: export incomplete, missing: {', '.join(missing)}")
         sys.exit(1)
 
+    if runtime_mode != "dev":
+        _stage_wasm_in_export(output_dir)
+
     print("Static frontend export complete.")
+
+
+def _stage_wasm_in_export(output_dir: Path) -> None:
+    """Copy engine.wasm into static export for Tauri/desktop WASM runtime (Phase 26C P0)."""
+    src_wasm = ROOT / "dist" / "wasm" / "engine.wasm"
+    if not src_wasm.is_file():
+        src_wasm = ASTRO_APP / "assets" / "wasm" / "engine.wasm"
+    if not src_wasm.is_file():
+        print(
+            "error: engine.wasm missing — run scripts/build_wasm_engine.py "
+            "and scripts/stage_mobile_wasm.py"
+        )
+        sys.exit(1)
+
+    wasm_dir = output_dir / "assets" / "wasm"
+    wasm_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src_wasm, wasm_dir / "engine.wasm")
+    print(f"  staged WASM -> {wasm_dir.relative_to(ROOT)}/engine.wasm")
+
+    manifest_src = ASTRO_APP / "assets" / "wasmManifest.json"
+    if manifest_src.is_file():
+        assets_root = output_dir / "assets"
+        assets_root.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(manifest_src, assets_root / "wasmManifest.json")
 
 
 def main() -> int:
@@ -85,7 +112,7 @@ def main() -> int:
         "--runtime-mode",
         choices=("dev", "release"),
         default=os.environ.get("EXPO_PUBLIC_RUNTIME_MODE", "release"),
-        help="dev bakes FastAPI URL; release uses embedded engine only (default: release)",
+        help="dev bakes FastAPI URL; release uses WASM engine only (default: release)",
     )
     parser.add_argument(
         "--api-url",

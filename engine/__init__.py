@@ -1,12 +1,11 @@
 """
-Orae Aevara embedded engine facade (Phase 25.1 / 25.2).
+Orae Aevara engine facade (Phase 25.1 / 26C P0).
 
-**Single production entry point:** ``python -m engine.query`` (stdin/stdout JSON).
+**Dev/reference CLI:** ``python -m engine.query`` (stdin/stdout JSON).
 
-Tauri, Android ``orae-engine``, iOS (future), and CLI tests must invoke only
-``engine.query`` in release mode. Direct imports of ``engine.cosmology`` /
-``engine.calendar`` are blocked outside an active query context when
-``ORAE_PRODUCT_RUNTIME=release``.
+**Production runtime:** bundled ``engine.wasm`` (Contract v1) on mobile and desktop.
+Direct imports of ``engine.cosmology`` / ``engine.calendar`` are blocked outside an
+active query context when ``ORAE_PRODUCT_RUNTIME=release`` or ``wasm``.
 """
 
 from engine.calendar import (

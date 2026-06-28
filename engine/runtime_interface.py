@@ -149,7 +149,7 @@ class DevEngineRuntime(EmbeddedEngineRuntime):
 
 
 class ReleaseEngineRuntime(EmbeddedEngineRuntime):
-    """Release runtime — embedded engine.query only; no HTTP/API modules."""
+    """Reference Python engine for golden generation and dev parity — not production runtime."""
 
     def __init__(self) -> None:
         super().__init__(mode="release", transport_path="embedded")

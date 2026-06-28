@@ -99,6 +99,8 @@ def _write_unix_entrypoints(package_root: Path) -> None:
     start_sh = f"""#!/usr/bin/env sh
 set -e
 cd "$(dirname "$0")"
+export ORAE_PRODUCT_RUNTIME=release
+export ORAE_UI_MODE=tauri
 exec runtime/venv/bin/python launcher/orae_aevara_launcher.py start "$@"
 """
     stop_sh = """#!/usr/bin/env sh
@@ -129,8 +131,7 @@ def build_linux_package(*, output_dir: Path, python_bin: str | None = None) -> P
     print("Creating bundled Python venv...")
     _create_linux_venv(runtime / "venv", python_bin=python_bin)
 
-    print("Copying API and runtime source...")
-    _copy_tree(ROOT / "api", runtime / "api")
+    print("Copying runtime source (release — no api/ FastAPI stack)...")
     _copy_tree(ROOT / "COSMOLOGY", runtime / "COSMOLOGY", ignore=COSMOLOGY_IGNORE)
     _copy_tree(ROOT / "CALENDAR", runtime / "CALENDAR", ignore=CALENDAR_IGNORE)
     _copy_tree(ROOT / "CALENDAR_UI_GRID_ADAPTER", runtime / "CALENDAR_UI_GRID_ADAPTER")

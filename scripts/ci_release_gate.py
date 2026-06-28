@@ -47,6 +47,7 @@ def run_gate(*, full_build: bool = False, skip_build: bool = False) -> int:
         "tests/test_wasm_parity_c4.py",
         "tests/test_mobile_wasm_c5.py",
         "tests/test_installer_c7.py",
+        "tests/test_phase26c_p0_universal_wasm.py",
     ]
     proc = subprocess.run(
         [sys.executable, "-m", "pytest", *tests, "-q"],

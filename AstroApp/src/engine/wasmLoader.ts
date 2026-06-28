@@ -1,6 +1,6 @@
 /**
- * WASM engine loader for mobile (Phase 25.C5).
- * Loads bundled engine.wasm and exposes engine_query FFI.
+ * WASM engine loader (Phase 25.C5 / 26C P0).
+ * Mobile native bundle + desktop/Tauri static export (assets/wasm/engine.wasm).
  */
 
 import { Platform } from "react-native";
@@ -18,6 +18,12 @@ export type { WasmEngineInstance } from "@/engine/wasmEngineCore";
 
 let cachedInstance: WasmEngineInstance | null = null;
 
+const WEB_WASM_PATHS = [
+  "assets/wasm/engine.wasm",
+  "./assets/wasm/engine.wasm",
+  "/assets/wasm/engine.wasm",
+];
+
 async function loadWasmBytesFromPath(path: string): Promise<ArrayBuffer> {
   if (typeof process !== "undefined" && process.versions?.node) {
     const fs = await import("node:fs/promises");
@@ -27,15 +33,37 @@ async function loadWasmBytesFromPath(path: string): Promise<ArrayBuffer> {
   throw new Error(`Cannot load WASM from path in this environment: ${path}`);
 }
 
+function resolveWebWasmUrl(relativePath: string): string {
+  if (typeof window !== "undefined" && window.location?.href) {
+    return new URL(relativePath, window.location.href).href;
+  }
+  return relativePath;
+}
+
+async function loadWasmBytesFromWebExport(): Promise<ArrayBuffer> {
+  assertOfflineMode("wasmLoader");
+  let lastError: Error | null = null;
+  for (const relativePath of WEB_WASM_PATHS) {
+    const url = resolveWebWasmUrl(relativePath);
+    try {
+      const response = await fetch(url);
+      if (!response.ok) {
+        lastError = new Error(`Failed to load WASM at ${url} (${response.status})`);
+        continue;
+      }
+      return response.arrayBuffer();
+    } catch (err) {
+      lastError = err instanceof Error ? err : new Error(String(err));
+    }
+  }
+  throw lastError ?? new Error("Failed to load bundled WASM engine asset");
+}
+
 async function loadWasmBytesFromBundle(): Promise<ArrayBuffer> {
   assertOfflineMode("wasmLoader");
 
   if (Platform.OS === "web") {
-    const response = await fetch("/assets/wasm/engine.wasm");
-    if (!response.ok) {
-      throw new Error(`Failed to load bundled WASM asset (${response.status})`);
-    }
-    return response.arrayBuffer();
+    return loadWasmBytesFromWebExport();
   }
 
   const { Asset } = await import("expo-asset");

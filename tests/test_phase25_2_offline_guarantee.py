@@ -76,8 +76,8 @@ class Phase252OfflineGate(unittest.TestCase):
         path = ROOT / "tauri" / "src-tauri" / "src" / "engine_guard.rs"
         self.assertTrue(path.is_file())
         text = path.read_text(encoding="utf-8")
-        self.assertIn("engine_query", text)
-        self.assertIn("localhost", text)
+        self.assertIn("validate_engine_request", text)
+        self.assertNotIn("engine_query", text)
 
     def test_android_verify_script_runnable(self) -> None:
         script = ROOT / "scripts" / "verify_android_offline_mode.py"
@@ -121,9 +121,13 @@ sys.exit(0 if proc.returncode == 0 and "fastapi" not in proc.stderr.lower() else
         emb = (ROOT / "AstroApp" / "src" / "engine" / "embeddedTransport.ts").read_text(
             encoding="utf-8"
         )
+        wasm = (ROOT / "AstroApp" / "src" / "engine" / "wasmMobileRuntime.ts").read_text(
+            encoding="utf-8"
+        )
         self.assertIn("DevHttpTransport", dev)
-        self.assertIn("EmbeddedEngineTransport", emb)
-        self.assertNotIn("fetch(", emb)
+        self.assertIn("createEmbeddedEngine", emb)
+        self.assertIn("WasmMobileTransport", wasm)
+        self.assertNotIn("fetch(", wasm)
 
 
 if __name__ == "__main__":

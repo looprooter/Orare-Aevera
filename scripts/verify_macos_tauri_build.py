@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Phase 25.4 — verify macOS Tauri .app bundle (offline / embedded engine).
+Phase 26C P0 — verify macOS Tauri .app bundle (WASM-only, no Python engine subprocess).
 
 Usage:
     python scripts/verify_macos_tauri_build.py dist/OraeAevara_v1.0.1_macos
@@ -23,6 +23,11 @@ FORBIDDEN_UI_PATTERNS = (
     re.compile(r"EXPO_PUBLIC_API_URL", re.I),
     re.compile(r"\bfastapi\b", re.I),
     re.compile(r"\buvicorn\b", re.I),
+)
+FORBIDDEN_BINARY_PATTERNS = (
+    re.compile(r"engine\.query", re.I),
+    re.compile(r"-m\s+engine", re.I),
+    re.compile(r"ProcessBuilder", re.I),
 )
 
 
@@ -89,15 +94,18 @@ def verify(dist_dir: Path) -> list[str]:
     if not binaries:
         errors.append(f"no Tauri binary under {macos_dir}")
     else:
-        engine_markers = 0
         for binary in binaries:
             text = _scan_text(binary)
-            if "engine_query" in text:
-                engine_markers += 1
-            if "engine.query" in text:
-                engine_markers += 1
-        if engine_markers == 0:
-            errors.append("Tauri binary missing engine_query / engine.query markers")
+            for pat in FORBIDDEN_BINARY_PATTERNS:
+                if pat.search(text):
+                    errors.append(
+                        f"Tauri binary must not contain Python engine marker {pat.pattern!r}: "
+                        f"{binary.name}"
+                    )
+
+    wasm_candidates = list(resources.rglob("engine.wasm")) if resources.is_dir() else []
+    if not wasm_candidates:
+        errors.append("engine.wasm not found in .app Resources (rebuild static frontend)")
 
     ui_hits: list[str] = []
     search_roots = [resources, app]
@@ -132,7 +140,7 @@ def verify(dist_dir: Path) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify macOS Tauri offline bundle")
+    parser = argparse.ArgumentParser(description="Verify macOS Tauri WASM-only bundle")
     parser.add_argument(
         "dist_dir",
         type=Path,

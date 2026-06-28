@@ -62,7 +62,10 @@ class MacosVerifyScriptTests(unittest.TestCase):
                 "CFBundleName": "Orae Aevara",
             }
             (contents / "Info.plist").write_bytes(plistlib.dumps(plist))
-            (macos / "orae-aevara").write_text("engine_query engine.query embedded", encoding="utf-8")
+            (macos / "orae-aevara").write_text("Orae Aevara WASM shell", encoding="utf-8")
+            wasm_dir = resources / "assets" / "wasm"
+            wasm_dir.mkdir(parents=True)
+            (wasm_dir / "engine.wasm").write_bytes(b"\x00asm\x01\x00\x00\x00")
             (resources / "index.html").write_text("<html></html>", encoding="utf-8")
             (resources / "observatory.html").write_text("<html></html>", encoding="utf-8")
 

@@ -88,8 +88,11 @@ setlocal EnableExtensions
 title Orae Aevara v{PRODUCT_VERSION}
 cd /d "%~dp0"
 
+set ORAE_PRODUCT_RUNTIME=release
+set ORAE_UI_MODE=tauri
+
 echo.
-echo Starting Orae Aevara...
+echo Starting Orae Aevara (WASM release)...
 echo.
 
 "runtime\\python\\python.exe" "launcher\\orae_aevara_launcher.py" start %*
@@ -109,6 +112,8 @@ pause
     sh = f"""#!/usr/bin/env sh
 set -e
 cd "$(dirname "$0")"
+export ORAE_PRODUCT_RUNTIME=release
+export ORAE_UI_MODE=tauri
 exec runtime/python/bin/python3 launcher/orae_aevara_launcher.py start "$@"
 """
     stop_sh = """#!/usr/bin/env sh
@@ -170,8 +175,7 @@ def build_package(*, output_dir: Path, force_embedded: bool) -> Path:
     print("Copying embedded Python...")
     _ensure_embedded_python(runtime / "python", force_embedded=force_embedded)
 
-    print("Copying API and runtime source...")
-    _copy_tree(ROOT / "api", runtime / "api")
+    print("Copying runtime source (release — no api/ FastAPI stack)...")
     _copy_tree(ROOT / "COSMOLOGY", runtime / "COSMOLOGY", ignore=COSMOLOGY_IGNORE)
     _copy_tree(ROOT / "CALENDAR", runtime / "CALENDAR", ignore=CALENDAR_IGNORE)
     _copy_tree(ROOT / "CALENDAR_UI_GRID_ADAPTER", runtime / "CALENDAR_UI_GRID_ADAPTER")
