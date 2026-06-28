@@ -1,0 +1,10 @@
+{
+  "artifact_id": "calendar_v1-1-1",
+  "api_pid": 10488,
+  "api_url": "http://127.0.0.1:8000",
+  "frontend_url": "http://127.0.0.1:8000/observatory",
+  "runtime_mode": "embedded_dev",
+  "ui_mode": "tauri",
+  "static_frontend_dir": "C:\\Users\\Omar\\Code\\OraeAevara\\frontend\\dist",
+  "started_at": "2026-06-28T01:52:01Z"
+}

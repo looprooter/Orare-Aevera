@@ -1,0 +1,1063 @@
+{
+  "zodiac_window_index": 318,
+  "grid_columns": 9,
+  "panel_width": 9,
+  "header": {
+    "calendar_solar_year_index": 27,
+    "solar_year_label": "Solar Year 27",
+    "month_number": 4,
+    "month_label": "Month 4",
+    "zodiac_sign": "cancer",
+    "zodiac_label": "Zodiac Cancer"
+  },
+  "column_labels": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "lunar_weeks": [
+    {
+      "week_index": 0,
+      "lunar_week_index": 1310,
+      "week_length": 9,
+      "days": [
+        {
+          "day_ordinal": 28,
+          "day_index": 28,
+          "lunar_week_day_index": 1,
+          "lunar_week_index": 1310,
+          "start_mayan_atomic_s": 835833600.0,
+          "end_mayan_atomic_s": 835920000.0,
+          "lunar_phase_label": "Waning Crescent",
+          "zodiac_window_index": 317,
+          "zodiac_sign": "gemini",
+          "calendar_solar_year_index": 27,
+          "in_month": false,
+          "is_overflow": true,
+          "is_overflow_prev": false,
+          "is_overflow_next": true,
+          "is_padding": false,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": true,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 29,
+          "day_index": 29,
+          "lunar_week_day_index": 2,
+          "lunar_week_index": 1310,
+          "start_mayan_atomic_s": 835920000.0,
+          "end_mayan_atomic_s": 836006400.0,
+          "lunar_phase_label": "Waning Crescent",
+          "zodiac_window_index": 317,
+          "zodiac_sign": "gemini",
+          "calendar_solar_year_index": 27,
+          "in_month": false,
+          "is_overflow": true,
+          "is_overflow_prev": false,
+          "is_overflow_next": true,
+          "is_padding": false,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 30,
+          "day_index": 30,
+          "lunar_week_day_index": 3,
+          "lunar_week_index": 1310,
+          "start_mayan_atomic_s": 836006400.0,
+          "end_mayan_atomic_s": 836092800.0,
+          "lunar_phase_label": "Waning Crescent",
+          "zodiac_window_index": 317,
+          "zodiac_sign": "gemini",
+          "calendar_solar_year_index": 27,
+          "in_month": false,
+          "is_overflow": true,
+          "is_overflow_prev": false,
+          "is_overflow_next": true,
+          "is_padding": false,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 31,
+          "day_index": 31,
+          "lunar_week_day_index": 4,
+          "lunar_week_index": 1310,
+          "start_mayan_atomic_s": 836092800.0,
+          "end_mayan_atomic_s": 836179200.0,
+          "lunar_phase_label": "Waning Crescent",
+          "zodiac_window_index": 317,
+          "zodiac_sign": "gemini",
+          "calendar_solar_year_index": 27,
+          "in_month": false,
+          "is_overflow": true,
+          "is_overflow_prev": false,
+          "is_overflow_next": true,
+          "is_padding": false,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 1,
+          "day_index": 1,
+          "lunar_week_day_index": 5,
+          "lunar_week_index": 1311,
+          "start_mayan_atomic_s": 836179200.0,
+          "end_mayan_atomic_s": 836265600.0,
+          "lunar_phase_label": "New Moon",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": true,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          },
+          "lunar_phase_event_mayan_atomic_s": 836198193.3124946
+        },
+        {
+          "day_ordinal": 2,
+          "day_index": 2,
+          "lunar_week_day_index": 6,
+          "lunar_week_index": 1311,
+          "start_mayan_atomic_s": 836265600.0,
+          "end_mayan_atomic_s": 836352000.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": true,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 3,
+          "day_index": 3,
+          "lunar_week_day_index": 7,
+          "lunar_week_index": 1311,
+          "start_mayan_atomic_s": 836352000.0,
+          "end_mayan_atomic_s": 836438400.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": true,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 4,
+          "day_index": 4,
+          "lunar_week_day_index": 8,
+          "lunar_week_index": 1311,
+          "start_mayan_atomic_s": 836438400.0,
+          "end_mayan_atomic_s": 836524800.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": true,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": null,
+          "day_index": null,
+          "lunar_week_day_index": 9,
+          "lunar_week_index": null,
+          "start_mayan_atomic_s": null,
+          "end_mayan_atomic_s": null,
+          "lunar_phase_label": null,
+          "zodiac_window_index": null,
+          "zodiac_sign": null,
+          "calendar_solar_year_index": null,
+          "in_month": false,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": true,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": true
+          }
+        }
+      ]
+    },
+    {
+      "week_index": 1,
+      "lunar_week_index": 1311,
+      "week_length": 9,
+      "days": [
+        {
+          "day_ordinal": 5,
+          "day_index": 5,
+          "lunar_week_day_index": 1,
+          "lunar_week_index": 1311,
+          "start_mayan_atomic_s": 836524800.0,
+          "end_mayan_atomic_s": 836611200.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": true,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 6,
+          "day_index": 6,
+          "lunar_week_day_index": 2,
+          "lunar_week_index": 1311,
+          "start_mayan_atomic_s": 836611200.0,
+          "end_mayan_atomic_s": 836697600.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 7,
+          "day_index": 7,
+          "lunar_week_day_index": 3,
+          "lunar_week_index": 1311,
+          "start_mayan_atomic_s": 836697600.0,
+          "end_mayan_atomic_s": 836784000.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 8,
+          "day_index": 8,
+          "lunar_week_day_index": 4,
+          "lunar_week_index": 1312,
+          "start_mayan_atomic_s": 836784000.0,
+          "end_mayan_atomic_s": 836870400.0,
+          "lunar_phase_label": "First Quarter",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          },
+          "lunar_phase_event_mayan_atomic_s": 836868001.4953072
+        },
+        {
+          "day_ordinal": 9,
+          "day_index": 9,
+          "lunar_week_day_index": 5,
+          "lunar_week_index": 1312,
+          "start_mayan_atomic_s": 836870400.0,
+          "end_mayan_atomic_s": 836956800.0,
+          "lunar_phase_label": "Waxing Gibbous",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 10,
+          "day_index": 10,
+          "lunar_week_day_index": 6,
+          "lunar_week_index": 1312,
+          "start_mayan_atomic_s": 836956800.0,
+          "end_mayan_atomic_s": 837043200.0,
+          "lunar_phase_label": "Waxing Gibbous",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 11,
+          "day_index": 11,
+          "lunar_week_day_index": 7,
+          "lunar_week_index": 1312,
+          "start_mayan_atomic_s": 837043200.0,
+          "end_mayan_atomic_s": 837129600.0,
+          "lunar_phase_label": "Waxing Gibbous",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": null,
+          "day_index": null,
+          "lunar_week_day_index": 8,
+          "lunar_week_index": null,
+          "start_mayan_atomic_s": null,
+          "end_mayan_atomic_s": null,
+          "lunar_phase_label": null,
+          "zodiac_window_index": null,
+          "zodiac_sign": null,
+          "calendar_solar_year_index": null,
+          "in_month": false,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": true,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": true
+          }
+        },
+        {
+          "day_ordinal": null,
+          "day_index": null,
+          "lunar_week_day_index": 9,
+          "lunar_week_index": null,
+          "start_mayan_atomic_s": null,
+          "end_mayan_atomic_s": null,
+          "lunar_phase_label": null,
+          "zodiac_window_index": null,
+          "zodiac_sign": null,
+          "calendar_solar_year_index": null,
+          "in_month": false,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": true,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": true
+          }
+        }
+      ]
+    },
+    {
+      "week_index": 2,
+      "lunar_week_index": 1312,
+      "week_length": 9,
+      "days": [
+        {
+          "day_ordinal": 12,
+          "day_index": 12,
+          "lunar_week_day_index": 1,
+          "lunar_week_index": 1312,
+          "start_mayan_atomic_s": 837129600.0,
+          "end_mayan_atomic_s": 837216000.0,
+          "lunar_phase_label": "Waxing Gibbous",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": true,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 13,
+          "day_index": 13,
+          "lunar_week_day_index": 2,
+          "lunar_week_index": 1312,
+          "start_mayan_atomic_s": 837216000.0,
+          "end_mayan_atomic_s": 837302400.0,
+          "lunar_phase_label": "Waxing Gibbous",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 14,
+          "day_index": 14,
+          "lunar_week_day_index": 3,
+          "lunar_week_index": 1312,
+          "start_mayan_atomic_s": 837302400.0,
+          "end_mayan_atomic_s": 837388800.0,
+          "lunar_phase_label": "Waxing Gibbous",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 15,
+          "day_index": 15,
+          "lunar_week_day_index": 4,
+          "lunar_week_index": 1313,
+          "start_mayan_atomic_s": 837388800.0,
+          "end_mayan_atomic_s": 837475200.0,
+          "lunar_phase_label": "Full Moon",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          },
+          "lunar_phase_event_mayan_atomic_s": 837439836.7081978
+        },
+        {
+          "day_ordinal": 16,
+          "day_index": 16,
+          "lunar_week_day_index": 5,
+          "lunar_week_index": 1313,
+          "start_mayan_atomic_s": 837475200.0,
+          "end_mayan_atomic_s": 837561600.0,
+          "lunar_phase_label": "Waning Gibbous",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 17,
+          "day_index": 17,
+          "lunar_week_day_index": 6,
+          "lunar_week_index": 1313,
+          "start_mayan_atomic_s": 837561600.0,
+          "end_mayan_atomic_s": 837648000.0,
+          "lunar_phase_label": "Waning Gibbous",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 18,
+          "day_index": 18,
+          "lunar_week_day_index": 7,
+          "lunar_week_index": 1313,
+          "start_mayan_atomic_s": 837648000.0,
+          "end_mayan_atomic_s": 837734400.0,
+          "lunar_phase_label": "Waning Gibbous",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": null,
+          "day_index": null,
+          "lunar_week_day_index": 8,
+          "lunar_week_index": null,
+          "start_mayan_atomic_s": null,
+          "end_mayan_atomic_s": null,
+          "lunar_phase_label": null,
+          "zodiac_window_index": null,
+          "zodiac_sign": null,
+          "calendar_solar_year_index": null,
+          "in_month": false,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": true,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": true
+          }
+        },
+        {
+          "day_ordinal": null,
+          "day_index": null,
+          "lunar_week_day_index": 9,
+          "lunar_week_index": null,
+          "start_mayan_atomic_s": null,
+          "end_mayan_atomic_s": null,
+          "lunar_phase_label": null,
+          "zodiac_window_index": null,
+          "zodiac_sign": null,
+          "calendar_solar_year_index": null,
+          "in_month": false,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": true,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": true
+          }
+        }
+      ]
+    },
+    {
+      "week_index": 3,
+      "lunar_week_index": 1313,
+      "week_length": 9,
+      "days": [
+        {
+          "day_ordinal": 19,
+          "day_index": 19,
+          "lunar_week_day_index": 1,
+          "lunar_week_index": 1313,
+          "start_mayan_atomic_s": 837734400.0,
+          "end_mayan_atomic_s": 837820800.0,
+          "lunar_phase_label": "Waning Gibbous",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": true,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 20,
+          "day_index": 20,
+          "lunar_week_day_index": 2,
+          "lunar_week_index": 1313,
+          "start_mayan_atomic_s": 837820800.0,
+          "end_mayan_atomic_s": 837907200.0,
+          "lunar_phase_label": "Waning Gibbous",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 21,
+          "day_index": 21,
+          "lunar_week_day_index": 3,
+          "lunar_week_index": 1313,
+          "start_mayan_atomic_s": 837907200.0,
+          "end_mayan_atomic_s": 837993600.0,
+          "lunar_phase_label": "Waning Gibbous",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 22,
+          "day_index": 22,
+          "lunar_week_day_index": 4,
+          "lunar_week_index": 1314,
+          "start_mayan_atomic_s": 837993600.0,
+          "end_mayan_atomic_s": 838080000.0,
+          "lunar_phase_label": "Last Quarter",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          },
+          "lunar_phase_event_mayan_atomic_s": 838049757.0980417
+        },
+        {
+          "day_ordinal": 23,
+          "day_index": 23,
+          "lunar_week_day_index": 5,
+          "lunar_week_index": 1314,
+          "start_mayan_atomic_s": 838080000.0,
+          "end_mayan_atomic_s": 838166400.0,
+          "lunar_phase_label": "Waning Crescent",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 24,
+          "day_index": 24,
+          "lunar_week_day_index": 6,
+          "lunar_week_index": 1314,
+          "start_mayan_atomic_s": 838166400.0,
+          "end_mayan_atomic_s": 838252800.0,
+          "lunar_phase_label": "Waning Crescent",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 25,
+          "day_index": 25,
+          "lunar_week_day_index": 7,
+          "lunar_week_index": 1314,
+          "start_mayan_atomic_s": 838252800.0,
+          "end_mayan_atomic_s": 838339200.0,
+          "lunar_phase_label": "Waning Crescent",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 26,
+          "day_index": 26,
+          "lunar_week_day_index": 8,
+          "lunar_week_index": 1314,
+          "start_mayan_atomic_s": 838339200.0,
+          "end_mayan_atomic_s": 838425600.0,
+          "lunar_phase_label": "Waning Crescent",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": null,
+          "day_index": null,
+          "lunar_week_day_index": 9,
+          "lunar_week_index": null,
+          "start_mayan_atomic_s": null,
+          "end_mayan_atomic_s": null,
+          "lunar_phase_label": null,
+          "zodiac_window_index": null,
+          "zodiac_sign": null,
+          "calendar_solar_year_index": null,
+          "in_month": false,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": true,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": true
+          }
+        }
+      ]
+    },
+    {
+      "week_index": 4,
+      "lunar_week_index": 1314,
+      "week_length": 9,
+      "days": [
+        {
+          "day_ordinal": 27,
+          "day_index": 27,
+          "lunar_week_day_index": 1,
+          "lunar_week_index": 1314,
+          "start_mayan_atomic_s": 838425600.0,
+          "end_mayan_atomic_s": 838512000.0,
+          "lunar_phase_label": "Waning Crescent",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": true,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": true,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 28,
+          "day_index": 28,
+          "lunar_week_day_index": 2,
+          "lunar_week_index": 1314,
+          "start_mayan_atomic_s": 838512000.0,
+          "end_mayan_atomic_s": 838598400.0,
+          "lunar_phase_label": "Waning Crescent",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": true,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 29,
+          "day_index": 29,
+          "lunar_week_day_index": 3,
+          "lunar_week_index": 1314,
+          "start_mayan_atomic_s": 838598400.0,
+          "end_mayan_atomic_s": 838684800.0,
+          "lunar_phase_label": "Waning Crescent",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": true,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 30,
+          "day_index": 30,
+          "lunar_week_day_index": 4,
+          "lunar_week_index": 1315,
+          "start_mayan_atomic_s": 838684800.0,
+          "end_mayan_atomic_s": 838771200.0,
+          "lunar_phase_label": "New Moon",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": true,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          },
+          "lunar_phase_event_mayan_atomic_s": 838756315.3710885
+        },
+        {
+          "day_ordinal": 31,
+          "day_index": 31,
+          "lunar_week_day_index": 5,
+          "lunar_week_index": 1315,
+          "start_mayan_atomic_s": 838771200.0,
+          "end_mayan_atomic_s": 838857600.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 318,
+          "zodiac_sign": "cancer",
+          "calendar_solar_year_index": 27,
+          "in_month": true,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": true,
+          "is_padding": false,
+          "style": {
+            "opacity": 1.0,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 1,
+          "day_index": 1,
+          "lunar_week_day_index": 6,
+          "lunar_week_index": 1315,
+          "start_mayan_atomic_s": 838857600.0,
+          "end_mayan_atomic_s": 838944000.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 319,
+          "zodiac_sign": "leo",
+          "calendar_solar_year_index": 27,
+          "in_month": false,
+          "is_overflow": true,
+          "is_overflow_prev": true,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 2,
+          "day_index": 2,
+          "lunar_week_day_index": 7,
+          "lunar_week_index": 1315,
+          "start_mayan_atomic_s": 838944000.0,
+          "end_mayan_atomic_s": 839030400.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 319,
+          "zodiac_sign": "leo",
+          "calendar_solar_year_index": 27,
+          "in_month": false,
+          "is_overflow": true,
+          "is_overflow_prev": true,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": 3,
+          "day_index": 3,
+          "lunar_week_day_index": 8,
+          "lunar_week_index": 1315,
+          "start_mayan_atomic_s": 839030400.0,
+          "end_mayan_atomic_s": 839116800.0,
+          "lunar_phase_label": "Waxing Crescent",
+          "zodiac_window_index": 319,
+          "zodiac_sign": "leo",
+          "calendar_solar_year_index": 27,
+          "in_month": false,
+          "is_overflow": true,
+          "is_overflow_prev": true,
+          "is_overflow_next": false,
+          "is_padding": false,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": false
+          }
+        },
+        {
+          "day_ordinal": null,
+          "day_index": null,
+          "lunar_week_day_index": 9,
+          "lunar_week_index": null,
+          "start_mayan_atomic_s": null,
+          "end_mayan_atomic_s": null,
+          "lunar_phase_label": null,
+          "zodiac_window_index": null,
+          "zodiac_sign": null,
+          "calendar_solar_year_index": null,
+          "in_month": false,
+          "is_overflow": false,
+          "is_overflow_prev": false,
+          "is_overflow_next": false,
+          "is_padding": true,
+          "style": {
+            "opacity": 0.35,
+            "emphasize_anchor": false,
+            "is_padding": true
+          }
+        }
+      ]
+    }
+  ],
+  "window": {
+    "cycle_index": 318,
+    "sign": "cancer",
+    "start_mayan_atomic_s": 836218120.0598462,
+    "end_mayan_atomic_s": 838935013.6422461,
+    "duration_days": 31
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "registry_version": "1.1",
+  "generated_utc": "2026-06-04T22:30:00Z",
+  "constants": [
+    {
+      "name": "J2000_JD",
+      "value": 2451545.0,
+      "units": "day (TT)",
+      "source": "IAU; JD at 2000-01-01 12:00:00 TT",
+      "used_by": ["COSMOLOGY.utils.constants", "COSMOLOGY.time.j2000", "COSMOLOGY.orientation.precession"]
+    },
+    {
+      "name": "TT_MINUS_TAI_SECONDS",
+      "value": 32.184,
+      "units": "second",
+      "source": "IAU definition (constant offset)",
+      "used_by": ["COSMOLOGY.time.scales", "COSMOLOGY.utils.constants"]
+    },
+    {
+      "name": "SECONDS_PER_DAY",
+      "value": 86400.0,
+      "units": "second",
+      "source": "SI day definition",
+      "used_by": ["COSMOLOGY.utils.constants", "COSMOLOGY.time.julian_date"]
+    },
+    {
+      "name": "VSOP_TJY",
+      "value": 365250.0,
+      "units": "day",
+      "source": "VSOP87 theory — Julian millennia divisor",
+      "used_by": ["COSMOLOGY.time.julian_date", "COSMOLOGY.ephemeris.vsop87"]
+    },
+    {
+      "name": "C_AU_PER_DAY",
+      "value": 173.144632674489,
+      "units": "AU/day",
+      "source": "Speed of light / astronomical unit (approximate)",
+      "used_by": ["COSMOLOGY.astronomy.geometry"]
+    },
+    {
+      "name": "KM_PER_AU",
+      "value": 149597870.7,
+      "units": "km",
+      "source": "IAU 2012 nominal AU",
+      "used_by": ["COSMOLOGY.astronomy.meeus_ch47_tables", "COSMOLOGY.astronomy.meeus_ch47"]
+    },
+    {
+      "name": "J2000_MEAN_OBLIQUITY_DEG",
+      "value": 23.4392794444,
+      "units": "degree",
+      "source": "IAU 2006 at J2000.0",
+      "used_by": ["COSMOLOGY.astronomy.frame_transform"]
+    },
+    {
+      "name": "EARTH_ECCENTRICITY",
+      "value": 0.01671123,
+      "units": "dimensionless",
+      "source": "JPL approximate J2000",
+      "used_by": ["COSMOLOGY.utils.constants", "COSMOLOGY.ephemeris.kepler"]
+    },
+    {
+      "name": "MAYAN_EPOCH_UTC",
+      "value": "2012-12-21T11:11:37+00:00",
+      "units": "UTC instant",
+      "source": "Mayan Epoch calendrical anchor (symbolic t=0)",
+      "used_by": ["COSMOLOGY.utils.constants", "COSMOLOGY.time.atomic_time"]
+    },
+    {
+      "name": "WINTER_SOLSTICE_2012_UTC",
+      "value": "2012-12-21T11:11:37.627000+00:00",
+      "units": "UTC instant",
+      "source": "NASA/JPL Horizons DE441 (Sun λ=270°)",
+      "used_by": ["COSMOLOGY.utils.constants", "COSMOLOGY.observatory.snapshots"]
+    },
+    {
+      "name": "VSOP_SCALE",
+      "value": 1e-8,
+      "units": "dimensionless",
+      "source": "VSOP87 coefficient scaling",
+      "used_by": ["COSMOLOGY.ephemeris.vsop87"]
+    },
+    {
+      "name": "GAUSSIAN_GRAVITATIONAL_CONSTANT_K",
+      "value": 0.01720209895,
+      "units": "au^1.5 / (day * M_sun^0.5) — not used directly in current VSOP path",
+      "source": "IAU 1976 / Gaussian units (documented for completeness)",
+      "used_by": []
+    },
+    {
+      "name": "PLANETARY_MASS_RATIO_JUPITER",
+      "value": 0.000954792,
+      "units": "M/M_sun",
+      "source": "JPL approximate (DE441 family)",
+      "used_by": [
+        "COSMOLOGY.reference.planetary_masses",
+        "COSMOLOGY.astronomy.solar_system_barycenter"
+      ]
+    },
+    {
+      "name": "PLANETARY_MASS_RATIO_SATURN",
+      "value": 0.00028574,
+      "units": "M/M_sun",
+      "source": "JPL approximate (DE441 family)",
+      "used_by": ["COSMOLOGY.reference.planetary_masses"]
+    },
+    {
+      "name": "PLANETARY_MASS_RATIO_NEPTUNE",
+      "value": 0.000051513,
+      "units": "M/M_sun",
+      "source": "JPL approximate (DE441 family)",
+      "used_by": ["COSMOLOGY.reference.planetary_masses"]
+    },
+    {
+      "name": "PLANETARY_MASS_RATIO_EARTH_EMB",
+      "value": 0.0000030034859207,
+      "units": "M/M_sun (Earth–Moon system)",
+      "source": "JPL approximate (DE441 family)",
+      "used_by": ["COSMOLOGY.reference.planetary_masses"]
+    },
+    {
+      "name": "GM_SUN_KM3_S2",
+      "value": 1.32712440018e11,
+      "units": "km³/s²",
+      "source": "IAU 2015 nominal GM☉",
+      "used_by": ["COSMOLOGY.reference.planetary_masses"]
+    },
+    {
+      "name": "LEAP_SECOND_TABLE",
+      "value": "IERS bulletin schedule in COSMOLOGY.time.leap_seconds",
+      "units": "UTC boundary table",
+      "source": "IERS Bulletin C",
+      "used_by": ["COSMOLOGY.time.leap_seconds", "COSMOLOGY.time.scales"]
+    }
+  ]
+}

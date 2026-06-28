@@ -1,0 +1,5800 @@
+{
+  "cosmology_version": "cosmology_v1",
+  "calendar_model_id": "calendar_v1.0",
+  "resolver_version": "1.0.0",
+  "cycle_id": "solar_zodiac",
+  "generated_at_utc_audit": "2026-06-06T19:41:53.061364+00:00",
+  "horizon": {
+    "t_start_mayan_atomic_s": 0.0,
+    "t_end_mayan_atomic_s": 1168519703.0
+  },
+  "event_count": 445,
+  "events": [
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 12596.2646484375,
+      "residual_error": -6.414846325242252e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.00000064148463
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 2556449.4822484376,
+      "residual_error": 5.21244942319754e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.99999947875506
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 5112523.288648438,
+      "residual_error": 5.256488293525763e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.99999947435117
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 7700678.970248439,
+      "residual_error": -6.139434276519751e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 6.139434243113313e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 10332610.421448443,
+      "residual_error": -8.001602509466466e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.000000800160258
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 13008150.026248448,
+      "residual_error": 5.371721556457487e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.999999462827844
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 15715089.98304845,
+      "residual_error": 3.274500954830728e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.9999996725499
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 18432452.890248455,
+      "residual_error": 9.402999410212942e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 119.99999905970006
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 21136231.989448454,
+      "residual_error": -7.778348845022265e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.00000077783486
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 23806416.695048455,
+      "residual_error": 4.1900167957464873e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.99999958099832
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 26432773.272648454,
+      "residual_error": -7.281233251887897e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.00000072812333
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 29016954.554248452,
+      "residual_error": 7.42716736112925e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.99999925728326
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 31571180.26464845,
+      "residual_error": -8.092716825558455e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.0000008092717
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 34115014.64704844,
+      "residual_error": 5.914634471082536e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.99999940853655
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 36670942.78304845,
+      "residual_error": -9.12511097794777e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.0000009125111
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 39258898.707848445,
+      "residual_error": -6.170881192701927e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 6.170881359955291e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 41890654.76704843,
+      "residual_error": -8.9254575641462e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.00000089254574
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 44566063.90784842,
+      "residual_error": 1.768836028759324e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.9999998231164
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 47272892.92704841,
+      "residual_error": -3.1218110052577686e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.00000031218113
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 49990155.43744841,
+      "residual_error": -2.1120172277733218e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000021120175
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 52693880.6230484,
+      "residual_error": 8.105026836346951e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 149.99999918949732
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 55364106.6278484,
+      "residual_error": -3.438663043198176e-08,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 180.00000003438663
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 57990601.09984839,
+      "residual_error": -2.2213203010323923e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.00000022213203
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 60574945.85024838,
+      "residual_error": -4.4828220779891126e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.0000004482822
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 63129255.19584838,
+      "residual_error": -2.1377690018198336e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.0000002137769
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 65673037.39264837,
+      "residual_error": 1.0839738706636126e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.9999998916026
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 68228813.81024835,
+      "residual_error": -7.195376383606344e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.00000071953764
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 70816612.8326484,
+      "residual_error": -4.1748330659174826e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 4.1748331028670926e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 73448280.76384842,
+      "residual_error": 6.452094218900584e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 29.999999354790578
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 76123690.59584847,
+      "residual_error": 2.6870790037492043e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.9999997312921
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 78830602.3862485,
+      "residual_error": 8.861640452551001e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.99999911383595
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 81548003.65504852,
+      "residual_error": -4.001298066214076e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000040012978
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 84251848.24544853,
+      "residual_error": -7.838792726033716e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.00000078387924
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 86922096.02304855,
+      "residual_error": 4.239459769905807e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.99999957605402
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 89548514.98144856,
+      "residual_error": 3.873072103033337e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 209.9999996126928
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 92132745.68384859,
+      "residual_error": 6.6712797774926e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.99999933287202
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 94686947.54784864,
+      "residual_error": 9.277658818973578e-08,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.9999999072234
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 97230646.28224868,
+      "residual_error": 2.926565798588854e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.9999997073434
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 99786389.52224869,
+      "residual_error": 9.433364311917103e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.99999905666357
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 102374251.09824872,
+      "residual_error": 6.088384907343425e-09,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.9999999939116
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 105006101.67904875,
+      "residual_error": -8.752448366067256e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.000000875244837
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 107681775.54944879,
+      "residual_error": -7.712735623499611e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.00000077127359
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 110388938.76384881,
+      "residual_error": -6.152317837404553e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.00000061523177
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 113106482.0742488,
+      "residual_error": -5.766224262515607e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000057662243
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 115810324.07264884,
+      "residual_error": 2.206184603892325e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 149.99999977938154
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 118480479.57504886,
+      "residual_error": -5.02285843140271e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 180.00000050228584
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 121106812.65184888,
+      "residual_error": 3.8545604752471263e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 209.99999961454395
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 123691017.43424892,
+      "residual_error": -6.957010896257998e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.0000006957011
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 126245238.47904895,
+      "residual_error": -7.029178163975303e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.0000007029178
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 128788968.83584897,
+      "residual_error": -4.135915787628619e-08,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.00000004135916
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 131344745.77184898,
+      "residual_error": -3.984894192399224e-09,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.0000000039849
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 133932631.02144901,
+      "residual_error": 5.884166967007332e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.9999994115833
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 136564437.53824905,
+      "residual_error": -2.9652494504261995e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.00000029652495
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 139239925.64864904,
+      "residual_error": 1.633502293429956e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.99999983664977
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 141946776.2678491,
+      "residual_error": -3.9635921211811365e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.00000039635923
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 144664007.15584916,
+      "residual_error": 9.564352012603194e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 119.9999990435648
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 147367659.59264916,
+      "residual_error": 4.6518948693119455e-08,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 149.99999995348105
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 150037775.35104918,
+      "residual_error": -9.469409860685118e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 180.00000094694096
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 152664182.9046492,
+      "residual_error": -1.1334566352161346e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.00000011334566
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 155248521.9526492,
+      "residual_error": -1.815352561607142e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.00000018153526
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 157802870.6966492,
+      "residual_error": 5.41124961728201e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.99999945887504
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 160346662.57024923,
+      "residual_error": 5.457619636217714e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.99999945423804
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 162902414.6230492,
+      "residual_error": -8.656246563987224e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.00000086562466
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 165490212.7814492,
+      "residual_error": 6.91871605340566e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.9999993081284
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 168121913.37184924,
+      "residual_error": -3.793012979258492e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.000000379301312
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 170797321.82144928,
+      "residual_error": 6.857660537207266e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.999999314233946
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 173504172.78624928,
+      "residual_error": 2.395763090135006e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.99999976042369
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 176221526.53504932,
+      "residual_error": -6.974164534767624e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000069741643
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 178925407.93184936,
+      "residual_error": 5.261613296170253e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 149.99999947383867
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 181595785.30944937,
+      "residual_error": 4.1370742565050023e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.99999958629257
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 184222396.76704937,
+      "residual_error": -5.417825832410017e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.0000005417826
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 186806800.96064937,
+      "residual_error": -1.2815087302442407e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.00000012815084
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 189361033.75584936,
+      "residual_error": -6.375134944391903e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.0000006375135
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 191904565.3926494,
+      "residual_error": 1.6697185856173746e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.99999983302814
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 194460034.3990494,
+      "residual_error": -1.9441677068243735e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.00000019441677
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 197047664.94144943,
+      "residual_error": -2.714867264330678e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 2.7148675463273264e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 199679372.7894494,
+      "residual_error": -6.62975764953444e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.00000066297577
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 202354918.0966494,
+      "residual_error": 9.897842190298434e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.99999901021578
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 205061955.3398494,
+      "residual_error": -2.209955596299551e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.00000022099557
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 207779495.88544947,
+      "residual_error": -1.1215547601750586e-08,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000001121552
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 210483538.1590495,
+      "residual_error": 3.9443017385565327e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 149.99999960556983
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 213154029.06624955,
+      "residual_error": -2.1595622001768788e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 180.0000002159562
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 215780702.04064956,
+      "residual_error": 2.3904402723928797e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 209.99999976095597
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 218365117.63904953,
+      "residual_error": -2.1477171685546637e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.00000021477175
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 220919301.70464957,
+      "residual_error": -9.273662158193474e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.0000009273662
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 223462724.8230496,
+      "residual_error": 6.788530413359695e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.99999932114696
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 226018068.7222496,
+      "residual_error": -6.870342303955113e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.00000068703423
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 228605625.47904956,
+      "residual_error": -6.462913120230951e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 6.462912917719332e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 231237334.01824957,
+      "residual_error": 7.159878698814737e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 29.99999928401213
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 233912889.3478496,
+      "residual_error": 8.234053581190892e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.99999917659464
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 236619848.31264967,
+      "residual_error": -1.4479724086413626e-09,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.00000000144797
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 239337198.08704972,
+      "residual_error": -5.787631494058587e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000057876314
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 242041015.5478497,
+      "residual_error": 1.7158313880827336e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 149.99999982841686
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 244711367.52384973,
+      "residual_error": -4.869702934229281e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 180.00000048697027
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 247338058.46944976,
+      "residual_error": -6.554229798894085e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.00000065542298
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 249922618.01024976,
+      "residual_error": 1.2567792850859405e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.99999987432207
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 252476970.38304973,
+      "residual_error": -3.8618725284322863e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.00000038618725
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 255020501.67424977,
+      "residual_error": -1.6855369722179603e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.0000001685537
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 257575882.3798498,
+      "residual_error": 6.532609404530376e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.99999934673906
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 260163443.28384978,
+      "residual_error": 9.319693390352768e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.99999906803066
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 262795148.1942498,
+      "residual_error": 1.7217529091340111e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 29.99999982782471
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 265470686.58944982,
+      "residual_error": 2.9080056407337906e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.999999709199436
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 268177620.84384984,
+      "residual_error": 7.380406117363236e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.99999926195939
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 270894965.4342499,
+      "residual_error": -2.795151772261306e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000027951518
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 273598812.44384986,
+      "residual_error": 6.06580130124712e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 149.99999939341987
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 276269240.45184994,
+      "residual_error": 8.864161884503119e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.9999991135838
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 278896081.7334498,
+      "residual_error": -4.2539647893136134e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.00000042539648
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 281480863.3222498,
+      "residual_error": 5.063480728040304e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.99999949365193
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 284035433.9414498,
+      "residual_error": -3.126899628114188e-08,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.000000031269
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 286579070.6406498,
+      "residual_error": -4.798276904693921e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.0000004798277
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 289134381.88064975,
+      "residual_error": -8.96616484169499e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.0000008966165
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 291721721.0822499,
+      "residual_error": -8.787723118075519e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 8.787723106643691e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 294353133.96064985,
+      "residual_error": 4.088540244140404e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 29.999999591145976
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 297028401.7510499,
+      "residual_error": -5.40105645541189e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.000000540105624
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 299735152.49184984,
+      "residual_error": -8.559492243875866e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.00000085594922
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 302452425.3702498,
+      "residual_error": -5.223962489253609e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000052239628
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 305156296.9174499,
+      "residual_error": 2.0415336621226743e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 149.99999979584663
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 307826813.05345,
+      "residual_error": 6.589661154521309e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.99999934103388
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 310453777.02304995,
+      "residual_error": -5.990589215798536e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.00000059905895
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 313038681.2998499,
+      "residual_error": -3.3569938295840984e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.0000003356994
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 315593332.6166499,
+      "residual_error": 6.567962600456667e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.99999934320374
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 318136987.8054499,
+      "residual_error": 7.66960283726803e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.9999992330397
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 320692272.60704994,
+      "residual_error": 1.5073959502842627e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.9999998492604
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 323279566.0166499,
+      "residual_error": -6.371046765707433e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 6.371046801251917e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 325910909.4294499,
+      "residual_error": 2.1088742485630974e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 29.999999789112575
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 328586074.0582499,
+      "residual_error": -4.4389469167072093e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.00000044389467
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 331292734.77024984,
+      "residual_error": -4.1664952732389793e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.00000041664954
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 334010002.81024975,
+      "residual_error": 7.687780367859887e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 119.99999923122196
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 336713938.9846497,
+      "residual_error": -2.5460855113124126e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.00000025460855
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 339384487.6070498,
+      "residual_error": 8.593443396875955e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.99999914065566
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 342011390.05984974,
+      "residual_error": -5.570681196331861e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.00000055706812
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 344596165.0822497,
+      "residual_error": 2.0816804635614972e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.99999979183195
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 347150683.8614497,
+      "residual_error": -3.1661596722187824e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.00000031661597
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 349694265.2646496,
+      "residual_error": -6.205261797731509e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.0000006205262
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 352249589.63744956,
+      "residual_error": 3.4891877476184163e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.9999996510812
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 354837062.7590496,
+      "residual_error": -6.521885893562285e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 6.52188577922666e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 357468682.82464963,
+      "residual_error": -5.511673180080834e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.00000055116731
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 360144106.8262497,
+      "residual_error": 2.5539066683677447e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.99999974460933
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 362850900.5942496,
+      "residual_error": 9.762675006186328e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.9999990237325
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 365568152.9094496,
+      "residual_error": -8.654425300846924e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000086544256
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 368271991.9702496,
+      "residual_error": -5.98196265855222e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.00000059819627
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 370942461.10464966,
+      "residual_error": 9.613605413960613e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.99999903863946
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 373569358.02784956,
+      "residual_error": 2.9175538429626613e-08,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 209.99999997082446
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 376154182.1254496,
+      "residual_error": -2.0068353023816599e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.00000020068356
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 378708747.04224956,
+      "residual_error": 5.072605517852935e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.99999949273945
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 381252349.35424954,
+      "residual_error": -5.142271675140364e-08,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.0000000514227
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 383807704.3126495,
+      "residual_error": 6.163528496472281e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.99999938364715
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 386395248.2822495,
+      "residual_error": 8.029344371607294e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.99999919706556
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 389026922.95264953,
+      "residual_error": -8.522928851562028e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.00000085229286
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 391702256.92544967,
+      "residual_error": -6.42564032204973e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.00000064256402
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 394408756.7606497,
+      "residual_error": 6.531244878260622e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.99999934687551
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 397125614.40064967,
+      "residual_error": -8.222252176892653e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000082222522
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 399829139.48384964,
+      "residual_error": -7.520594635934685e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.0000007520595
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 402499494.5702497,
+      "residual_error": 5.804347154025891e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.99999941956528
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 405126483.94144964,
+      "residual_error": -6.813105528635788e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.00000068131055
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 407711519.54624957,
+      "residual_error": 3.9849393829172186e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.99999960150606
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 410266281.2822496,
+      "residual_error": 1.6866226815182017e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.99999983133773
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 412809958.5894496,
+      "residual_error": -9.13737892460631e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.0000009137379
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 415365248.9206495,
+      "residual_error": -8.921364837988222e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.0000008921365
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 417952657.9334495,
+      "residual_error": 8.421521897616913e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.9999991578478
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 420584221.14784944,
+      "residual_error": -4.538466669146146e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.000000453846674
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 423259519.3510494,
+      "residual_error": 8.005437948099825e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.999999199456205
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 425966059.9670494,
+      "residual_error": -6.701660595354042e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.00000067016606
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 428683009.53664947,
+      "residual_error": 9.371117215550839e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 119.99999906288828
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 431386650.91424936,
+      "residual_error": -8.274811307273922e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.0000008274811
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 434057129.2070495,
+      "residual_error": 6.912266883318807e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.9999993087733
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 436684233.31744945,
+      "residual_error": -4.0907559650804615e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.0000004090756
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 439269330.09344953,
+      "residual_error": -1.126705910792225e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.0000001126706
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 441824037.5702495,
+      "residual_error": 4.257511250216339e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.9999995742489
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 444367533.7830495,
+      "residual_error": -1.6197077457036357e-08,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.0000000161971
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 446922595.8454495,
+      "residual_error": -8.096066608231922e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.00000080960666
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 449509860.3974496,
+      "residual_error": -3.289432584097085e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 3.2894326204525523e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 452141456.09824955,
+      "residual_error": 8.274467262481267e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 29.999999172553274
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 454816962.8710496,
+      "residual_error": -3.625514182203915e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.000000362551404
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 457523806.4054496,
+      "residual_error": 1.6926180990139983e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.99999983073819
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 460241037.81184965,
+      "residual_error": 8.076897017872398e-08,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 119.99999991923103
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 462944832.46304965,
+      "residual_error": -3.5452217161946464e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.0000003545222
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 465615304.53504974,
+      "residual_error": 4.114137936994666e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.9999995885862
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 468242311.5318497,
+      "residual_error": -3.1287959245673846e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.0000003128796
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 470827315.5142497,
+      "residual_error": 7.222428166642203e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.99999927775718
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 473381973.7430496,
+      "residual_error": 3.038813360944914e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.99999969611866
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 475925451.1206496,
+      "residual_error": 4.0020694314080174e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.99999959979306
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 478480515.42944956,
+      "residual_error": 9.242343139703735e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.9999990757657
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 481067816.7878496,
+      "residual_error": 8.557157684663252e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.99999914428423
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 483699481.0902496,
+      "residual_error": 2.52265053291012e-09,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 29.99999999747735
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 486375035.90144974,
+      "residual_error": 7.752576038910775e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.999999224742396
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 489081840.2102497,
+      "residual_error": 4.003531728358212e-08,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.99999995996468
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 491798923.87264967,
+      "residual_error": -4.1729953181857127e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000041729952
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 494502504.0790496,
+      "residual_error": -5.440274435386527e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.00000054402744
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 497172773.45664966,
+      "residual_error": 8.481206634769478e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.99999915187934
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 499799662.2582496,
+      "residual_error": 6.21395599864627e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 209.9999993786044
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 502384654.66304964,
+      "residual_error": -4.791229457623558e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.00000047912297
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 504939373.19904965,
+      "residual_error": -2.385525590398174e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.00000023855256
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 507482937.49504966,
+      "residual_error": 1.6859286233739113e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.99999983140714
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 510038094.2518497,
+      "residual_error": 4.60437377114431e-08,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.99999995395626
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 512625481.1462498,
+      "residual_error": -5.401602720667142e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 5.401602636450654e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 515257192.62304974,
+      "residual_error": -2.801359642035095e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.00000028013598
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 517932735.16544974,
+      "residual_error": -1.0919524129349156e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.00000010919524
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 520639514.5910496,
+      "residual_error": 1.342195332654228e-08,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.99999998657805
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 523356644.0454497,
+      "residual_error": 8.984314376903058e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 119.99999910156856
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 526060357.4806497,
+      "residual_error": -9.547152330924291e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.00000095471526
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 528730792.2278498,
+      "residual_error": -3.7208701542112976e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 180.00000037208702
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 531357832.40224975,
+      "residual_error": 5.799961400043685e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 209.99999942000386
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 533942941.10144985,
+      "residual_error": 4.3211778688601044e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.9999995678822
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 536497709.7494498,
+      "residual_error": 9.662077786742884e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.9999990337922
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 539041224.7974497,
+      "residual_error": 4.425513679962023e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.99999955744863
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 541596237.2662498,
+      "residual_error": -3.503413950056711e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.0000003503414
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 544183434.7718498,
+      "residual_error": 2.214238747910713e-08,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.9999999778576
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 546814972.2390499,
+      "residual_error": -2.0100242181797512e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.000000201002436
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 549490394.6854498,
+      "residual_error": 1.1872292304815346e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.99999988127708
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 552197132.2934499,
+      "residual_error": 7.991033612597676e-08,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.99999992008966
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 554914319.80865,
+      "residual_error": -4.52132951522799e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000045213294
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 557618189.1094502,
+      "residual_error": -4.801228215001174e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.00000048012285
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 560288833.8086501,
+      "residual_error": 8.552213728307834e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.99999914477863
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 562916062.6806502,
+      "residual_error": 6.918249653153907e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 209.99999930817503
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 565501259.5078502,
+      "residual_error": -7.336026328630396e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.00000073360263
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 568055970.7862499,
+      "residual_error": 7.443308049914776e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.9999992556692
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 570599309.7510498,
+      "residual_error": -7.937187547213398e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.00000079371875
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 573154119.1798495,
+      "residual_error": 7.055446644699259e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.99999929445534
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 575741180.1734495,
+      "residual_error": 6.11186464993807e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.99999938881354
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 578372666.4918494,
+      "residual_error": 7.100964083406325e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 29.99999928990359
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 581048074.5958495,
+      "residual_error": -8.449180199932016e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.00000084491803
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 583754807.8838496,
+      "residual_error": 7.33944617081761e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.99999926605538
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 586472030.8230498,
+      "residual_error": 4.5871880161030276e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 119.9999995412812
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 589175981.3398498,
+      "residual_error": -2.8809677132812794e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.00000028809677
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 591846700.6886498,
+      "residual_error": 1.6018609017010021e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.9999998398139
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 594473948.7414498,
+      "residual_error": -1.5857926882745232e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.0000001585793
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 597059097.0118496,
+      "residual_error": 3.761404343549657e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.99999962385957
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 599613699.4262495,
+      "residual_error": 7.930279934953433e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.999999206972
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 602156897.5590494,
+      "residual_error": -7.579262728540925e-08,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.0000000757926
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 604711601.4070492,
+      "residual_error": 9.158555940302904e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.9999990841444
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 607298672.9414492,
+      "residual_error": 4.844202976528322e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.9999995155797
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 609930312.3606492,
+      "residual_error": 2.9295619086155966e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 29.99999970704381
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 612605943.8950491,
+      "residual_error": -1.1929688525924576e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.0000001192969
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 615312849.2918494,
+      "residual_error": 1.2961780271325551e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.9999998703822
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 618030123.2070496,
+      "residual_error": 7.158240720173126e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 119.99999928417593
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 620734041.5830497,
+      "residual_error": 9.569507142259681e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 149.99999904304929
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 623404755.0566494,
+      "residual_error": -5.515322527571698e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 180.00000055153222
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 626032104.5430493,
+      "residual_error": 5.12474770175686e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 209.99999948752523
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 628617441.1654491,
+      "residual_error": -5.778516651844257e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.00000057785167
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 631172221.391049,
+      "residual_error": 2.1487846879608696e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.99999978512153
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 633715508.3430489,
+      "residual_error": -2.677186330402037e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.00000026771863
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 636270208.4758487,
+      "residual_error": 4.228866146149812e-09,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.99999999577113
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 638857220.5670488,
+      "residual_error": -4.624230882654956e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 4.6242309150118857e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 641488748.3574486,
+      "residual_error": 6.352165584644354e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 29.99999936478344
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 644164175.6422486,
+      "residual_error": 5.083873233502345e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.99999949161268
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 646870777.0838487,
+      "residual_error": 6.899454092490487e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.99999931005459
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 649587725.7894487,
+      "residual_error": -3.644373691713554e-08,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000003644374
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 652291410.1942489,
+      "residual_error": -4.840319434151752e-08,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.00000004840317
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 654962059.5590489,
+      "residual_error": -3.0473950118903304e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 180.00000030473953
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 657589536.0534488,
+      "residual_error": 8.803334594631451e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 209.99999911966654
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 660175138.4422488,
+      "residual_error": -6.524599029944511e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.00000065245987
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 662730199.9862486,
+      "residual_error": 5.305868171490147e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.9999994694132
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 665273649.5430486,
+      "residual_error": 1.3508059737432632e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.9999998649194
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 667828325.2246485,
+      "residual_error": 8.225338774536795e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.9999991774661
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 670415151.9014482,
+      "residual_error": -3.294460952929512e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 3.294461028988463e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 673046422.7382481,
+      "residual_error": -5.560784757108195e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.000000556078486
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 675721625.5558481,
+      "residual_error": -2.6770976546686143e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.00000026770974
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 678428118.9974482,
+      "residual_error": 5.887925169645314e-08,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.99999994112075
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 681145106.5830482,
+      "residual_error": 9.364742510342694e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 119.99999906352575
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 683848934.2390482,
+      "residual_error": -2.4635937734274194e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.00000024635935
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 686519751.9110483,
+      "residual_error": -5.997233643029176e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 180.00000059972336
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 689147361.9798484,
+      "residual_error": -8.661698984724353e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.0000008661699
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 691733025.7126483,
+      "residual_error": -9.97116330836434e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.0000009971163
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 694288054.7702483,
+      "residual_error": -4.875692525274644e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.00000048756925
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 696831394.2534484,
+      "residual_error": 5.802814371236309e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.99999941971856
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 699385950.5302483,
+      "residual_error": 5.547729529098433e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.99999944522705
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 701972728.8230484,
+      "residual_error": 4.0499423903384013e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.99999959500576
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 704604058.0662483,
+      "residual_error": -1.9734420675376896e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.000000197344217
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 707279405.8630481,
+      "residual_error": 6.296944903283475e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.99999937030551
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 709986095.4326482,
+      "residual_error": 6.424428704576712e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.99999935755713
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 712703288.4774482,
+      "residual_error": -1.7819161257648375e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.0000001781916
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 715407261.6310482,
+      "residual_error": 5.447753324006044e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 149.99999945522467
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 718078111.6166483,
+      "residual_error": 5.350435685613775e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.99999946495643
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 720705662.7606484,
+      "residual_error": -8.859810805006418e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.00000088598105
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 723291246.1414485,
+      "residual_error": -5.865103958058171e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.00000058651042
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 725846225.0870483,
+      "residual_error": -9.444515853829216e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.0000009444516
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 728389565.4342482,
+      "residual_error": -9.481717597736861e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.00000094817176
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 730944189.7942479,
+      "residual_error": 4.0086365515890066e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.99999959913634
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 733531108.9190476,
+      "residual_error": -7.239843853312777e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 7.239843640653026e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 736162597.3110476,
+      "residual_error": 6.679530102360332e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 29.99999933204699
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 738838002.1318476,
+      "residual_error": 5.774469613584188e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.99999942255304
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 741544549.1414477,
+      "residual_error": -6.674107453363831e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.00000066741077
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 744261427.3446476,
+      "residual_error": -5.438853349915007e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000054388536
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 746965050.7510476,
+      "residual_error": 2.3884049937805685e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 149.9999997611595
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 749635656.9158475,
+      "residual_error": 3.612285865983722e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.9999996387714
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 752263129.9542475,
+      "residual_error": 9.221674588388851e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 209.99999907783254
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 754848766.2118473,
+      "residual_error": 8.671437967677775e-08,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.99999991328562
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 757403847.4550471,
+      "residual_error": -6.091153181841946e-08,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.00000006091153
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 759947284.0518472,
+      "residual_error": -4.347779167801491e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.0000004347779
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 762501996.3670471,
+      "residual_error": 4.089681624463992e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.99999959103184
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 765089005.175047,
+      "residual_error": -2.9352497676882194e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 2.935249929260364e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 767720553.8742472,
+      "residual_error": -1.3879702009944594e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.000000138797002
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 770395937.095047,
+      "residual_error": 5.913715099836736e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.99999940862849
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 773102391.829447,
+      "residual_error": 6.646885850614126e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.99999933531141
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 775819193.3094473,
+      "residual_error": -4.4892141204400104e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000044892143
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 778522825.8742474,
+      "residual_error": -6.280038178374525e-08,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.0000000628004
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 781193536.7558472,
+      "residual_error": -1.0437724995426834e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 180.00000010437722
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 783821186.7414472,
+      "residual_error": -1.0784714277178864e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.00000010784714
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 786407019.2998471,
+      "residual_error": 3.605847780363547e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.99999963941522
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 788962229.797447,
+      "residual_error": 4.4898069972987287e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.9999995510193
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 791505656.026247,
+      "residual_error": -7.609703516209265e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.00000076097035
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 794060221.8070469,
+      "residual_error": -3.4319555197726004e-08,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.00000003431956
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 796647031.8950467,
+      "residual_error": 7.159010237955954e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.999999284099
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 799278432.8502467,
+      "residual_error": -1.1665173360597691e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.000000116651727
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 801953769.5878468,
+      "residual_error": -6.212444532138761e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.00000062124445
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 804660261.4742467,
+      "residual_error": -4.973725822310371e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.0000004973726
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 807377138.1222467,
+      "residual_error": 6.200690876312365e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 119.99999937993091
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 810080853.2854468,
+      "residual_error": 5.475077387018246e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 149.99999945249226
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 812751649.1846468,
+      "residual_error": 2.385797586157423e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.99999976142024
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 815379383.3238468,
+      "residual_error": 3.260254572978738e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 209.99999967397454
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 817965267.2038467,
+      "residual_error": 5.099575446365634e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.99999949004246
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 820520449.8806466,
+      "residual_error": 3.1815091006137663e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.9999996818491
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 823063760.8518465,
+      "residual_error": 3.18369245633221e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.99999968163075
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 825618179.0614462,
+      "residual_error": -2.0888779772576527e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.0000002088878
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 828204885.642246,
+      "residual_error": -3.063380518142367e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 3.063380640544455e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 830836256.7030461,
+      "residual_error": 4.211534232467784e-08,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 29.999999957884658
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 833511606.573446,
+      "residual_error": -2.737162958510453e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.000000273716296
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 836218120.0598462,
+      "residual_error": 9.490468784179029e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.99999905095312
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 838935013.6422461,
+      "residual_error": -9.387966315443919e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000093879665
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 841638708.069446,
+      "residual_error": -5.988959514979797e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.00000059889595
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 844309407.0278459,
+      "residual_error": 5.272405587675166e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.99999947275944
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 846936984.7830458,
+      "residual_error": -6.843905566711328e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.00000068439059
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 849522712.2790456,
+      "residual_error": 1.5631349015166052e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.9999998436865
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 852077780.3894453,
+      "residual_error": -8.485978355565749e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.00000084859784
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 854621031.0534453,
+      "residual_error": -3.8056174389566877e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.00000038056174
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 857175459.6310451,
+      "residual_error": -2.3345558020082535e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.0000002334556
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 859762271.965445,
+      "residual_error": 1.33072717289906e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.9999998669273
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 862393838.2902449,
+      "residual_error": -1.405804823662038e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.000000140580486
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 865069409.8630449,
+      "residual_error": 6.759526485211609e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.99999932404735
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 867776087.8550448,
+      "residual_error": 8.240064488518328e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.99999917599355
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 870493042.090245,
+      "residual_error": 5.332540524705109e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 119.99999946674595
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 873196709.0422449,
+      "residual_error": 3.7627134474860213e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 149.99999962372866
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 875867357.370245,
+      "residual_error": -3.7087568216520594e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 180.00000037087565
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 878494929.250245,
+      "residual_error": -2.4146447685780004e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.00000024146448
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 881080711.005445,
+      "residual_error": -6.589186796190916e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.00000065891868
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 883635853.5926447,
+      "residual_error": -3.784904265557998e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.0000003784904
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 886179161.4534446,
+      "residual_error": -4.177189794063452e-08,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.0000000417719
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 888733629.4294446,
+      "residual_error": 8.352361078323156e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.9999991647639
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 891320469.9302444,
+      "residual_error": -9.647008596402884e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 9.647008699514847e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 893952014.6550446,
+      "residual_error": -6.193665171849716e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.000000619366514
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 896627453.1718447,
+      "residual_error": -5.407524668044061e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.00000054075244
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 899333891.3174448,
+      "residual_error": -4.567821179080056e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.0000004567821
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 902050597.411845,
+      "residual_error": 7.025742121413714e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 119.99999929742579
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 904754111.9542451,
+      "residual_error": -2.7180738015886163e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.00000027180738
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 907424739.3734452,
+      "residual_error": -1.6203000541281654e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 180.00000016202998
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 910052400.9366453,
+      "residual_error": 1.6591130247434194e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 209.9999998340887
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 912638324.3878453,
+      "residual_error": -3.6146150250715436e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.00000036146147
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 915193574.2838452,
+      "residual_error": 9.377847050018318e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.9999990622153
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 917736881.1078452,
+      "residual_error": 4.98409917781828e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.9999995015901
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 920291226.050245,
+      "residual_error": -7.925047498247295e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.00000079250475
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 922877871.4598448,
+      "residual_error": -1.9081255686614895e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 1.9081253703999435e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 925509220.5750448,
+      "residual_error": -8.187637376977364e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.000000818763752
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 928184516.8774447,
+      "residual_error": -5.743167434957286e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.00000057431672
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 930890909.7494448,
+      "residual_error": 1.7573684374383447e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.99999982426316
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 933607701.7254449,
+      "residual_error": -7.982537226780551e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.0000007982537
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 936311417.5798448,
+      "residual_error": -2.698999992389872e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.0000002699
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 938982283.9814448,
+      "residual_error": 8.560723472328391e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.99999914392765
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 941610122.4918449,
+      "residual_error": -9.377604328619782e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.00000093776043
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 944196078.9478447,
+      "residual_error": 5.033078025462601e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.9999994966922
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 946751187.1478446,
+      "residual_error": -9.383189194522856e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.0000009383189
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 949294226.6502446,
+      "residual_error": 4.683818133344175e-08,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.9999999531618
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 951848304.6166445,
+      "residual_error": 9.457386909161869e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.9999990542613
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 954434820.0806446,
+      "residual_error": 6.140840014268178e-08,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.9999999385916
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 957066238.4886445,
+      "residual_error": -6.393975127139129e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.000000639397516
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 959741765.3062444,
+      "residual_error": -7.331670417443092e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.00000073316702
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 962448463.5158446,
+      "residual_error": -5.095569122204324e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.00000050955693
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 965165551.3254448,
+      "residual_error": -3.2940192795649637e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000032940196
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 967869481.2790449,
+      "residual_error": 7.529218635227153e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 149.99999924707814
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 970540448.9414446,
+      "residual_error": -9.845462045632303e-08,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 180.00000009845465
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 973168306.9782445,
+      "residual_error": -5.215198370933649e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.0000005215198
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 975754248.4006445,
+      "residual_error": 8.988686772681831e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.99999910113132
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 978309318.7574444,
+      "residual_error": 3.614262027440418e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.9999996385738
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 980852295.8790445,
+      "residual_error": -4.8327325430364e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.00000048327325
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 983406317.6854446,
+      "residual_error": 7.20473849469272e-08,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.9999999279526
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 985992838.8518445,
+      "residual_error": -8.186094078155293e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 8.186094224704732e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 988624332.0822444,
+      "residual_error": -1.960228246389306e-08,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.000000019602258
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 991299913.6774445,
+      "residual_error": 9.632022894834336e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.99999903679771
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 994006526.6966445,
+      "residual_error": -9.825980100686138e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.000000982598
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 996723363.7734447,
+      "residual_error": -2.3095276446838398e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000023095274
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 999426987.5254447,
+      "residual_error": -5.585809503827477e-08,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.00000005585812
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 1002097753.1846448,
+      "residual_error": 5.907134266180947e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.99999940928657
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 1004725606.2102449,
+      "residual_error": 5.660069177793048e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 209.99999943399308
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 1007311709.0278447,
+      "residual_error": -8.975740684036282e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.00000089757407
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 1009866991.5830445,
+      "residual_error": -8.172931984518073e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.0000008172932
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 1012410124.0518444,
+      "residual_error": -5.260184252620093e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.0000005260184
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 1014964201.3270441,
+      "residual_error": 5.542383405554574e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.99999944576166
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 1017550683.959044,
+      "residual_error": 7.982803822415008e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.9999992017196
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 1020182058.1302439,
+      "residual_error": 1.5383510998390193e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 29.99999984616489
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 1022857464.1606438,
+      "residual_error": 1.3340476101575405e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.99999986659524
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 1025563916.4758439,
+      "residual_error": -5.221190804149956e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.00000052211911
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 1028280696.874244,
+      "residual_error": -2.700359118534834e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000027003593
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 1030984392.8566439,
+      "residual_error": 2.6738419478533615e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 149.9999997326158
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 1033655325.4406438,
+      "residual_error": -7.056774506963848e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 180.00000070567745
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 1036283408.2902439,
+      "residual_error": 8.572199305945105e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 209.99999914278007
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 1038869767.888644,
+      "residual_error": -2.8849530053776107e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.0000002884953
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 1041425255.5574439,
+      "residual_error": -6.20844673449028e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 270.0000006208447
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 1043968452.3078438,
+      "residual_error": -2.8206926572238444e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.00000028206927
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 1046522423.3110437,
+      "residual_error": -1.9402170892135473e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.0000001940217
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 1049108684.5862436,
+      "residual_error": 2.798171863105381e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.9999997201828
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 1051739828.7606435,
+      "residual_error": -6.579545583917934e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.000000657954544
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 1054415094.3046434,
+      "residual_error": -2.3891686851129634e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.0000002389169
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 1057121543.8550435,
+      "residual_error": -5.525139386008959e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.00000055251397
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 1059838442.2758435,
+      "residual_error": 6.412748660977741e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 119.99999935872513
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 1062542310.5398436,
+      "residual_error": -6.765584430468152e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.00000067655844
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 1065213399.8534436,
+      "residual_error": -8.413914542870771e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 180.00000084139145
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 1067841586.9014436,
+      "residual_error": -9.523555490886793e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.00000095235555
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 1070427982.4422436,
+      "residual_error": 3.8771574395468633e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.99999961228426
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 1072983435.2054435,
+      "residual_error": 7.99841529897094e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.99999920015847
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 1075526550.2214437,
+      "residual_error": 9.841121482168091e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.99999901588785
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 1078080446.402244,
+      "residual_error": 2.960549636554788e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 329.99999970394504
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 1080666682.1030443,
+      "residual_error": -9.92165098523401e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 9.92165091216312e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 1083297831.979844,
+      "residual_error": -1.4250360891310265e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 30.00000014250361
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 1085973077.9974442,
+      "residual_error": -9.599216355127282e-08,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.000000095992156
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 1088679467.9318442,
+      "residual_error": -5.272042926662834e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.00000052720426
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 1091396305.6998448,
+      "residual_error": 2.779107717287843e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 119.99999972208923
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 1094100121.4326453,
+      "residual_error": -3.7165727917454205e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.00000037165725
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 1096771127.1110458,
+      "residual_error": 8.296725297896046e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.99999917032747
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 1099399185.941446,
+      "residual_error": -4.0708641790843103e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 210.0000004070864
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 1101985444.4518456,
+      "residual_error": 7.815543767719646e-08,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 239.99999992184456
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 1104540794.7446456,
+      "residual_error": 3.43946169323317e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.99999965605383
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 1107083873.4726458,
+      "residual_error": 3.850225311907707e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 299.99999961497747
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 1109637829.442246,
+      "residual_error": -9.658688213676214e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.0000009658688
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 1112224233.968646,
+      "residual_error": -3.9131737139541656e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 3.913173923441541e-07
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 1114855615.5702462,
+      "residual_error": 6.706672941447778e-07,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 29.999999329332706
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 1117531048.2118464,
+      "residual_error": -6.85335862726788e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 60.00000068533587
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 1120237491.3686466,
+      "residual_error": 5.117006054433659e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 89.9999994882994
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 1122954260.707847,
+      "residual_error": -4.7411265313712647e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 120.00000047411267
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 1125657977.5990472,
+      "residual_error": 3.8468476759589976e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 149.99999961531523
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 1128328950.618247,
+      "residual_error": 3.882671535393456e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.99999961173285
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 1130957079.6054473,
+      "residual_error": 8.380905285321205e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 209.99999916190947
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 1133543470.480647,
+      "residual_error": -9.217816341333673e-07,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.00000092178163
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 1136098937.586247,
+      "residual_error": 2.1852906684216578e-07,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.99999978147093
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aquarius_ingress",
+      "mayan_atomic_s": 1138642077.831047,
+      "residual_error": -6.332226121230633e-07,
+      "metadata": {
+        "label": "Aquarius ingress",
+        "target_angle_deg": 300.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 300.0000006332226
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "pisces_ingress",
+      "mayan_atomic_s": 1141196063.0038471,
+      "residual_error": -8.779895779298386e-07,
+      "metadata": {
+        "label": "Pisces ingress",
+        "target_angle_deg": 330.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 330.0000008779896
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "aries_ingress",
+      "mayan_atomic_s": 1143782499.1526473,
+      "residual_error": 5.89566752751125e-07,
+      "metadata": {
+        "label": "Aries ingress",
+        "target_angle_deg": 0.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 359.99999941043325
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "taurus_ingress",
+      "mayan_atomic_s": 1146413888.8758473,
+      "residual_error": 7.939153334746152e-09,
+      "metadata": {
+        "label": "Taurus ingress",
+        "target_angle_deg": 30.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 29.999999992060847
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "gemini_ingress",
+      "mayan_atomic_s": 1149089227.8598475,
+      "residual_error": 5.540837122453013e-07,
+      "metadata": {
+        "label": "Gemini ingress",
+        "target_angle_deg": 60.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 59.99999944591629
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "cancer_ingress",
+      "mayan_atomic_s": 1151795448.9686477,
+      "residual_error": -5.932581643719459e-07,
+      "metadata": {
+        "label": "Cancer ingress",
+        "target_angle_deg": 90.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 90.00000059325814
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "leo_ingress",
+      "mayan_atomic_s": 1154511949.0854478,
+      "residual_error": 1.3788684327664669e-07,
+      "metadata": {
+        "label": "Leo ingress",
+        "target_angle_deg": 120.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 119.99999986211316
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "virgo_ingress",
+      "mayan_atomic_s": 1157215476.242248,
+      "residual_error": -9.18373416425311e-07,
+      "metadata": {
+        "label": "Virgo ingress",
+        "target_angle_deg": 150.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 150.00000091837344
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "libra_ingress",
+      "mayan_atomic_s": 1159886418.848648,
+      "residual_error": 8.029927016650618e-07,
+      "metadata": {
+        "label": "Libra ingress",
+        "target_angle_deg": 180.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 179.9999991970073
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "scorpio_ingress",
+      "mayan_atomic_s": 1162514679.3366485,
+      "residual_error": 1.2222682244100724e-07,
+      "metadata": {
+        "label": "Scorpio ingress",
+        "target_angle_deg": 210.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 209.99999987777318
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "sagittarius_ingress",
+      "mayan_atomic_s": 1165101285.8662486,
+      "residual_error": -4.3680302042048424e-08,
+      "metadata": {
+        "label": "Sagittarius ingress",
+        "target_angle_deg": 240.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 240.0000000436803
+      }
+    },
+    {
+      "event_type": "solar_zodiac",
+      "cycle_id": "solar_zodiac",
+      "boundary_id": "capricorn_ingress",
+      "mayan_atomic_s": 1167656925.7718487,
+      "residual_error": 5.097047051094705e-08,
+      "metadata": {
+        "label": "Capricorn ingress",
+        "target_angle_deg": 270.0,
+        "cycle_kind": "solar_zodiac",
+        "sun_longitude_deg": 269.99999994902953
+      }
+    }
+  ],
+  "rules": "Immutable ledger \u2014 events produced exclusively by EVENT_RESOLVER"
+}

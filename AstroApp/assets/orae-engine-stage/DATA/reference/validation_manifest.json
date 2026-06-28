@@ -1,0 +1,172 @@
+{
+  "generated_utc": "2026-06-06T17:39:44.311830+00:00",
+  "source_authority": "NASA/JPL Horizons DE441 (ssd.jpl.nasa.gov/horizons)",
+  "repo_root": "C:\\Users\\Omar\\Code\\Oracle_LLM",
+  "files": [
+    {
+      "file": "DATA/validation/blue_moon_2026.json",
+      "checksum_sha256": "8895dc1b749f0e5524a40f3692bafec55cf664ac68ce7579e7e5c96b3b2fe656",
+      "size_bytes": 2548,
+      "generated_at": null,
+      "epoch": "blue_moon_2026",
+      "source": "NASA/JPL Horizons DE441",
+      "query_method": "documented in file",
+      "frame": "ECLIPTIC_OF_DATE",
+      "timescale": "TDB"
+    },
+    {
+      "file": "DATA/validation/blue_moon_timestamp_provenance.json",
+      "checksum_sha256": "bf421924e9a571a160e1f89590dfb7dd093329755fcad392adc19dccfcce1c69",
+      "size_bytes": 1293,
+      "generated_at": null,
+      "epoch": "blue_moon_timestamp_provenance",
+      "source": "NASA/JPL Horizons DE441",
+      "query_method": "documented in file",
+      "frame": "ECLIPTIC_OF_DATE",
+      "timescale": "TDB"
+    },
+    {
+      "file": "DATA/validation/winter_solstice_2012.json",
+      "checksum_sha256": "48a6c69856641e7021de17d524fe9270cc917b072bb7e21b1a0b0c03e8126535",
+      "size_bytes": 1535,
+      "generated_at": null,
+      "epoch": "winter_solstice_2012",
+      "source": "NASA/JPL Horizons DE441",
+      "query_method": "documented in file",
+      "frame": "ECLIPTIC_OF_DATE",
+      "timescale": "TDB"
+    },
+    {
+      "file": "DATA/horizons/horizons_blue_moon_2026.json",
+      "checksum_sha256": "acbea173f7c96ac26d6f2b90e8657981429d192a69d0e711bf79f48fdab6e228",
+      "size_bytes": 3029,
+      "generated_at": "2026-06-04T03:48:36Z",
+      "epoch": "blue_moon_2026",
+      "source": "NASA/JPL Horizons DE441",
+      "query_method": "OBSERVER geocentric ecliptic apparent",
+      "frame": "ECLIPTIC_OF_DATE",
+      "timescale": "TDB"
+    },
+    {
+      "file": "DATA/horizons/horizons_epoch_1900.json",
+      "checksum_sha256": "2dc8ec17340a9e0b4d4efe7c600d930d74149620b5abbe9988d48de935b00d72",
+      "size_bytes": 3011,
+      "generated_at": "2026-06-04T03:48:39Z",
+      "epoch": "epoch_1900",
+      "source": "NASA/JPL Horizons DE441",
+      "query_method": "OBSERVER geocentric ecliptic apparent",
+      "frame": "ECLIPTIC_OF_DATE",
+      "timescale": "TDB"
+    },
+    {
+      "file": "DATA/horizons/horizons_epoch_2030.json",
+      "checksum_sha256": "73959cba52ea9f167a27f60de3f7540cf8812e39627f3560649545d5bace96ca",
+      "size_bytes": 3011,
+      "generated_at": "2026-06-04T03:48:43Z",
+      "epoch": "epoch_2030",
+      "source": "NASA/JPL Horizons DE441",
+      "query_method": "OBSERVER geocentric ecliptic apparent",
+      "frame": "ECLIPTIC_OF_DATE",
+      "timescale": "TDB"
+    },
+    {
+      "file": "DATA/horizons/horizons_j2000.json",
+      "checksum_sha256": "31ad2bd31a21ca008dc74b97bfd5feeb8a1d7d1498b7764ad5412a2efb6c6ff3",
+      "size_bytes": 2983,
+      "generated_at": "2026-06-04T03:48:24Z",
+      "epoch": "j2000",
+      "source": "NASA/JPL Horizons DE441",
+      "query_method": "OBSERVER geocentric ecliptic apparent",
+      "frame": "ECLIPTIC_OF_DATE",
+      "timescale": "TDB"
+    },
+    {
+      "file": "DATA/horizons/horizons_oracle_epoch.json",
+      "checksum_sha256": "31822bd75817aaf0f97af065770f8cc2921aa15e7fc34aca869d463460e51d28",
+      "size_bytes": 3022,
+      "generated_at": "2026-06-04T03:48:28Z",
+      "epoch": "oracle_epoch",
+      "source": "NASA/JPL Horizons DE441",
+      "query_method": "OBSERVER geocentric ecliptic apparent",
+      "frame": "ECLIPTIC_OF_DATE",
+      "timescale": "TDB"
+    },
+    {
+      "file": "DATA/horizons/horizons_winter_solstice_2012.json",
+      "checksum_sha256": "2e05231a80705e7a556184f7cfda7de08c4e52927b05f50c236ebcd35ba6d788",
+      "size_bytes": 3066,
+      "generated_at": "2026-06-04T03:48:32Z",
+      "epoch": "winter_solstice_2012",
+      "source": "NASA/JPL Horizons DE441",
+      "query_method": "OBSERVER geocentric ecliptic apparent",
+      "frame": "ECLIPTIC_OF_DATE",
+      "timescale": "TDB"
+    },
+    {
+      "file": "DATA/horizons/vectors/blue_moon_2026.json",
+      "checksum_sha256": "03edce20b20317f2f0956b0cd338030e7f413f5a3eb096a2549484b150f65ec5",
+      "size_bytes": 4049,
+      "generated_at": "2026-06-04T03:49:04Z",
+      "epoch": "blue_moon_2026",
+      "source": "NASA/JPL Horizons DE441",
+      "query_method": "VECTORS heliocentric J2000",
+      "frame": "J2000 ecliptic",
+      "timescale": "TDB"
+    },
+    {
+      "file": "DATA/horizons/vectors/epoch_1900.json",
+      "checksum_sha256": "5f68c6b4b96a80c979a0ade1b49c231a8cc423479edbc6f1bb1886561ec2b17b",
+      "size_bytes": 4039,
+      "generated_at": "2026-06-04T03:49:07Z",
+      "epoch": "epoch_1900",
+      "source": "NASA/JPL Horizons DE441",
+      "query_method": "VECTORS heliocentric J2000",
+      "frame": "J2000 ecliptic",
+      "timescale": "TDB"
+    },
+    {
+      "file": "DATA/horizons/vectors/epoch_2030.json",
+      "checksum_sha256": "0ed0c62ab13e2a1193c347a5ff1b259bd5a71d772094e1344a0e8c3bfadf3fe0",
+      "size_bytes": 4028,
+      "generated_at": "2026-06-04T03:49:10Z",
+      "epoch": "epoch_2030",
+      "source": "NASA/JPL Horizons DE441",
+      "query_method": "VECTORS heliocentric J2000",
+      "frame": "J2000 ecliptic",
+      "timescale": "TDB"
+    },
+    {
+      "file": "DATA/horizons/vectors/j2000.json",
+      "checksum_sha256": "140c1cd54ecf6ff1d650f09d6863f8e2a4a7bdcac5f9a5958bcd82fdfb76ea7a",
+      "size_bytes": 4025,
+      "generated_at": "2026-06-04T03:48:55Z",
+      "epoch": "j2000",
+      "source": "NASA/JPL Horizons DE441",
+      "query_method": "VECTORS heliocentric J2000",
+      "frame": "J2000 ecliptic",
+      "timescale": "TDB"
+    },
+    {
+      "file": "DATA/horizons/vectors/oracle_epoch.json",
+      "checksum_sha256": "07848c2b46165ea125f5322b57427cee6f2bfd9dc66fd0d0e32a7ceaa580bdc3",
+      "size_bytes": 4038,
+      "generated_at": "2026-06-04T03:48:58Z",
+      "epoch": "oracle_epoch",
+      "source": "NASA/JPL Horizons DE441",
+      "query_method": "VECTORS heliocentric J2000",
+      "frame": "J2000 ecliptic",
+      "timescale": "TDB"
+    },
+    {
+      "file": "DATA/horizons/vectors/winter_solstice_2012.json",
+      "checksum_sha256": "43119c25578638644244de5b342f9bdf4531d8cb0d66c13450ae8b5bddbd7674",
+      "size_bytes": 4057,
+      "generated_at": "2026-06-04T03:49:01Z",
+      "epoch": "winter_solstice_2012",
+      "source": "NASA/JPL Horizons DE441",
+      "query_method": "VECTORS heliocentric J2000",
+      "frame": "J2000 ecliptic",
+      "timescale": "TDB"
+    }
+  ]
+}
