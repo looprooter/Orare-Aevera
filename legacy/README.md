@@ -15,6 +15,8 @@ This directory holds **frozen historical artifacts** moved out of the active wor
 | `examples/` | Archived demo scripts (`main.py`) |
 | `artifacts/` | Archived calendar bundles (`calendar_v1-1-12`, refresh workspace) |
 | `astroapp/` | Archived AstroApp experiments (`calendar_ui_v1/`, `calendar_ui_v1_diagnostics/`) |
+| `tools/` | Obsolete embedded-Python builders and FastAPI-era verifiers (Phase 26E.4) |
+| `packaging/` | Historical `runtime_manifest.json` (Phase 20–21) |
 | `archive/packaging/` | Superseded packaging sources (`orae_aevara.c`) |
 | `ui/cosmology_tab/` | Removed Cosmology tab UI (superseded by Observatory) |
 
@@ -36,3 +38,5 @@ Audit and archived Horizons files are still reachable through `DATA/paths.py` (`
 - **Active `DATA/reference/`, `DATA/horizons/` (non-oracle)** — still under `DATA/`.
 
 Safe to browse for forensic reference. Do not treat as source of truth for current architecture.
+
+Repository governance: [docs/REPOSITORY_CONSTITUTION.md](../docs/REPOSITORY_CONSTITUTION.md).

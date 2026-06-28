@@ -71,25 +71,10 @@ def verify_manifest_rebuild_stable() -> ReproducibilityResult:
 
 
 def verify_staged_manifest_matches_rebuild(release_root: Path) -> ReproducibilityResult:
-    result = ReproducibilityResult(ok=True)
-    staged_path = release_root / "manifest.json"
-    if not staged_path.is_file():
-        result.warnings.append(f"{release_root.name}: no staged manifest.json — skip rebuild compare")
-        return result
+    from release.manifest_verify import verify_staged_rebuild_match
 
-    staged = json.loads(staged_path.read_text(encoding="utf-8"))
-    rebuilt = build_manifest()
-    if staged != rebuilt:
-        result.errors.append(
-            f"{release_root.name}: staged manifest.json differs from rebuild of current artifacts"
-        )
-
-    staged_sig = (release_root / "signature.txt").read_text(encoding="utf-8").strip()
-    expected_sig = sign_manifest(staged)
-    if staged_sig != expected_sig:
-        result.errors.append(f"{release_root.name}: staged signature.txt does not match staged manifest")
-
-    result.ok = not result.errors
+    manifest = verify_staged_rebuild_match(release_root)
+    result = ReproducibilityResult(ok=manifest.ok, errors=list(manifest.errors), warnings=list(manifest.warnings))
     return result
 
 

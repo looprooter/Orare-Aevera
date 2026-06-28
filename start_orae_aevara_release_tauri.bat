@@ -5,21 +5,23 @@ set ORAE_PRODUCT_RUNTIME=release
 cd /d "%~dp0"
 
 echo.
-echo Orae Aevara — Release mode (embedded engine, no FastAPI)
+echo Orae Aevara — Release mode (sealed Tauri binary, WASM-only)
 echo.
 
-if exist "embedded_python\python.exe" (
-  embedded_python\python.exe scripts\orae_aevara_launcher.py start
-) else (
-  poetry run python scripts\orae_aevara_launcher.py start
-)
-set EXITCODE=%ERRORLEVEL%
-
-if not "%EXITCODE%"=="0" (
-  echo.
-  echo Release startup failed. Build static UI with:
-  echo   poetry run python scripts/build_static_frontend.py --runtime-mode release
-  pause
+if exist "tauri\OraeAevara.exe" (
+  start "" "tauri\OraeAevara.exe"
+  exit /b 0
 )
 
-exit /b %EXITCODE%
+if exist "dist\desktop-tauri\tauri\OraeAevara.exe" (
+  start "" "dist\desktop-tauri\tauri\OraeAevara.exe"
+  exit /b 0
+)
+
+echo.
+echo Release startup failed: bundled Tauri binary not found.
+echo Build with:
+echo   poetry run python scripts/build_tauri_release.py
+echo   poetry run python scripts/build_orae_aevara_package.py
+pause
+exit /b 1

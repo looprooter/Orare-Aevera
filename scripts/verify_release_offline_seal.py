@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 26D.2 — authoritative offline seal verifier for dist/release/."""
+"""Phase 26E.3 — offline seal verifier CLI (orchestration only)."""
 
 from __future__ import annotations
 
@@ -10,10 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from release.certification_report import build_certification_report, write_certification_artifacts
-from release.constants import release_tree_root
-from release.offline_seal import discover_release_version_roots, verify_all_release_trees, verify_offline_seal
-from release.reproducibility_verify import verify_release_reproducibility
+from release.gate_stages import run_offline_seal_for_root, write_certification_stage
+from release.release_tree import discover_release_version_roots
 
 
 def main() -> int:
@@ -44,17 +42,10 @@ def main() -> int:
             return 1
         print(f"VERIFY_OFFLINE_SEAL: WARN — {msg}")
         if args.write_report:
-            report = build_certification_report()
-            json_path, md_path = write_certification_artifacts(report)
-            print(f"Certification report -> {json_path.relative_to(ROOT)}")
-            print(f"Release report -> {md_path.relative_to(ROOT)}")
+            write_certification_stage()
         return 0
 
-    offline = verify_offline_seal(args.release_root) if args.release_root else verify_all_release_trees()
-    reproducibility = verify_release_reproducibility(
-        args.release_root or release_tree_root(),
-        include_wasm_parity=False,
-    )
+    offline = run_offline_seal_for_root(args.release_root)
 
     if offline.warnings:
         print("Warnings:")
@@ -66,24 +57,10 @@ def main() -> int:
         for err in offline.errors:
             print(f"  x {err}", file=sys.stderr)
 
-    if reproducibility.errors:
-        print("Reproducibility errors:", file=sys.stderr)
-        for err in reproducibility.errors:
-            print(f"  x {err}", file=sys.stderr)
-
-    runtime_purity = not offline.forbidden_hits
-    report = build_certification_report(
-        offline=offline,
-        reproducibility=reproducibility,
-        runtime_purity_ok=runtime_purity,
-    )
-
     if args.write_report:
-        json_path, md_path = write_certification_artifacts(report)
-        print(f"Certification report -> {json_path.relative_to(ROOT)}")
-        print(f"Release report -> {md_path.relative_to(ROOT)}")
+        write_certification_stage(offline=offline, reproducibility=None)
 
-    if offline.ok and reproducibility.ok:
+    if offline.ok:
         print("VERIFY_OFFLINE_SEAL: PASS")
         return 0
 

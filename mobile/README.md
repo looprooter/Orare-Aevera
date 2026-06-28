@@ -74,7 +74,7 @@ Verification:
 ```bash
 poetry run python scripts/stage_mobile_wasm.py
 poetry run python scripts/verify_android_offline_mode.py
-poetry run pytest tests/test_mobile_wasm_c5.py tests/test_phase26c_p0_universal_wasm.py -q
+poetry run pytest tests/test_mobile_wasm_c5.py tests/runtime/test_phase26c_p0_universal_wasm.py -q
 ```
 
 ---

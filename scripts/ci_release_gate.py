@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CI release certification gate (Phase 26D.2 — staged verification)."""
+"""CI release certification gate (Phase 26E.3 — declarative orchestration)."""
 
 from __future__ import annotations
 
@@ -22,7 +22,9 @@ class GateStageResult:
 @dataclass
 class GateReport:
     stages: list[GateStageResult] = field(default_factory=list)
-    skipped: list[str] = field(default_factory=list)
+    repro_result: object | None = None
+    offline_result: object | None = None
+    installer_result: object | None = None
 
     @property
     def passed(self) -> bool:
@@ -61,53 +63,9 @@ def _stage_pytest(name: str, tests: list[str], *, optional: bool = False) -> Gat
     return GateStageResult(name, "FAIL", tail)
 
 
-def _stage_script(name: str, script: str, *extra: str) -> GateStageResult:
-    cmd = [sys.executable, str(ROOT / "scripts" / script), *extra]
-    proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
-    output = ((proc.stdout or "") + (proc.stderr or "")).strip()
-    if proc.returncode == 0:
-        return GateStageResult(name, "PASS")
-    tail = output.splitlines()[-1] if output else f"exit {proc.returncode}"
-    return GateStageResult(name, "FAIL", tail)
-
-
-def _release_tree_ready_for_certification(release_root: Path) -> bool:
-    """True when versioned tree matches post-26D.1 sealed release layout."""
-    if not (release_root / "wasm" / "engine.wasm").is_file():
-        return False
-    desktop = release_root / "desktop-tauri"
-    if not desktop.is_dir():
-        return False
-    tauri_bin = desktop / "tauri" / "OraeAevara.exe"
-    tauri_bin_unix = desktop / "tauri" / "OraeAevara"
-    frontend = desktop / "frontend" / "dist" / "index.html"
-    return frontend.is_file() and (tauri_bin.is_file() or tauri_bin_unix.is_file())
-
-
-def _stage_offline_seal(*, write_report: bool) -> GateStageResult:
-    sys.path.insert(0, str(ROOT))
-    from release.offline_seal import discover_release_version_roots
-
-    roots = discover_release_version_roots()
-    if not roots:
-        return GateStageResult(name="OFFLINE SEAL (artifacts)", status="SKIPPED", detail="dist/release/ not staged")
-
-    if not any(_release_tree_ready_for_certification(root) for root in roots):
-        return GateStageResult(
-            name="OFFLINE SEAL (artifacts)",
-            status="SKIPPED",
-            detail="release tree incomplete — run stage_release_tree.py after sealed build",
-        )
-
-    cmd = [sys.executable, str(ROOT / "scripts" / "verify_release_offline_seal.py"), "--strict"]
-    if write_report:
-        cmd.append("--write-report")
-    proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
-    output = ((proc.stdout or "") + (proc.stderr or "")).strip()
-    if proc.returncode == 0:
-        return GateStageResult("OFFLINE SEAL (artifacts)", "PASS")
-    tail = output.splitlines()[-1] if output else f"exit {proc.returncode}"
-    return GateStageResult("OFFLINE SEAL (artifacts)", "FAIL", tail)
+def _print_stage(result: GateStageResult) -> None:
+    suffix = f" — {result.detail}" if result.detail else ""
+    print(f"[{result.status}] {result.name}{suffix}")
 
 
 def run_gate(
@@ -116,7 +74,15 @@ def run_gate(
     skip_build: bool = False,
     write_report: bool = True,
 ) -> int:
-    print("=== Orae Aevara CI Release Gate (26D.2) ===\n")
+    sys.path.insert(0, str(ROOT))
+    from release.gate_stages import (
+        run_installer_seal_stage,
+        run_offline_seal_stage,
+        run_reproducibility_stage,
+        write_certification_stage,
+    )
+
+    print("=== Orae Aevara CI Release Gate (26E.3) ===\n")
     report = GateReport()
 
     if full_build and not skip_build:
@@ -146,37 +112,35 @@ def run_gate(
             print("\nCI_RELEASE_GATE: FAIL (core build)")
             return proc.returncode
 
-    stages: list[tuple[str, list[str], dict]] = [
+    pytest_stages: list[tuple[str, list[str], dict]] = [
         (
             "ENGINE CONTRACT",
             [
-                "tests/test_release_integrity_c6.py::ReleaseIntegrityC6Tests::test_release_frozen_flag",
-                "tests/test_release_integrity_c6.py::ReleaseIntegrityC6Tests::test_manifest_required_fields",
-                "tests/test_release_integrity_c6.py::ReleaseIntegrityC6Tests::test_manifest_signature_valid",
+                "tests/release/test_release_integrity_c6.py::ReleaseIntegrityC6Tests::test_release_frozen_flag",
+                "tests/release/test_release_integrity_c6.py::ReleaseIntegrityC6Tests::test_manifest_required_fields",
+                "tests/release/test_release_integrity_c6.py::ReleaseIntegrityC6Tests::test_manifest_signature_valid",
             ],
             {"optional": False},
         ),
         (
             "RUNTIME",
             [
-                "tests/test_phase26c_p0_universal_wasm.py",
-                "tests/test_offline_enforcement.py::LauncherReleaseIsolationTests",
+                "tests/runtime/test_phase26c_p0_universal_wasm.py",
+                "tests/runtime/test_offline_enforcement.py::LauncherReleaseIsolationTests",
             ],
             {"optional": False},
         ),
         (
             "PACKAGING",
             [
-                "tests/test_phase26d1_installer_seal.py",
-                "tests/test_installer_c7.py",
+                "tests/release/test_phase26d1_installer_seal.py",
+                "tests/release/test_installer_c7.py",
             ],
             {"optional": False},
         ),
         (
             "OFFLINE SEAL",
-            [
-                "tests/test_phase26d2_offline_seal.py",
-            ],
+            ["tests/release/test_phase26d2_offline_seal.py"],
             {"optional": False},
         ),
         (
@@ -184,70 +148,44 @@ def run_gate(
             [
                 "tests/test_wasm_parity_c4.py",
                 "tests/test_cross_platform_parity_c6.py",
-                "tests/test_release_integrity_c6.py::ReleaseIntegrityC6Tests::test_reproducibility_lock_passes",
+                "tests/release/test_release_integrity_c6.py::ReleaseIntegrityC6Tests::test_reproducibility_lock_passes",
             ],
             {"optional": True},
         ),
     ]
 
-    for name, tests, opts in stages:
+    for name, tests, opts in pytest_stages:
         result = _stage_pytest(name, tests, optional=opts.get("optional", False))
         report.stages.append(result)
         _print_stage(result)
 
-    installer = _stage_installer_seal()
-    report.stages.append(installer)
-    _print_stage(installer)
+    report.installer_result, installer = run_installer_seal_stage()
+    installer_stage = GateStageResult(installer.name, installer.status, installer.detail)
+    report.stages.append(installer_stage)
+    _print_stage(installer_stage)
 
-    repro = _stage_script("REPRODUCIBILITY", "verify_release_reproducibility.py")
-    report.stages.append(repro)
-    _print_stage(repro)
+    report.repro_result, repro = run_reproducibility_stage()
+    repro_stage = GateStageResult(repro.name, repro.status, repro.detail)
+    report.stages.append(repro_stage)
+    _print_stage(repro_stage)
 
-    offline = _stage_offline_seal(write_report=write_report)
-    report.stages.append(offline)
-    _print_stage(offline)
+    report.offline_result, offline = run_offline_seal_stage(strict=False)
+    offline_stage = GateStageResult(offline.name, offline.status, offline.detail)
+    report.stages.append(offline_stage)
+    _print_stage(offline_stage)
 
     print()
     if report.passed:
+        if write_report and report.repro_result is not None:
+            write_certification_stage(
+                offline=report.offline_result,
+                reproducibility=report.repro_result,
+                installer=report.installer_result,
+            )
         print("CI_RELEASE_GATE: PASS")
         return 0
     print("CI_RELEASE_GATE: FAIL")
     return 1
-
-
-def _stage_installer_seal() -> GateStageResult:
-    sys.path.insert(0, str(ROOT))
-    sys.path.insert(0, str(ROOT / "scripts"))
-    from release.installer_config import desktop_tauri_output_dir, windows_staging_dir
-    from tauri_bundle import verify_installer_seal
-
-    checked = False
-    errors: list[str] = []
-    legacy_only = True
-    for label, path in (
-        ("desktop-tauri", desktop_tauri_output_dir()),
-        ("windows-staging", windows_staging_dir()),
-    ):
-        if not path.is_dir():
-            continue
-        if (path / "runtime" / "python").is_dir() and not (path / "tauri").is_dir():
-            continue
-        legacy_only = False
-        checked = True
-        for err in verify_installer_seal(path):
-            errors.append(f"{label}: {err}")
-
-    if not checked:
-        detail = "legacy staging only — rebuild sealed installer" if legacy_only else "no installer staging present"
-        return GateStageResult("INSTALLER SEAL", "SKIPPED", detail)
-    if errors:
-        return GateStageResult("INSTALLER SEAL", "FAIL", errors[0])
-    return GateStageResult("INSTALLER SEAL", "PASS")
-
-
-def _print_stage(result: GateStageResult) -> None:
-    suffix = f" — {result.detail}" if result.detail else ""
-    print(f"[{result.status}] {result.name}{suffix}")
 
 
 def main() -> int:

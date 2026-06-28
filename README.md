@@ -84,7 +84,7 @@ OraeAevara/
 └── OFFLINE_ONLY.flag
 ```
 
-See [docs/ARCHITECTURE_HISTORY.md](docs/ARCHITECTURE_HISTORY.md) for the evolution from FastAPI-first packaging to universal WASM and release certification.
+See [docs/ARCHITECTURE_HISTORY.md](docs/ARCHITECTURE_HISTORY.md) for the evolution from FastAPI-first packaging to universal WASM and release certification. Repository structure and ownership are defined in [docs/REPOSITORY_CONSTITUTION.md](docs/REPOSITORY_CONSTITUTION.md).
 
 ---
 
@@ -201,7 +201,7 @@ Authoritative constants: `engine/engine_version.py`.
 | Document | Purpose |
 |----------|---------|
 | [LICENSE](LICENSE) | Orae Aevara source-available, all-rights-reserved terms |
-| [docs/ORAE_AEVARA_THIRD_PARTY_LICENSES.md](docs/ORAE_AEVARA_THIRD_PARTY_LICENSES.md) | Attribution for embedded runtimes, Expo/React, reference data |
+| [docs/ORAE_AEVARA_THIRD_PARTY_LICENSES.md](docs/archive/ORAE_AEVARA_THIRD_PARTY_LICENSES.md) | Attribution for embedded runtimes, Expo/React, reference data |
 
 **Summary:** Copyright © 2026 Orae Aevara Project. All rights reserved.
 
@@ -211,13 +211,15 @@ Authoritative constants: `engine/engine_version.py`.
 
 | Topic | Document |
 |-------|----------|
+| **Repository constitution** | [REPOSITORY_CONSTITUTION.md](docs/REPOSITORY_CONSTITUTION.md) |
 | First run (dev + end user) | [README_FIRST_RUN.md](README_FIRST_RUN.md) |
 | Architecture history | [ARCHITECTURE_HISTORY.md](docs/ARCHITECTURE_HISTORY.md) |
 | Public release checklist | [ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md](docs/ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md) |
 | Build pipeline | [ORAE_AEVARA_BUILD_PIPELINE.md](docs/ORAE_AEVARA_BUILD_PIPELINE.md) |
 | Tauri desktop shell | [tauri/README_TAURI.md](tauri/README_TAURI.md) |
 | Mobile (Android/iOS) | [mobile/README.md](mobile/README.md) |
-| Release notes v1.0.1 | [ORAE_AEVARA_v1_0_1_RELEASE.md](docs/ORAE_AEVARA_v1_0_1_RELEASE.md) |
+| Release notes v1.0.1 | [ORAE_AEVARA_v1_0_1_RELEASE.md](docs/archive/ORAE_AEVARA_v1_0_1_RELEASE.md) |
+| Engine contract | [ENGINE_CONTRACT_v1.md](engine/ENGINE_CONTRACT_v1.md) |
 | Cosmology engine | [COSMOLOGY/README.md](COSMOLOGY/README.md) |
 | Calendar compiler | [CALENDAR/README.md](CALENDAR/README.md) |
 | UI source | [AstroApp/README.md](AstroApp/README.md) |

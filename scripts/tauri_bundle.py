@@ -15,17 +15,16 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT))
+
+from release.installer_seal import UNIX_BIN_NAME, WINDOWS_EXE_NAME  # noqa: E402
+
 TAURI_DIR = ROOT / "tauri"
 TAURI_SRC = TAURI_DIR / "src-tauri"
 PRODUCT_VERSION = "1.0.1"
 
 DESKTOP_TAURI_DIR = ROOT / "dist" / "desktop-tauri"
-WINDOWS_EXE_NAME = "OraeAevara.exe"
-UNIX_BIN_NAME = "OraeAevara"
-
-
-def desktop_tauri_output_dir() -> Path:
-    return DESKTOP_TAURI_DIR
 
 
 def _run(cmd: list[str], *, cwd: Path | None = None) -> None:
@@ -167,6 +166,8 @@ def stage_desktop_tauri_tree(
 
     tauri_dir = out / "tauri"
     tauri_dir.mkdir(parents=True)
+    from release.installer_seal import UNIX_BIN_NAME, WINDOWS_EXE_NAME
+
     dest_bin = tauri_dir / (WINDOWS_EXE_NAME if sys.platform == "win32" else UNIX_BIN_NAME)
     _copy_file(src_binary, dest_bin)
     if sys.platform != "win32":
@@ -253,68 +254,19 @@ def resolve_release_launch_binary(*, package_root: Path) -> Path | None:
 
 
 def verify_installer_seal(tree: Path) -> list[str]:
-    """
-    Phase 26D.1 — validate a sealed desktop installer or staging tree.
+    from release.installer_seal import verify_installer_seal as _verify
 
-    Asserts embedded Tauri + WASM layout and forbids runtime Python/api leakage.
-    """
-    errors = verify_desktop_tree(tree)
-
-    forbidden_paths = (
-        tree / "runtime" / "api",
-        tree / "api",
-        tree / "launcher" / "orae_aevara_launcher.py",
-        tree / "runtime" / "python",
-        tree / "runtime" / "venv",
-        tree / "embedded_python",
-    )
-    for path in forbidden_paths:
-        if path.exists():
-            rel = path.relative_to(tree) if path.is_relative_to(tree) else path
-            errors.append(f"sealed installer must not ship: {rel}")
-
-    npm_markers = (tree / "tauri" / "package.json", tree / "tauri" / "node_modules")
-    for marker in npm_markers:
-        if marker.exists():
-            rel = marker.relative_to(tree)
-            errors.append(f"sealed installer must not ship dev Tauri sources: {rel}")
-
-    return errors
+    return _verify(tree)
 
 
 def verify_desktop_tree(tree: Path) -> list[str]:
-    """Return validation errors for a desktop-tauri or installer package tree."""
-    errors: list[str] = []
-    bin_name = WINDOWS_EXE_NAME if sys.platform == "win32" else UNIX_BIN_NAME
-    binary = tree / "tauri" / bin_name
-    if not binary.is_file():
-        errors.append(f"missing bundled Tauri binary: tauri/{bin_name}")
+    from release.installer_seal import verify_desktop_tree as _verify
 
-    wasm_paths = (
-        tree / "assets" / "engine.wasm",
-        tree / "release" / "wasm" / "engine.wasm",
-        tree / "frontend" / "dist" / "assets" / "wasm" / "engine.wasm",
-    )
-    if not any(p.is_file() for p in wasm_paths):
-        errors.append("missing engine.wasm in package tree")
+    return _verify(tree)
 
-    frontend_index = tree / "frontend" / "dist" / "index.html"
-    if not frontend_index.is_file():
-        errors.append("missing frontend/dist/index.html")
 
-    manifest = tree / "release" / "release_manifest.json"
-    signature = tree / "release" / "signature.txt"
-    offline = tree / "OFFLINE_ONLY.flag"
-    offline_release = tree / "release" / "OFFLINE_ONLY.flag"
-    if not manifest.is_file():
-        errors.append("missing release_manifest.json")
-    if not signature.is_file():
-        errors.append("missing signature.txt")
-    if not offline.is_file() and not offline_release.is_file():
-        errors.append("missing OFFLINE_ONLY.flag")
+def desktop_tauri_output_dir() -> Path:
+    from release.installer_config import desktop_tauri_output_dir as _dir
 
-    api_dir = tree / "runtime" / "api"
-    if api_dir.is_dir():
-        errors.append("runtime/api must not ship in sealed desktop installers")
+    return _dir()
 
-    return errors

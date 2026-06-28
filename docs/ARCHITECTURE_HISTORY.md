@@ -158,7 +158,7 @@ Forbidden in production artifacts: `http://`, `127.0.0.1`, `localhost`, `uvicorn
 | Deprecated | Era | Replacement |
 |------------|-----|-------------|
 | `build_orae_aevara_release.py` | Phase 20–21 | `build_release_all.py` |
-| `packaging/runtime_manifest.json` | Phase 20–21 | `dist/release/v1.0.1/manifest.json` |
+| `packaging/runtime_manifest.json` | Phase 20–21 | `legacy/packaging/runtime_manifest.json` + `release/manifest_builder.py` |
 | Embedded Python Windows installer | Phase 20–21 | Sealed Tauri + WASM |
 | `runtime_manifest.json` in packages | Phase 20–21 | `release/release_manifest.json` |
 | FastAPI as production desktop runtime | Phase 20–25 | `engine.wasm` |

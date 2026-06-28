@@ -92,7 +92,7 @@ Release is **certified** only when `release_certification.json` reports `"certif
 
 ```bash
 poetry run python scripts/ci_release_gate.py --skip-build
-poetry run pytest tests/test_phase26d2_offline_seal.py tests/test_phase26c_p0_universal_wasm.py -q
+poetry run pytest tests/release/test_phase26d2_offline_seal.py tests/runtime/test_phase26c_p0_universal_wasm.py -q
 ```
 
 ---

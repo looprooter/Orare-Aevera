@@ -12,7 +12,6 @@ Outputs:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import os
 import shutil
 import subprocess
@@ -24,13 +23,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from release.installer_assets import copy_release_metadata_to, embed_installer_assets, verify_embedded_assets
+from release.hash_utils import sha256_file
+from release.installer_assets import copy_release_metadata_to, embed_installer_assets
 from release.installer_config import (
     load_installer_config,
     windows_output_dir,
     windows_staging_dir,
 )
-from tauri_bundle import verify_installer_seal  # noqa: E402
+from release.installer_seal import verify_installer_seal
+from release.manifest_verify import verify_embedded_release_assets
 
 INNO_ISS = ROOT / "packaging" / "windows" / "OraeAevara.iss"
 INNO_CANDIDATES = (
@@ -40,11 +41,7 @@ INNO_CANDIDATES = (
 
 
 def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    return sha256_file(path)
 
 
 def _find_inno() -> Path | None:
@@ -105,9 +102,11 @@ def build_staging(*, force_embedded: bool, skip_tauri_build: bool = False) -> Pa
         shutil.copy2(release_notes, staging / "RELEASE_NOTES.md")
 
     embed_installer_assets(staging)
-    errors = verify_embedded_assets(staging)
-    if errors:
-        raise RuntimeError("staging release asset verification failed:\n  " + "\n  ".join(errors))
+    asset_result = verify_embedded_release_assets(staging)
+    if asset_result.errors:
+        raise RuntimeError(
+            "staging release asset verification failed:\n  " + "\n  ".join(asset_result.errors)
+        )
 
     seal_errors = verify_installer_seal(staging)
     if seal_errors:

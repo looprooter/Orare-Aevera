@@ -21,12 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from tauri_bundle import (  # noqa: E402
-    UNIX_BIN_NAME,
-    WINDOWS_EXE_NAME,
-    copy_desktop_tree_into,
-    verify_desktop_tree,
-)
+from release.installer_seal import UNIX_BIN_NAME, WINDOWS_EXE_NAME, verify_installer_seal
+from tauri_bundle import copy_desktop_tree_into
 
 PRODUCT_VERSION = "1.0.1"
 
@@ -98,7 +94,7 @@ def build_package(*, output_dir: Path, force_embedded: bool = False) -> Path:
     if (ROOT / "README_FIRST_RUN.md").is_file():
         shutil.copy2(ROOT / "README_FIRST_RUN.md", package_root / "README_FIRST_RUN.md")
 
-    errors = verify_desktop_tree(package_root)
+    errors = verify_installer_seal(package_root)
     if errors:
         raise RuntimeError(
             "Sealed desktop package verification failed:\n  " + "\n  ".join(errors)

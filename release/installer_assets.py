@@ -65,30 +65,9 @@ def embed_installer_assets(
 
 def verify_embedded_assets(package_root: Path) -> list[str]:
     """Return validation errors for embedded release assets."""
-    errors: list[str] = []
-    release_dir = package_root / RELEASE_SUBDIR
+    from release.manifest_verify import verify_embedded_release_assets
 
-    wasm_path = release_dir / WASM_SUBDIR / "engine.wasm"
-    manifest_path = release_dir / MANIFEST_FILENAME
-    signature_path = release_dir / SIGNATURE_FILENAME
-    offline_flag = release_dir / OFFLINE_FLAG_FILENAME
-
-    for path, label in (
-        (wasm_path, "WASM engine"),
-        (manifest_path, "release manifest"),
-        (signature_path, "signature"),
-        (offline_flag, "offline flag"),
-    ):
-        if not path.is_file():
-            errors.append(f"missing {label}: {path.relative_to(ROOT) if path.is_relative_to(ROOT) else path}")
-
-    if manifest_path.is_file() and signature_path.is_file():
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        signature = signature_path.read_text(encoding="utf-8").strip()
-        if not verify_signature(manifest, signature):
-            errors.append("release manifest signature mismatch")
-
-    return errors
+    return verify_embedded_release_assets(package_root).errors
 
 
 def copy_release_metadata_to(output_dir: Path, *, manifest: dict[str, Any] | None = None) -> None:

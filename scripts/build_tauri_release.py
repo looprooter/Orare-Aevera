@@ -11,11 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from tauri_bundle import (  # noqa: E402
+from release.installer_seal import verify_installer_seal
+from tauri_bundle import (
     build_tauri_release,
     desktop_tauri_output_dir,
     stage_desktop_tauri_tree,
-    verify_desktop_tree,
 )
 
 
@@ -39,7 +39,7 @@ def main() -> int:
         if not args.skip_build:
             binary = build_tauri_release()
         out = stage_desktop_tauri_tree(args.output_dir or desktop_tauri_output_dir(), binary=binary)
-        errors = verify_desktop_tree(out)
+        errors = verify_installer_seal(out)
         if errors:
             print("Desktop Tauri verification failed:", file=sys.stderr)
             for err in errors:

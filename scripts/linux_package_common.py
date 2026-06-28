@@ -12,12 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from release.installer_assets import verify_embedded_assets  # noqa: E402
-from tauri_bundle import (  # noqa: E402
-    UNIX_BIN_NAME,
-    copy_desktop_tree_into,
-    verify_desktop_tree,
-)
+from release.installer_seal import UNIX_BIN_NAME, verify_installer_seal
+from tauri_bundle import copy_desktop_tree_into
 
 
 def _write_unix_entrypoints(package_root: Path) -> None:
@@ -58,13 +54,9 @@ def build_linux_package(*, output_dir: Path, python_bin: str | None = None) -> P
 
     _write_unix_entrypoints(package_root)
 
-    asset_errors = verify_embedded_assets(package_root)
-    if asset_errors:
-        raise RuntimeError("Linux package release asset verification failed:\n  " + "\n  ".join(asset_errors))
-
-    tree_errors = verify_desktop_tree(package_root)
-    if tree_errors:
-        raise RuntimeError("Sealed Linux package verification failed:\n  " + "\n  ".join(tree_errors))
+    seal_errors = verify_installer_seal(package_root)
+    if seal_errors:
+        raise RuntimeError("Sealed Linux package verification failed:\n  " + "\n  ".join(seal_errors))
 
     if (ROOT / "LICENSE.txt").is_file():
         shutil.copy2(ROOT / "LICENSE.txt", package_root / "LICENSE.txt")

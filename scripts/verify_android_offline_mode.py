@@ -10,11 +10,14 @@ Run before EAS production/preview builds::
 from __future__ import annotations
 
 import json
-import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from release.artifact_scan import NETWORK_URL_PATTERNS, scan_paths
+
 ASTRO_APP = ROOT / "AstroApp"
 STAGE_LEGACY = ASTRO_APP / "assets" / "orae-engine-stage"
 WASM_ASSET = ASTRO_APP / "assets" / "wasm" / "engine.wasm"
@@ -25,27 +28,7 @@ DEV_TS = ASTRO_APP / "src" / "engine" / "devTransport.ts"
 EAS_JSON = ASTRO_APP / "eas.json"
 APP_CONFIG = ASTRO_APP / "app.config.js"
 DIST = ROOT / "frontend" / "dist"
-KOTLIN_MODULE = (
-    ASTRO_APP
-    / "modules"
-    / "orae-engine"
-    / "android"
-    / "src"
-    / "main"
-    / "java"
-    / "expo"
-    / "modules"
-    / "oraeengine"
-    / "OraeEngineModule.kt"
-)
-
-NETWORK_PATTERNS = (
-    re.compile(r"EXPO_PUBLIC_API_URL", re.I),
-    re.compile(r"EXPO_PUBLIC_COSMIC_API_URL", re.I),
-    re.compile(r"http://127\.0\.0\.1:8000", re.I),
-    re.compile(r"http://localhost:8000", re.I),
-    re.compile(r"http://10\.0\.2\.2:8000", re.I),
-)
+ORAE_ENGINE_MODULE = ASTRO_APP / "modules" / "orae-engine"
 
 
 def _fail(errors: list[str]) -> int:
@@ -139,14 +122,12 @@ def verify_no_python_engine_staging(errors: list[str]) -> None:
     else:
         _ok("no legacy orae-engine-stage Python bundle")
 
-    if KOTLIN_MODULE.is_file():
-        text = KOTLIN_MODULE.read_text(encoding="utf-8")
-        if "engine.query" in text or "ProcessBuilder" in text:
-            errors.append("OraeEngineModule.kt must not spawn Python subprocess")
-        elif "ENGINE_DEPRECATED" in text or "Phase 26B" in text:
-            _ok("Android native module rejects Python engine path")
-        else:
-            errors.append("OraeEngineModule.kt must hard-disable Python engine")
+    if ORAE_ENGINE_MODULE.is_dir():
+        errors.append(
+            f"legacy Expo orae-engine module must be removed: {ORAE_ENGINE_MODULE.relative_to(ROOT)}"
+        )
+    else:
+        _ok("no legacy orae-engine Expo native module")
 
 
 def verify_static_export_offline(errors: list[str]) -> None:
@@ -154,18 +135,12 @@ def verify_static_export_offline(errors: list[str]) -> None:
     if not js_glob:
         print("  ! no frontend/dist JS bundle — skip static export scan")
         return
-    hits: list[str] = []
-    for js in js_glob[:30]:
-        text = js.read_text(encoding="utf-8", errors="ignore")
-        for pat in NETWORK_PATTERNS:
-            if pat.search(text):
-                hits.append(f"{js.relative_to(ROOT)} matches {pat.pattern}")
-                break
-    if hits:
+    scan = scan_paths(js_glob, patterns=NETWORK_URL_PATTERNS, limit=30)
+    if scan.errors:
         errors.append(
             "release static export bakes dev API URLs — rebuild with:\n    "
             "poetry run python scripts/build_static_frontend.py --runtime-mode release\n    "
-            + "\n    ".join(hits[:5])
+            + "\n    ".join(scan.errors[:5])
         )
     else:
         _ok("static export has no baked dev API URLs")
