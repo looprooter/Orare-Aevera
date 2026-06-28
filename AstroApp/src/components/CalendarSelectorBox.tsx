@@ -8,6 +8,8 @@ import {
   View,
 } from "react-native";
 
+import { staticPanelBoxStyle } from "@/lib/observatoryTheme";
+
 export type SelectorOption = {
   id: string;
   primary: string;
@@ -24,15 +26,22 @@ type Props = {
 
 const SELECTOR_BLUE = "rgba(142, 200, 255, 0.72)";
 
+/** Bordered selector panel — opens modal list; no dropdown arrow affordance (UI-FIX-1). */
 export function CalendarSelectorBox({ label, options, onSelect, disabled }: Props) {
   const [open, setOpen] = useState(false);
 
   return (
     <>
       <Pressable
-        style={[styles.box, disabled && styles.boxDisabled]}
+        style={({ pressed, hovered }) => [
+          styles.box,
+          staticPanelBoxStyle({ pressed, hovered: Boolean(hovered) }),
+          disabled && styles.boxDisabled,
+          pressed && styles.boxPressed,
+        ]}
         onPress={() => setOpen(true)}
         disabled={disabled}
+        accessibilityRole="button"
       >
         <Text style={styles.boxText}>{label}</Text>
       </Pressable>
@@ -44,7 +53,10 @@ export function CalendarSelectorBox({ label, options, onSelect, disabled }: Prop
               {options.map((opt) => (
                 <Pressable
                   key={opt.id}
-                  style={styles.menuItem}
+                  style={({ pressed, hovered }) => [
+                    styles.menuItem,
+                    (pressed || hovered) && styles.menuItemActive,
+                  ]}
                   onPress={() => {
                     setOpen(false);
                     onSelect(opt.id);
@@ -69,10 +81,6 @@ export function CalendarSelectorBox({ label, options, onSelect, disabled }: Prop
 
 const styles = StyleSheet.create({
   box: {
-    backgroundColor: "rgba(142, 200, 255, 0.06)",
-    borderWidth: 1,
-    borderColor: "rgba(142, 200, 255, 0.28)",
-    borderRadius: 8,
     paddingHorizontal: 14,
     paddingVertical: 8,
     alignSelf: "center",
@@ -80,11 +88,15 @@ const styles = StyleSheet.create({
   boxDisabled: {
     opacity: 0.5,
   },
+  boxPressed: {
+    opacity: 0.92,
+  },
   boxText: {
     color: SELECTOR_BLUE,
     fontSize: 13,
     fontWeight: "600",
     letterSpacing: 0.5,
+    textAlign: "center",
   },
   backdrop: {
     flex: 1,
@@ -96,7 +108,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#0a0a0a",
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#2a4a6a",
+    borderColor: "rgba(142, 200, 255, 0.28)",
     maxHeight: 360,
     overflow: "hidden",
   },
@@ -108,6 +120,9 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: "#1a1a1a",
+  },
+  menuItemActive: {
+    backgroundColor: "rgba(142, 200, 255, 0.06)",
   },
   menuRow: {
     flexDirection: "row",
@@ -133,4 +148,3 @@ const styles = StyleSheet.create({
     letterSpacing: 0.8,
   },
 });
-

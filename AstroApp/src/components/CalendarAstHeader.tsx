@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 
+import { PanelBox } from "@/components/PanelBox";
 import { formatAstNowDateTime } from "@/lib/calendarPresentation";
 import type { CalendarMonthPanel, CalendarRegistrySummary } from "@/types/calendar";
 
@@ -37,7 +38,7 @@ export function CalendarAstHeader({
   const timePart = lastSpace > 0 ? withoutAst.slice(lastSpace + 1) : withoutAst;
 
   return (
-    <View style={styles.panel}>
+    <PanelBox style={styles.panel}>
       <View style={styles.row}>
         <View style={styles.clockWrap}>
           {datePart ? <Text style={styles.date}>{datePart} </Text> : null}
@@ -52,18 +53,15 @@ export function CalendarAstHeader({
           )}
         </Pressable>
       </View>
-    </View>
+    </PanelBox>
   );
 }
 
 const styles = StyleSheet.create({
   panel: {
     marginBottom: 10,
-    padding: 14,
-    backgroundColor: "#0a0a0a",
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: "#1e1e1e",
+    paddingHorizontal: 14,
+    paddingVertical: 12,
   },
   row: {
     flexDirection: "row",

@@ -1,5 +1,6 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 
+import { PanelBox } from "@/components/PanelBox";
 import { CalendarCellView } from "@/components/CalendarCellView";
 import { CalendarSelectorBox, type SelectorOption } from "@/components/CalendarSelectorBox";
 import {
@@ -69,7 +70,7 @@ export function CalendarMonthPanelView({
 
   return (
     <View style={styles.outer}>
-      <View style={styles.panel}>
+      <PanelBox style={styles.panel}>
         <View style={styles.yearRow}>
           {registry ? (
             <CalendarSelectorBox
@@ -146,7 +147,7 @@ export function CalendarMonthPanelView({
             <ActivityIndicator color="#6cf" size="small" />
           </View>
         ) : null}
-      </View>
+      </PanelBox>
     </View>
   );
 }
@@ -156,11 +157,8 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   panel: {
-    backgroundColor: "#0a0a0a",
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#1e1e1e",
-    padding: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
   },
   yearRow: {
     alignItems: "center",
@@ -187,9 +185,9 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 8,
-    backgroundColor: "#111",
+    backgroundColor: "rgba(142, 200, 255, 0.06)",
     borderWidth: 1,
-    borderColor: "#222",
+    borderColor: "rgba(142, 200, 255, 0.28)",
     alignItems: "center",
     justifyContent: "center",
   },

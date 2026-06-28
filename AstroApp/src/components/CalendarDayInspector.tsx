@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 
-import {
-  formatAstDate,
+import { PanelBox } from "@/components/PanelBox";
+import {  formatAstDate,
   formatLunarPhaseDisplay,
   formatUtcDateOnly,
   formatUtcTimeAstFromMayanAtomic,
@@ -30,7 +30,7 @@ export function CalendarDayInspector({ day, panel, registry }: Props) {
   );
 
   return (
-    <View style={styles.inspector}>
+    <PanelBox style={styles.inspector}>
       <Text style={styles.sectionTitle}>Day inspector</Text>
 
       <View style={styles.field}>
@@ -44,18 +44,15 @@ export function CalendarDayInspector({ day, panel, registry }: Props) {
         <Text style={styles.fieldValue}>{phase ?? "—"}</Text>
         {phaseEventTime ? <Text style={styles.fieldSubValue}>{phaseEventTime}</Text> : null}
       </View>
-    </View>
+    </PanelBox>
   );
 }
 
 const styles = StyleSheet.create({
   inspector: {
     marginTop: 4,
-    padding: 14,
-    backgroundColor: "#0a0a0a",
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: "#1e1e1e",
+    paddingHorizontal: 14,
+    paddingVertical: 12,
   },
   sectionTitle: {
     color: "#666",
