@@ -1,9 +1,0 @@
-{
-  "timestamp": "2026-06-01T00:00:00Z",
-  "phase": "phase4",
-  "moon_error_deg": -0.0026,
-  "sun_error_deg": -0.27,
-  "sun_error_harmonized_deg": null,
-  "frame": "VSOP87 ECLIPTIC_J2000 + Meeus MEAN_ECLIPTIC_OF_DATE vs JPL apparent ecliptic-of-date",
-  "notes": "Full Meeus Ch. 47 lunar fix. Sun residual dominated by frame (precession), not time/epoch."
-}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CI release readiness gate (Phase 25.C6)."""
+"""CI release readiness gate (Phase 25.C6 / 26B — build_release_all only)."""
 
 from __future__ import annotations
 
@@ -16,22 +16,23 @@ def run_gate(*, full_build: bool = False, skip_build: bool = False) -> int:
 
     if full_build and not skip_build:
         proc = subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "build_all_platforms.py")],
+            [sys.executable, str(ROOT / "scripts" / "build_release_all.py")],
             cwd=ROOT,
             check=False,
         )
         if proc.returncode != 0:
-            print("\nCI_RELEASE_GATE: FAIL (build_all_platforms)")
+            print("\nCI_RELEASE_GATE: FAIL (build_release_all)")
             return proc.returncode
     elif not skip_build:
         proc = subprocess.run(
             [
                 sys.executable,
-                str(ROOT / "scripts" / "build_all_platforms.py"),
+                str(ROOT / "scripts" / "build_release_all.py"),
                 "--skip-windows",
                 "--skip-linux",
-                "--skip-tauri",
-                "--skip-frontend",
+                "--skip-android",
+                "--skip-ios",
+                "--skip-gate",
             ],
             cwd=ROOT,
             check=False,
@@ -65,7 +66,7 @@ def main() -> int:
     parser.add_argument(
         "--full-build",
         action="store_true",
-        help="Run complete build_all_platforms (slow, platform-specific)",
+        help="Run complete build_release_all (slow, platform-specific)",
     )
     parser.add_argument(
         "--skip-build",

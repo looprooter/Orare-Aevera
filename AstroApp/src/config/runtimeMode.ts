@@ -3,10 +3,9 @@ import Constants from "expo-constants";
 export type RuntimeMode = "dev" | "release" | "wasm";
 
 /**
- * Product runtime mode (Phase 25.1 / 25.C5).
- * - dev: FastAPI HTTP client (local debugging)
- * - release: embedded native bridge (Tauri / legacy Android Python)
- * - wasm: bundled engine.wasm only — fully offline mobile host
+ * Product runtime mode (Phase 26B).
+ * - dev: FastAPI HTTP client (local debugging only)
+ * - release / wasm: bundled engine.wasm — fully offline production runtime
  */
 export function getRuntimeMode(): RuntimeMode {
   const extra = Constants.expoConfig?.extra as { runtimeMode?: string } | undefined;
@@ -24,11 +23,11 @@ export function isReleaseRuntime(): boolean {
 }
 
 export function isWasmRuntime(): boolean {
-  return getRuntimeMode() === "wasm";
+  const mode = getRuntimeMode();
+  return mode === "wasm" || mode === "release";
 }
 
 /** True for production offline runtimes (no HTTP backend). */
 export function isOfflineRuntime(): boolean {
-  const mode = getRuntimeMode();
-  return mode === "wasm" || mode === "release";
+  return getRuntimeMode() !== "dev";
 }

@@ -1,8 +1,5 @@
-import { isReleaseRuntime, isWasmRuntime } from "@/config/runtimeMode";
-import {
-  assertNativeBridgeOnly,
-  assertReleaseTransportAllowed,
-} from "@/engine/releaseGuard";
+import { isOfflineRuntime, isReleaseRuntime } from "@/config/runtimeMode";
+import { assertReleaseTransportAllowed } from "@/engine/releaseGuard";
 import { parseEngineResponse } from "@/engine/responseParse";
 import type { EngineFacade, EngineTransport } from "@/engine/types";
 import type { CalendarNowResponse } from "@/types/calendar";
@@ -25,21 +22,17 @@ async function loadTauriInvoke(): Promise<
   return mod.invoke;
 }
 
+/**
+ * Phase 26B — mobile Python bridge removed. Tauri desktop IPC only (legacy).
+ */
 async function loadNativeBridge(): Promise<NativeEngineBridge | null> {
-  try {
-    const mod = await import("orae-engine");
-    if (mod?.OraeEngine?.query) {
-      return mod.OraeEngine as NativeEngineBridge;
-    }
-  } catch {
-    // Expected when native module is not linked (web dev preview only).
-  }
-  return null;
+  throw new Error(
+    "Mobile Python engine bridge removed (Phase 26B). Production uses bundled engine.wasm only.",
+  );
 }
 
 /**
- * RELEASE MODE ONLY — native bridge → engine.query (stdin/stdout JSON).
- * No HTTP. No fetch. No cache fallback on failure.
+ * Tauri desktop IPC transport (legacy). Mobile and release builds use wasmMobileRuntime.
  */
 export class EmbeddedEngineTransport implements EngineTransport {
   private bridgePromise: Promise<NativeEngineBridge> | null = null;
@@ -57,22 +50,11 @@ export class EmbeddedEngineTransport implements EngineTransport {
       };
     }
 
-    if (!this.bridgePromise) {
-      this.bridgePromise = (async () => {
-        const native = await loadNativeBridge();
-        assertNativeBridgeOnly(native != null, "mobile");
-        return native as NativeEngineBridge;
-      })();
-    }
-    return this.bridgePromise;
+    await loadNativeBridge();
+    throw new Error("Unreachable");
   }
 
   async query<T>(op: string, params: Record<string, unknown> = {}): Promise<T> {
-    if (isWasmRuntime()) {
-      throw new Error(
-        "EmbeddedEngineTransport is disabled in wasm mode — use wasmMobileRuntime",
-      );
-    }
     if (!isReleaseRuntime()) {
       throw new Error("EmbeddedEngineTransport is release-only");
     }
@@ -83,23 +65,10 @@ export class EmbeddedEngineTransport implements EngineTransport {
 }
 
 export function createEmbeddedEngine(): EngineFacade {
-  if (!isReleaseRuntime()) {
-    throw new Error("createEmbeddedEngine() is release-only");
+  if (!isOfflineRuntime()) {
+    throw new Error("createEmbeddedEngine() is offline-only — use dev or WASM runtime");
   }
-  const transport = new EmbeddedEngineTransport();
-
-  return {
-    getHealth: () => transport.query("health"),
-    getCosmologyLive: (t?) =>
-      transport.query("cosmology.live", t !== undefined ? { t } : {}),
-    getObservatory: async (t?) => {
-      const live = await transport.query<CosmologyLiveResponse>(
-        "cosmology.live",
-        t !== undefined ? { t } : {},
-      );
-      return live.view_model.observatory as ObservatoryPlatforms;
-    },
-    getCalendar: () => transport.query<CalendarNowResponse>("calendar.now"),
-    apiGet: (op, params) => transport.query(op, params),
-  };
+  throw new Error(
+    "Embedded engine transport disabled (Phase 26B). Use createWasmMobileEngine() for production.",
+  );
 }

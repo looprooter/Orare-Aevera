@@ -1,8 +1,8 @@
-import { isOfflineRuntime, isReleaseRuntime } from "@/config/runtimeMode";
+import { isOfflineRuntime } from "@/config/runtimeMode";
 
 /**
- * Phase 25.2 — release-mode transport firewall.
- * Embedded/native bridge ONLY. HTTP is forbidden.
+ * Phase 25.2 / 26B — offline transport firewall.
+ * Production runtimes use WASM only. HTTP is forbidden outside dev mode.
  */
 
 export const RELEASE_FORBIDDEN_MODULES = [
@@ -15,7 +15,7 @@ export const RELEASE_FORBIDDEN_MODULES = [
 export function assertReleaseTransportAllowed(transport: "embedded" | "http" | "wasm"): void {
   if (isOfflineRuntime() && transport === "http") {
     throw new Error(
-      "Offline runtime forbids HTTP transport. Use WASM or embedded engine only.",
+      "Offline runtime forbids HTTP transport. Use bundled WASM engine only.",
     );
   }
 }
@@ -28,11 +28,10 @@ export function assertReleaseNoNetworkFetch(caller: string): void {
   }
 }
 
-export function assertNativeBridgeOnly(hasBridge: boolean, platform: string): void {
-  if (isReleaseRuntime() && !hasBridge) {
+export function assertNativeBridgeOnly(_hasBridge: boolean, platform: string): void {
+  if (isOfflineRuntime()) {
     throw new Error(
-      `Release ${platform} requires native engine bridge (orae-engine / Tauri engine_query). ` +
-        "WASM mode uses bundled engine.wasm instead.",
+      `Release ${platform} must use bundled WASM engine (Phase 26B). Native Python bridge removed.`,
     );
   }
 }

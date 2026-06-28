@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Phase 20.7 / 25.C7 — build Orae Aevara release bundle (delegates to build_windows_installer).
+Phase 20.7 / 25.C7 / 26B — build Orae Aevara release bundle.
 
-Legacy entry point retained for backward compatibility.
+DEPRECATED entry point — prefer scripts/build_release_all.py for full cross-platform release.
+Delegates to build_windows_installer for Windows portable/installer output.
 """
 
 from __future__ import annotations

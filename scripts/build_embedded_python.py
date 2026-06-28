@@ -85,7 +85,7 @@ def _verify_imports(python_exe: Path) -> None:
         [
             str(python_exe),
             "-c",
-            "import fastapi, uvicorn, pydantic; print('embedded imports ok')",
+            "import wasmtime; print('embedded release imports ok')",
         ],
         check=True,
     )

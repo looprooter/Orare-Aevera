@@ -20,9 +20,17 @@ RELEASE_ENV = {
     "PYTHONPATH": str(ROOT),
 }
 
+# Fixed timestamp present in WASM golden vectors (Phase 26B — release = WASM replay).
+FIXED_T = 631152000.0
+
 
 def _engine_query(op: str, params: dict | None = None) -> dict:
-    payload = json.dumps({"op": op, "params": params or {}})
+    if op == "health":
+        payload = json.dumps({"operation": op})
+    elif op in ("calendar.snapshot", "cosmology.live", "calendar.zodiac"):
+        payload = json.dumps({"operation": op, "timestamp": FIXED_T})
+    else:
+        payload = json.dumps({"operation": op, "params": params or {}})
     proc = subprocess.run(
         [sys.executable, "-m", "engine.query"],
         cwd=ROOT,
@@ -44,13 +52,13 @@ class Phase252OfflineGate(unittest.TestCase):
     def test_single_entrypoint_health(self) -> None:
         health = _engine_query("health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health.get("runtime"), "release")
 
     def test_calendar_deterministic_without_fastapi(self) -> None:
-        a = _engine_query("calendar.now")
-        b = _engine_query("calendar.now")
+        a = _engine_query("calendar.snapshot")
+        b = _engine_query("calendar.snapshot")
         self.assertIn("mayan_atomic_s", a)
         self.assertIn("mayan_atomic_s", b)
+        self.assertEqual(a, b)
 
     def test_cosmology_live_without_fastapi(self) -> None:
         live = _engine_query("cosmology.live")

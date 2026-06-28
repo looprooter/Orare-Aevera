@@ -112,32 +112,6 @@ exec runtime/venv/bin/python launcher/orae_aevara_launcher.py stop
         path.chmod(0o755)
 
 
-def _write_manifest(package_root: Path) -> None:
-    manifest = {
-        "manifest_version": "2",
-        "product": {
-            "name": "Orae Aevara",
-            "version": PRODUCT_VERSION,
-            "entrypoint_unix": "OraeAevara.sh",
-        },
-        "phase": "23",
-        "platform": "linux",
-        "runtime": {
-            "python": "runtime/venv",
-            "api_module": "api.server:app",
-            "artifact_id": ARTIFACT_ID,
-            "calendar_mode": "artifact",
-            "frontend": "frontend/dist",
-        },
-        "requires_at_runtime": ["python3_venv"],
-        "not_required_at_runtime": ["poetry", "pip", "node", "npm", "npx", "expo", "metro"],
-    }
-    (package_root / "runtime_manifest.json").write_text(
-        json.dumps(manifest, indent=2) + "\n",
-        encoding="utf-8",
-    )
-
-
 def build_linux_package(*, output_dir: Path, python_bin: str | None = None) -> Path:
     """Assemble Linux runtime package with bundled venv."""
     package_root = output_dir.resolve()
@@ -181,7 +155,6 @@ def build_linux_package(*, output_dir: Path, python_bin: str | None = None) -> P
     _mirror_artifacts(package_root)
 
     _write_unix_entrypoints(package_root)
-    _write_manifest(package_root)
 
     print("Embedding release WASM + signed manifest...")
     embed_installer_assets(package_root)

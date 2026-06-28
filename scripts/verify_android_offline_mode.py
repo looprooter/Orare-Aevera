@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Phase 25.2 — verify Android release build is offline-first.
+Phase 25.2 / 26B — verify Android release build is offline-first (WASM only).
 
 Run before EAS production/preview builds::
 
@@ -16,14 +16,28 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ASTRO_APP = ROOT / "AstroApp"
-STAGE = ASTRO_APP / "assets" / "orae-engine-stage"
+STAGE_LEGACY = ASTRO_APP / "assets" / "orae-engine-stage"
 WASM_ASSET = ASTRO_APP / "assets" / "wasm" / "engine.wasm"
+WASM_MANIFEST = ASTRO_APP / "assets" / "wasmManifest.json"
+CORE_TS = ASTRO_APP / "src" / "engine" / "core.ts"
 WASM_RUNTIME_TS = ASTRO_APP / "src" / "engine" / "wasmMobileRuntime.ts"
-EMBEDDED_TS = ASTRO_APP / "src" / "engine" / "embeddedTransport.ts"
 DEV_TS = ASTRO_APP / "src" / "engine" / "devTransport.ts"
 EAS_JSON = ASTRO_APP / "eas.json"
 APP_CONFIG = ASTRO_APP / "app.config.js"
 DIST = ROOT / "frontend" / "dist"
+KOTLIN_MODULE = (
+    ASTRO_APP
+    / "modules"
+    / "orae-engine"
+    / "android"
+    / "src"
+    / "main"
+    / "java"
+    / "expo"
+    / "modules"
+    / "oraeengine"
+    / "OraeEngineModule.kt"
+)
 
 NETWORK_PATTERNS = (
     re.compile(r"EXPO_PUBLIC_API_URL", re.I),
@@ -31,14 +45,6 @@ NETWORK_PATTERNS = (
     re.compile(r"http://127\.0\.0\.1:8000", re.I),
     re.compile(r"http://localhost:8000", re.I),
     re.compile(r"http://10\.0\.2\.2:8000", re.I),
-)
-
-FORBIDDEN_IN_EMBEDDED = (
-    "fetch(",
-    "getApiBaseUrl",
-    "DevHttpTransport",
-    "http://",
-    "localhost",
 )
 
 
@@ -61,28 +67,25 @@ def verify_eas_release_env(errors: list[str]) -> None:
     for profile in ("preview", "production"):
         env = data.get("build", {}).get(profile, {}).get("env", {})
         mode = env.get("EXPO_PUBLIC_RUNTIME_MODE")
-        if mode not in ("release", "wasm"):
-            errors.append(
-                f"eas.json build.{profile} must set EXPO_PUBLIC_RUNTIME_MODE=wasm or release"
-            )
+        if mode != "wasm":
+            errors.append(f"eas.json build.{profile} must set EXPO_PUBLIC_RUNTIME_MODE=wasm")
         else:
-            _ok(f"eas.json {profile} -> {mode} mode")
+            _ok(f"eas.json {profile} -> wasm mode")
         if "EXPO_PUBLIC_API_URL" in env or "EXPO_PUBLIC_COSMIC_API_URL" in env:
             errors.append(f"eas.json build.{profile} must not bake API URL")
 
 
-def verify_embedded_transport(errors: list[str]) -> None:
-    if not EMBEDDED_TS.is_file():
-        errors.append("missing embeddedTransport.ts")
+def verify_core_wasm_only(errors: list[str]) -> None:
+    if not CORE_TS.is_file():
+        errors.append("missing core.ts")
         return
-    text = EMBEDDED_TS.read_text(encoding="utf-8")
-    for token in FORBIDDEN_IN_EMBEDDED:
-        if token in text:
-            errors.append(f"embeddedTransport.ts must not contain {token!r}")
-    if "createEmbeddedEngine" not in text:
-        errors.append("embeddedTransport.ts missing createEmbeddedEngine")
+    text = CORE_TS.read_text(encoding="utf-8")
+    if "createEmbeddedEngine" in text:
+        errors.append("core.ts must not import embeddedTransport / createEmbeddedEngine")
+    if "createWasmMobileEngine" not in text:
+        errors.append("core.ts must route production to createWasmMobileEngine")
     else:
-        _ok("embedded transport has no HTTP fallback tokens")
+        _ok("core.ts uses WASM-only production runtime")
 
 
 def verify_dev_transport_isolated(errors: list[str]) -> None:
@@ -117,27 +120,33 @@ def verify_wasm_asset(errors: list[str]) -> None:
     for token in ("fetch(", "getApiBaseUrl", "DevHttpTransport"):
         if token in text:
             errors.append(f"wasmMobileRuntime.ts must not contain {token!r}")
-    if WASM_ASSET.is_file():
-        _ok("WASM engine asset staged for mobile bundle")
+    if WASM_ASSET.is_file() and WASM_MANIFEST.is_file():
+        _ok("WASM engine asset + manifest staged for mobile bundle")
     else:
-        errors.append(
-            f"missing {WASM_ASSET.relative_to(ROOT)} — run scripts/stage_mobile_wasm.py"
-        )
+        if not WASM_ASSET.is_file():
+            errors.append(
+                f"missing {WASM_ASSET.relative_to(ROOT)} — run scripts/stage_mobile_wasm.py"
+            )
+        if not WASM_MANIFEST.is_file():
+            errors.append(f"missing {WASM_MANIFEST.relative_to(ROOT)}")
 
 
-def verify_engine_staging(errors: list[str]) -> None:
-    required = ("engine", "CALENDAR", "COSMOLOGY", "DATA")
-    if not STAGE.is_dir():
+def verify_no_python_engine_staging(errors: list[str]) -> None:
+    if STAGE_LEGACY.is_dir():
         errors.append(
-            f"missing staged engine assets at {STAGE.relative_to(ROOT)} — "
-            "run scripts/stage_mobile_engine.py"
+            f"legacy Python engine stage must be removed: {STAGE_LEGACY.relative_to(ROOT)}"
         )
-        return
-    missing = [name for name in required if not (STAGE / name).is_dir()]
-    if missing:
-        errors.append(f"incomplete engine stage, missing: {', '.join(missing)}")
     else:
-        _ok("engine assets staged for Android bundle")
+        _ok("no legacy orae-engine-stage Python bundle")
+
+    if KOTLIN_MODULE.is_file():
+        text = KOTLIN_MODULE.read_text(encoding="utf-8")
+        if "engine.query" in text or "ProcessBuilder" in text:
+            errors.append("OraeEngineModule.kt must not spawn Python subprocess")
+        elif "ENGINE_DEPRECATED" in text or "Phase 26B" in text:
+            _ok("Android native module rejects Python engine path")
+        else:
+            errors.append("OraeEngineModule.kt must hard-disable Python engine")
 
 
 def verify_static_export_offline(errors: list[str]) -> None:
@@ -163,14 +172,14 @@ def verify_static_export_offline(errors: list[str]) -> None:
 
 
 def main() -> int:
-    print("Verifying Android offline release configuration...\n")
+    print("Verifying Android offline release configuration (WASM-only)...\n")
     errors: list[str] = []
     verify_eas_release_env(errors)
-    verify_embedded_transport(errors)
+    verify_core_wasm_only(errors)
     verify_dev_transport_isolated(errors)
     verify_app_config_release(errors)
     verify_wasm_asset(errors)
-    verify_engine_staging(errors)
+    verify_no_python_engine_staging(errors)
     verify_static_export_offline(errors)
     print()
     if errors:

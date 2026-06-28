@@ -1,48 +1,40 @@
-# Orae Aevara — Tauri Native Desktop Shell (Phase 24)
+# Orae Aevara — Tauri Native Desktop Shell (Phase 24 / 26B)
 
 **Product version:** v1.0.1  
-**Scope:** Native window only — backend, Calendar, Cosmology, and API unchanged
+**Scope:** Native window — production engine runtime is **WASM only** (Phase 26B)
 
 ---
 
 ## What this is
 
-The `tauri/` directory adds a **native desktop shell** around the existing Orae Aevara runtime. It does **not** replace FastAPI, the certified calendar artifact, or the static frontend build.
+The `tauri/` directory adds a **native desktop shell** around the Orae Aevara UI. The certified calendar artifact and Engine Contract v1 are unchanged.
 
 | Layer | Role |
 |-------|------|
-| **FastAPI** (`api/server.py`) | Same backend — still runs on `127.0.0.1:8000` |
-| **Static UI** (`frontend/dist/`) | Same export — served by FastAPI |
-| **Tauri** (`tauri/src-tauri/`) | Native window loading the UI from the local API |
+| **Static UI** (`frontend/dist/`) | Expo export — loads bundled `engine.wasm` in release mode |
+| **WASM engine** (`dist/wasm/engine.wasm`) | Production execution layer (Contract v1) |
+| **Tauri** (`tauri/src-tauri/`) | Native window hosting the static UI |
 
-There is still **one Orae Aevara** runtime. Tauri is a presentation shell only.
+**Dev mode** may still use FastAPI on `127.0.0.1:8000` for debugging. **Release builds** do not depend on HTTP or FastAPI.
 
 ---
 
-## Architecture
+## Architecture (release)
 
 ```
-start_orae_aevara_tauri.sh
+build_release_all.py
         ↓
-ORAE_UI_MODE=tauri
+frontend/dist/  +  engine.wasm  +  release_manifest.json
         ↓
-orae_aevara_launcher.py start
-        ├── FastAPI + static UI (unchanged)
-        ├── NO external browser
-        └── npm run tauri:run  →  native window
-                ↓
-        http://127.0.0.1:8000/  (serves frontend/dist/index.html)
-                ↓
-        API calls → same FastAPI endpoints
+Tauri native window (optional shell)
+        ↓
+wasmMobileRuntime → engine.wasm (offline)
 ```
 
-### Endpoints (unchanged)
+### Engine entry (production)
 
-- `GET /health`
-- `GET /observatory`
-- `GET /calendar`
-- `GET /calendar/now`
-- `GET /cosmology/live`
+- Contract v1: `{ op, params }` → WASM `engine_query`
+- No FastAPI, no Python mobile subprocess, no staged Python tree
 
 ---
 

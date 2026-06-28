@@ -154,33 +154,6 @@ def _try_build_product_exe(package_root: Path) -> None:
         pass
 
 
-def _write_manifest(package_root: Path) -> None:
-    manifest = {
-        "manifest_version": "2",
-        "product": {
-            "name": "Orae Aevara",
-            "version": PRODUCT_VERSION,
-            "entrypoint_windows": "OraeAevara.bat",
-            "entrypoint_windows_exe": "OraeAevara.exe",
-            "entrypoint_unix": "OraeAevara.sh",
-        },
-        "phase": "20.6",
-        "runtime": {
-            "python": "runtime/python",
-            "api_module": "api.server:app",
-            "artifact_id": ARTIFACT_ID,
-            "calendar_mode": "artifact",
-            "frontend": "frontend/dist",
-        },
-        "requires_at_runtime": ["embedded_python"],
-        "not_required_at_runtime": ["poetry", "pip", "node", "npm", "npx", "expo", "metro"],
-    }
-    (package_root / "runtime_manifest.json").write_text(
-        json.dumps(manifest, indent=2) + "\n",
-        encoding="utf-8",
-    )
-
-
 def build_package(*, output_dir: Path, force_embedded: bool) -> Path:
     package_root = output_dir.resolve()
     if package_root.exists():
@@ -219,7 +192,6 @@ def build_package(*, output_dir: Path, force_embedded: bool) -> Path:
     _mirror_artifacts(package_root)
 
     _write_entrypoints(package_root)
-    _write_manifest(package_root)
 
     if (ROOT / "README_FIRST_RUN.md").is_file():
         _copy_file(ROOT / "README_FIRST_RUN.md", package_root / "README_FIRST_RUN.md")

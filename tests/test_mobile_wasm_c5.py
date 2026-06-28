@@ -31,8 +31,8 @@ class MobileWasmC5Tests(unittest.TestCase):
 
     def test_core_routes_wasm_mode(self) -> None:
         text = CORE_TS.read_text(encoding="utf-8")
-        self.assertIn('mode === "wasm"', text)
         self.assertIn("createWasmMobileEngine", text)
+        self.assertNotIn("createEmbeddedEngine", text)
 
     def test_wasm_runtime_has_no_http(self) -> None:
         text = WASM_RUNTIME_TS.read_text(encoding="utf-8")

@@ -1,13 +1,17 @@
 /**
- * Offline runtime enforcement without React Native deps (Phase 25.C5).
+ * Offline runtime enforcement without React Native deps (Phase 25.C5 / 26B).
  * Used by Node parity tests and mobile runtime.
  */
 
 export const OFFLINE_VIOLATION = "Offline runtime violation: network access forbidden";
 
+function resolveRuntimeMode(): string | undefined {
+  return process.env.EXPO_PUBLIC_RUNTIME_MODE;
+}
+
 export function isOfflineRuntimeMode(): boolean {
-  const env = process.env.EXPO_PUBLIC_RUNTIME_MODE;
-  return env === "wasm" || env === "release";
+  const mode = resolveRuntimeMode();
+  return mode === "wasm" || mode === "release";
 }
 
 export function assertOfflineEnv(caller = "runtime"): void {
@@ -41,7 +45,7 @@ export function installOfflineFetchGuard(): void {
   globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
     if (isOfflineRuntimeMode() && isRemoteUrl(input)) {
       throw new Error(
-        `${OFFLINE_VIOLATION}: fetch() to remote URL blocked in ${process.env.EXPO_PUBLIC_RUNTIME_MODE} mode`,
+        `${OFFLINE_VIOLATION}: fetch() to remote URL blocked in ${resolveRuntimeMode() ?? "production"} mode`,
       );
     }
     return originalFetch!(input, init);

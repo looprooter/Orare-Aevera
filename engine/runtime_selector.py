@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 
-from engine.runtime_interface import DevEngineRuntime, EngineRuntime, ReleaseEngineRuntime
+from engine.runtime_interface import DevEngineRuntime, EngineRuntime
 from engine.runtime_wasm import WasmEngineRuntime
 
 _VALID_MODES: frozenset[str] = frozenset({"dev", "release", "wasm"})
@@ -32,11 +32,9 @@ def get_runtime_engine() -> EngineRuntime:
     if _cached_engine is not None and _cached_mode == mode:
         return _cached_engine
 
-    if mode == "wasm":
-        # Phase C4: real WASM only — no Python engine fallback.
-        _cached_engine = WasmEngineRuntime()
-    elif mode == "release":
-        _cached_engine = ReleaseEngineRuntime()
+    if mode in ("wasm", "release"):
+        # Phase 26B: production runtime is WASM only — no Python engine fallback.
+        _cached_engine = WasmEngineRuntime(mode=mode)
     else:
         _cached_engine = DevEngineRuntime()
 

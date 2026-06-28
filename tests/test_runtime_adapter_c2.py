@@ -63,7 +63,7 @@ class RuntimeAdapterC2Tests(unittest.TestCase):
         reset_runtime_cache()
         release_engine = get_runtime_engine()
         self.assertEqual(get_runtime_mode(), "release")
-        self.assertEqual(release_engine.transport_path, "embedded")
+        self.assertEqual(release_engine.transport_path, "wasm")
         self.assertEqual(release_engine.mode, "release")
         self.assertNotEqual(dev_engine.transport_path, release_engine.transport_path)
 

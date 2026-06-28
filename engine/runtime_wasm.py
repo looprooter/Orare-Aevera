@@ -128,15 +128,20 @@ def parity_test_hook(
 
 class WasmEngineRuntime(EngineRuntime):
     """
-    WASM production runtime adapter (Phase 25.C4).
+    WASM production runtime adapter (Phase 25.C4 / 26B).
 
     Validates contract I/O, enforces determinism guards, executes compiled WASM.
-    No Python engine fallback is permitted in WASM mode.
+    No Python engine fallback is permitted in production modes.
     """
+
+    def __init__(self, *, mode: str = "wasm") -> None:
+        if mode not in ("wasm", "release"):
+            raise ValueError(f"WasmEngineRuntime mode must be wasm or release, got {mode!r}")
+        self._mode = mode
 
     @property
     def mode(self) -> str:
-        return "wasm"
+        return self._mode
 
     @property
     def transport_path(self) -> str:
