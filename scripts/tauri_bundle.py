@@ -27,9 +27,9 @@ PRODUCT_VERSION = "1.0.1"
 DESKTOP_TAURI_DIR = ROOT / "dist" / "desktop-tauri"
 
 
-def _run(cmd: list[str], *, cwd: Path | None = None) -> None:
+def _run(cmd: list[str], *, cwd: Path | None = None, env: dict[str, str] | None = None) -> None:
     print("+", " ".join(cmd))
-    subprocess.run(cmd, cwd=cwd or ROOT, check=True)
+    subprocess.run(cmd, cwd=cwd or ROOT, check=True, env=env or os.environ.copy())
 
 
 def find_tauri_cargo_binary() -> Path | None:
@@ -116,7 +116,12 @@ def build_tauri_release(*, skip_npm: bool = False) -> Path:
     env = os.environ.copy()
     env["ORAE_PRODUCT_RUNTIME"] = "release"
     env["ORAE_PACKAGE_ROOT"] = str(ROOT)
-    _run([npm, "run", "tauri:build"], cwd=TAURI_DIR)
+    # Tauri manifest root is src-tauri/ (Cargo.toml + tauri.conf.json live there).
+    _run(
+        [npm, "--prefix", str(TAURI_DIR), "exec", "--", "tauri", "build"],
+        cwd=TAURI_SRC,
+        env=env,
+    )
 
     binary = resolve_tauri_release_binary()
     if binary is None:

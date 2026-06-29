@@ -90,7 +90,7 @@ def run_gate(
     gate_label = "27D SEALED" if sealed_build else "27B"
     print(f"=== Orae Aevara CI Release Gate ({gate_label}) ===\n")
     if sealed_build:
-        print("Sealed stages:", " → ".join(SEALED_BUILD_STAGES), "\n")
+        print("Sealed stages:", " -> ".join(SEALED_BUILD_STAGES), "\n")
 
     if sealed_build and dry_run:
         print("CI_RELEASE_GATE: FAIL — sealed-build incompatible with --dry-run", file=sys.stderr)

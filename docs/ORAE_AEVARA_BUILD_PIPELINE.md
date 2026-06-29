@@ -118,6 +118,7 @@ Constants: `engine/engine_version.py`.
 
 ## Related documents
 
+- [RELEASE_TOOLCHAIN_SETUP.md](RELEASE_TOOLCHAIN_SETUP.md) — multi-platform build-host toolchain (install + verify-only)
 - [ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md](ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md)
 - [ARCHITECTURE_HISTORY.md](ARCHITECTURE_HISTORY.md)
 - [README.md](../README.md)
