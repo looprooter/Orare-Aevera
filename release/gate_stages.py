@@ -1,11 +1,10 @@
-"""Phase 26E.3 — CI gate stage orchestration (thin wrappers over release library)."""
+"""Phase 26E.3 / 27B — verification stage runners (fact producers only)."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
 
-from release.certification_report import build_certification_report, write_certification_artifacts
 from release.installer_seal import InstallerSealResult, verify as verify_installer_seal
 from release.offline_seal import SealCheckResult, verify_all_release_trees, verify_offline_seal
 from release.release_tree import discover_release_version_roots
@@ -40,7 +39,7 @@ def run_installer_seal_stage() -> tuple[InstallerSealResult, StageOutcome]:
             detail = "installer staging incomplete — rebuild sealed installer"
         else:
             detail = "no installer staging present"
-        return result, StageOutcome("INSTALLER SEAL", "SKIPPED", detail)
+        return result, StageOutcome("INSTALLER SEAL", "FAIL", detail)
     if result.errors:
         return result, StageOutcome("INSTALLER SEAL", "FAIL", result.errors[0])
     return result, StageOutcome("INSTALLER SEAL", "PASS")
@@ -55,16 +54,15 @@ def run_reproducibility_stage(*, include_wasm_parity: bool = False) -> tuple[Rep
 
 
 def run_offline_seal_stage(*, strict: bool = False) -> tuple[SealCheckResult | None, StageOutcome]:
+    del strict  # 27B: certification inputs never soft-skip; strict always implied for gate
     roots = discover_release_version_roots()
     if not roots:
-        if strict:
-            return None, StageOutcome("OFFLINE SEAL (artifacts)", "FAIL", "dist/release/ not staged")
-        return None, StageOutcome("OFFLINE SEAL (artifacts)", "SKIPPED", "dist/release/ not staged")
+        return None, StageOutcome("OFFLINE SEAL (artifacts)", "FAIL", "dist/release/ not staged")
 
     if not any(_release_tree_ready_for_certification(root) for root in roots):
         return None, StageOutcome(
             "OFFLINE SEAL (artifacts)",
-            "SKIPPED",
+            "FAIL",
             "release tree incomplete — run stage_release_tree.py after sealed build",
         )
 
@@ -79,25 +77,3 @@ def run_offline_seal_for_root(release_root: Path | None = None) -> SealCheckResu
     if release_root is not None:
         return verify_offline_seal(release_root)
     return verify_all_release_trees()
-
-
-def write_certification_stage(
-    *,
-    offline: SealCheckResult | None = None,
-    reproducibility: ReproducibilityResult | None = None,
-    installer: InstallerSealResult | None = None,
-) -> None:
-    """Produce release_certification.json and RELEASE_REPORT.md (sole writer path)."""
-    offline_result = offline or verify_all_release_trees()
-    runtime_purity = not offline_result.forbidden_hits
-    report = build_certification_report(
-        offline=offline_result,
-        reproducibility=reproducibility,
-        runtime_purity_ok=runtime_purity,
-        installer=installer,
-    )
-    json_path, md_path = write_certification_artifacts(report)
-    from release.constants import ROOT
-
-    print(f"Certification report -> {json_path.relative_to(ROOT)}")
-    print(f"Release report -> {md_path.relative_to(ROOT)}")

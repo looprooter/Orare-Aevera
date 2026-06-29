@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CI release certification gate (Phase 26E.3 — declarative orchestration)."""
+"""CI release gate — orchestration only (Phase 27B). Certification: release/certification.py."""
 
 from __future__ import annotations
 
@@ -22,13 +22,6 @@ class GateStageResult:
 @dataclass
 class GateReport:
     stages: list[GateStageResult] = field(default_factory=list)
-    repro_result: object | None = None
-    offline_result: object | None = None
-    installer_result: object | None = None
-
-    @property
-    def passed(self) -> bool:
-        return all(stage.status != "FAIL" for stage in self.stages)
 
 
 def _wasmtime_available() -> bool:
@@ -75,14 +68,15 @@ def run_gate(
     write_report: bool = True,
 ) -> int:
     sys.path.insert(0, str(ROOT))
+    from release.certification import VerificationFacts, certify
     from release.gate_stages import (
         run_installer_seal_stage,
         run_offline_seal_stage,
         run_reproducibility_stage,
-        write_certification_stage,
     )
+    from release.offline_seal import SealCheckResult
 
-    print("=== Orae Aevara CI Release Gate (26E.3) ===\n")
+    print("=== Orae Aevara CI Release Gate (27B) ===\n")
     report = GateReport()
 
     if full_build and not skip_build:
@@ -124,10 +118,7 @@ def run_gate(
         ),
         (
             "RUNTIME",
-            [
-                "tests/runtime/test_phase26c_p0_universal_wasm.py",
-                "tests/runtime/test_offline_enforcement.py::LauncherReleaseIsolationTests",
-            ],
+            ["tests/runtime/offline_core.py"],
             {"optional": False},
         ),
         (
@@ -154,37 +145,51 @@ def run_gate(
         ),
     ]
 
+    pytest_failed = False
     for name, tests, opts in pytest_stages:
         result = _stage_pytest(name, tests, optional=opts.get("optional", False))
         report.stages.append(result)
         _print_stage(result)
+        if result.status == "FAIL":
+            pytest_failed = True
 
-    report.installer_result, installer = run_installer_seal_stage()
+    installer_result, installer = run_installer_seal_stage()
     installer_stage = GateStageResult(installer.name, installer.status, installer.detail)
     report.stages.append(installer_stage)
     _print_stage(installer_stage)
 
-    report.repro_result, repro = run_reproducibility_stage()
+    repro_result, repro = run_reproducibility_stage()
     repro_stage = GateStageResult(repro.name, repro.status, repro.detail)
     report.stages.append(repro_stage)
     _print_stage(repro_stage)
 
-    report.offline_result, offline = run_offline_seal_stage(strict=False)
+    offline_result, offline = run_offline_seal_stage()
     offline_stage = GateStageResult(offline.name, offline.status, offline.detail)
     report.stages.append(offline_stage)
     _print_stage(offline_stage)
 
+    facts = VerificationFacts(
+        offline=offline_result
+        or SealCheckResult(ok=False, errors=["offline seal not evaluated"]),
+        installer=installer_result,
+        reproducibility=repro_result,
+    )
+
     print()
-    if report.passed:
-        if write_report and report.repro_result is not None:
-            write_certification_stage(
-                offline=report.offline_result,
-                reproducibility=report.repro_result,
-                installer=report.installer_result,
-            )
+    outcome = certify(
+        facts=facts,
+        pytest_passed=not pytest_failed,
+        write=write_report,
+    )
+
+    if outcome.certified:
         print("CI_RELEASE_GATE: PASS")
         return 0
     print("CI_RELEASE_GATE: FAIL")
+    if outcome.errors:
+        print("Certification errors:", file=sys.stderr)
+        for err in outcome.errors[:10]:
+            print(f"  x {err}", file=sys.stderr)
     return 1
 
 

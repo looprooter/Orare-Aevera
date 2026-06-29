@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 26E.3 — offline seal verifier CLI (orchestration only)."""
+"""Phase 26E.3 / 27B — offline seal verifier CLI (orchestration only)."""
 
 from __future__ import annotations
 
@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from release.gate_stages import run_offline_seal_for_root, write_certification_stage
+from release.certification import VerificationFacts, certify
+from release.gate_stages import run_offline_seal_for_root
 from release.release_tree import discover_release_version_roots
 
 
@@ -42,7 +43,16 @@ def main() -> int:
             return 1
         print(f"VERIFY_OFFLINE_SEAL: WARN — {msg}")
         if args.write_report:
-            write_certification_stage()
+            from release.installer_seal import verify as verify_installer_seal
+            from release.offline_seal import SealCheckResult
+            from release.reproducibility_verify import ReproducibilityResult
+
+            facts = VerificationFacts(
+                offline=SealCheckResult(ok=False, errors=[msg]),
+                installer=verify_installer_seal(),
+                reproducibility=ReproducibilityResult(ok=False, errors=["not evaluated"]),
+            )
+            certify(facts=facts, pytest_passed=True, write=True)
         return 0
 
     offline = run_offline_seal_for_root(args.release_root)
@@ -58,7 +68,15 @@ def main() -> int:
             print(f"  x {err}", file=sys.stderr)
 
     if args.write_report:
-        write_certification_stage(offline=offline, reproducibility=None)
+        from release.installer_seal import verify as verify_installer_seal
+        from release.reproducibility_verify import ReproducibilityResult
+
+        facts = VerificationFacts(
+            offline=offline,
+            installer=verify_installer_seal(),
+            reproducibility=ReproducibilityResult(ok=False, errors=["not evaluated in offline-only CLI"]),
+        )
+        certify(facts=facts, pytest_passed=True, write=True)
 
     if offline.ok:
         print("VERIFY_OFFLINE_SEAL: PASS")

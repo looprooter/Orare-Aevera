@@ -116,7 +116,8 @@ Every top-level directory has **one owner**. The owner approves structural chang
 | `installer_seal.py` | Sealed desktop installer verification |
 | `artifact_scan.py` | Forbidden runtime pattern scanning |
 | `offline_seal.py` | Orchestrates platform + scan + manifest checks |
-| `certification_report.py` | Sole writer of `release_certification.json` |
+| `certification.py` | **Sole certification authority** — decides `certified` and writes `release_certification.json` |
+| `certification_report.py` | Legacy render/delegate shim (no decision logic) |
 | `gate_stages.py` | CI stage functions |
 | `reproducibility_verify.py` | Reproducibility and manifest stability |
 
@@ -442,7 +443,7 @@ When adding new work, use this table **before** creating files:
 | New installer verification | `release/` | Single implementation; script wraps it |
 | New release pipeline step | `scripts/` | Orchestration only |
 | New platform installer asset | `packaging/` | One canonical wrapper per platform |
-| New certification output | `release/certification_report.py` | Sole writer |
+| New certification output | `release/certification.py` | Sole authority |
 | New pytest for release gate | `tests/release/` or `tests/runtime/` | Update `ci_release_gate.py` paths |
 | New engineering doc | `docs/` | Archive superseded docs to `docs/archive/` |
 | Obsolete script or experiment | `legacy/` | Move, do not delete if historically valuable |

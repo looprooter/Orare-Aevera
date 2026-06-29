@@ -254,12 +254,14 @@ def resolve_release_launch_binary(*, package_root: Path) -> Path | None:
 
 
 def verify_installer_seal(tree: Path) -> list[str]:
+    """Thin wrapper — authority: release/installer_seal.verify_installer_seal."""
     from release.installer_seal import verify_installer_seal as _verify
 
     return _verify(tree)
 
 
 def verify_desktop_tree(tree: Path) -> list[str]:
+    """Thin wrapper — authority: release/installer_seal.verify_desktop_tree."""
     from release.installer_seal import verify_desktop_tree as _verify
 
     return _verify(tree)

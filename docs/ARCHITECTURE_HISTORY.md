@@ -159,6 +159,11 @@ Forbidden in production artifacts: `http://`, `127.0.0.1`, `localhost`, `uvicorn
 |------------|-----|-------------|
 | `build_orae_aevara_release.py` | Phase 20–21 | `build_release_all.py` |
 | `packaging/runtime_manifest.json` | Phase 20–21 | `legacy/packaging/runtime_manifest.json` + `release/manifest_builder.py` |
+| Legacy verifiers (`verify_embedded_runtime`, etc.) | Phase 20–23 | Removed in 26E; archive copies under `legacy/tools/verification/` |
+| Embedded Python build (`build_embedded_python.py`) | Phase 20.6 | Removed in 26E; archive under `legacy/tools/packaging/` |
+| Duplicate AppImage wrapper | Phase 23 | Canonical: `packaging/build/build_linux_appimage.sh` only |
+| Offline test clusters (25.2 / 26C / enforcement) | Phase 25–26 | `tests/runtime/offline_core.py` (Phase 27A.2) |
+| Certification decision scattered across gate/report | Phase 26D–26E | `release/certification.py` sole authority (Phase 27B) |
 | Embedded Python Windows installer | Phase 20–21 | Sealed Tauri + WASM |
 | `runtime_manifest.json` in packages | Phase 20–21 | `release/release_manifest.json` |
 | FastAPI as production desktop runtime | Phase 20–25 | `engine.wasm` |

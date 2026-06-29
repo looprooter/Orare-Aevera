@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Phase 26D.2 — release build reproducibility verification."""
+"""Phase 26D.2 / 27A — CLI façade for release reproducibility (orchestration only).
+
+Implementation authority: release/reproducibility_verify.py
+"""
 
 from __future__ import annotations
 
