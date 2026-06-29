@@ -28,15 +28,29 @@ DESKTOP_TAURI_DIR = ROOT / "dist" / "desktop-tauri"
 
 
 def tauri_cargo_target_dir() -> Path:
-    """Resolve cargo target directory for the Tauri crate (honours CARGO_TARGET_DIR)."""
-    env_target = os.environ.get("CARGO_TARGET_DIR")
-    if env_target:
-        return Path(env_target)
+    """Canonical cargo target directory for Tauri (pinned during builds)."""
     return TAURI_SRC / "target"
 
 
 def tauri_cargo_release_dir() -> Path:
     return tauri_cargo_target_dir() / "release"
+
+
+def _resolve_npm() -> str:
+    """Locate npm for the current OS (ignore Windows npm on WSL/Linux PATH)."""
+    if sys.platform == "win32":
+        found = shutil.which("npm") or shutil.which("npm.cmd")
+        if found:
+            return found
+        raise RuntimeError("npm not found — required to build Tauri at release time")
+
+    for name in ("npm", "npm.cmd"):
+        found = shutil.which(name)
+        if found and not found.replace("\\", "/").startswith("/mnt/c/"):
+            return found
+    raise RuntimeError(
+        "npm not found in Linux PATH — install Node.js inside WSL (Windows npm is not usable)"
+    )
 
 
 def _tauri_build_env() -> dict[str, str]:
@@ -45,6 +59,13 @@ def _tauri_build_env() -> dict[str, str]:
     env["ORAE_PACKAGE_ROOT"] = str(ROOT)
     # Pin cargo output so CI/sandbox hosts do not write to an ephemeral target dir.
     env["CARGO_TARGET_DIR"] = str(TAURI_SRC / "target")
+    if sys.platform == "linux":
+        path_entries = [
+            entry
+            for entry in env.get("PATH", "").split(":")
+            if entry and not entry.startswith("/mnt/c/")
+        ]
+        env["PATH"] = ":".join(path_entries)
     return env
 
 
@@ -128,14 +149,10 @@ def build_tauri_release(*, skip_npm: bool = False) -> Path:
         )
 
     if not skip_npm:
-        npm = shutil.which("npm")
-        if not npm:
-            raise RuntimeError("npm not found — required to build Tauri at release time")
+        npm = _resolve_npm()
         _run([npm, "install", "--no-audit", "--no-fund"], cwd=TAURI_DIR)
 
-    npm = shutil.which("npm")
-    if not npm:
-        raise RuntimeError("npm not found")
+    npm = _resolve_npm()
     env = _tauri_build_env()
     # Tauri manifest root is src-tauri/ (Cargo.toml + tauri.conf.json live there).
     _run(
@@ -230,14 +247,14 @@ def stage_desktop_tauri_tree(
     return out
 
 
-def copy_desktop_tree_into(package_root: Path) -> None:
+def copy_desktop_tree_into(package_root: Path, *, stage: Path | None = None) -> None:
     """Copy staged desktop-tauri artifacts into an installer package root."""
-    stage = desktop_tauri_output_dir()
-    if not stage.is_dir():
-        stage_desktop_tauri_tree()
+    tree = stage or desktop_tauri_output_dir()
+    if not tree.is_dir():
+        stage_desktop_tauri_tree(output_dir=tree if stage else None)
 
     for name in ("tauri", "frontend", "assets", "release"):
-        src = stage / name
+        src = tree / name
         if src.exists():
             dest = package_root / name
             if src.is_dir():
@@ -245,7 +262,7 @@ def copy_desktop_tree_into(package_root: Path) -> None:
             else:
                 _copy_file(src, dest)
 
-    offline_flag = stage / "OFFLINE_ONLY.flag"
+    offline_flag = tree / "OFFLINE_ONLY.flag"
     if offline_flag.is_file():
         _copy_file(offline_flag, package_root / "OFFLINE_ONLY.flag")
 

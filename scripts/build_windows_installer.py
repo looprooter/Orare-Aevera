@@ -97,7 +97,9 @@ def build_staging(*, force_embedded: bool, skip_tauri_build: bool = False) -> Pa
             str(staging / "OraeAevara.exe"),
         ]
     )
-    release_notes = ROOT / "docs" / "ORAE_AEVARA_v1_0_1_RELEASE.md"
+    release_notes = ROOT / "docs" / "archive" / "ORAE_AEVARA_v1_0_1_RELEASE.md"
+    if not release_notes.is_file():
+        release_notes = ROOT / "docs" / "ORAE_AEVARA_v1_0_1_RELEASE.md"
     if release_notes.is_file():
         shutil.copy2(release_notes, staging / "RELEASE_NOTES.md")
 

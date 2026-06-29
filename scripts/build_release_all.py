@@ -49,6 +49,25 @@ def _run(cmd: list[str], *, cwd: Path | None = None, optional: bool = False) -> 
     return True
 
 
+def _wsl_distro() -> str:
+    """Return default WSL distro name (wsl -l -q emits UTF-16 on Windows)."""
+    proc = subprocess.run(
+        ["wsl", "-l", "-q"],
+        capture_output=True,
+        check=False,
+    )
+    raw = proc.stdout or b""
+    if raw.startswith(b"\xff\xfe") or b"\x00" in raw[:80]:
+        text = raw.decode("utf-16-le", errors="ignore")
+    else:
+        text = raw.decode("utf-8", errors="ignore")
+    for line in text.replace("\x00", "").splitlines():
+        name = line.strip().lstrip("*").strip()
+        if name:
+            return name
+    return "Ubuntu"
+
+
 def build_release_all(
     *,
     skip_wasm: bool = False,
@@ -106,9 +125,10 @@ def build_release_all(
         )
     elif not skip_linux and system == "windows" and shutil.which("wsl"):
         wsl_root = _windows_wsl_repo_path()
-        linux_cmd = f"cd '{wsl_root}' && poetry run python scripts/build_linux_release.py"
-        print("  attempting Linux release via WSL...")
-        _run(["wsl", "-e", "bash", "-lc", linux_cmd], optional=True)
+        distro = _wsl_distro()
+        linux_cmd = f"cd '{wsl_root}' && python3 scripts/build_linux_release.py"
+        print(f"  attempting Linux release via WSL ({distro})...")
+        _run(["wsl", "-d", distro, "-e", "bash", "-lc", linux_cmd], optional=True)
     elif not skip_linux:
         print("  ! skipping Linux release (requires Linux host or WSL)")
 

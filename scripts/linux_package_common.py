@@ -17,7 +17,7 @@ from release.installer_seal import verify_installer_seal
 from tauri_bundle import copy_desktop_tree_into
 
 
-def build_linux_package(*, output_dir: Path, python_bin: str | None = None) -> Path:
+def build_linux_package(*, output_dir: Path, python_bin: str | None = None, desktop_stage: Path | None = None) -> Path:
     """Assemble sealed Linux desktop package (Tauri binary + WASM frontend)."""
     del python_bin  # legacy — no Python venv in sealed installers
 
@@ -30,7 +30,7 @@ def build_linux_package(*, output_dir: Path, python_bin: str | None = None) -> P
     (package_root / "user").mkdir()
 
     print("Staging self-contained desktop Tauri + WASM tree...")
-    copy_desktop_tree_into(package_root)
+    copy_desktop_tree_into(package_root, stage=desktop_stage)
 
     write_sealed_entrypoints(package_root)
 

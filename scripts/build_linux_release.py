@@ -14,11 +14,28 @@ sys.path.insert(0, str(ROOT))
 from release.installer_assets import copy_release_metadata_to
 from release.installer_config import linux_output_dir, load_installer_config
 
+LINUX_DESKTOP_STAGING = ROOT / "dist" / "desktop-tauri-linux"
+
+
+def _stage_linux_tauri_tree() -> Path:
+    """Build and stage a Linux Tauri shell without clobbering Windows desktop-tauri/."""
+    cmd = [
+        sys.executable,
+        str(ROOT / "scripts" / "build_tauri_release.py"),
+        "--output-dir",
+        str(LINUX_DESKTOP_STAGING),
+    ]
+    print("=== Linux Tauri shell ===")
+    subprocess.run(cmd, cwd=ROOT, check=True)
+    return LINUX_DESKTOP_STAGING
+
 
 def build_linux_release(*, python_bin: str | None = None, skip_flatpak: bool = False) -> Path:
     config = load_installer_config()
     output_dir = linux_output_dir()
     output_dir.mkdir(parents=True, exist_ok=True)
+
+    desktop_stage = _stage_linux_tauri_tree() if sys.platform == "linux" else None
 
     appimage_cmd = [
         sys.executable,
@@ -28,6 +45,8 @@ def build_linux_release(*, python_bin: str | None = None, skip_flatpak: bool = F
     ]
     if python_bin:
         appimage_cmd.extend(["--python", python_bin])
+    if desktop_stage is not None:
+        appimage_cmd.extend(["--desktop-stage", str(desktop_stage)])
 
     print("=== Linux AppImage ===")
     subprocess.run(appimage_cmd, cwd=ROOT, check=True)

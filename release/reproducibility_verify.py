@@ -17,7 +17,7 @@ from release.reproducibility_lock import (
     assert_no_forbidden_engine_imports,
     assert_release_frozen,
 )
-from release.wasmtime_guard import require_wasmtime
+from release.wasmtime_guard import require_wasmtime as ensure_wasmtime
 
 ALLOWED_TIMESTAMP_KEYS = frozenset({"generated_at"})
 METADATA_SUFFIXES = frozenset({".json", ".txt", ".flag"})
@@ -100,7 +100,7 @@ def verify_engine_reproducibility_guards(
     result = ReproducibilityResult(ok=True)
     if require_wasmtime or include_wasm_parity:
         try:
-            require_wasmtime(context="reproducibility verification")
+            ensure_wasmtime(context="reproducibility verification")
         except RuntimeError as exc:
             result.errors.append(str(exc))
             result.ok = False

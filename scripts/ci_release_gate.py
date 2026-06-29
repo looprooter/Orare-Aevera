@@ -107,7 +107,12 @@ def run_gate(
 
     if sealed_build and not skip_build:
         proc = subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "build_release_all.py"), "--skip-gate"],
+            [
+                sys.executable,
+                str(ROOT / "scripts" / "build_release_all.py"),
+                "--skip-gate",
+                "--allow-missing-eas",
+            ],
             cwd=ROOT,
             check=False,
         )

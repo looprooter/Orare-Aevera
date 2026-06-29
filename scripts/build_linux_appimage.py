@@ -64,11 +64,11 @@ def _copy_icon(appdir: Path) -> None:
     shutil.copy2(ICON_SRC, icon_dir / "org.oraeaevara.OraeAevara.png")
 
 
-def build_appimage(*, staging: Path, output_dir: Path, python_bin: str | None) -> Path:
+def build_appimage(*, staging: Path, output_dir: Path, python_bin: str | None, desktop_stage: Path | None = None) -> Path:
     if sys.platform != "linux":
         print("warning: AppImage assembly is intended to run on Linux")
 
-    package = build_linux_package(output_dir=staging, python_bin=python_bin)
+    package = build_linux_package(output_dir=staging, python_bin=python_bin, desktop_stage=desktop_stage)
     appdir = output_dir / "OraeAevara.AppDir"
     if appdir.exists():
         shutil.rmtree(appdir)
@@ -105,8 +105,19 @@ def main() -> int:
     parser.add_argument("--staging-dir", type=Path, default=ROOT / "dist" / "OraeAevara_linux_staging")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "dist" / "linux")
     parser.add_argument("--python", dest="python_bin", default=None)
+    parser.add_argument(
+        "--desktop-stage",
+        type=Path,
+        default=None,
+        help="Pre-staged desktop-tauri tree (Linux host builds use desktop-tauri-linux)",
+    )
     args = parser.parse_args()
-    build_appimage(staging=args.staging_dir, output_dir=args.output_dir, python_bin=args.python_bin)
+    build_appimage(
+        staging=args.staging_dir,
+        output_dir=args.output_dir,
+        python_bin=args.python_bin,
+        desktop_stage=args.desktop_stage,
+    )
     return 0
 
 
