@@ -51,8 +51,9 @@
     },
     "extra": {
       "eas": {
-        "projectId": "orae-aevara-mobile"
+        "projectId": "83bd3c15-db8b-4f9f-8bf8-5797a24b4edd"
       }
-    }
+    },
+    "owner": "owen_archaea"
   }
 }
