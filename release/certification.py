@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from release.constants import ROOT, product_release_version, read_engine_version_constants
+from release.hash_utils import sha256_bytes
 from release.installer_seal import InstallerSealResult, verify as verify_installer_seal
 from release.offline_seal import SealCheckResult, verify_all_release_trees
 from release.reproducibility_verify import ReproducibilityResult, verify_release_reproducibility
@@ -80,18 +81,31 @@ def collect_verification_facts(
     )
 
 
+def _certification_hash(record: dict[str, Any]) -> str:
+    payload = {k: v for k, v in record.items() if k != "certification_hash"}
+    canonical = json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    return f"sha256:{sha256_bytes(canonical.encode('utf-8'))}"
+
+
 def decide_certification(
     facts: VerificationFacts,
     *,
     pytest_passed: bool = True,
+    dry_run: bool = False,
+    sealed_build: bool = False,
 ) -> dict[str, Any]:
     """Compute certification record. Sole authority for certified=true/false."""
+    if sealed_build and dry_run:
+        raise ValueError("sealed_build and dry_run are mutually exclusive (27D)")
+
     constants = read_engine_version_constants()
 
     offline_seal = facts.offline.ok
     installer_seal = facts.installer.checked and facts.installer.ok
+    if sealed_build:
+        installer_seal = installer_seal and facts.installer.sealed
     manifest_verified = facts.offline.manifest_verified and facts.offline.signature_verified
-    artifact_scan_clean = not facts.offline.forbidden_hits
+    artifact_scan_clean = facts.offline.ok and not facts.offline.forbidden_hits
     reproducibility_verified = facts.reproducibility.ok
 
     errors: list[str] = []
@@ -100,6 +114,14 @@ def decide_certification(
     errors.extend(facts.reproducibility.errors)
     if not facts.installer.checked:
         errors.append("installer seal not evaluated — staging missing or incomplete")
+    if sealed_build and not facts.installer.sealed:
+        errors.append("installer_seal.json sealed=false or missing")
+    if sealed_build and constants["wasm_engine_version"] != "1.0.0":
+        errors.append(f"wasm_engine must be 1.0.0 for sealed release (got {constants['wasm_engine_version']})")
+    if sealed_build and constants["engine_contract_version"] != "v1":
+        errors.append(
+            f"engine_contract must be v1 for sealed release (got {constants['engine_contract_version']})"
+        )
     if not pytest_passed:
         errors.append("pytest certification stages failed")
 
@@ -135,6 +157,16 @@ def decide_certification(
         "errors": errors,
         "warnings": warnings,
     }
+    if dry_run:
+        record["dry_run"] = True
+        record["publish_status"] = "pending_external_auth_setup"
+    elif sealed_build and certified:
+        record["sealed_build"] = True
+        record["publish_status"] = "ready_for_github_push"
+    elif sealed_build:
+        record["sealed_build"] = True
+        record["publish_status"] = "blocked"
+    record["certification_hash"] = _certification_hash(record)
     return record
 
 
@@ -211,10 +243,19 @@ def certify(
     write: bool = True,
     include_wasm_parity: bool = False,
     output_dir: Path | None = None,
+    dry_run: bool = False,
+    sealed_build: bool = False,
 ) -> CertificationOutcome:
     """Collect facts (if needed), decide certification, optionally emit artifacts."""
-    collected = facts or collect_verification_facts(include_wasm_parity=include_wasm_parity)
-    record = decide_certification(collected, pytest_passed=pytest_passed)
+    collected = facts or collect_verification_facts(
+        include_wasm_parity=include_wasm_parity or sealed_build,
+    )
+    record = decide_certification(
+        collected,
+        pytest_passed=pytest_passed,
+        dry_run=dry_run,
+        sealed_build=sealed_build,
+    )
     if write:
         json_path, md_path = write_certification(record, output_dir=output_dir)
         print(f"Certification report -> {json_path.relative_to(ROOT)}")

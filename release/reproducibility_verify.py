@@ -17,6 +17,7 @@ from release.reproducibility_lock import (
     assert_no_forbidden_engine_imports,
     assert_release_frozen,
 )
+from release.wasmtime_guard import require_wasmtime
 
 ALLOWED_TIMESTAMP_KEYS = frozenset({"generated_at"})
 METADATA_SUFFIXES = frozenset({".json", ".txt", ".flag"})
@@ -90,14 +91,25 @@ def verify_release_metadata_determinism(release_root: Path) -> ReproducibilityRe
     return result
 
 
-def verify_engine_reproducibility_guards(*, include_wasm_parity: bool = False) -> ReproducibilityResult:
+def verify_engine_reproducibility_guards(
+    *,
+    include_wasm_parity: bool = False,
+    require_wasmtime: bool = False,
+) -> ReproducibilityResult:
     """Run engine-level reproducibility guards (optional wasm parity when wasmtime present)."""
     result = ReproducibilityResult(ok=True)
+    if require_wasmtime or include_wasm_parity:
+        try:
+            require_wasmtime(context="reproducibility verification")
+        except RuntimeError as exc:
+            result.errors.append(str(exc))
+            result.ok = False
+            return result
     try:
         assert_release_frozen()
         assert_no_timestamp_leak_in_golden()
         assert_no_forbidden_engine_imports()
-        if include_wasm_parity:
+        if include_wasm_parity or require_wasmtime:
             from release.reproducibility_lock import assert_wasm_output_stable
 
             assert_wasm_output_stable()
@@ -111,6 +123,7 @@ def verify_release_reproducibility(
     release_root: Path | None = None,
     *,
     include_wasm_parity: bool = False,
+    require_wasmtime: bool = False,
 ) -> ReproducibilityResult:
     """Full reproducibility verification for release certification."""
     root = release_root or release_tree_root()
@@ -120,7 +133,15 @@ def verify_release_reproducibility(
         combined.merge(verify_staged_manifest_matches_rebuild(root))
         combined.merge(verify_release_metadata_determinism(root))
     else:
-        combined.warnings.append("release tree not staged — skipped staged manifest compare")
-    combined.merge(verify_engine_reproducibility_guards(include_wasm_parity=include_wasm_parity))
+        if require_wasmtime:
+            combined.errors.append("release tree not staged — required for sealed reproducibility")
+        else:
+            combined.warnings.append("release tree not staged — skipped staged manifest compare")
+    combined.merge(
+        verify_engine_reproducibility_guards(
+            include_wasm_parity=include_wasm_parity,
+            require_wasmtime=require_wasmtime,
+        )
+    )
     combined.ok = not combined.errors
     return combined

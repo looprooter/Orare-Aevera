@@ -4,7 +4,7 @@ export type RuntimeMode = "dev" | "release" | "wasm";
 
 /**
  * Product runtime mode (Phase 26B).
- * - dev: FastAPI HTTP client (local debugging only)
+ * - dev: HTTP backend (local debugging only)
  * - release / wasm: bundled engine.wasm — fully offline production runtime
  */
 export function getRuntimeMode(): RuntimeMode {

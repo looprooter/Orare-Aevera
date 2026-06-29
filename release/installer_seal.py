@@ -1,12 +1,16 @@
-"""Phase 26E.3 — authoritative installer seal verification."""
+"""Phase 26E.3 / 27D — authoritative installer seal verification."""
 
 from __future__ import annotations
 
+import json
 import sys
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
-from release.constants import ROOT
+from release.constants import ROOT, read_engine_version_constants, release_tree_root
+from release.hash_utils import sha256_file
 from release.installer_config import desktop_tauri_output_dir, windows_staging_dir
 from release.manifest_verify import verify_embedded_release_assets
 from release.release_tree import discover_release_version_roots
@@ -15,6 +19,8 @@ WINDOWS_EXE_NAME = "OraeAevara.exe"
 UNIX_BIN_NAME = "OraeAevara"
 DESKTOP_BIN_NAMES = ("OraeAevara.exe", "OraeAevara", "orae-aevara.exe", "orae-aevara")
 
+SEALED_REQUIRED_PLATFORMS = ("windows", "linux", "tauri")
+
 
 @dataclass
 class InstallerSealResult:
@@ -22,6 +28,9 @@ class InstallerSealResult:
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     checked: bool = False
+    sealed: bool = False
+    platforms: list[str] = field(default_factory=list)
+    seal_record_path: Path | None = None
 
     def merge_errors(self, label: str, errors: list[str]) -> None:
         for err in errors:
@@ -173,3 +182,92 @@ def verify_staging_trees(*, skip_legacy_python: bool = True) -> InstallerSealRes
 def verify() -> InstallerSealResult:
     """Authoritative installer seal entrypoint for CI and certification."""
     return verify_staging_trees()
+
+
+def _platform_dir_map(release_root: Path) -> dict[str, Path]:
+    return {
+        "tauri": release_root / "desktop-tauri",
+        "windows": release_root / "windows",
+        "linux": release_root / "linux",
+    }
+
+
+def _platform_has_artifacts(path: Path) -> bool:
+    return path.is_dir() and any(path.iterdir())
+
+
+def verify_sealed_release_tree(release_root: Path | None = None) -> InstallerSealResult:
+    """27D — require windows, linux, and tauri bundles in the versioned release tree."""
+    root = release_root or release_tree_root()
+    result = InstallerSealResult(ok=True, checked=True)
+    if not root.is_dir():
+        result.errors.append(f"release tree missing: {root.relative_to(ROOT)}")
+        result.ok = False
+        return result
+
+    for platform, path in _platform_dir_map(root).items():
+        if not _platform_has_artifacts(path):
+            result.errors.append(f"sealed release missing platform bundle: {platform}/")
+            continue
+        result.platforms.append(platform)
+        if platform == "tauri":
+            result.merge_errors(platform, verify_installer_seal(path))
+
+    missing = set(SEALED_REQUIRED_PLATFORMS) - set(result.platforms)
+    if missing:
+        for platform in sorted(missing):
+            result.errors.append(f"sealed release requires platform: {platform}")
+    result.ok = not result.errors and len(result.platforms) == len(SEALED_REQUIRED_PLATFORMS)
+    return result
+
+
+def build_installer_seal_record(
+    *,
+    platforms: list[str],
+    sealed: bool,
+    release_root: Path | None = None,
+) -> dict[str, Any]:
+    root = release_root or release_tree_root()
+    constants = read_engine_version_constants()
+    wasm_path = root / "wasm" / "engine.wasm"
+    seal_hash = sha256_file(wasm_path) if wasm_path.is_file() else ""
+    return {
+        "sealed": sealed,
+        "platforms": sorted(platforms),
+        "hash": f"sha256:{seal_hash}" if seal_hash else "",
+        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "engine_contract": constants["engine_contract_version"],
+    }
+
+
+def write_installer_seal_json(
+    *,
+    platforms: list[str],
+    sealed: bool,
+    release_root: Path | None = None,
+) -> Path:
+    """Write dist/release/v<version>/installers/installer_seal.json (27D)."""
+    root = release_root or release_tree_root()
+    installers_dir = root / "installers"
+    installers_dir.mkdir(parents=True, exist_ok=True)
+    record = build_installer_seal_record(platforms=platforms, sealed=sealed, release_root=root)
+    path = installers_dir / "installer_seal.json"
+    path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return path
+
+
+def seal_installers(*, release_root: Path | None = None) -> InstallerSealResult:
+    """
+    27D sealed mode — verify all required platforms and emit installer_seal.json.
+    """
+    root = release_root or release_tree_root()
+    result = verify_sealed_release_tree(root)
+    if result.ok:
+        seal_path = write_installer_seal_json(
+            platforms=result.platforms,
+            sealed=True,
+            release_root=root,
+        )
+        result.sealed = True
+        result.seal_record_path = seal_path
+    return result

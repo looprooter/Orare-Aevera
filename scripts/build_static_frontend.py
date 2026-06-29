@@ -20,6 +20,9 @@ ASTRO_APP = ROOT / "AstroApp"
 OUTPUT_DIR = ROOT / "frontend" / "dist"
 DEFAULT_API_URL = "http://127.0.0.1:8000"
 
+sys.path.insert(0, str(ROOT))
+from release.artifact_scan import scan_ui_bundle_strict
+
 
 def _resolve_npx() -> str:
     resolved = shutil.which("npx")
@@ -41,6 +44,7 @@ def build(*, api_url: str | None, runtime_mode: str, output_dir: Path) -> None:
 
     env = os.environ.copy()
     env["EXPO_PUBLIC_RUNTIME_MODE"] = runtime_mode
+    env["NODE_ENV"] = "production"
     if runtime_mode == "dev":
         env["EXPO_PUBLIC_COSMIC_API_URL"] = api_url or DEFAULT_API_URL
         print(f"  EXPO_PUBLIC_COSMIC_API_URL={env['EXPO_PUBLIC_COSMIC_API_URL']}")
@@ -78,6 +82,13 @@ def build(*, api_url: str | None, runtime_mode: str, output_dir: Path) -> None:
 
     if runtime_mode != "dev":
         _stage_wasm_in_export(output_dir)
+        purity = scan_ui_bundle_strict(output_dir)
+        if not purity.ok:
+            print("error: release frontend purity check failed:", file=sys.stderr)
+            for hit in purity.forbidden_hits[:20]:
+                print(f"  x {hit}", file=sys.stderr)
+            sys.exit(1)
+        print("  release frontend purity: PASS")
 
     print("Static frontend export complete.")
 

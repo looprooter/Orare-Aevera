@@ -19,5 +19,3 @@ export async function getCosmologyLive(t?: number) {
 export async function apiGet<T>(op: string, params?: Record<string, unknown>): Promise<T> {
   return getEngine().apiGet<T>(op, params);
 }
-
-export { getApiBaseUrl } from "@/config/endpoints";

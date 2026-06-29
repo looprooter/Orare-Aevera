@@ -3,9 +3,7 @@ import type { FieldMetadataRegistryResponse } from "@/types/fieldMetadata";
 import type { CosmologyLiveResponse } from "@/types/cosmologyLive";
 import type { ValidationSnapshotResponse } from "@/types/validation";
 
-import { apiGet, getApiBaseUrl, getCosmologyLive } from "@/engine/facade";
-
-export { getApiBaseUrl };
+import { apiGet, getCosmologyLive } from "@/engine/facade";
 
 export async function fetchCosmicState(t?: number): Promise<CosmicStateResponse> {
   return apiGet<CosmicStateResponse>("cosmology.state", t === undefined ? {} : { t });

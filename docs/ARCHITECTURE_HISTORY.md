@@ -164,6 +164,8 @@ Forbidden in production artifacts: `http://`, `127.0.0.1`, `localhost`, `uvicorn
 | Duplicate AppImage wrapper | Phase 23 | Canonical: `packaging/build/build_linux_appimage.sh` only |
 | Offline test clusters (25.2 / 26C / enforcement) | Phase 25–26 | `tests/runtime/offline_core.py` (Phase 27A.2) |
 | Certification decision scattered across gate/report | Phase 26D–26E | `release/certification.py` sole authority (Phase 27B) |
+| Release publication / GitHub dry-run | Phase 27C | `release/artifact_contract.py`, `scripts/dry_run_github_release.py` |
+| Sealed build + GitHub publish | Phase 27D | `--sealed-build`, `scripts/github_release_publish.py`, `installer_seal.json` |
 | Embedded Python Windows installer | Phase 20–21 | Sealed Tauri + WASM |
 | `runtime_manifest.json` in packages | Phase 20–21 | `release/release_manifest.json` |
 | FastAPI as production desktop runtime | Phase 20–25 | `engine.wasm` |

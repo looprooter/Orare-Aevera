@@ -585,7 +585,71 @@ Root entrypoint scripts are **transitional**. New launcher work belongs under `p
 
 ---
 
-## 11. Related documents
+## 12. Release publication boundary (Phase 27C)
+
+Published release artifacts are **deterministic, externally reproducible bundles**. Only the inputs and paths below may influence a published release context.
+
+### Source-of-truth boundary (allowed)
+
+| Path | Role |
+| --- | --- |
+| `engine/` | Contract v1 only |
+| `wasm/` | WASM build inputs |
+| `CALENDAR/` / `COSMOLOGY/` | Frozen science artifacts |
+| `release/` | Manifest, certification, reproducibility authority |
+| `packaging/` | Installer assets only (not runtime logic) |
+| `scripts/build_release_all.py` | Master build orchestrator |
+| `scripts/stage_release_tree.py` | Unified release tree staging |
+| `scripts/ci_release_gate.py` | CI gate orchestration |
+| `tests/` | Filtered runtime + release verification only |
+
+### Forbidden in published artifact context
+
+| Path / pattern | Reason |
+| --- | --- |
+| `legacy/` | Historical archive |
+| `scripts/launchers/` | Dev-only entrypoints |
+| `api/` | FastAPI dev server |
+| `embedded_python/` | Pre-WASM runtime |
+| `packaging/runtime_manifest.json` | Superseded manifest (use `release/manifest_builder.py`) |
+| Localhost / FastAPI references in staged tree | Offline seal violation |
+
+### Publication artifact model
+
+Versioned bundle: `dist/release/v<version>/`
+
+| Artifact | Authority |
+| --- | --- |
+| `manifest.json` | `release/manifest_builder.py` |
+| `release_certification.json` | `release/certification.py` |
+| `reproducibility_lock.json` | `release/artifact_contract.py` |
+| `metadata/release_artifact.json` | Publication metadata contract |
+| `wasm/engine.wasm` | WASM build output |
+| Platform dirs (`windows/`, `linux/`, `desktop-tauri/`, `android/`, `ios/`) | Platform builders |
+
+Staging MUST flow: `build_release_all.py` → `stage_release_tree.py` → `ci_release_gate.py` → `certification.py` → `artifact_contract.py`.
+
+### Freeze rule (post-publish)
+
+Once `v1.0.1` is published to GitHub, that release tree is **immutable**. Patches require `v1.0.2` or `v2.0.0` with explicit contract/WASM/calendar version bumps as needed.
+
+### Dry-run simulation
+
+`scripts/dry_run_github_release.py` simulates the full publish pipeline without pushing tags or creating GitHub releases. External identity (org, signing, release ownership) is reported as `pending_external_auth_setup` and does not block engineering dry-runs.
+
+**Configured identity references (authorship setup — not authentication):**
+
+| Role | Value |
+| --- | --- |
+| GitHub username (publish reference) | `looprooter` |
+| Git commit author | `rootlooper <rootlooper@proton.me>` |
+| Poetry / Python package author | `Owen Archaea` |
+
+GitHub login, signing keys, and `gh` authentication remain operator setup outside the repository.
+
+---
+
+## 13. Related documents
 
 | Topic | Document |
 | --- | --- |
@@ -601,4 +665,4 @@ Root entrypoint scripts are **transitional**. New launcher work belongs under `p
 
 ---
 
-*Phase 26E.5 — Repository topology frozen. The repository is governed by documented boundaries that the code follows.*
+*Phase 27C — Release publication boundary. Engineering correctness and publication identity are explicitly separated.*
