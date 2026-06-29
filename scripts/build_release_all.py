@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import os
 import platform
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -28,6 +29,13 @@ from release.reproducibility_lock import (
 )
 
 PRODUCT_VERSION = product_release_version()
+
+
+def _windows_wsl_repo_path() -> str:
+    """Map Windows repo root to a WSL mount path (e.g. C:\\foo -> /mnt/c/foo)."""
+    drive = ROOT.drive.rstrip(":").lower()
+    tail = str(ROOT).split(":", 1)[1].replace("\\", "/")
+    return f"/mnt/{drive}{tail}"
 
 
 def _run(cmd: list[str], *, cwd: Path | None = None, optional: bool = False) -> bool:
@@ -80,14 +88,13 @@ def build_release_all(
         tauri_cmd = [sys.executable, str(ROOT / "scripts" / "build_tauri_release.py")]
         if os.environ.get("ORAE_SKIP_TAURI_BUILD") == "1":
             tauri_cmd.append("--skip-build")
-        _run(tauri_cmd, optional=True)
+        _run(tauri_cmd)
 
     system = platform.system().lower()
 
     if not skip_windows and system == "windows":
         _run(
             [sys.executable, str(ROOT / "scripts" / "build_windows_installer.py")],
-            optional=True,
         )
     elif not skip_windows:
         print("  ! skipping Windows installer (requires Windows host)")
@@ -97,8 +104,13 @@ def build_release_all(
             [sys.executable, str(ROOT / "scripts" / "build_linux_release.py")],
             optional=True,
         )
+    elif not skip_linux and system == "windows" and shutil.which("wsl"):
+        wsl_root = _windows_wsl_repo_path()
+        linux_cmd = f"cd '{wsl_root}' && poetry run python scripts/build_linux_release.py"
+        print("  attempting Linux release via WSL...")
+        _run(["wsl", "-e", "bash", "-lc", linux_cmd], optional=True)
     elif not skip_linux:
-        print("  ! skipping Linux release (requires Linux host)")
+        print("  ! skipping Linux release (requires Linux host or WSL)")
 
     if not skip_android:
         android_cmd = [sys.executable, str(ROOT / "scripts" / "build_android_release.py")]

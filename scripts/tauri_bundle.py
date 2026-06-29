@@ -27,6 +27,27 @@ PRODUCT_VERSION = "1.0.1"
 DESKTOP_TAURI_DIR = ROOT / "dist" / "desktop-tauri"
 
 
+def tauri_cargo_target_dir() -> Path:
+    """Resolve cargo target directory for the Tauri crate (honours CARGO_TARGET_DIR)."""
+    env_target = os.environ.get("CARGO_TARGET_DIR")
+    if env_target:
+        return Path(env_target)
+    return TAURI_SRC / "target"
+
+
+def tauri_cargo_release_dir() -> Path:
+    return tauri_cargo_target_dir() / "release"
+
+
+def _tauri_build_env() -> dict[str, str]:
+    env = os.environ.copy()
+    env["ORAE_PRODUCT_RUNTIME"] = "release"
+    env["ORAE_PACKAGE_ROOT"] = str(ROOT)
+    # Pin cargo output so CI/sandbox hosts do not write to an ephemeral target dir.
+    env["CARGO_TARGET_DIR"] = str(TAURI_SRC / "target")
+    return env
+
+
 def _run(cmd: list[str], *, cwd: Path | None = None, env: dict[str, str] | None = None) -> None:
     print("+", " ".join(cmd))
     subprocess.run(cmd, cwd=cwd or ROOT, check=True, env=env or os.environ.copy())
@@ -34,7 +55,7 @@ def _run(cmd: list[str], *, cwd: Path | None = None, env: dict[str, str] | None 
 
 def find_tauri_cargo_binary() -> Path | None:
     """Locate release `orae-aevara` binary from cargo build output."""
-    target = TAURI_SRC / "target" / "release"
+    target = tauri_cargo_release_dir()
     if sys.platform == "win32":
         candidates = [
             target / "orae-aevara.exe",
@@ -53,7 +74,7 @@ def find_tauri_cargo_binary() -> Path | None:
 
 def find_tauri_bundle_binary() -> Path | None:
     """Locate binary inside Tauri bundle output (platform installers)."""
-    bundle_root = TAURI_SRC / "target" / "release" / "bundle"
+    bundle_root = tauri_cargo_release_dir() / "bundle"
     if not bundle_root.is_dir():
         return None
     if sys.platform == "win32":
@@ -75,12 +96,14 @@ def find_tauri_bundle_binary() -> Path | None:
     return None
 
 
-def resolve_tauri_release_binary(*, prefer_bundle: bool = True) -> Path | None:
+def resolve_tauri_release_binary(*, prefer_bundle: bool = False) -> Path | None:
+    """Return the desktop shell executable (not the NSIS/MSI installer wrapper)."""
+    cargo_bin = find_tauri_cargo_binary()
+    if cargo_bin is not None:
+        return cargo_bin
     if prefer_bundle:
-        bundled = find_tauri_bundle_binary()
-        if bundled is not None:
-            return bundled
-    return find_tauri_cargo_binary()
+        return find_tauri_bundle_binary()
+    return None
 
 
 def build_tauri_release(*, skip_npm: bool = False) -> Path:
@@ -113,9 +136,7 @@ def build_tauri_release(*, skip_npm: bool = False) -> Path:
     npm = shutil.which("npm")
     if not npm:
         raise RuntimeError("npm not found")
-    env = os.environ.copy()
-    env["ORAE_PRODUCT_RUNTIME"] = "release"
-    env["ORAE_PACKAGE_ROOT"] = str(ROOT)
+    env = _tauri_build_env()
     # Tauri manifest root is src-tauri/ (Cargo.toml + tauri.conf.json live there).
     _run(
         [npm, "--prefix", str(TAURI_DIR), "exec", "--", "tauri", "build"],
@@ -125,8 +146,9 @@ def build_tauri_release(*, skip_npm: bool = False) -> Path:
 
     binary = resolve_tauri_release_binary()
     if binary is None:
+        release_dir = tauri_cargo_release_dir()
         raise FileNotFoundError(
-            "Tauri build completed but release binary not found under tauri/src-tauri/target/release"
+            f"Tauri build completed but release binary not found under {release_dir.relative_to(ROOT)}"
         )
     return binary
 

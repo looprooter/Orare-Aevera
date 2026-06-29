@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -16,6 +17,38 @@ sys.path.insert(0, str(ROOT))
 
 from release.installer_assets import copy_release_metadata_to
 from release.installer_config import android_output_dir, load_installer_config
+
+_EXPO_PROJECT_ID_RE = re.compile(
+    r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+    re.IGNORECASE,
+)
+
+
+def _find_eas_cli() -> str | None:
+    for name in ("eas", "eas.cmd", "eas.bat", "eas.exe"):
+        found = shutil.which(name)
+        if found:
+            return found
+    return None
+
+
+def verify_expo_app_config() -> list[str]:
+    """Ensure AstroApp is linked to Expo with a valid project UUID."""
+    errors: list[str] = []
+    app_path = ASTRO_APP / "app.json"
+    if not app_path.is_file():
+        return ["missing AstroApp/app.json"]
+    expo = json.loads(app_path.read_text(encoding="utf-8")).get("expo", {})
+    project_id = expo.get("extra", {}).get("eas", {}).get("projectId", "")
+    if not _EXPO_PROJECT_ID_RE.match(str(project_id)):
+        errors.append(f"extra.eas.projectId must be a valid Expo UUID (got {project_id!r})")
+    owner = expo.get("owner")
+    if not owner:
+        errors.append("expo.owner must be set for EAS cloud builds")
+    slug = expo.get("slug")
+    if not slug:
+        errors.append("expo.slug must be set for EAS cloud builds")
+    return errors
 
 
 def _run(cmd: list[str], *, cwd: Path | None = None, optional: bool = False) -> bool:
@@ -74,7 +107,7 @@ def build_android_release(*, allow_missing_eas: bool = False, local: bool = Fals
     output_dir = android_output_dir()
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    errors = verify_eas_config()
+    errors = verify_expo_app_config() + verify_eas_config()
     if errors:
         raise RuntimeError("Android EAS configuration invalid:\n  " + "\n  ".join(errors))
 
@@ -84,7 +117,7 @@ def build_android_release(*, allow_missing_eas: bool = False, local: bool = Fals
     if staging_errors:
         raise RuntimeError("Mobile WASM staging failed:\n  " + "\n  ".join(staging_errors))
 
-    eas_bin = shutil.which("eas") or shutil.which("eas.cmd")
+    eas_bin = _find_eas_cli()
     apk_dest = output_dir / config.android_apk_name()
     aab_dest = output_dir / config.android_aab_name()
 
