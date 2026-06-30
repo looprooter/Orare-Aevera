@@ -104,10 +104,7 @@ def build_release_all(
         )
 
     if not skip_windows or not skip_linux:
-        tauri_cmd = [sys.executable, str(ROOT / "scripts" / "build_tauri_release.py")]
-        if os.environ.get("ORAE_SKIP_TAURI_BUILD") == "1":
-            tauri_cmd.append("--skip-build")
-        _run(tauri_cmd)
+        _run([sys.executable, str(ROOT / "scripts" / "build_tauri_release.py")])
 
     system = platform.system().lower()
 

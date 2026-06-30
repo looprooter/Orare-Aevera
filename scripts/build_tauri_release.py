@@ -22,9 +22,12 @@ from tauri_bundle import (
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build and stage Tauri desktop release bundle")
     parser.add_argument(
-        "--skip-build",
+        "--stage-only",
         action="store_true",
-        help="Only stage from existing cargo/bundle output (binary must exist)",
+        help=(
+            "Stage from existing validated Tauri binary (no compile). "
+            "Fails if frontend provenance requires a rebuild."
+        ),
     )
     parser.add_argument(
         "--output-dir",
@@ -35,10 +38,12 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
-        binary = None
-        if not args.skip_build:
-            binary = build_tauri_release()
-        out = stage_desktop_tauri_tree(args.output_dir or desktop_tauri_output_dir(), binary=binary)
+        binary = build_tauri_release(stage_only=args.stage_only)
+        out = stage_desktop_tauri_tree(
+            args.output_dir or desktop_tauri_output_dir(),
+            binary=binary,
+            stage_only=args.stage_only,
+        )
         errors = verify_installer_seal(out)
         if errors:
             print("Desktop Tauri verification failed:", file=sys.stderr)

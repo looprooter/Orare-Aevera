@@ -69,15 +69,14 @@ def _safe_rmtree(path: Path) -> None:
         path.rename(backup)
 
 
-def build_staging(*, force_embedded: bool, skip_tauri_build: bool = False) -> Path:
+def build_staging(*, force_embedded: bool, stage_only: bool = False) -> Path:
     staging = windows_staging_dir()
     _safe_rmtree(staging)
 
-    if not skip_tauri_build:
-        tauri_cmd = [sys.executable, str(ROOT / "scripts" / "build_tauri_release.py")]
-        if os.environ.get("ORAE_SKIP_TAURI_BUILD") == "1":
-            tauri_cmd.append("--skip-build")
-        _run(tauri_cmd)
+    tauri_cmd = [sys.executable, str(ROOT / "scripts" / "build_tauri_release.py")]
+    if stage_only:
+        tauri_cmd.append("--stage-only")
+    _run(tauri_cmd)
 
     cmd = [
         sys.executable,
@@ -158,12 +157,12 @@ def os_path_rel(path: Path, base: Path) -> str:
     return Path(os.path.relpath(path.resolve(), base.resolve())).as_posix()
 
 
-def build_windows_installer(*, force_embedded: bool = False, skip_installer: bool = False, skip_tauri_build: bool = False) -> Path:
+def build_windows_installer(*, force_embedded: bool = False, skip_installer: bool = False, stage_only: bool = False) -> Path:
     config = load_installer_config()
     output_dir = windows_output_dir()
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    staging = build_staging(force_embedded=force_embedded, skip_tauri_build=skip_tauri_build)
+    staging = build_staging(force_embedded=force_embedded, stage_only=stage_only)
     portable = build_portable_zip(staging, output_dir / config.windows_portable_name())
 
     setup_exe = None
@@ -194,16 +193,19 @@ def main() -> int:
     parser.add_argument("--force-embedded", action="store_true")
     parser.add_argument("--skip-installer", action="store_true")
     parser.add_argument(
-        "--skip-tauri-build",
+        "--stage-only",
         action="store_true",
-        help="Stage from existing dist/desktop-tauri (binary must already exist)",
+        help=(
+            "Reuse validated Tauri binary when provenance matches; "
+            "fails if frontend export requires recompile"
+        ),
     )
     args = parser.parse_args()
     try:
         build_windows_installer(
             force_embedded=args.force_embedded,
             skip_installer=args.skip_installer,
-            skip_tauri_build=args.skip_tauri_build,
+            stage_only=args.stage_only,
         )
     except Exception as exc:  # noqa: BLE001
         print(f"Windows installer build failed: {exc}", file=sys.stderr)

@@ -90,6 +90,11 @@ def build(*, api_url: str | None, runtime_mode: str, output_dir: Path) -> None:
             sys.exit(1)
         print("  release frontend purity: PASS")
 
+    from release.frontend_provenance import write_fpr
+
+    fpr_out = write_fpr(output_dir, runtime_mode=runtime_mode)
+    print(f"  frontend provenance -> {fpr_out.relative_to(ROOT)}")
+
     print("Static frontend export complete.")
 
 

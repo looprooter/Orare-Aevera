@@ -19,6 +19,16 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT))
 
 from release.installer_seal import UNIX_BIN_NAME, WINDOWS_EXE_NAME  # noqa: E402
+from release.frontend_provenance import (  # noqa: E402
+    ProvenanceError,
+    assert_embed_parity,
+    copy_provenance_into_release,
+    read_fpr,
+    read_ter,
+    ter_path,
+    write_ter,
+    needs_tauri_rebuild,
+)
 
 TAURI_DIR = ROOT / "tauri"
 TAURI_SRC = TAURI_DIR / "src-tauri"
@@ -127,16 +137,16 @@ def resolve_tauri_release_binary(*, prefer_bundle: bool = False) -> Path | None:
     return None
 
 
-def build_tauri_release(*, skip_npm: bool = False) -> Path:
-    """
-    Build Tauri desktop shell (developer/build host only).
+def _frontend_dist_dir() -> Path:
+    return ROOT / "frontend" / "dist"
 
-    Requires Node.js + Rust toolchain on the build machine.
-    """
+
+def _compile_tauri_release(*, skip_npm: bool = False) -> None:
+    """Run npm/tauri build only (no provenance gates)."""
     if not TAURI_DIR.is_dir():
         raise FileNotFoundError(f"missing Tauri project: {TAURI_DIR}")
 
-    frontend = ROOT / "frontend" / "dist" / "index.html"
+    frontend = _frontend_dist_dir() / "index.html"
     if not frontend.is_file():
         raise FileNotFoundError(
             "frontend/dist missing — run scripts/build_static_frontend.py --runtime-mode release"
@@ -148,26 +158,67 @@ def build_tauri_release(*, skip_npm: bool = False) -> Path:
             "frontend/dist/assets/wasm/engine.wasm missing — rebuild static frontend (release)"
         )
 
+    read_fpr(dist_dir=_frontend_dist_dir())
+
     if not skip_npm:
         npm = _resolve_npm()
         _run([npm, "install", "--no-audit", "--no-fund"], cwd=TAURI_DIR)
 
     npm = _resolve_npm()
     env = _tauri_build_env()
-    # Tauri manifest root is src-tauri/ (Cargo.toml + tauri.conf.json live there).
     _run(
         [npm, "--prefix", str(TAURI_DIR), "exec", "--", "tauri", "build"],
         cwd=TAURI_SRC,
         env=env,
     )
 
-    binary = resolve_tauri_release_binary()
-    if binary is None:
-        release_dir = tauri_cargo_release_dir()
+
+def ensure_tauri_provenance(*, stage_only: bool = False, skip_npm: bool = False) -> Path:
+    """
+    Guarantee Cargo binary embed matches current FPR.
+
+    Rebuilds Tauri when required. Fails if --stage-only is set but rebuild is needed.
+    """
+    dist_dir = _frontend_dist_dir()
+    fpr = read_fpr(dist_dir=dist_dir)
+    exe = resolve_tauri_release_binary()
+    ter_file = ter_path(tauri_cargo_release_dir())
+    ter = None
+    if ter_file.is_file():
+        try:
+            ter = read_ter(ter_file)
+        except ProvenanceError:
+            ter = None
+
+    if needs_tauri_rebuild(fpr, ter, exe):
+        if stage_only:
+            raise ProvenanceError(
+                "frontend export changed — Tauri rebuild required; "
+                "remove --stage-only and run a full build_tauri_release"
+            )
+        _compile_tauri_release(skip_npm=skip_npm)
+        exe = resolve_tauri_release_binary()
+        if exe is None:
+            release_dir = tauri_cargo_release_dir()
+            raise FileNotFoundError(
+                f"Tauri build completed but release binary not found under {release_dir.relative_to(ROOT)}"
+            )
+        fpr = read_fpr(dist_dir=dist_dir)
+        write_ter(exe, fpr, cargo_release_dir=tauri_cargo_release_dir())
+    elif exe is None:
         raise FileNotFoundError(
-            f"Tauri build completed but release binary not found under {release_dir.relative_to(ROOT)}"
+            "Tauri release binary missing — run scripts/build_tauri_release.py on a build host"
         )
-    return binary
+
+    assert_embed_parity(dist_dir=dist_dir, exe_path=exe, ter_file=ter_path(tauri_cargo_release_dir()))
+    return exe
+
+
+def build_tauri_release(*, skip_npm: bool = False, stage_only: bool = False) -> Path:
+    """
+    Build or validate Tauri desktop shell with frontend embed provenance enforcement.
+    """
+    return ensure_tauri_provenance(stage_only=stage_only, skip_npm=skip_npm)
 
 
 def _copy_file(src: Path, dest: Path) -> None:
@@ -185,6 +236,7 @@ def stage_desktop_tauri_tree(
     output_dir: Path | None = None,
     *,
     binary: Path | None = None,
+    stage_only: bool = False,
 ) -> Path:
     """
     Stage authoritative desktop-tauri tree for installers and release tree.
@@ -198,11 +250,19 @@ def stage_desktop_tauri_tree(
           release/... (manifest, signature, offline flag)
     """
     out = (output_dir or desktop_tauri_output_dir()).resolve()
+
+    dist_dir = _frontend_dist_dir()
+    src_binary = binary or ensure_tauri_provenance(stage_only=stage_only)
+    assert_embed_parity(
+        dist_dir=dist_dir,
+        exe_path=src_binary,
+        ter_file=ter_path(tauri_cargo_release_dir()),
+    )
+
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
 
-    src_binary = binary or resolve_tauri_release_binary()
     if src_binary is None:
         raise FileNotFoundError(
             "Tauri release binary missing — run scripts/build_tauri_release.py on a build host"
@@ -237,6 +297,12 @@ def stage_desktop_tauri_tree(
     from release.installer_assets import embed_installer_assets
 
     embed_installer_assets(out)
+
+    copy_provenance_into_release(
+        out,
+        dist_dir=dist_dir,
+        cargo_release_dir=tauri_cargo_release_dir(),
+    )
 
     (out / "OFFLINE_ONLY.flag").write_text(
         "offline_only=1\nengine_contract=v1\nruntime=wasm\n",

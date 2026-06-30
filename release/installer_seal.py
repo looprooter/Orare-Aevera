@@ -111,6 +111,11 @@ def verify_installer_seal(tree: Path) -> list[str]:
             rel = marker.relative_to(tree)
             errors.append(f"sealed installer must not ship dev Tauri sources: {rel}")
 
+    if (tree / "tauri").is_dir():
+        from release.frontend_provenance import verify_tree_embed_parity
+
+        errors.extend(verify_tree_embed_parity(tree))
+
     return errors
 
 

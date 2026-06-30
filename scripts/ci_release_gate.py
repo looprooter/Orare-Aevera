@@ -68,6 +68,59 @@ def _print_stage(result: GateStageResult) -> None:
     print(f"[{result.status}] {result.name}{suffix}")
 
 
+def _stage_frontend_provenance(*, sealed: bool) -> GateStageResult:
+    from release.frontend_provenance import (
+        assert_embed_parity,
+        assert_tree_embed_parity,
+        ProvenanceError,
+    )
+    from release.installer_config import desktop_tauri_output_dir, windows_staging_dir
+    from release.installer_seal import verify_installer_seal
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from tauri_bundle import find_tauri_cargo_binary, tauri_cargo_release_dir
+
+    name = "FRONTEND PROVENANCE"
+    errors: list[str] = []
+
+    dist_dir = ROOT / "frontend" / "dist"
+    cargo_exe = find_tauri_cargo_binary()
+    if dist_dir.is_dir() and cargo_exe is not None:
+        try:
+            assert_embed_parity(
+                dist_dir=dist_dir,
+                exe_path=cargo_exe,
+                ter_file=tauri_cargo_release_dir() / ".orae-tauri-embed-stamp.json",
+            )
+        except ProvenanceError as exc:
+            errors.append(str(exc))
+    elif sealed:
+        errors.append("frontend/dist or cargo Tauri binary missing for provenance gate")
+
+    for label, tree in (
+        ("desktop-tauri", desktop_tauri_output_dir()),
+        ("windows-staging", windows_staging_dir()),
+    ):
+        if not tree.is_dir() or not (tree / "tauri").is_dir():
+            if sealed:
+                errors.append(f"{label}: missing tauri staging tree")
+            continue
+        try:
+            assert_tree_embed_parity(tree)
+        except ProvenanceError as exc:
+            errors.append(f"{label}: {exc}")
+        seal_errors = verify_installer_seal(tree)
+        if seal_errors:
+            errors.extend(f"{label}: {err}" for err in seal_errors)
+
+    if errors:
+        detail = errors[0][:200]
+        return GateStageResult(name, "FAIL", detail)
+    if not dist_dir.is_dir() and not sealed:
+        return GateStageResult(name, "SKIPPED", "no frontend/dist")
+    return GateStageResult(name, "PASS")
+
+
 def run_gate(
     *,
     full_build: bool = False,
@@ -165,6 +218,7 @@ def run_gate(
             "PACKAGING",
             [
                 "tests/release/test_phase26d1_installer_seal.py",
+                "tests/release/test_frontend_provenance.py",
                 "tests/release/test_installer_c7.py",
             ],
             {"optional": False},
@@ -211,6 +265,11 @@ def run_gate(
     report.stages.append(repro_stage)
     _print_stage(repro_stage)
 
+    provenance_stage = _stage_frontend_provenance(sealed=sealed_build)
+    report.stages.append(provenance_stage)
+    _print_stage(provenance_stage)
+    provenance_failed = provenance_stage.status == "FAIL"
+
     offline_result, offline = run_scan_artifacts_stage()
     offline_stage = GateStageResult(offline.name, offline.status, offline.detail)
     report.stages.append(offline_stage)
@@ -247,13 +306,15 @@ def run_gate(
                 print(f"  x {err}", file=sys.stderr)
             return 1
 
-    if outcome.certified:
+    if outcome.certified and not provenance_failed:
         print("CI_RELEASE_GATE: PASS")
         if sealed_build:
             print("SEALED_RELEASE: CERTIFIED")
             print(f"READY_FOR_GITHUB_PUSH: {outcome.record.get('publish_status') == 'ready_for_github_push'}")
             print(f"READY_FOR_TAGGING: True")
         return 0
+    if provenance_failed:
+        print("CI_RELEASE_GATE: FAIL — frontend/embed provenance", file=sys.stderr)
     print("CI_RELEASE_GATE: FAIL")
     if outcome.errors:
         print("Certification errors:", file=sys.stderr)

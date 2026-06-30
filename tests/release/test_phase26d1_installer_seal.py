@@ -46,24 +46,46 @@ class InstallerSealD1Tests(unittest.TestCase):
     def test_verify_installer_seal_accepts_minimal_tree(self) -> None:
         import sys
 
+        from release.frontend_provenance import (
+            copy_provenance_into_release,
+            write_fpr,
+            write_ter,
+        )
         from release.installer_assets import embed_installer_assets
 
         sys.path.insert(0, str(ROOT / "scripts"))
         from tauri_bundle import UNIX_BIN_NAME, WINDOWS_EXE_NAME, verify_installer_seal
 
         bin_name = WINDOWS_EXE_NAME if __import__("sys").platform == "win32" else UNIX_BIN_NAME
+        entry_hex = "a" * 32
+        entry_bundle = f"entry-{entry_hex}.js"
         with tempfile.TemporaryDirectory() as tmp:
             tree = Path(tmp)
             (tree / "tauri").mkdir()
-            (tree / "tauri" / bin_name).write_bytes(b"fake-binary")
+            exe = tree / "tauri" / bin_name
+            exe.write_bytes(f"shell-{entry_bundle}".encode("latin-1"))
             frontend = tree / "frontend" / "dist"
             wasm = frontend / "assets" / "wasm"
+            js_dir = frontend / "_expo" / "static" / "js" / "web"
+            js_dir.mkdir(parents=True)
             wasm.mkdir(parents=True)
-            (frontend / "index.html").write_text("<html></html>", encoding="utf-8")
+            (frontend / "index.html").write_text(
+                f'<html><script src="{entry_bundle}"></script></html>',
+                encoding="utf-8",
+            )
+            (js_dir / entry_bundle).write_bytes(b"\x00js")
             (wasm / "engine.wasm").write_bytes(b"\x00asm")
+            write_fpr(frontend, runtime_mode="release")
+            cargo_release = tree / "cargo_release"
+            cargo_release.mkdir()
+            fpr = __import__("json").loads(
+                (frontend / ".orae-frontend-provenance.json").read_text(encoding="utf-8")
+            )
+            write_ter(exe, fpr, cargo_release_dir=cargo_release)
             (tree / "assets").mkdir()
             (tree / "assets" / "engine.wasm").write_bytes(b"\x00asm")
             embed_installer_assets(tree)
+            copy_provenance_into_release(tree, dist_dir=frontend, cargo_release_dir=cargo_release)
             (tree / "OFFLINE_ONLY.flag").write_text("offline_only=1\n", encoding="utf-8")
 
             errors = verify_installer_seal(tree)
@@ -91,6 +113,7 @@ class InstallerSealD1Tests(unittest.TestCase):
     def test_ci_gate_includes_d1_tests(self) -> None:
         text = (ROOT / "scripts" / "ci_release_gate.py").read_text(encoding="utf-8")
         self.assertIn("test_phase26d1_installer_seal.py", text)
+        self.assertIn("FRONTEND PROVENANCE", text)
 
     def test_build_release_all_stages_tauri(self) -> None:
         text = (ROOT / "scripts" / "build_release_all.py").read_text(encoding="utf-8")
