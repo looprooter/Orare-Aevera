@@ -94,6 +94,13 @@ UI_FRAMEWORK_ALLOWLIST: tuple[re.Pattern[str], ...] = (
     re.compile(r"'http://'\+.*debuggerHost"),
 )
 
+# Tauri embedded WebView origins — not dev-server localhost leaks.
+UI_EMBEDDED_SHELL_ALLOWLIST: tuple[re.Pattern[str], ...] = (
+    re.compile(r"tauri\.localhost", re.I),
+    re.compile(r"ipc\.localhost", re.I),
+    re.compile(r"asset\.localhost", re.I),
+)
+
 UI_FRONTEND_DIST_MARKER = "frontend/dist"
 
 
@@ -143,7 +150,9 @@ def _ui_allowlisted(text: str, match: re.Match[str]) -> bool:
     start = max(0, match.start() - 40)
     end = min(len(text), match.end() + 40)
     window = text[start:end]
-    return any(pattern.search(window) for pattern in UI_FRAMEWORK_ALLOWLIST)
+    if any(pattern.search(window) for pattern in UI_FRAMEWORK_ALLOWLIST):
+        return True
+    return any(pattern.search(window) for pattern in UI_EMBEDDED_SHELL_ALLOWLIST)
 
 
 def _ui_benign_http_url(text: str, match: re.Match[str]) -> bool:

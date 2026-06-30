@@ -89,6 +89,21 @@ async function testOfflineGuardBlocksRemoteFetch(): Promise<void> {
   assert(blocked, "offline guard must block remote fetch in wasm mode");
 }
 
+async function testOfflineGuardAllowsEmbeddedAssetFetch(): Promise<void> {
+  installOfflineFetchGuard();
+  let blocked = false;
+  try {
+    await fetch("https://tauri.localhost/assets/wasm/engine.wasm");
+  } catch (error) {
+    blocked =
+      error instanceof Error &&
+      error.message.includes(getOfflineViolationMessage());
+  } finally {
+    uninstallOfflineFetchGuardForTests();
+  }
+  assert(!blocked, "offline guard must allow same-shell WASM asset fetch");
+}
+
 async function testManifest(): Promise<void> {
   assert(fs.existsSync(MANIFEST_PATH), "wasmManifest.json missing — run stage_mobile_wasm.py");
   const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
@@ -105,7 +120,9 @@ async function main(): Promise<void> {
   await testParityVectors();
   console.log(`  ok parity (${JSON.parse(fs.readFileSync(VECTORS_PATH, "utf8")).vectors.length} vectors)`);
   await testOfflineGuardBlocksRemoteFetch();
-  console.log("  ok offline fetch guard");
+  console.log("  ok offline fetch guard blocks remote");
+  await testOfflineGuardAllowsEmbeddedAssetFetch();
+  console.log("  ok offline fetch guard allows embedded assets");
   console.log("\nMOBILE_WASM_PARITY_OK");
 }
 

@@ -40,6 +40,7 @@
     "api": "cd .. && poetry run python -m api.server",
     "stage:wasm": "cd .. && poetry run python scripts/stage_mobile_wasm.py",
     "test:wasm": "tsx tests/test_mobile_wasm_parity.ts",
+    "test:offline-guard": "tsx tests/test_offline_guard_tauri_assets.ts",
     "android": "expo start --android",
     "run:android": "expo run:android",
     "ios": "expo start --ios",
