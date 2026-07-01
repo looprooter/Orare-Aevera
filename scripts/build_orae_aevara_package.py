@@ -22,6 +22,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from packaged_launchers import write_sealed_entrypoints
+from release.embedded_frontend_cert import assert_embedded_frontend_certified, resolve_staged_paths
+from release.installer_assets import assert_wasm_tree_matches_certified, synchronize_package_wasm_metadata
 from release.installer_seal import verify_installer_seal
 from tauri_bundle import copy_desktop_tree_into
 
@@ -39,6 +41,16 @@ def build_package(*, output_dir: Path, force_embedded: bool = False) -> Path:
 
     print("Staging self-contained desktop Tauri + WASM tree...")
     copy_desktop_tree_into(package_root)
+    synchronize_package_wasm_metadata(package_root)
+    assert_wasm_tree_matches_certified(package_root)
+
+    staged_dist, staged_exe, staged_ter = resolve_staged_paths(package_root)
+    assert_embedded_frontend_certified(
+        dist_dir=staged_dist,
+        exe_path=staged_exe,
+        ter_file=staged_ter,
+        package_tree=package_root,
+    )
 
     write_sealed_entrypoints(package_root)
 

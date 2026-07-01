@@ -71,12 +71,39 @@ scripts\launchers\start_orae_aevara.bat          # Windows — FastAPI dev
 ./scripts/launchers/start_orae_aevara.sh         # Linux / macOS
 ```
 
-### Frontend
+### Static frontend
 
 ```bash
 cd AstroApp && npm install
 npx expo start                 # Mobile dev
 poetry run python scripts/build_static_frontend.py --runtime-mode release
+```
+
+#### Release precondition — `frontend/dist` must be unlocked
+
+Before a release static frontend build, ensure nothing holds a lock on `frontend/dist`. Expo `export --clear` removes that directory; if another process has it open, the export fails and WASM synchronization never runs, leaving stale assets that can be embedded into the Tauri executable.
+
+Before building:
+
+- OraeAevara.exe must not be running.
+- No Tauri dev instance.
+- No Explorer window open inside `frontend/dist`.
+- No editor actively locking the directory.
+
+Check without starting a build:
+
+```bash
+poetry run python scripts/check_frontend_dist_lock.py
+```
+
+If locked, `build_static_frontend.py` aborts **before** Expo with `FRONTEND_EXPORT_DIRECTORY_LOCKED` (exit code 2). The release pipeline remains fail-fast; this only makes the failure deterministic and self-explanatory.
+
+Optional: install [Sysinternals Handle](https://learn.microsoft.com/en-us/sysinternals/downloads/handle) and ensure `handle.exe` is on `PATH`, or set `HANDLE_EXE` to its full path. When present, lock diagnostics include owning process names and PIDs from Handle output (in addition to Restart Manager).
+
+Check lock status:
+
+```bash
+poetry run python scripts/check_frontend_dist_lock.py
 ```
 
 ### Tauri (build host)

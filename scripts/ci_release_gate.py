@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""CI release gate — orchestration only (Phase 27B / 27D). Certification: release/certification.py."""
+"""
+CI release gate — build-time certification orchestration only (Phase 27B / 27D).
+
+Validates contract freeze, installer packaging, distribution seals, and parity at build time.
+Does NOT define or execute runtime boot — runtime hash/certificate checks are CI-only.
+
+Active runtime path (authoritative): runtimeEntry → wasmMobileRuntime → wasmLoader → wasmEngineCore.
+Installer boot specification (declarative): installerBoot.ts — alignment reference for CI/docs.
+"""
 
 from __future__ import annotations
 
@@ -66,6 +74,127 @@ def _stage_pytest(
 def _print_stage(result: GateStageResult) -> None:
     suffix = f" — {result.detail}" if result.detail else ""
     print(f"[{result.status}] {result.name}{suffix}")
+
+
+def _stage_release_certification(*, skip_build: bool) -> GateStageResult:
+    """Phase 5 — release certificate + distribution lock (orchestration only)."""
+    name = "RELEASE CERTIFICATION"
+    if skip_build:
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "scripts" / "generate_release_certification.py"),
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode != 0:
+            tail = (proc.stderr or proc.stdout or "").strip().splitlines()
+            return GateStageResult(name, "FAIL", tail[-1] if tail else "generate failed")
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "scripts" / "verify_release_certification.py"),
+                "--skip-gate-subprocess",
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode != 0:
+            tail = (proc.stderr or proc.stdout or "").strip().splitlines()
+            return GateStageResult(name, "FAIL", tail[-1] if tail else "verify failed")
+        return GateStageResult(name, "PASS")
+
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "run_release_certification.py")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode == 0:
+        return GateStageResult(name, "PASS")
+    tail = (proc.stderr or proc.stdout or "").strip().splitlines()
+    return GateStageResult(name, "FAIL", tail[-1] if tail else f"exit {proc.returncode}")
+
+
+def _stage_distribution() -> GateStageResult:
+    """Phase 6 — cross-platform distribution build, sign, verify."""
+    name = "DISTRIBUTION SEAL"
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "run_distribution_gate.py")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode == 0:
+        return GateStageResult(name, "PASS")
+    tail = (proc.stderr or proc.stdout or "").strip().splitlines()
+    return GateStageResult(name, "FAIL", tail[-1] if tail else f"exit {proc.returncode}")
+
+
+def _stage_update_channel() -> GateStageResult:
+    """Phase 7 — update channel & version registry governance."""
+    name = "UPDATE CHANNEL"
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "run_update_channel_gate.py")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode == 0:
+        return GateStageResult(name, "PASS")
+    tail = (proc.stderr or proc.stdout or "").strip().splitlines()
+    return GateStageResult(name, "FAIL", tail[-1] if tail else f"exit {proc.returncode}")
+
+
+def _stage_device_simulation() -> GateStageResult:
+    """Phase 8 — cross-platform device simulation harness."""
+    name = "DEVICE SIMULATION"
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "run_device_simulation_gate.py")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode == 0:
+        return GateStageResult(name, "PASS")
+    tail = (proc.stderr or proc.stdout or "").strip().splitlines()
+    return GateStageResult(name, "FAIL", tail[-1] if tail else f"exit {proc.returncode}")
+
+
+def _stage_real_device_validation() -> GateStageResult:
+    """Phase 9 — real device validation harness (simulated reports in CI)."""
+    name = "REAL DEVICE VALIDATION"
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "run_real_device_gate.py")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode == 0:
+        return GateStageResult(name, "PASS")
+    tail = (proc.stderr or proc.stdout or "").strip().splitlines()
+    return GateStageResult(name, "FAIL", tail[-1] if tail else f"exit {proc.returncode}")
+
+
+def _stage_embedded_frontend_certification(*, sealed: bool) -> GateStageResult:
+    """Phase 9.5 — FPR + TER embedded frontend certification before installer packaging."""
+    name = "EMBEDDED FRONTEND CERTIFICATION"
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "verify_embedded_frontend.py")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode == 0:
+        return GateStageResult(name, "PASS")
+    tail = (proc.stderr or proc.stdout or "").strip().splitlines()
+    detail = tail[-1] if tail else f"exit {proc.returncode}"
+    if sealed or (ROOT / "frontend" / "dist").is_dir():
+        return GateStageResult(name, "FAIL", detail)
+    return GateStageResult(name, "SKIPPED", detail)
 
 
 def _stage_frontend_provenance(*, sealed: bool) -> GateStageResult:
@@ -201,6 +330,11 @@ def run_gate(
 
     pytest_stages: list[tuple[str, list[str], dict]] = [
         (
+            "CONTRACT FREEZE",
+            ["tests/contract/test_contract_freeze.py"],
+            {"optional": False},
+        ),
+        (
             "ENGINE CONTRACT",
             [
                 "tests/release/test_release_integrity_c6.py::ReleaseIntegrityC6Tests::test_release_frozen_flag",
@@ -219,6 +353,7 @@ def run_gate(
             [
                 "tests/release/test_phase26d1_installer_seal.py",
                 "tests/release/test_frontend_provenance.py",
+                "tests/release/test_embedded_frontend_cert.py",
                 "tests/release/test_installer_c7.py",
             ],
             {"optional": False},
@@ -265,6 +400,11 @@ def run_gate(
     report.stages.append(repro_stage)
     _print_stage(repro_stage)
 
+    embedded_frontend_stage = _stage_embedded_frontend_certification(sealed=sealed_build)
+    report.stages.append(embedded_frontend_stage)
+    _print_stage(embedded_frontend_stage)
+    embedded_frontend_failed = embedded_frontend_stage.status == "FAIL"
+
     provenance_stage = _stage_frontend_provenance(sealed=sealed_build)
     report.stages.append(provenance_stage)
     _print_stage(provenance_stage)
@@ -274,6 +414,31 @@ def run_gate(
     offline_stage = GateStageResult(offline.name, offline.status, offline.detail)
     report.stages.append(offline_stage)
     _print_stage(offline_stage)
+
+    release_cert_stage = _stage_release_certification(skip_build=skip_build)
+    report.stages.append(release_cert_stage)
+    _print_stage(release_cert_stage)
+    release_cert_failed = release_cert_stage.status == "FAIL"
+
+    distribution_stage = _stage_distribution()
+    report.stages.append(distribution_stage)
+    _print_stage(distribution_stage)
+    distribution_failed = distribution_stage.status == "FAIL"
+
+    update_channel_stage = _stage_update_channel()
+    report.stages.append(update_channel_stage)
+    _print_stage(update_channel_stage)
+    update_channel_failed = update_channel_stage.status == "FAIL"
+
+    device_sim_stage = _stage_device_simulation()
+    report.stages.append(device_sim_stage)
+    _print_stage(device_sim_stage)
+    device_sim_failed = device_sim_stage.status == "FAIL"
+
+    real_device_stage = _stage_real_device_validation()
+    report.stages.append(real_device_stage)
+    _print_stage(real_device_stage)
+    real_device_failed = real_device_stage.status == "FAIL"
 
     facts = VerificationFacts(
         offline=offline_result
@@ -306,13 +471,15 @@ def run_gate(
                 print(f"  x {err}", file=sys.stderr)
             return 1
 
-    if outcome.certified and not provenance_failed:
+    if outcome.certified and not provenance_failed and not embedded_frontend_failed and not release_cert_failed and not distribution_failed and not update_channel_failed and not device_sim_failed and not real_device_failed:
         print("CI_RELEASE_GATE: PASS")
         if sealed_build:
             print("SEALED_RELEASE: CERTIFIED")
             print(f"READY_FOR_GITHUB_PUSH: {outcome.record.get('publish_status') == 'ready_for_github_push'}")
             print(f"READY_FOR_TAGGING: True")
         return 0
+    if embedded_frontend_failed:
+        print("CI_RELEASE_GATE: FAIL — embedded frontend certification", file=sys.stderr)
     if provenance_failed:
         print("CI_RELEASE_GATE: FAIL — frontend/embed provenance", file=sys.stderr)
     print("CI_RELEASE_GATE: FAIL")

@@ -24,7 +24,14 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from release.hash_utils import sha256_file
-from release.installer_assets import copy_release_metadata_to, embed_installer_assets
+from release.embedded_frontend_cert import assert_embedded_frontend_certified, resolve_staged_paths
+from release.installer_assets import (
+    assert_certified_wasm_matches_freeze_lock,
+    assert_wasm_tree_matches_certified,
+    copy_release_metadata_to,
+    embed_installer_assets,
+    synchronize_package_wasm_metadata,
+)
 from release.installer_config import (
     load_installer_config,
     windows_output_dir,
@@ -70,6 +77,20 @@ def _safe_rmtree(path: Path) -> None:
 
 
 def build_staging(*, force_embedded: bool, stage_only: bool = False) -> Path:
+    certified_hash = assert_certified_wasm_matches_freeze_lock()
+    print(f"Certified WASM SHA256 (freeze lock): {certified_hash}")
+
+    # Propagate certified WASM into mobile assets + frontend export before Tauri stage.
+    _run([sys.executable, str(ROOT / "scripts" / "stage_mobile_wasm.py")])
+    _run(
+        [
+            sys.executable,
+            str(ROOT / "scripts" / "build_static_frontend.py"),
+            "--runtime-mode",
+            "release",
+        ]
+    )
+
     staging = windows_staging_dir()
     _safe_rmtree(staging)
 
@@ -103,6 +124,17 @@ def build_staging(*, force_embedded: bool, stage_only: bool = False) -> Path:
         shutil.copy2(release_notes, staging / "RELEASE_NOTES.md")
 
     embed_installer_assets(staging)
+    synchronize_package_wasm_metadata(staging)
+    assert_wasm_tree_matches_certified(staging)
+
+    staged_dist, staged_exe, staged_ter = resolve_staged_paths(staging)
+    assert_embedded_frontend_certified(
+        dist_dir=staged_dist,
+        exe_path=staged_exe,
+        ter_file=staged_ter,
+        package_tree=staging,
+    )
+
     asset_result = verify_embedded_release_assets(staging)
     if asset_result.errors:
         raise RuntimeError(

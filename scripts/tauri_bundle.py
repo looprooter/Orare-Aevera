@@ -211,6 +211,13 @@ def ensure_tauri_provenance(*, stage_only: bool = False, skip_npm: bool = False)
         )
 
     assert_embed_parity(dist_dir=dist_dir, exe_path=exe, ter_file=ter_path(tauri_cargo_release_dir()))
+    from release.embedded_frontend_cert import assert_embedded_frontend_certified
+
+    assert_embedded_frontend_certified(
+        dist_dir=dist_dir,
+        exe_path=exe,
+        ter_file=ter_path(tauri_cargo_release_dir()),
+    )
     return exe
 
 
@@ -282,21 +289,34 @@ def stage_desktop_tauri_tree(
 
     assets = out / "assets"
     assets.mkdir(parents=True)
-    wasm_src = ROOT / "dist" / "wasm" / "engine.wasm"
-    if not wasm_src.is_file():
-        wasm_src = ROOT / "AstroApp" / "assets" / "wasm" / "engine.wasm"
-    if not wasm_src.is_file():
-        raise FileNotFoundError("engine.wasm missing — run build_wasm_engine.py")
-    _copy_file(wasm_src, assets / "engine.wasm")
+    from release.embedded_frontend_cert import assert_embedded_frontend_certified, resolve_staged_paths
+    from release.installer_assets import (
+        assert_certified_wasm_matches_freeze_lock,
+        assert_wasm_tree_matches_certified,
+        copy_certified_wasm,
+        embed_installer_assets,
+        synchronize_package_wasm_metadata,
+    )
+
+    assert_certified_wasm_matches_freeze_lock()
+    copy_certified_wasm(assets / "engine.wasm")
 
     manifest_src = ROOT / "AstroApp" / "assets" / "wasmManifest.json"
     if manifest_src.is_file():
         _copy_file(manifest_src, assets / "wasmManifest.json")
 
     sys.path.insert(0, str(ROOT))
-    from release.installer_assets import embed_installer_assets
-
     embed_installer_assets(out)
+    synchronize_package_wasm_metadata(out)
+    assert_wasm_tree_matches_certified(out)
+
+    staged_dist, staged_exe, staged_ter = resolve_staged_paths(out)
+    assert_embedded_frontend_certified(
+        dist_dir=staged_dist,
+        exe_path=staged_exe,
+        ter_file=staged_ter,
+        package_tree=out,
+    )
 
     copy_provenance_into_release(
         out,
