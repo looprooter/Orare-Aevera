@@ -85,6 +85,33 @@
       }
     },
     {
+      "id": "calendar_now_golden",
+      "input": {
+        "op": "calendar.now",
+        "params": {}
+      },
+      "assertions": {
+        "status": "ok",
+        "metadata": {
+          "engine_contract_version": "v1",
+          "deterministic_flag": true
+        }
+      }
+    },
+    {
+      "id": "cosmology_metadata_fields",
+      "input": {
+        "operation": "cosmology.metadata.fields"
+      },
+      "assertions": {
+        "status": "ok",
+        "metadata": {
+          "engine_contract_version": "v1",
+          "deterministic_flag": true
+        }
+      }
+    },
+    {
       "id": "legacy_op_bridge",
       "input": {
         "op": "health",

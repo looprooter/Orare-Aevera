@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""
-Build Orae Aevara WASM engine (Phase 25.C4).
-
-Pipeline:
-  1. Generate golden canonical outputs from Python reference engine
-  2. cargo build --target wasm32-unknown-unknown --release
-  3. Copy artifact to dist/wasm/engine.wasm
-  4. Register SHA-256 hash in engine/engine_version.py
-"""
+"""Expand build_wasm_engine golden generation via scripts/golden_coverage.py."""
 
 from __future__ import annotations
 
@@ -23,47 +15,41 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GOLDEN_DIR = ROOT / "wasm" / "golden"
 GOLDEN_PATH = GOLDEN_DIR / "canonical_outputs.json"
-VECTORS_PATH = ROOT / "tests" / "engine_contract" / "v1_vectors.json"
 DIST_DIR = ROOT / "dist" / "wasm"
 DIST_WASM = DIST_DIR / "engine.wasm"
-CARGO_TOML = ROOT / "wasm" / "Cargo.toml"
 ENGINE_VERSION = ROOT / "engine" / "engine_version.py"
 WASM_ENGINE_VERSION = "1.0.0"
 
 
 def _generate_golden_outputs() -> dict[str, str]:
     sys.path.insert(0, str(ROOT))
-    os.environ.setdefault("ORACLE_CALENDAR_MODE", "artifact")
-    os.environ["ORAE_PRODUCT_RUNTIME"] = "release"
+    from scripts.golden_coverage import generate_golden_outputs
 
-    from engine.contract_v1 import parse_contract_input
-    from engine.json_serializer import canonicalize_json
-    from engine.runtime_interface import ReleaseEngineRuntime
-
-    runtime = ReleaseEngineRuntime()
-    golden: dict[str, str] = {}
-
-    vectors = json.loads(VECTORS_PATH.read_text(encoding="utf-8"))["vectors"]
-    for vector in vectors:
-        raw = json.dumps(vector["input"])
-        req = parse_contract_input(raw)
-        key = canonicalize_json(req)
-        if key in golden:
-            continue
-        resp = runtime.query(req)
-        golden[key] = canonicalize_json(resp)
-        print(f"  golden: {vector['id']} ({len(golden[key])} bytes)")
-
+    golden, report = generate_golden_outputs()
+    if not report["complete"]:
+        missing = ", ".join(op for op in report["missing_ui_ops"])
+        raise RuntimeError(f"UI golden coverage incomplete — missing ops: {missing}")
     return golden
 
 
 def _write_golden(golden: dict[str, str]) -> None:
     GOLDEN_DIR.mkdir(parents=True, exist_ok=True)
-    GOLDEN_PATH.write_text(
-        json.dumps(golden, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
+    payload = json.dumps(golden, indent=2, sort_keys=True) + "\n"
+    tmp = GOLDEN_PATH.with_suffix(".json.tmp")
+    tmp.write_text(payload, encoding="utf-8")
+    tmp.replace(GOLDEN_PATH)
     print(f"Wrote {GOLDEN_PATH} ({len(golden)} entries)")
+
+
+def _write_golden_lookup_manifest(golden: dict[str, str]) -> None:
+    manifest_path = ROOT / "AstroApp" / "assets" / "wasmManifest.json"
+    payload: dict[str, object] = {}
+    if manifest_path.is_file():
+        payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+    payload["golden_lookup_keys"] = sorted(golden.keys())
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    print(f"Updated golden_lookup_keys in {manifest_path.relative_to(ROOT)}")
 
 
 def _cargo_build() -> Path:
@@ -158,6 +144,7 @@ def build(*, skip_cargo: bool = False) -> Path:
     print("=== Orae Aevara WASM build (C4) ===")
     golden = _generate_golden_outputs()
     _write_golden(golden)
+    _write_golden_lookup_manifest(golden)
 
     if skip_cargo:
         if not DIST_WASM.is_file():
@@ -173,6 +160,17 @@ def build(*, skip_cargo: bool = False) -> Path:
     _update_engine_version_hash(digest)
     print(f"WASM artifact: {DIST_WASM} ({DIST_WASM.stat().st_size} bytes)")
     print(f"SHA-256: {digest}")
+
+    import importlib
+
+    import engine.engine_version as engine_version_mod
+
+    importlib.reload(engine_version_mod)
+    from scripts.update_contract_freeze import main as update_freeze
+
+    if update_freeze() != 0:
+        raise RuntimeError("contract freeze lock update failed")
+
     return DIST_WASM
 
 
@@ -191,7 +189,7 @@ def main() -> int:
     except subprocess.CalledProcessError as exc:
         print(f"Build failed: {exc}", file=sys.stderr)
         return 1
-    except FileNotFoundError as exc:
+    except (FileNotFoundError, RuntimeError) as exc:
         print(str(exc), file=sys.stderr)
         return 1
     print("WASM_BUILD_OK")

@@ -61,10 +61,7 @@ def stage_release_tree(*, version: str | None = None) -> Path:
 
     android_dir = root / "android"
     android_dir.mkdir(parents=True, exist_ok=True)
-    _copy_if_exists(
-        ROOT / "AstroApp" / "assets" / "wasm" / "engine.wasm",
-        android_dir / "engine.wasm",
-    )
+    _copy_if_exists(ROOT / "dist" / "wasm" / "engine.wasm", android_dir / "engine.wasm")
     _copy_if_exists(
         ROOT / "AstroApp" / "assets" / "wasmManifest.json",
         android_dir / "wasmManifest.json",

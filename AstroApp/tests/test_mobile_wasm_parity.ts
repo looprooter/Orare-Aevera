@@ -18,21 +18,13 @@ import {
   executeWasmQuery,
   instantiateWasmEngine,
 } from "../src/engine/wasmEngineCore";
-import {
-  contractRequestJson,
-  normalizeContractInput,
-  parseContractEnvelope,
-  validateContractOutput,
-} from "../src/shared/contractValidator";
+import { parseContractEnvelope, validateContractOutput } from "../src/shared/contractValidator";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, "../..");
 const WASM_PATH = path.join(REPO_ROOT, "AstroApp/assets/wasm/engine.wasm");
-const VECTORS_PATH = path.join(REPO_ROOT, "tests/engine_contract/v1_vectors.json");
 const GOLDEN_PATH = path.join(REPO_ROOT, "wasm/golden/canonical_outputs.json");
 const MANIFEST_PATH = path.join(REPO_ROOT, "AstroApp/assets/wasmManifest.json");
-
-type Vector = { id: string; input: Record<string, unknown> };
 
 function assert(condition: boolean, message: string): void {
   if (!condition) {
@@ -49,28 +41,20 @@ async function callWasmAtPath(input: string): Promise<string> {
 
 async function testWasmLoads(): Promise<void> {
   assert(fs.existsSync(WASM_PATH), `missing staged WASM: ${WASM_PATH}`);
-  const raw = await callWasmAtPath(contractRequestJson("health"));
+  const raw = await callWasmAtPath(JSON.stringify({ op: "health", params: {} }));
   const envelope = parseContractEnvelope(raw);
   validateContractOutput(envelope);
   assert(envelope.status === "ok", "health status must be ok");
   assert(envelope.metadata.deterministic_flag === true, "deterministic_flag");
 }
 
-async function testParityVectors(): Promise<void> {
-  const vectors = JSON.parse(fs.readFileSync(VECTORS_PATH, "utf8")).vectors as Vector[];
+async function testParityGoldenKeys(): Promise<void> {
   const golden = JSON.parse(fs.readFileSync(GOLDEN_PATH, "utf8")) as Record<string, string>;
 
-  for (const vector of vectors) {
-    const normalized = normalizeContractInput(vector.input);
-    const key = contractRequestJson(normalized.op, normalized.params);
+  for (const [key, expected] of Object.entries(golden)) {
     const raw = await callWasmAtPath(key);
     validateContractOutput(parseContractEnvelope(raw));
-    const expected = golden[key];
-    assert(expected != null, `${vector.id}: missing golden key`);
-    assert(
-      raw === expected,
-      `${vector.id}: WASM output mismatch (len ${raw.length} vs ${expected.length})`,
-    );
+    assert(raw === expected, `golden key mismatch: ${key.slice(0, 48)}...`);
   }
 }
 
@@ -109,6 +93,7 @@ async function testManifest(): Promise<void> {
   const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
   assert(manifest.contract_version === "v1", "manifest contract_version");
   assert(typeof manifest.wasm_engine_sha256 === "string", "manifest hash");
+  assert(Array.isArray(manifest.golden_lookup_keys) && manifest.golden_lookup_keys.length >= 8, "golden_lookup_keys");
 }
 
 async function main(): Promise<void> {
@@ -117,8 +102,8 @@ async function main(): Promise<void> {
   console.log("  ok manifest");
   await testWasmLoads();
   console.log("  ok wasm load + health");
-  await testParityVectors();
-  console.log(`  ok parity (${JSON.parse(fs.readFileSync(VECTORS_PATH, "utf8")).vectors.length} vectors)`);
+  await testParityGoldenKeys();
+  console.log(`  ok parity (${Object.keys(JSON.parse(fs.readFileSync(GOLDEN_PATH, "utf8"))).length} golden keys)`);
   await testOfflineGuardBlocksRemoteFetch();
   console.log("  ok offline fetch guard blocks remote");
   await testOfflineGuardAllowsEmbeddedAssetFetch();

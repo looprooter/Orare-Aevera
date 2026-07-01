@@ -1,21 +1,17 @@
-import { getEngine } from "@/engine/core";
-
-export async function getObservatory(t?: number) {
-  return getEngine().getObservatory(t);
-}
+import { queryEngine } from "@/platform/runtimeEntry";
 
 export async function getCalendar() {
-  return getEngine().getCalendar();
+  return queryEngine("calendar.now");
 }
 
 export async function getHealth() {
-  return getEngine().getHealth();
+  return queryEngine("health");
 }
 
 export async function getCosmologyLive(t?: number) {
-  return getEngine().getCosmologyLive(t);
+  return queryEngine("cosmology.live", t !== undefined ? { t } : {});
 }
 
 export async function apiGet<T>(op: string, params?: Record<string, unknown>): Promise<T> {
-  return getEngine().apiGet<T>(op, params);
+  return queryEngine<T>(op, params ?? {});
 }

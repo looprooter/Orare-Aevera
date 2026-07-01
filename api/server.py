@@ -21,17 +21,15 @@ from COSMOLOGY.core.engine import CosmicEngine
 from COSMOLOGY.diagnostics.explain import explain_cosmic_state
 from COSMOLOGY.diagnostics.serialize import cosmic_state_to_dict
 from COSMOLOGY.ephemeris.vsop87 import VSOP87Backend
-from COSMOLOGY.metadata import get_all_field_metadata
-from COSMOLOGY.output.pipeline import build_live_output, live_output_to_dict
 from COSMOLOGY.observatory.health import run_health_report
 from COSMOLOGY.observatory.runner import run_observatory_snapshot
 from COSMOLOGY.observatory.snapshots import OBSERVATORY_SNAPSHOTS
 from COSMOLOGY.reference.epochs import all_reference_epochs_dict, reference_epoch_to_dict
 from COSMOLOGY.time.atomic_time import mayan_seconds_since_epoch
 from COSMOLOGY.time.leap_seconds import leap_second_table_to_dict
-from COSMOLOGY.validation.runner import run_validation_snapshot
 
 from CALENDAR.runtime import get_calendar_api
+from engine.runtime_interface import DevEngineRuntime
 
 app = FastAPI(title="Cosmology_v1 API", version="3.0.0")
 app.add_middleware(
@@ -43,11 +41,25 @@ app.add_middleware(
 )
 
 _engine = CosmicEngine(VSOP87Backend())
+_dev_runtime = DevEngineRuntime()
+
+
+def _dispatch_result(op: str, params: dict | None = None) -> dict:
+    """Contract transport — unwrap engine dispatch envelope to HTTP result body."""
+    envelope = _dev_runtime.query({"op": op, "params": params or {}})
+    if envelope.get("status") != "ok":
+        from fastapi import HTTPException
+
+        raise HTTPException(status_code=400, detail=envelope.get("error", "engine error"))
+    result = envelope.get("result")
+    if not isinstance(result, dict):
+        raise HTTPException(status_code=500, detail="invalid engine result")
+    return result
 
 
 @app.get("/health")
-def health() -> dict[str, str]:
-    return {"status": "ok", "version": "3.0.0"}
+def health() -> dict:
+    return _dispatch_result("health")
 
 
 # ── Core Engine ──────────────────────────────────────────────────────────────
@@ -80,34 +92,19 @@ def get_cosmology_live(
         description="Include Derived Metrics layer (debug).",
     ),
 ) -> dict:
-    """
-    COSMOLOGY UI pipeline: Direct → Derived → View Model.
-
-    Independent of CALENDAR. Refresh timing belongs in the UI only.
-    """
-    if t is None:
-        t = mayan_seconds_since_epoch(datetime.now(timezone.utc))
-    output = build_live_output(_engine, t)
-    return live_output_to_dict(
-        output,
-        include_direct=include_direct,
-        include_derived=include_derived,
-    )
+    params: dict = {}
+    if t is not None:
+        params["t"] = t
+    if include_direct:
+        params["include_direct"] = True
+    if include_derived:
+        params["include_derived"] = True
+    return _dispatch_result("cosmology.live", params)
 
 
 @app.get("/cosmology/metadata/fields")
 def get_cosmology_field_metadata() -> dict:
-    """
-    Static canonical field metadata registry (presentation only).
-
-    Independent of live pipeline timing — safe to cache in the UI.
-    """
-    fields = get_all_field_metadata()
-    return {
-        "registry": "cosmology_field_metadata_v2",
-        "count": len(fields),
-        "fields": fields,
-    }
+    return _dispatch_result("cosmology.metadata.fields")
 
 
 @app.get("/reference/epochs")
@@ -156,7 +153,7 @@ def list_validation_snapshots() -> dict:
 
 @app.get("/validation/snapshot/{snapshot_id}")
 def get_validation_snapshot(snapshot_id: str) -> dict:
-    return run_validation_snapshot(snapshot_id, _engine)
+    return _dispatch_result("validation.snapshot", {"snapshot_id": snapshot_id})
 
 
 # ── Diagnostics Layer ────────────────────────────────────────────────────────
@@ -185,9 +182,10 @@ def calendar_snapshot(
         description="Seconds since Mayan Epoch. Omit for now.",
     ),
 ) -> dict:
-    if t is None:
-        t = get_calendar_api().now_mayan_atomic_s()
-    return get_calendar_api().calendar_snapshot(t)
+    params: dict = {}
+    if t is not None:
+        params["t"] = t
+    return _dispatch_result("calendar.snapshot", params)
 
 
 @app.get("/calendar/month")
@@ -195,11 +193,12 @@ def calendar_month(
     zodiac_window_index: Optional[int] = Query(None, ge=0),
     t: Optional[float] = Query(None),
 ) -> dict:
+    params: dict = {}
     if zodiac_window_index is not None:
-        return get_calendar_api().month_panel(zodiac_window_index)
-    if t is None:
-        t = get_calendar_api().now_mayan_atomic_s()
-    return get_calendar_api().month_panel_at(t)
+        params["zodiac_window_index"] = zodiac_window_index
+    if t is not None:
+        params["t"] = t
+    return _dispatch_result("calendar.month", params)
 
 
 @app.get("/calendar/range")
@@ -213,12 +212,12 @@ def calendar_range(
 
 @app.get("/calendar/registry")
 def calendar_registry() -> dict:
-    return get_calendar_api().registry_summary()
+    return _dispatch_result("calendar.registry")
 
 
 @app.get("/calendar/now")
 def calendar_now() -> dict:
-    return get_calendar_api().resolve_now()
+    return _dispatch_result("calendar.now")
 
 
 @app.get("/calendar/navigate/month")
@@ -226,7 +225,10 @@ def calendar_navigate_month(
     zodiac_window_index: int = Query(..., ge=0),
     direction: int = Query(..., description="-1 previous, +1 next"),
 ) -> dict:
-    return get_calendar_api().navigate_month(zodiac_window_index, direction)
+    return _dispatch_result(
+        "calendar.navigate.month",
+        {"zodiac_window_index": zodiac_window_index, "direction": direction},
+    )
 
 
 @app.get("/calendar/navigate/year")
@@ -234,7 +236,10 @@ def calendar_navigate_year(
     zodiac_window_index: int = Query(..., ge=0),
     direction: int = Query(..., description="-1 previous, +1 next"),
 ) -> dict:
-    return get_calendar_api().navigate_year(zodiac_window_index, direction)
+    return _dispatch_result(
+        "calendar.navigate.year",
+        {"zodiac_window_index": zodiac_window_index, "direction": direction},
+    )
 
 
 from api.static_ui import mount_static_ui

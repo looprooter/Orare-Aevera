@@ -5,18 +5,18 @@
  * AST clock: formatAstClock(ast_mayan_atomic_s) — same snapshot cadence, ms precision.
  */
 
-/** Mayan epoch anchor — matches COSMOLOGY.utils.constants.MAYAN_EPOCH (UTC). */
-const MAYAN_EPOCH_MS = Date.UTC(2012, 11, 21, 11, 11, 37, 0);
+import {
+  mayanAtomicSecondsToDate,
+  MAYAN_EPOCH_MS,
+} from "@/core/time/systemClock";
+
+export { MAYAN_EPOCH_MS, mayanAtomicSecondsToDate };
 
 export type AstOracleCalendar = {
   day: number;
   month: number;
   year: number;
 };
-
-export function mayanAtomicSecondsToDate(mayanAtomicS: number): Date {
-  return new Date(MAYAN_EPOCH_MS + mayanAtomicS * 1000);
-}
 
 /** Observatory UTC clock — preserves fractional seconds. */
 export function formatAstClock(mayanAtomicS: number): string {
@@ -48,17 +48,17 @@ export function formatAstCalendarLine(
 }
 
 /**
- * Observatory AST row — date from snapshot calendar, clock from live Mayan Atomic.
+ * Observatory AST row — date from snapshot calendar, clock from propagated Mayan Atomic.
  * Example: 30/3/14 04:16:08.317
  */
 export function formatAstDisplay(
   calendar: AstOracleCalendar | null | undefined,
   mayanAtomicS: number,
-): string {
+): string | null {
   const datePart = computeAstCalendarDate(calendar);
+  if (!datePart) return null;
   const timePart = formatAstClock(mayanAtomicS);
-  if (datePart) return `${datePart} ${timePart}`;
-  return timePart;
+  return `${datePart} ${timePart}`;
 }
 
 /**

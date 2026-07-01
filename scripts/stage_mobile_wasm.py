@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC_WASM = ROOT / "dist" / "wasm" / "engine.wasm"
+GOLDEN_PATH = ROOT / "wasm" / "golden" / "canonical_outputs.json"
 DEST_DIR = ROOT / "AstroApp" / "assets" / "wasm"
 DEST_WASM = DEST_DIR / "engine.wasm"
 MANIFEST = ROOT / "AstroApp" / "assets" / "wasmManifest.json"
@@ -73,6 +74,10 @@ def stage(*, require_built: bool = True) -> Path:
         "artifact": "assets/wasm/engine.wasm",
         "entry_export": "engine_query",
     }
+    if GOLDEN_PATH.is_file():
+        golden = json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))
+        if isinstance(golden, dict):
+            manifest["golden_lookup_keys"] = sorted(golden.keys())
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 

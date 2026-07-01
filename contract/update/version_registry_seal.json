@@ -1,0 +1,7 @@
+{
+  "schema": "orae-version-registry-seal/v1",
+  "immutable_release_hashes": {
+    "1.0.0": "6de106d6deb54f9b8aaaea9208936f5a4ac19808a9c5201e22ac4ec4f6dbcc1d"
+  },
+  "sealed_at": "2026-07-01T01:29:22+00:00"
+}

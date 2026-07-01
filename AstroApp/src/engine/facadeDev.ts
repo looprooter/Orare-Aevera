@@ -1,7 +1,6 @@
 /** Dev-only facade exports (HTTP transport). Not bundled in release builds. */
 
 export {
-  getObservatory,
   getCalendar,
   getHealth,
   getCosmologyLive,

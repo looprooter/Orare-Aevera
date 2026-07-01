@@ -1,0 +1,27 @@
+{
+  "schema": "orae-windows-installer-validation-vectors/v1",
+  "description": "Deterministic ops for Windows installer local validation protocol",
+  "test_vectors": [
+    { "id": "calendar_now", "op": "calendar.now", "params": {} },
+    { "id": "calendar_month_t", "op": "calendar.month", "params": { "t": 631152000 } },
+    {
+      "id": "calendar_navigate_month",
+      "op": "calendar.navigate.month",
+      "params": { "zodiac_window_index_from": 0, "direction": 1 }
+    },
+    {
+      "id": "calendar_navigate_year",
+      "op": "calendar.navigate.year",
+      "params": { "zodiac_window_index_from": 0, "direction": 1 }
+    },
+    { "id": "cosmology_live_empty", "op": "cosmology.live", "params": {} },
+    { "id": "cosmology_live_t", "op": "cosmology.live", "params": { "t": 631152000 } },
+    {
+      "id": "invalid_op_unresolved",
+      "op": "cosmology.invalid_test",
+      "params": {},
+      "expect_error": "UNRESOLVED_CONTRACT_STATE",
+      "expect_reason_code": "golden_key_miss"
+    }
+  ]
+}

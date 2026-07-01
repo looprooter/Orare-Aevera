@@ -1,7 +1,35 @@
 {
   "contract_version": "v1",
   "wasm_engine_version": "1.0.0",
-  "wasm_engine_sha256": "2dcef6646bb87ffa64c5ec5481971daf3b2a0a20e7bebd038547830c1f8f274d",
+  "wasm_engine_sha256": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7",
   "artifact": "assets/wasm/engine.wasm",
-  "entry_export": "engine_query"
+  "entry_export": "engine_query",
+  "golden_lookup_keys": [
+    "{\"op\":\"calendar.month\",\"params\":{\"zodiac_window_index\":162}}",
+    "{\"op\":\"calendar.navigate.month\",\"params\":{\"direction\":-1,\"zodiac_window_index\":162}}",
+    "{\"op\":\"calendar.navigate.month\",\"params\":{\"direction\":1,\"zodiac_window_index\":162}}",
+    "{\"op\":\"calendar.navigate.month\",\"params\":{\"zodiac_window_index\":162,\"direction\":-1}}",
+    "{\"op\":\"calendar.navigate.month\",\"params\":{\"zodiac_window_index\":162,\"direction\":1}}",
+    "{\"op\":\"calendar.navigate.year\",\"params\":{\"direction\":-1,\"zodiac_window_index\":162}}",
+    "{\"op\":\"calendar.navigate.year\",\"params\":{\"direction\":1,\"zodiac_window_index\":162}}",
+    "{\"op\":\"calendar.navigate.year\",\"params\":{\"zodiac_window_index\":162,\"direction\":-1}}",
+    "{\"op\":\"calendar.navigate.year\",\"params\":{\"zodiac_window_index\":162,\"direction\":1}}",
+    "{\"op\":\"calendar.now\",\"params\":{}}",
+    "{\"op\":\"calendar.registry\",\"params\":{}}",
+    "{\"op\":\"calendar.snapshot\",\"params\":{\"t\":426836510.9687}}",
+    "{\"op\":\"calendar.snapshot\",\"params\":{\"t\":631152000.0}}",
+    "{\"op\":\"calendar.snapshot\",\"params\":{\"t\":631152000}}",
+    "{\"op\":\"calendar.snapshot\",\"params\":{}}",
+    "{\"op\":\"calendar.zodiac\",\"params\":{\"t\":631152000.0}}",
+    "{\"op\":\"calendar.zodiac\",\"params\":{\"t\":631152000}}",
+    "{\"op\":\"cosmology.live\",\"params\":{\"t\":426836510.9687}}",
+    "{\"op\":\"cosmology.live\",\"params\":{\"t\":631152000.0}}",
+    "{\"op\":\"cosmology.live\",\"params\":{\"t\":631152000}}",
+    "{\"op\":\"cosmology.live\",\"params\":{}}",
+    "{\"op\":\"cosmology.metadata.fields\",\"params\":{}}",
+    "{\"op\":\"cosmology.state\",\"params\":{\"t\":631152000.0}}",
+    "{\"op\":\"cosmology.state\",\"params\":{\"t\":631152000}}",
+    "{\"op\":\"cosmology.state\",\"params\":{}}",
+    "{\"op\":\"health\",\"params\":{}}"
+  ]
 }

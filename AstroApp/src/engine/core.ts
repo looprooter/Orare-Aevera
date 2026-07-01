@@ -7,7 +7,7 @@ import type { EngineFacade } from "@/engine/types";
 
 let engineInstance: EngineFacade | null = null;
 
-/** Unified engine access — dev HTTP vs WASM-only production (Phase 26B). */
+/** Engine singleton — routes dev to Reference Python Transport; production to Active Runtime Transport (wasmMobileRuntime). */
 export function getEngine(): EngineFacade {
   if (!engineInstance) {
     const mode = getRuntimeMode();

@@ -1,3 +1,9 @@
+/**
+ * Reference Python Transport Layer — dev-only HTTP to FastAPI.
+ *
+ * Used only when EXPO_PUBLIC_RUNTIME_MODE=dev.
+ * NOT part of production/wasm/release runtime (Active Runtime Transport is WASM).
+ */
 import { isDevRuntime } from "@/config/runtimeMode";
 import type {
   EngineFacade,
@@ -5,20 +11,9 @@ import type {
   HealthResponse,
 } from "@/engine/types";
 import type { CalendarNowResponse } from "@/types/calendar";
-import type { CosmologyLiveResponse, ObservatoryPlatforms } from "@/types/cosmologyLive";
+import type { CosmologyLiveResponse } from "@/types/cosmologyLive";
 
 const FETCH_TIMEOUT_MS = 12_000;
-
-type CacheKey = "health" | "observatory" | "calendar" | "cosmologyLive";
-const memoryCache: Partial<Record<CacheKey, unknown>> = {};
-
-function cacheSet<T>(key: CacheKey, value: T): void {
-  memoryCache[key] = value;
-}
-
-export function getCachedResponse<T>(key: CacheKey): T | undefined {
-  return memoryCache[key] as T | undefined;
-}
 
 function devNetworkError(url: string, cause: unknown): string {
   const msg = cause instanceof Error ? cause.message : String(cause);
@@ -69,7 +64,6 @@ export class DevHttpTransport implements EngineTransport {
 }
 
 function getDevApiBaseUrl(): string {
-  // Local import — endpoints.ts throws in release mode by design.
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { getApiBaseUrl } = require("@/config/endpoints") as typeof import("@/config/endpoints");
   return getApiBaseUrl();
@@ -89,6 +83,8 @@ function opToPath(op: string, params: Record<string, unknown>): string {
       return "/health";
     case "cosmology.live":
       return `/cosmology/live${qs}`;
+    case "cosmology.state":
+      return `/state${qs}`;
     case "cosmology.metadata.fields":
       return "/cosmology/metadata/fields";
     case "calendar.now":
@@ -99,6 +95,8 @@ function opToPath(op: string, params: Record<string, unknown>): string {
       return "/calendar/registry";
     case "calendar.snapshot":
       return `/calendar/snapshot${qs}`;
+    case "calendar.zodiac":
+      return `/calendar/month${qs}`;
     case "calendar.navigate.month":
       return `/calendar/navigate/month${qs}`;
     case "calendar.navigate.year":
@@ -110,47 +108,21 @@ function opToPath(op: string, params: Record<string, unknown>): string {
   }
 }
 
+function passParams(t?: number): Record<string, unknown> {
+  return t !== undefined ? { t } : {};
+}
+
 export function createDevEngine(): EngineFacade {
   if (!isDevRuntime()) {
     throw new Error("createDevEngine() is dev-only");
   }
   const transport = new DevHttpTransport();
 
-  async function queryWithCache<T>(
-    cacheKey: CacheKey | null,
-    op: string,
-    params?: Record<string, unknown>,
-  ): Promise<T> {
-    try {
-      const result = await transport.query<T>(op, params);
-      if (cacheKey) cacheSet(cacheKey, result);
-      return result;
-    } catch (e) {
-      if (cacheKey) {
-        const cached = getCachedResponse<T>(cacheKey);
-        if (cached) return cached;
-      }
-      throw e;
-    }
-  }
-
   return {
-    getHealth: () => queryWithCache<HealthResponse>("health", "health"),
+    getHealth: () => transport.query<HealthResponse>("health"),
     getCosmologyLive: (t?) =>
-      queryWithCache<CosmologyLiveResponse>("cosmologyLive", "cosmology.live", {
-        ...(t !== undefined ? { t } : {}),
-      }),
-    getObservatory: async (t?) => {
-      const live = await queryWithCache<CosmologyLiveResponse>(
-        "cosmologyLive",
-        "cosmology.live",
-        t !== undefined ? { t } : {},
-      );
-      cacheSet("observatory", live.view_model.observatory);
-      return live.view_model.observatory;
-    },
-    getCalendar: () =>
-      queryWithCache<CalendarNowResponse>("calendar", "calendar.now"),
-    apiGet: (op, params) => transport.query(op, params),
+      transport.query<CosmologyLiveResponse>("cosmology.live", passParams(t)),
+    getCalendar: () => transport.query<CalendarNowResponse>("calendar.now"),
+    apiGet: (op, params) => transport.query(op, params ?? {}),
   };
 }

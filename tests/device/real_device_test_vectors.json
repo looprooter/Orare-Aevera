@@ -1,0 +1,13 @@
+{
+  "schema": "orae-real-device-vectors/v1",
+  "release_version": "1.0.0",
+  "description": "Phase 9 real-device vectors (wire format for WASM transport)",
+  "test_vectors": [
+    { "id": "calendar_now", "op": "calendar.now", "params": {} },
+    { "id": "cosmology_live_empty", "op": "cosmology.live", "params": {} },
+    { "id": "calendar_snapshot_t", "op": "calendar.snapshot", "params": { "t": 631152000 } },
+    { "id": "calendar_month_t", "op": "calendar.month", "params": { "t": 631152000 } },
+    { "id": "state_query_t", "op": "state.query", "params": { "t": 631152000 } },
+    { "id": "validation_snapshot_unresolved", "op": "validation.snapshot", "params": {} }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "orae-device-simulation-vectors/v1",
+  "release_version": "1.0.0",
+  "platforms": ["ios", "android", "desktop", "web"],
+  "test_vectors": [
+    { "id": "calendar_now", "op": "calendar.now", "params": {} },
+    { "id": "cosmology_live_empty", "op": "cosmology.live", "params": {} },
+    { "id": "calendar_snapshot_t", "op": "calendar.snapshot", "params": { "t": 631152000 } },
+    { "id": "cosmology_live_t", "op": "cosmology.live", "params": { "t": 631152000 } },
+    { "id": "uncertified_t", "op": "cosmology.live", "params": { "t": 631152001 } }
+  ]
+}

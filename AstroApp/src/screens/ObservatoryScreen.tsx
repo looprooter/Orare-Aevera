@@ -19,6 +19,12 @@ import {
 import { useFieldMetadata } from "@/hooks/useFieldMetadata";
 import { fetchFieldMetadataRegistry } from "@/lib/cosmicApi";
 import { aevaraFontSize } from "@/lib/presentation/aevaraPresentationContract";
+import {
+  guardEnginePresentation,
+  isUnresolvedContractError,
+  logUnresolvedDetails,
+  renderEmptyState,
+} from "@/lib/renderEmptyState";
 import { getCosmologyLive } from "@/engine/facade";
 import type { FieldMetadata } from "@/types/fieldMetadata";
 import type { ObservatoryPlatforms } from "@/types/cosmologyLive";
@@ -39,10 +45,17 @@ export default function ObservatoryScreen() {
     if (!isRefresh) setError(null);
     try {
       const data = await getCosmologyLive();
-      setPlatforms(data.view_model.observatory);
+      const observatory = guardEnginePresentation(data.view_model.observatory, null);
+      if (!observatory) {
+        throw new Error("Engine state unavailable");
+      }
+      setPlatforms(observatory);
       setError(null);
     } catch (e) {
       if (!isRefresh) setPlatforms(null);
+      if (isUnresolvedContractError(e)) {
+        logUnresolvedDetails(e.details);
+      }
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setLoading(false);
@@ -87,8 +100,8 @@ export default function ObservatoryScreen() {
 
         {error ? (
           <View style={styles.errorBox}>
-            <Text style={styles.errorTitle}>Backend not reachable</Text>
-            <Text style={styles.errorText}>{error}</Text>
+            <Text style={styles.errorTitle}>Observatory unavailable</Text>
+            <Text style={styles.errorText}>{renderEmptyState(error)}</Text>
             <Pressable style={styles.button} onPress={() => load(false)}>
               <Text style={styles.buttonText}>Retry</Text>
             </Pressable>

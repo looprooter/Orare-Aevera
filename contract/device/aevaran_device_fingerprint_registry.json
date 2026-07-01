@@ -1,0 +1,75 @@
+{
+  "schema": "orae-device-fingerprint-registry/v1",
+  "registry_version": "1.0.0",
+  "description": "Append-only forensic parity tracking \u2014 never used for runtime logic",
+  "entries": [
+    {
+      "platform": "ios",
+      "build_id": "simulated-ios-1.0.0",
+      "release_version": "1.0.0",
+      "wasm_bundle_hash": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7",
+      "certificate_hash": "26903723e728af98f0c08c47fb423dc666d4fd758d341ad98560ae79a466f3c6",
+      "vector_hashes": {
+        "calendar_now": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb",
+        "cosmology_live_empty": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb",
+        "calendar_snapshot_t": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb",
+        "calendar_month_t": "3e0c8653351f0c80432b7b4eae4f81b4df551d9e2d28ce00554c7f9275594a12",
+        "state_query_t": "3e0c8653351f0c80432b7b4eae4f81b4df551d9e2d28ce00554c7f9275594a12",
+        "validation_snapshot_unresolved": "3e0c8653351f0c80432b7b4eae4f81b4df551d9e2d28ce00554c7f9275594a12"
+      },
+      "entry_hash": "ca76097d6611a155f004c417ead88ea055504162a844b4442516180108712bfe",
+      "recorded_at": "2026-07-01T01:48:47+00:00"
+    },
+    {
+      "platform": "android",
+      "build_id": "simulated-android-1.0.0",
+      "release_version": "1.0.0",
+      "wasm_bundle_hash": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7",
+      "certificate_hash": "26903723e728af98f0c08c47fb423dc666d4fd758d341ad98560ae79a466f3c6",
+      "vector_hashes": {
+        "calendar_now": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb",
+        "cosmology_live_empty": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb",
+        "calendar_snapshot_t": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb",
+        "calendar_month_t": "3e0c8653351f0c80432b7b4eae4f81b4df551d9e2d28ce00554c7f9275594a12",
+        "state_query_t": "3e0c8653351f0c80432b7b4eae4f81b4df551d9e2d28ce00554c7f9275594a12",
+        "validation_snapshot_unresolved": "3e0c8653351f0c80432b7b4eae4f81b4df551d9e2d28ce00554c7f9275594a12"
+      },
+      "entry_hash": "c7c038d5865503e32b1dedeab5bcef2d216c003b47ea6be9a7b6e060065c0e50",
+      "recorded_at": "2026-07-01T01:48:47+00:00"
+    },
+    {
+      "platform": "desktop",
+      "build_id": "simulated-desktop-1.0.0",
+      "release_version": "1.0.0",
+      "wasm_bundle_hash": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7",
+      "certificate_hash": "26903723e728af98f0c08c47fb423dc666d4fd758d341ad98560ae79a466f3c6",
+      "vector_hashes": {
+        "calendar_now": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb",
+        "cosmology_live_empty": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb",
+        "calendar_snapshot_t": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb",
+        "calendar_month_t": "3e0c8653351f0c80432b7b4eae4f81b4df551d9e2d28ce00554c7f9275594a12",
+        "state_query_t": "3e0c8653351f0c80432b7b4eae4f81b4df551d9e2d28ce00554c7f9275594a12",
+        "validation_snapshot_unresolved": "3e0c8653351f0c80432b7b4eae4f81b4df551d9e2d28ce00554c7f9275594a12"
+      },
+      "entry_hash": "10c2d14e43093a626d7f282728324de2359c2c2e4380308c6dcc9ffee25fc1a3",
+      "recorded_at": "2026-07-01T01:48:47+00:00"
+    },
+    {
+      "platform": "web",
+      "build_id": "simulated-web-1.0.0",
+      "release_version": "1.0.0",
+      "wasm_bundle_hash": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7",
+      "certificate_hash": "26903723e728af98f0c08c47fb423dc666d4fd758d341ad98560ae79a466f3c6",
+      "vector_hashes": {
+        "calendar_now": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb",
+        "cosmology_live_empty": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb",
+        "calendar_snapshot_t": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb",
+        "calendar_month_t": "3e0c8653351f0c80432b7b4eae4f81b4df551d9e2d28ce00554c7f9275594a12",
+        "state_query_t": "3e0c8653351f0c80432b7b4eae4f81b4df551d9e2d28ce00554c7f9275594a12",
+        "validation_snapshot_unresolved": "3e0c8653351f0c80432b7b4eae4f81b4df551d9e2d28ce00554c7f9275594a12"
+      },
+      "entry_hash": "d1f644539c4754b49dc8c35586804d1e1fb5eb96510ce2719d75c3b2960789ce",
+      "recorded_at": "2026-07-01T01:48:47+00:00"
+    }
+  ]
+}

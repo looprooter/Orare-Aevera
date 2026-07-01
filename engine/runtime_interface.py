@@ -125,6 +125,8 @@ class EmbeddedEngineRuntime(EngineRuntime):
         return self._transport_path
 
     def query(self, input_json: dict[str, Any]) -> dict[str, Any]:
+        from engine.transport_trace import TransportTraceTimer, trace_transport_query
+
         operation = input_json.get("op")
         params = input_json.get("params") or {}
         if not operation or not isinstance(operation, str):
@@ -132,13 +134,24 @@ class EmbeddedEngineRuntime(EngineRuntime):
 
         assert_release_engine_purity()
         activate_engine_query_context()
+        timer = TransportTraceTimer()
+        envelope: dict[str, Any]
         try:
             result = dispatch(operation, params)
-            return success_response(operation=operation, result=result)
+            envelope = success_response(operation=operation, result=result)
         except Exception as exc:  # noqa: BLE001 — runtime boundary
-            return error_response(operation=operation, message=str(exc))
+            envelope = error_response(operation=operation, message=str(exc))
         finally:
             deactivate_engine_query_context()
+
+        trace_transport_query(
+            transport=self._transport_path,
+            op=operation,
+            params=params,
+            envelope=envelope,
+            dispatch_ms=timer.stop(),
+        )
+        return envelope
 
 
 class DevEngineRuntime(EmbeddedEngineRuntime):

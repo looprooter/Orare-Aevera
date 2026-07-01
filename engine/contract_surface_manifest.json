@@ -1,0 +1,50 @@
+{
+  "schema": "orae-contract-surface/v1",
+  "engine_contract_version": "v1",
+  "contract_operations": [
+    "calendar",
+    "calendar.month",
+    "calendar.navigate.month",
+    "calendar.navigate.year",
+    "calendar.now",
+    "calendar.registry",
+    "calendar.snapshot",
+    "calendar.zodiac",
+    "cosmology.live",
+    "cosmology.metadata.fields",
+    "cosmology.state",
+    "health",
+    "state.query",
+    "validation.snapshot"
+  ],
+  "ui_static_ops": [
+    "calendar.now",
+    "calendar.registry",
+    "calendar.snapshot",
+    "calendar.zodiac",
+    "cosmology.live",
+    "cosmology.metadata.fields",
+    "cosmology.state",
+    "health"
+  ],
+  "ui_derived_ops": [
+    "calendar.month",
+    "calendar.navigate.month",
+    "calendar.navigate.year",
+    "calendar.snapshot",
+    "cosmology.live"
+  ],
+  "ui_required_ops": [
+    "calendar.month",
+    "calendar.navigate.month",
+    "calendar.navigate.year",
+    "calendar.now",
+    "calendar.registry",
+    "calendar.snapshot",
+    "calendar.zodiac",
+    "cosmology.live",
+    "cosmology.metadata.fields",
+    "cosmology.state",
+    "health"
+  ]
+}

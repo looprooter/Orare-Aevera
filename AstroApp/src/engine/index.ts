@@ -5,4 +5,4 @@ export {
   getCalendarState,
   getZodiacState,
 } from "@/engine/cosmology";
-export { getCalendar, getObservatory } from "@/engine/calendar";
+export { getCalendar } from "@/engine/calendar";

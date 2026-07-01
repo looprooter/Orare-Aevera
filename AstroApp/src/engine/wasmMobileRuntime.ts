@@ -1,22 +1,31 @@
 /**
- * Mobile WASM engine runtime (Phase 25.C5).
- * RELEASE / WASM MODE ONLY — local bundled engine.wasm, no HTTP.
+ * WASM mobile runtime — Active Runtime Transport (Phase 25.C5).
+ *
+ * This module is part of the ACTIVE runtime chain.
+ * It is NOT a reference transport.
+ *
+ * It is the real entry into WASM execution for mobile/web/desktop shells.
+ *
+ * Chain: runtimeEntry.ts → wasmMobileRuntime.ts → wasmLoader.ts → wasmEngineCore.ts
  */
 
 import { isWasmRuntime } from "@/config/runtimeMode";
 import { assertOfflineMode, installOfflineFetchGuard } from "@/engine/offlineGuard";
 import { parseEngineResponse } from "@/engine/responseParse";
 import type { EngineFacade, EngineTransport } from "@/engine/types";
+import { debugLogWasmEngineResolve, resolveWasmEngine } from "@/engine/wasmEngine";
 import { callWasmEngine } from "@/engine/wasmLoader";
 import {
-  canonicalizeJson,
-  contractRequestJson,
-  normalizeContractInput,
   parseContractEnvelope,
   validateContractOutput,
 } from "@/shared/contractValidator";
+import {
+  UNRESOLVED_CONTRACT_STATE,
+  UnresolvedContractError,
+  logUnresolvedDetails,
+} from "@/lib/renderEmptyState";
 import type { CalendarNowResponse } from "@/types/calendar";
-import type { CosmologyLiveResponse, ObservatoryPlatforms } from "@/types/cosmologyLive";
+import type { CosmologyLiveResponse } from "@/types/cosmologyLive";
 
 export class WasmMobileTransport implements EngineTransport {
   async query<T>(op: string, params: Record<string, unknown> = {}): Promise<T> {
@@ -26,17 +35,30 @@ export class WasmMobileTransport implements EngineTransport {
     assertOfflineMode("wasmMobileRuntime");
     installOfflineFetchGuard();
 
-    const request = contractRequestJson(op, params);
-    const raw = await callWasmEngine(request);
+    debugLogWasmEngineResolve(op, params);
+    const raw = await resolveWasmEngine(op, params);
     const envelope = parseContractEnvelope<T>(raw);
+    debugLogWasmEngineResolve(op, params, {
+      status: envelope.status,
+      golden_key_hit: envelope.status === "ok",
+      error_details: envelope.error_details,
+    });
 
     if (envelope.status !== "ok") {
+      if (envelope.error === UNRESOLVED_CONTRACT_STATE && envelope.error_details) {
+        logUnresolvedDetails(envelope.error_details);
+        throw new UnresolvedContractError(envelope.error_details);
+      }
       throw new Error(envelope.error ?? "WASM engine query failed");
     }
 
     validateContractOutput(envelope);
     return envelope.result;
   }
+}
+
+function passParams(t?: number): Record<string, unknown> {
+  return t !== undefined ? { t } : {};
 }
 
 export function createWasmMobileEngine(): EngineFacade {
@@ -49,27 +71,18 @@ export function createWasmMobileEngine(): EngineFacade {
   return {
     getHealth: () => transport.query("health"),
     getCosmologyLive: (t?) =>
-      transport.query("cosmology.live", t !== undefined ? { t } : {}),
-    getObservatory: async (t?) => {
-      const live = await transport.query<CosmologyLiveResponse>(
-        "cosmology.live",
-        t !== undefined ? { t } : {},
-      );
-      return live.view_model.observatory as ObservatoryPlatforms;
-    },
+      transport.query<CosmologyLiveResponse>("cosmology.live", passParams(t)),
     getCalendar: () => transport.query<CalendarNowResponse>("calendar.now"),
-    apiGet: (op, params) => transport.query(op, params),
+    apiGet: (op, params) => transport.query(op, params ?? {}),
   };
 }
 
 /** Execute contract v1 input and return canonical envelope JSON (parity / tests). */
 export async function wasmMobileQueryRaw(input: Record<string, unknown>): Promise<string> {
-  const normalized = normalizeContractInput(input);
-  const canonicalIn = contractRequestJson(normalized.op, normalized.params);
-  const raw = await callWasmEngine(canonicalIn);
+  const raw = await callWasmEngine(JSON.stringify(input));
   const envelope = parseContractEnvelope(raw);
   validateContractOutput(envelope);
-  return canonicalizeJson(envelope);
+  return JSON.stringify(envelope);
 }
 
 /** Parse legacy bridge response for tests comparing against Python reference. */

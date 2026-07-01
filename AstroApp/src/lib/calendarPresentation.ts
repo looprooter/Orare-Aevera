@@ -1,5 +1,6 @@
 /** Presentation helpers — format CalendarQueryAPI month panels for display. */
 
+import { mayanAtomicSecondsToDate } from "@/core/time/systemClock";
 import type {
   CalendarDayCell,
   CalendarMonthPanel,
@@ -59,13 +60,6 @@ export function findNowDayCell(
     }
   }
   return null;
-}
-
-/** Mayan epoch anchor — matches COSMOLOGY.utils.constants.MAYAN_EPOCH (UTC). */
-const MAYAN_EPOCH_MS = Date.UTC(2012, 11, 21, 11, 11, 37, 0);
-
-export function mayanAtomicSecondsToDate(mayanAtomicS: number): Date {
-  return new Date(MAYAN_EPOCH_MS + mayanAtomicS * 1000);
 }
 
 /** UTC civil date from SI-day start (mayan_atomic_s on cell). */

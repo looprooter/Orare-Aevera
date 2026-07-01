@@ -1,0 +1,22 @@
+{
+  "schema": "orae-installer-runtime-contract/v1",
+  "installer_contract_version": "1.0.0",
+  "engine_contract_version": "v1",
+  "description": "Declarative installer specification model for CI and documentation alignment. Operations describe allowed installer-layer concerns at build time — not live app runtime boot.",
+  "allowed_operations": [
+    "load_distribution",
+    "verify_hashes",
+    "select_active_release",
+    "initialize_transport",
+    "execute_engine_query",
+    "render_ui"
+  ],
+  "forbidden_operations": [
+    "modify_engine_logic",
+    "modify_transport_logic",
+    "compute_cosmology",
+    "compute_calendar",
+    "resolve_time",
+    "generate_golden_data"
+  ]
+}

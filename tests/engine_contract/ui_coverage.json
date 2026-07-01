@@ -1,0 +1,27 @@
+{
+  "schema": "orae-ui-coverage/v1",
+  "description": "UI wire requests that WASM golden replay must cover (engine-derived at build time)",
+  "certified_t": 631152000,
+  "static_requests": [
+    { "id": "health", "op": "health", "params": {} },
+    { "id": "calendar_now", "op": "calendar.now", "params": {} },
+    { "id": "calendar_registry", "op": "calendar.registry", "params": {} },
+    { "id": "cosmology_metadata_fields", "op": "cosmology.metadata.fields", "params": {} },
+    { "id": "cosmology_live_empty", "op": "cosmology.live", "params": {} },
+    { "id": "cosmology_state_empty", "op": "cosmology.state", "params": {} },
+    { "id": "calendar_snapshot_empty", "op": "calendar.snapshot", "params": {} },
+    { "id": "cosmology_live_certified_t", "op": "cosmology.live", "params": { "t": 631152000 } },
+    { "id": "cosmology_state_certified_t", "op": "cosmology.state", "params": { "t": 631152000 } },
+    { "id": "calendar_snapshot_certified_t", "op": "calendar.snapshot", "params": { "t": 631152000 } },
+    { "id": "calendar_zodiac_certified_t", "op": "calendar.zodiac", "params": { "t": 631152000 } }
+  ],
+  "derived_from_calendar_now": [
+    { "id": "calendar_month_zw", "op": "calendar.month", "params_from": "zodiac_window_index" },
+    { "id": "calendar_snapshot_t", "op": "calendar.snapshot", "params": { "t_from": "mayan_atomic_s" } },
+    { "id": "cosmology_live_t", "op": "cosmology.live", "params": { "t_from": "mayan_atomic_s" } },
+    { "id": "navigate_month_fwd", "op": "calendar.navigate.month", "params": { "zodiac_window_index_from": "zodiac_window_index", "direction": 1 } },
+    { "id": "navigate_month_back", "op": "calendar.navigate.month", "params": { "zodiac_window_index_from": "zodiac_window_index", "direction": -1 } },
+    { "id": "navigate_year_fwd", "op": "calendar.navigate.year", "params": { "zodiac_window_index_from": "zodiac_window_index", "direction": 1 } },
+    { "id": "navigate_year_back", "op": "calendar.navigate.year", "params": { "zodiac_window_index_from": "zodiac_window_index", "direction": -1 } }
+  ]
+}

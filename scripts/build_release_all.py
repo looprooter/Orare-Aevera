@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """
-Phase 25.C7 — master release build orchestrator.
+Phase 25.C7 — master release build orchestrator (build-time orchestration only).
 
 Single entry point for full cross-platform installer production.
+Stages WASM, frontend, platform packages, and release tree — then invokes CI gate.
+
+This script does NOT define runtime boot or execution order.
+Runtime truth: runtimeEntry.ts → wasmMobileRuntime.ts → wasmLoader.ts → wasmEngineCore.ts
+Installer boot specification: AstroApp/src/platform/installerBoot.ts (declarative, not executed).
 """
 
 from __future__ import annotations

@@ -14,11 +14,6 @@ function assertNoHttpClientInOfflineMode(exportName: string): void {
   }
 }
 
-export async function getObservatory(t?: number) {
-  const { getEngine } = await import("@/engine/core");
-  return getEngine().getObservatory(t);
-}
-
 export async function getCalendar() {
   const { getEngine } = await import("@/engine/core");
   return getEngine().getCalendar();
@@ -45,10 +40,4 @@ export function getApiBaseUrl(): string {
     throw new Error("getApiBaseUrl() is dev-mode only");
   }
   return require("@/config/endpoints").getApiBaseUrl();
-}
-
-export async function getCachedResponse<T>(_key: string): Promise<T | undefined> {
-  assertNoHttpClientInOfflineMode("getCachedResponse");
-  const { getCachedResponse: devCache } = await import("@/engine/devTransport");
-  return devCache<T>(_key as "health");
 }

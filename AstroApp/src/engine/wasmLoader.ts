@@ -1,6 +1,9 @@
 /**
- * WASM engine loader (Phase 25.C5 / 26C P0).
- * Mobile native bundle + desktop/Tauri static export (assets/wasm/engine.wasm).
+ * WASM engine loader — Active Runtime Transport (Phase 25.C5 / 26C P0).
+ *
+ * Part of: runtimeEntry → wasmMobileRuntime → wasmLoader → wasmEngineCore → engine.wasm
+ *
+ * wasmManifest.json is build-time metadata; SHA integrity is validated at CI only, not at load.
  */
 
 import { Platform } from "react-native";

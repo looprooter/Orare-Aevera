@@ -1,6 +1,6 @@
 /**
- * Engine Contract v1 output validation (Phase 25.C5).
- * Shared by mobile WASM runtime and UI layers.
+ * Engine Contract v1 envelope parsing (transport layer only).
+ * Contract authority: engine/contract_v1.py
  */
 
 export type EngineContractEnvelope<T = unknown> = {
@@ -14,6 +14,13 @@ export type EngineContractEnvelope<T = unknown> = {
   };
   ok?: boolean;
   error?: string;
+  error_details?: {
+    op: string;
+    params: Record<string, unknown>;
+    reason_code: string;
+    missing_fields: string[];
+    wire_key?: string;
+  };
 };
 
 export class ContractValidationError extends Error {
@@ -23,6 +30,7 @@ export class ContractValidationError extends Error {
   }
 }
 
+/** Deserialize WASM/embedded transport bytes into envelope (no request normalization). */
 export function validateContractOutput(
   envelope: unknown,
 ): asserts envelope is EngineContractEnvelope {
@@ -58,65 +66,4 @@ export function parseContractEnvelope<T>(raw: string): EngineContractEnvelope<T>
   const parsed = JSON.parse(raw) as EngineContractEnvelope<T>;
   validateContractOutput(parsed);
   return parsed;
-}
-
-/** Compact canonical JSON for cross-runtime parity checks. */
-export function canonicalizeJson(value: unknown): string {
-  return JSON.stringify(normalizeValue(value));
-}
-
-function normalizeValue(value: unknown): unknown {
-  if (value === null || typeof value !== "object") {
-    return value;
-  }
-  if (Array.isArray(value)) {
-    return value.map(normalizeValue);
-  }
-  const obj = value as Record<string, unknown>;
-  const keys = Object.keys(obj).sort();
-  const out: Record<string, unknown> = {};
-  for (const key of keys) {
-    out[key] = normalizeValue(obj[key]);
-  }
-  return out;
-}
-
-export function contractRequestJson(
-  op: string,
-  params: Record<string, unknown> = {},
-): string {
-  return canonicalizeJson({ op, params });
-}
-
-/** Map Engine Contract v1 input to canonical bridge `{ op, params }`. */
-export function normalizeContractInput(
-  input: Record<string, unknown>,
-): { op: string; params: Record<string, unknown> } {
-  if (typeof input.operation === "string") {
-    let op = input.operation;
-    if (op === "state.query") {
-      op = "cosmology.state";
-    }
-    const params: Record<string, unknown> = {
-      ...(typeof input.context === "object" && input.context
-        ? (input.context as Record<string, unknown>)
-        : {}),
-    };
-    if (input.timestamp !== undefined && input.timestamp !== null) {
-      params.t = input.timestamp;
-    }
-    return { op, params };
-  }
-
-  if (typeof input.op === "string") {
-    return {
-      op: input.op,
-      params:
-        typeof input.params === "object" && input.params
-          ? (input.params as Record<string, unknown>)
-          : {},
-    };
-  }
-
-  throw new Error("Contract input must include operation or op");
 }

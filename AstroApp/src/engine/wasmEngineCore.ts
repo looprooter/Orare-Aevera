@@ -42,6 +42,12 @@ export async function instantiateWasmEngine(bytes: ArrayBuffer): Promise<WasmEng
   };
 }
 
+function readWasmOutputBuffer(instance: WasmEngineInstance, outLen: number): string {
+  const outPtr = instance.engineQueryOutputPtr();
+  const view = new Uint8Array(instance.memory.buffer);
+  return new TextDecoder().decode(view.slice(outPtr, outPtr + outLen));
+}
+
 export function executeWasmQuery(instance: WasmEngineInstance, input: string): string {
   const payload = new TextEncoder().encode(input);
   const inputPtr = WASM_INPUT_OFFSET;
@@ -58,7 +64,5 @@ export function executeWasmQuery(instance: WasmEngineInstance, input: string): s
     throw new Error("WASM engine_query returned empty output");
   }
 
-  const outPtr = instance.engineQueryOutputPtr();
-  const view = new Uint8Array(instance.memory.buffer);
-  return new TextDecoder().decode(view.slice(outPtr, outPtr + outLen));
+  return readWasmOutputBuffer(instance, outLen);
 }

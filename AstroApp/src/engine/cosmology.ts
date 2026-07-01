@@ -12,7 +12,7 @@ export async function getCosmologyLive(t?: number) {
   return getEngine().getCosmologyLive(t);
 }
 
-/** Primary calendar state (now or snapshot). */
+/** Primary calendar state — engine calendar.now or snapshot at *t*. */
 export async function getCalendarState(t?: number) {
   if (t === undefined) {
     return getEngine().getCalendar();

@@ -1,5 +1,5 @@
 import type { CalendarNowResponse } from "@/types/calendar";
-import type { CosmologyLiveResponse, ObservatoryPlatforms } from "@/types/cosmologyLive";
+import type { CosmologyLiveResponse } from "@/types/cosmologyLive";
 
 export type HealthResponse = {
   status: string;
@@ -22,7 +22,6 @@ export interface EngineTransport {
 
 export type EngineFacade = {
   getHealth(): Promise<HealthResponse>;
-  getObservatory(t?: number): Promise<ObservatoryPlatforms>;
   getCalendar(): Promise<CalendarNowResponse>;
   getCosmologyLive(t?: number): Promise<CosmologyLiveResponse>;
   apiGet<T>(op: string, params?: Record<string, unknown>): Promise<T>;

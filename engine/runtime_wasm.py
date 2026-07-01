@@ -148,14 +148,28 @@ class WasmEngineRuntime(EngineRuntime):
         return "wasm"
 
     def query(self, input_json: dict[str, Any]) -> dict[str, Any]:
+        from engine.transport_trace import TransportTraceTimer, trace_transport_query
+
         assert_wasm_engine_purity()
         assert_wasm_determinism()
         validated = validate_wasm_input(input_json)
         canonical_in = canonicalize_json(validated)
+        op = validated["op"]
+        params = validated.get("params") or {}
+        timer = TransportTraceTimer()
         try:
             canonical_out = wasm_call_engine(canonical_in)
             output = json.loads(canonical_out)
             validate_wasm_output(output)
+            golden_hit = output.get("status") == "ok"
+            trace_transport_query(
+                transport="wasm",
+                op=op,
+                params=params,
+                envelope=output,
+                dispatch_ms=timer.stop(),
+                golden_key_hit=golden_hit,
+            )
             return output
         except WasmEngineError as exc:
             if WASM_ARTIFACT_MISSING in str(exc):

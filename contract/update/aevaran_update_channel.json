@@ -1,0 +1,20 @@
+{
+  "schema": "orae-aevaran-update-channel/v1",
+  "update_channel_version": "1.0.0",
+  "engine_contract_version": "v1",
+  "release_model": "immutable_artifact_chain",
+  "update_strategy": "append_only_versions",
+  "allowed_operations": [
+    "add_release",
+    "validate_release",
+    "select_distribution",
+    "rollback_to_previous_release"
+  ],
+  "forbidden_operations": [
+    "modify_engine_logic",
+    "modify_contract_semantics",
+    "modify_golden_generation",
+    "modify_wasm_transport",
+    "modify_python_transport"
+  ]
+}
