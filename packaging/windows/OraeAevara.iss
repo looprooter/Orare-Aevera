@@ -71,6 +71,13 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 Filename: "{app}\{#MyAppExeName}"; Description: "Launch Orae Aevara now"; Flags: nowait postinstall skipifsilent unchecked
 Filename: "{app}\RELEASE_NOTES.md"; Description: "Open Release Notes"; Flags: postinstall shellexec skipifsilent unchecked
 
+[InstallDelete]
+; Remove stale Expo export bundles before upgrade (Inno ignoreversion leaves orphans).
+Type: files; Name: "{app}\frontend\dist\_expo\static\js\web\entry-*.js"
+Type: files; Name: "{app}\frontend\dist\_expo\static\js\web\empty-module-*.js"
+Type: files; Name: "{app}\frontend\dist\_expo\static\js\web\index-*.js"
+Type: files; Name: "{app}\frontend\dist\_expo\static\js\web\legacy-*.js"
+
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\logs"
 Type: filesandordirs; Name: "{app}\user"

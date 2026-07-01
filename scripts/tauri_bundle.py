@@ -310,18 +310,18 @@ def stage_desktop_tauri_tree(
     synchronize_package_wasm_metadata(out)
     assert_wasm_tree_matches_certified(out)
 
+    copy_provenance_into_release(
+        out,
+        dist_dir=dist_dir,
+        cargo_release_dir=tauri_cargo_release_dir(),
+    )
+
     staged_dist, staged_exe, staged_ter = resolve_staged_paths(out)
     assert_embedded_frontend_certified(
         dist_dir=staged_dist,
         exe_path=staged_exe,
         ter_file=staged_ter,
         package_tree=out,
-    )
-
-    copy_provenance_into_release(
-        out,
-        dist_dir=dist_dir,
-        cargo_release_dir=tauri_cargo_release_dir(),
     )
 
     (out / "OFFLINE_ONLY.flag").write_text(
