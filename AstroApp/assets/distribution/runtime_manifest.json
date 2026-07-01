@@ -1,0 +1,28 @@
+{
+  "distribution_version": "1.0.0",
+  "engine_contract_version": "v1",
+  "release_version": "1.0.0",
+  "platforms": {
+    "ios": {
+      "bundle_type": "expo",
+      "engine_mode": "WASM_TRANSPORT",
+      "entry": "AstroApp"
+    },
+    "android": {
+      "bundle_type": "expo",
+      "engine_mode": "WASM_TRANSPORT",
+      "entry": "AstroApp"
+    },
+    "desktop": {
+      "bundle_type": "tauri",
+      "engine_mode": "WASM_TRANSPORT",
+      "entry": "AstroApp"
+    },
+    "web": {
+      "bundle_type": "wasm",
+      "engine_mode": "WASM_TRANSPORT",
+      "entry": "AstroApp"
+    }
+  },
+  "wasm_bundle_hash": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7"
+}
