@@ -1,0 +1,62 @@
+{
+  "schema": "orae-device-validation-report/v1",
+  "platform": "reference",
+  "build_id": "reference-1.0.0",
+  "release_version": "1.0.0",
+  "wasm_bundle_hash": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7",
+  "certificate_hash": "26903723e728af98f0c08c47fb423dc666d4fd758d341ad98560ae79a466f3c6",
+  "captured_at": "2026-07-01T01:49:04.809Z",
+  "results": [
+    {
+      "id": "calendar_now",
+      "op": "calendar.now",
+      "params": {},
+      "status": "ok",
+      "envelope_hash": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb"
+    },
+    {
+      "id": "cosmology_live_empty",
+      "op": "cosmology.live",
+      "params": {},
+      "status": "ok",
+      "envelope_hash": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb"
+    },
+    {
+      "id": "calendar_snapshot_t",
+      "op": "calendar.snapshot",
+      "params": {
+        "t": 631152000
+      },
+      "status": "ok",
+      "envelope_hash": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb"
+    },
+    {
+      "id": "calendar_month_t",
+      "op": "calendar.month",
+      "params": {
+        "t": 631152000
+      },
+      "status": "error",
+      "error": "UNRESOLVED_CONTRACT_STATE",
+      "envelope_hash": "3e0c8653351f0c80432b7b4eae4f81b4df551d9e2d28ce00554c7f9275594a12"
+    },
+    {
+      "id": "state_query_t",
+      "op": "state.query",
+      "params": {
+        "t": 631152000
+      },
+      "status": "error",
+      "error": "UNRESOLVED_CONTRACT_STATE",
+      "envelope_hash": "3e0c8653351f0c80432b7b4eae4f81b4df551d9e2d28ce00554c7f9275594a12"
+    },
+    {
+      "id": "validation_snapshot_unresolved",
+      "op": "validation.snapshot",
+      "params": {},
+      "status": "error",
+      "error": "UNRESOLVED_CONTRACT_STATE",
+      "envelope_hash": "3e0c8653351f0c80432b7b4eae4f81b4df551d9e2d28ce00554c7f9275594a12"
+    }
+  ]
+}

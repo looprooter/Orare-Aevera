@@ -1,6 +1,6 @@
 {
   "schema": "orae-ui-coverage/v1",
-  "description": "UI wire requests that WASM golden replay must cover (engine-derived at build time)",
+  "description": "UI wire requests — calendar ops resolve via WASM artifact (Phase 10.6); cosmology/health via golden replay",
   "certified_t": 631152000,
   "static_requests": [
     { "id": "health", "op": "health", "params": {} },
@@ -13,9 +13,11 @@
     { "id": "cosmology_live_certified_t", "op": "cosmology.live", "params": { "t": 631152000 } },
     { "id": "cosmology_state_certified_t", "op": "cosmology.state", "params": { "t": 631152000 } },
     { "id": "calendar_snapshot_certified_t", "op": "calendar.snapshot", "params": { "t": 631152000 } },
+    { "id": "calendar_ast_certified_t", "op": "calendar.ast", "params": { "t": 631152000 } },
     { "id": "calendar_zodiac_certified_t", "op": "calendar.zodiac", "params": { "t": 631152000 } }
   ],
   "derived_from_calendar_now": [
+    { "id": "calendar_ast_t", "op": "calendar.ast", "params": { "t_from": "mayan_atomic_s" } },
     { "id": "calendar_month_zw", "op": "calendar.month", "params_from": "zodiac_window_index" },
     { "id": "calendar_snapshot_t", "op": "calendar.snapshot", "params": { "t_from": "mayan_atomic_s" } },
     { "id": "cosmology_live_t", "op": "cosmology.live", "params": { "t_from": "mayan_atomic_s" } },

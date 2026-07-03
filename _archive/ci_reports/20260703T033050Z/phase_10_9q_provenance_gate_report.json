@@ -1,0 +1,93 @@
+{
+  "checks": [
+    {
+      "check_id": "live_fpr_tree",
+      "evidence": {},
+      "message": "live dist tree matches FPR",
+      "status": "pass"
+    },
+    {
+      "check_id": "identity_vs_fpr",
+      "evidence": {
+        "entry": "entry-d62d3abced75d8ad92b451992079671b.js"
+      },
+      "message": "runtime_identity matches FPR entry_bundle",
+      "status": "pass"
+    },
+    {
+      "check_id": "html_index.html",
+      "evidence": {
+        "ref": "entry-d62d3abced75d8ad92b451992079671b.js"
+      },
+      "message": "index.html entry ref matches FPR",
+      "status": "pass"
+    },
+    {
+      "check_id": "html_calendar.html",
+      "evidence": {
+        "ref": "entry-d62d3abced75d8ad92b451992079671b.js"
+      },
+      "message": "calendar.html entry ref matches FPR",
+      "status": "pass"
+    },
+    {
+      "check_id": "html_observatory.html",
+      "evidence": {
+        "ref": "entry-d62d3abced75d8ad92b451992079671b.js"
+      },
+      "message": "observatory.html entry ref matches FPR",
+      "status": "pass"
+    },
+    {
+      "check_id": "frontend_hygiene",
+      "evidence": {},
+      "message": "single entry, canonical symbols, chunks present",
+      "status": "pass"
+    },
+    {
+      "check_id": "baked_entry_identity",
+      "evidence": {},
+      "message": "compiled entry JS matches FPR + runtime_identity",
+      "status": "pass"
+    },
+    {
+      "check_id": "tauri_embed",
+      "evidence": {
+        "embedded": "entry-d62d3abced75d8ad92b451992079671b.js"
+      },
+      "message": "Tauri binary embed matches FPR",
+      "status": "pass"
+    },
+    {
+      "check_id": "ter_parity",
+      "evidence": {},
+      "message": "TER matches FPR and tauri binary",
+      "status": "pass"
+    },
+    {
+      "check_id": "staging_byte_parity",
+      "evidence": {},
+      "message": "staging frontend/dist matches workspace",
+      "status": "pass"
+    },
+    {
+      "check_id": "provenance_gate",
+      "evidence": {
+        "entry_bundle": "entry-d62d3abced75d8ad92b451992079671b.js"
+      },
+      "message": "all certification artifacts agree",
+      "status": "pass"
+    }
+  ],
+  "hashes": {
+    "embedded_entry_bundle": "entry-d62d3abced75d8ad92b451992079671b.js",
+    "fpr_dist_tree_sha256": "a2daec60aec655637ef6f09de5163cf60d59e2f90843d2f85a8e6c5aa9d19b70",
+    "fpr_entry_bundle_sha256": "3d575ddff320f2a8782b868997977345f2902692e4d4f2ace37dbee212dae9a5",
+    "identity_frontend_bundle_sha256": "3d575ddff320f2a8782b868997977345f2902692e4d4f2ace37dbee212dae9a5",
+    "live_dist_tree_sha256": "a2daec60aec655637ef6f09de5163cf60d59e2f90843d2f85a8e6c5aa9d19b70",
+    "staging_frontend_dist_tree_sha256": "a2daec60aec655637ef6f09de5163cf60d59e2f90843d2f85a8e6c5aa9d19b70",
+    "tauri_binary_sha256": "bf7bb429d266e9f801e233165d9a3b967670ce2d02d22f77dd045ef7d99a946c"
+  },
+  "ok": true,
+  "schema": "orae-build-provenance-gate/v1"
+}

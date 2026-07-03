@@ -39,6 +39,13 @@ export default function RootLayout() {
               title: "Calendar",
             }}
           />
+          <Tabs.Screen
+            name="identity"
+            options={{
+              title: "Identity",
+              href: null,
+            }}
+          />
         </Tabs>
       </BackendProvider>
     </SafeAreaProvider>

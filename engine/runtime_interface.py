@@ -42,6 +42,7 @@ def _build_handlers() -> dict[str, Callable[[dict[str, Any]], Any]]:
         get_cosmology_state,
         get_health,
         get_zodiac_state,
+        get_ast_calendar_at,
         navigate_calendar_month,
         navigate_calendar_year,
     )
@@ -65,6 +66,7 @@ def _build_handlers() -> dict[str, Callable[[dict[str, Any]], Any]]:
         ),
         "calendar.registry": lambda _p: get_calendar_registry(),
         "calendar.zodiac": lambda p: get_zodiac_state(float(p["t"])),
+        "calendar.ast": lambda p: get_ast_calendar_at(_optional_float(p, "t")),
         "calendar.navigate.month": lambda p: navigate_calendar_month(
             int(p["zodiac_window_index"]),
             int(p["direction"]),

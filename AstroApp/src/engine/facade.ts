@@ -9,8 +9,7 @@ export async function getHealth() {
 }
 
 export async function getCosmologyLive(t?: number) {
-  const resolvedT = t ?? (await getCalendar()).mayan_atomic_s;
-  return queryEngine("cosmology.live", { t: resolvedT });
+  return queryEngine("cosmology.live", t !== undefined ? { t } : {});
 }
 
 export async function apiGet<T>(op: string, params?: Record<string, unknown>): Promise<T> {

@@ -1,28 +1,12 @@
 {
-  "contract_version": "v1",
-  "wasm_engine_version": "1.0.0",
-  "wasm_engine_sha256": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7",
   "artifact": "assets/wasm/engine.wasm",
+  "contract_version": "v1",
   "entry_export": "engine_query",
+  "frontend_dist_tree_sha256": "a2daec60aec655637ef6f09de5163cf60d59e2f90843d2f85a8e6c5aa9d19b70",
+  "frontend_entry_bundle": "entry-d62d3abced75d8ad92b451992079671b.js",
+  "frontend_entry_bundle_sha256": "f5a580fc85fbbd175ca5a513d16272b5b6187cdea0bd8974192392589ba29187",
   "golden_lookup_keys": [
-    "{\"op\":\"calendar.month\",\"params\":{\"zodiac_window_index\":162}}",
-    "{\"op\":\"calendar.navigate.month\",\"params\":{\"direction\":-1,\"zodiac_window_index\":162}}",
-    "{\"op\":\"calendar.navigate.month\",\"params\":{\"direction\":1,\"zodiac_window_index\":162}}",
-    "{\"op\":\"calendar.navigate.month\",\"params\":{\"zodiac_window_index\":162,\"direction\":-1}}",
-    "{\"op\":\"calendar.navigate.month\",\"params\":{\"zodiac_window_index\":162,\"direction\":1}}",
-    "{\"op\":\"calendar.navigate.year\",\"params\":{\"direction\":-1,\"zodiac_window_index\":162}}",
-    "{\"op\":\"calendar.navigate.year\",\"params\":{\"direction\":1,\"zodiac_window_index\":162}}",
-    "{\"op\":\"calendar.navigate.year\",\"params\":{\"zodiac_window_index\":162,\"direction\":-1}}",
-    "{\"op\":\"calendar.navigate.year\",\"params\":{\"zodiac_window_index\":162,\"direction\":1}}",
-    "{\"op\":\"calendar.now\",\"params\":{}}",
-    "{\"op\":\"calendar.registry\",\"params\":{}}",
-    "{\"op\":\"calendar.snapshot\",\"params\":{\"t\":426842118.965467}}",
-    "{\"op\":\"calendar.snapshot\",\"params\":{\"t\":631152000.0}}",
-    "{\"op\":\"calendar.snapshot\",\"params\":{\"t\":631152000}}",
-    "{\"op\":\"calendar.snapshot\",\"params\":{}}",
-    "{\"op\":\"calendar.zodiac\",\"params\":{\"t\":631152000.0}}",
-    "{\"op\":\"calendar.zodiac\",\"params\":{\"t\":631152000}}",
-    "{\"op\":\"cosmology.live\",\"params\":{\"t\":426842118.965467}}",
+    "{\"op\":\"cosmology.live\",\"params\":{\"t\":426878776.459962}}",
     "{\"op\":\"cosmology.live\",\"params\":{\"t\":631152000.0}}",
     "{\"op\":\"cosmology.live\",\"params\":{\"t\":631152000}}",
     "{\"op\":\"cosmology.live\",\"params\":{}}",
@@ -31,5 +15,7 @@
     "{\"op\":\"cosmology.state\",\"params\":{\"t\":631152000}}",
     "{\"op\":\"cosmology.state\",\"params\":{}}",
     "{\"op\":\"health\",\"params\":{}}"
-  ]
+  ],
+  "wasm_engine_sha256": "c12bb01b40b68a4aaea1c503abfa74bf607d9726c93c0d152f6dceaff391c9b7",
+  "wasm_engine_version": "1.0.0"
 }

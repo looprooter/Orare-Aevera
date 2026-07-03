@@ -1,0 +1,343 @@
+{
+  "active_build_scripts": [
+    "scripts/build_wasm_engine.py",
+    "scripts/stage_mobile_wasm.py",
+    "scripts/build_static_frontend.py",
+    "scripts/build_tauri_release.py",
+    "scripts/tauri_bundle.py"
+  ],
+  "by_classification": {
+    "legacy_v1_behavior": 12,
+    "required_production_build": 6
+  },
+  "mutation_path_count": 18,
+  "mutation_paths": [
+    {
+      "classification": "required_production_build",
+      "file": "scripts/build_wasm_engine.py",
+      "samples": [
+        {
+          "line": 39,
+          "snippet": "tmp.write_text(payload, encoding=\"utf-8\")"
+        },
+        {
+          "line": 40,
+          "snippet": "tmp.replace(GOLDEN_PATH)"
+        },
+        {
+          "line": 51,
+          "snippet": "manifest_path.write_text(json.dumps(payload, indent=2) + \"\\n\", encoding=\"utf-8\")"
+        },
+        {
+          "line": 104,
+          "snippet": "shutil.copy2(src, dst)"
+        },
+        {
+          "line": 139,
+          "snippet": "ENGINE_VERSION.write_text(text, encoding=\"utf-8\")"
+        }
+      ],
+      "targets": "dist/wasm/engine.wasm, wasm/golden",
+      "write_operations": 5
+    },
+    {
+      "classification": "required_production_build",
+      "file": "scripts/stage_mobile_wasm.py",
+      "samples": [
+        {
+          "line": 60,
+          "snippet": "shutil.copy2(SRC_WASM, DEST_WASM)"
+        },
+        {
+          "line": 82,
+          "snippet": "MANIFEST.write_text(json.dumps(manifest, indent=2) + \"\\n\", encoding=\"utf-8\")"
+        }
+      ],
+      "targets": "AstroApp/assets/wasm/",
+      "write_operations": 2
+    },
+    {
+      "classification": "required_production_build",
+      "file": "scripts/build_static_frontend.py",
+      "samples": [
+        {
+          "line": 117,
+          "snippet": "shutil.copy2(favicon_src, output_dir / \"favicon.ico\")"
+        },
+        {
+          "line": 175,
+          "snippet": "shutil.copy2(manifest_src, assets_root / \"wasmManifest.json\")"
+        }
+      ],
+      "targets": "frontend/dist/",
+      "write_operations": 2
+    },
+    {
+      "classification": "required_production_build",
+      "file": "scripts/tauri_bundle.py",
+      "samples": [
+        {
+          "line": 45,
+          "snippet": "if found and not found.replace(\"\\\\\", \"/\").startswith(\"/mnt/c/\"):"
+        },
+        {
+          "line": 136,
+          "snippet": "shutil.copy2(src, dest)"
+        },
+        {
+          "line": 141,
+          "snippet": "shutil.rmtree(dest)"
+        },
+        {
+          "line": 142,
+          "snippet": "shutil.copytree(src, dest)"
+        },
+        {
+          "line": 158,
+          "snippet": "shutil.rmtree(out)"
+        }
+      ],
+      "targets": "dist/desktop-tauri/",
+      "write_operations": 6
+    },
+    {
+      "classification": "required_production_build",
+      "file": "scripts/build_tauri_release.py",
+      "samples": [],
+      "targets": "dist/desktop-tauri/ (via tauri_bundle)",
+      "write_operations": 0
+    },
+    {
+      "classification": "required_production_build",
+      "file": "release/wasm_sync.py",
+      "samples": [
+        {
+          "line": 52,
+          "snippet": "shutil.copy2(certified_wasm_path(), dest)"
+        }
+      ],
+      "targets": "frontend/dist, staging wasm mirrors",
+      "write_operations": 1
+    },
+    {
+      "classification": "legacy_v1_behavior",
+      "file": "scripts/build_linux_release.py",
+      "samples": [],
+      "targets": "dist/linux/",
+      "write_operations": 0
+    },
+    {
+      "classification": "legacy_v1_behavior",
+      "file": "scripts/build_android_release.py",
+      "samples": [
+        {
+          "line": 158,
+          "snippet": "shutil.copy2(found_apk, apk_dest)"
+        },
+        {
+          "line": 163,
+          "snippet": "shutil.copy2(found_aab, aab_dest)"
+        },
+        {
+          "line": 169,
+          "snippet": "shutil.copy2(ASTRO_APP / \"assets\" / \"wasm\" / \"engine.wasm\", output_dir / \"engine.wasm\")"
+        },
+        {
+          "line": 170,
+          "snippet": "shutil.copy2(ASTRO_APP / \"assets\" / \"wasmManifest.json\", output_dir / \"wasmManifest.json\")"
+        }
+      ],
+      "targets": "dist/android/",
+      "write_operations": 4
+    },
+    {
+      "classification": "legacy_v1_behavior",
+      "file": "scripts/build_ios_release.py",
+      "samples": [
+        {
+          "line": 136,
+          "snippet": "shutil.copy2(found, ipa_dest)"
+        },
+        {
+          "line": 142,
+          "snippet": "shutil.copy2(ASTRO_APP / \"assets\" / \"wasm\" / \"engine.wasm\", output_dir / \"engine.wasm\")"
+        },
+        {
+          "line": 143,
+          "snippet": "shutil.copy2(ASTRO_APP / \"assets\" / \"wasmManifest.json\", output_dir / \"wasmManifest.json\")"
+        },
+        {
+          "line": 146,
+          "snippet": "pipeline_doc.write_text("
+        }
+      ],
+      "targets": "dist/ios/, AstroApp/assets copies",
+      "write_operations": 4
+    },
+    {
+      "classification": "legacy_v1_behavior",
+      "file": "scripts/stage_release_tree.py",
+      "samples": [
+        {
+          "line": 36,
+          "snippet": "shutil.rmtree(dest)"
+        },
+        {
+          "line": 37,
+          "snippet": "shutil.copytree(src, dest)"
+        },
+        {
+          "line": 39,
+          "snippet": "shutil.copy2(src, dest)"
+        },
+        {
+          "line": 48,
+          "snippet": "shutil.rmtree(root)"
+        },
+        {
+          "line": 53,
+          "snippet": "manifest_path.write_text("
+        }
+      ],
+      "targets": "dist/release/",
+      "write_operations": 8
+    },
+    {
+      "classification": "legacy_v1_behavior",
+      "file": "scripts/ci_release_gate.py",
+      "samples": [],
+      "targets": "dist/ci/ certification outputs",
+      "write_operations": 0
+    },
+    {
+      "classification": "legacy_v1_behavior",
+      "file": "release/manifest_builder.py",
+      "samples": [
+        {
+          "line": 90,
+          "snippet": "out.write_text("
+        }
+      ],
+      "targets": "dist/release_manifest.json",
+      "write_operations": 1
+    },
+    {
+      "classification": "legacy_v1_behavior",
+      "file": "scripts/build_aevaran_distribution.py",
+      "samples": [],
+      "targets": "dist/distribution/",
+      "write_operations": 0
+    },
+    {
+      "classification": "legacy_v1_behavior",
+      "file": "scripts/build_installer_manifests.py",
+      "samples": [
+        {
+          "line": 55,
+          "snippet": "\"built_at\": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),"
+        },
+        {
+          "line": 58,
+          "snippet": "path.write_text(json.dumps(manifest, indent=2) + \"\\n\", encoding=\"utf-8\")"
+        }
+      ],
+      "targets": "dist/installer/",
+      "write_operations": 2
+    },
+    {
+      "classification": "legacy_v1_behavior",
+      "file": "_archive/installer_pipeline_v1/scripts/build_windows_installer.py",
+      "samples": [
+        {
+          "line": 77,
+          "snippet": "shutil.rmtree(path)"
+        },
+        {
+          "line": 81,
+          "snippet": "shutil.rmtree(backup, ignore_errors=True)"
+        },
+        {
+          "line": 136,
+          "snippet": "shutil.copy2(release_notes, staging / \"RELEASE_NOTES.md\")"
+        },
+        {
+          "line": 266,
+          "snippet": "(output_dir / \"SHA256SUMS.txt\").write_text(\"\\n\".join(checksum_lines) + \"\\n\", encoding=\"utf-8\")"
+        }
+      ],
+      "targets": "dist/OraeAevara_staging, dist/windows/",
+      "write_operations": 4
+    },
+    {
+      "classification": "legacy_v1_behavior",
+      "file": "_archive/installer_pipeline_v1/release/frontend_provenance.py",
+      "samples": [
+        {
+          "line": 145,
+          "snippet": "out.write_text(json.dumps(record, indent=2, sort_keys=True) + \"\\n\", encoding=\"utf-8\")"
+        },
+        {
+          "line": 192,
+          "snippet": "out.write_text(json.dumps(record, indent=2, sort_keys=True) + \"\\n\", encoding=\"utf-8\")"
+        },
+        {
+          "line": 358,
+          "snippet": "dest.write_text(src.read_text(encoding=\"utf-8\"), encoding=\"utf-8\")"
+        }
+      ],
+      "targets": "frontend/dist/.orae-frontend-provenance.json",
+      "write_operations": 3
+    },
+    {
+      "classification": "legacy_v1_behavior",
+      "file": "_archive/installer_pipeline_v1/release/runtime_identity.py",
+      "samples": [
+        {
+          "line": 105,
+          "snippet": "MOBILE_RUNTIME_IDENTITY.write_text("
+        },
+        {
+          "line": 111,
+          "snippet": "dist_identity.write_text("
+        },
+        {
+          "line": 124,
+          "snippet": "(release_dir / RUNTIME_IDENTITY_FILENAME).write_text("
+        }
+      ],
+      "targets": "release/runtime_identity.json, frontend/dist/",
+      "write_operations": 3
+    },
+    {
+      "classification": "legacy_v1_behavior",
+      "file": "_archive/installer_pipeline_v1/release/install_manifest.py",
+      "samples": [
+        {
+          "line": 53,
+          "snippet": "\"timestamp\": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),"
+        },
+        {
+          "line": 77,
+          "snippet": "\"timestamp\": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),"
+        },
+        {
+          "line": 82,
+          "snippet": "path.write_text(payload, encoding=\"utf-8\")"
+        },
+        {
+          "line": 99,
+          "snippet": "root_manifest.write_text(payload, encoding=\"utf-8\")"
+        },
+        {
+          "line": 104,
+          "snippet": "dist_manifest.write_text(payload, encoding=\"utf-8\")"
+        }
+      ],
+      "targets": "install_manifest.json",
+      "write_operations": 5
+    }
+  ],
+  "note": "Retired V1 writers are archived; stubs at original paths raise InstallerPipelineV1RetiredError.",
+  "schema": "orae-artifact-mutation-audit/v1",
+  "timestamp": "2026-07-02T22:21:58+00:00"
+}

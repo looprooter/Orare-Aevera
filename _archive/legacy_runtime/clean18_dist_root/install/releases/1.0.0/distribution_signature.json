@@ -1,0 +1,8 @@
+{
+  "schema": "orae-distribution-signature/v1",
+  "signature_version": "1.0.0",
+  "distribution_hash": "9a83674097ea9d586e91c6fff5ba72cf1a93410fb91bb5086258c4cb654b6860",
+  "certificate_hash": "26903723e728af98f0c08c47fb423dc666d4fd758d341ad98560ae79a466f3c6",
+  "manifest_hash": "d9853819bf580324592db51bae8a3fd721f4be206e967637b5331bba11ef0402",
+  "signed_at": "2026-07-01T01:22:30+00:00"
+}

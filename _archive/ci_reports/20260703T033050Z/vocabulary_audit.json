@@ -1,0 +1,1749 @@
+{
+  "bleeding_risk": [
+    "release/wasm_sync.py uses 'certified' \u2014 V1 vocabulary in active minimal chain",
+    "frontend/dist/ still contains V1 sidecars from last pre-CLEAN-14 build",
+    "AstroApp/src/runtime/* still reads install_manifest.json at runtime",
+    "build_release_all.py name implies packaging though it is now build-only"
+  ],
+  "occurrences": [
+    {
+      "hit_count": 35,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/transport/aevaran_engine_transport_interface.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/wasmLoader.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/lib/frontendAuthorityMarker.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/aevaraState.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/runtimeEntry.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/runtimeIdentity.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/runtime/bootstrapTrace.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/screens/RuntimeIdentityScreen.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "release/constants.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_installer_update_manager.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_release_report.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/audit_shadow_references.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/ci_release_gate.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/contract_integrity.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/dry_run_github_release.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/github_release_publish.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/orae_aevara_launcher.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/real_device_validation_lib.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/repository_forensics.py",
+          "reason": ""
+        }
+      ],
+      "term": "certified"
+    },
+    {
+      "hit_count": 39,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/transport/aevaran_engine_transport_interface.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/installerBoot.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/runtimeIdentity.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/screens/RuntimeIdentityScreen.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_distribution_hardening_pipeline.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_store_deployment_gate.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_aevaran_distribution.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/ci_release_gate.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/distribution_lib.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/dry_run_github_release.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/generate_release_certification.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/github_release_publish.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/release_certification_lib.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/repository_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_14.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_16.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_release_certification.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_update_channel_gate.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/sign_distribution.py",
+          "reason": ""
+        }
+      ],
+      "term": "certification"
+    },
+    {
+      "hit_count": 25,
+      "hits": [
+        {
+          "classification": "KEEP",
+          "path": "AstroApp/src/platform/runtimeIdentity.ts",
+          "reason": ""
+        },
+        {
+          "classification": "KEEP",
+          "path": "AstroApp/src/runtime/bootstrapTrace.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "KEEP",
+          "path": "AstroApp/src/runtime/validateInstallation.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "release/wasm_copy.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_release_report.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/audit_shadow_references.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/ci_release_gate.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/fetch_barycentric_reference.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/fetch_drift_validation.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/fetch_reference_data.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/release_certification_lib.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/repository_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_10_9O_distribution_audit.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_13.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_14.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_16.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/tauri_bundle.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/verify_embedded_frontend.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_canonical_install.py",
+          "reason": ""
+        }
+      ],
+      "term": "provenance"
+    },
+    {
+      "hit_count": 10,
+      "hits": [
+        {
+          "classification": "KEEP",
+          "path": "AstroApp/src/platform/runtimeIdentity.ts",
+          "reason": ""
+        },
+        {
+          "classification": "KEEP",
+          "path": "AstroApp/src/runtime/bootstrapTrace.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/audit_shadow_references.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/repository_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_10_9O_distribution_audit.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_13.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_14.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_16.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_frontend_provenance.py",
+          "reason": ""
+        }
+      ],
+      "term": "runtime_identity"
+    },
+    {
+      "hit_count": 6,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/runtimeIdentity.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/screens/RuntimeIdentityScreen.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_10_9O_distribution_audit.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_14.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/tauri_bundle.py",
+          "reason": ""
+        }
+      ],
+      "term": "runtime identity"
+    },
+    {
+      "hit_count": 16,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/runtimeIdentity.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/runtime/bootstrapTrace.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/runtime/installRoot.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/runtime/validateInstallation.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/audit_shadow_references.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/ci_release_gate.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/release_certification_lib.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/repository_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_10_9O_distribution_audit.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_14.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/verify_embedded_frontend.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_canonical_install.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_embedded_frontend_cert.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_frontend_provenance.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_phase26d1_installer_seal.py",
+          "reason": ""
+        }
+      ],
+      "term": "FPR"
+    },
+    {
+      "hit_count": 10,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/runtimeIdentity.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/runtime/bootstrapTrace.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/runtime/validateInstallation.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/audit_shadow_references.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_14.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_16.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_embedded_frontend_cert.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_frontend_provenance.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_phase26d1_installer_seal.py",
+          "reason": ""
+        }
+      ],
+      "term": "frontend-provenance"
+    },
+    {
+      "hit_count": 28,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_rollback_manager.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/ci_release_gate.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/distribution_lib.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/github_release_publish.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/linux_package_common.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/orae_aevara_launcher.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_10_9H_installer_audit.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_14.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_16.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/sign_distribution.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/sync_version_registry.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/tauri_bundle.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/update_channel_lib.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/verify_distribution_integrity.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/verify_documentation_sync.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/verify_release_offline_seal.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/verify_release_toolchain.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/verify_update_channel_integrity.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/contract/test_distribution_seal.py",
+          "reason": ""
+        }
+      ],
+      "term": "seal"
+    },
+    {
+      "hit_count": 14,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/ci_release_gate.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/github_release_publish.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/linux_package_common.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/orae_aevara_launcher.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_10_9H_installer_audit.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/update_channel_lib.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/verify_release_toolchain.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/verify_update_channel_integrity.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_phase26d1_installer_seal.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_phase26d2_offline_seal.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_phase27d_sealed_build.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/runtime/offline_core.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/runtime/offline_helpers.py",
+          "reason": ""
+        }
+      ],
+      "term": "sealed"
+    },
+    {
+      "hit_count": 57,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/devTransport.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/hostEngineQuery.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/wasmEngineVersion.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/lib/calendarApi.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/lib/observatoryAstTime.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/lib/presentation/aevaraPresentationContract.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/screens/CalendarScreen.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/types/calendar.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_distribution_hardening_pipeline.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_release_report.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_store_deployment_gate.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_project.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/ci_release_gate.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/dry_run_github_release.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/golden_coverage.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/phase12_calendar_migration.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/record_device_fingerprint.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/repository_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_contract_frozen.py",
+          "reason": ""
+        }
+      ],
+      "term": "gate"
+    },
+    {
+      "hit_count": 63,
+      "hits": [
+        {
+          "classification": "KEEP",
+          "path": "AstroApp/src/engine/wasmLoader.ts",
+          "reason": ""
+        },
+        {
+          "classification": "KEEP",
+          "path": "AstroApp/src/platform/aevaraState.ts",
+          "reason": ""
+        },
+        {
+          "classification": "KEEP",
+          "path": "AstroApp/src/platform/runtimeEntry.ts",
+          "reason": ""
+        },
+        {
+          "classification": "KEEP",
+          "path": "AstroApp/src/platform/runtimeIdentity.ts",
+          "reason": ""
+        },
+        {
+          "classification": "KEEP",
+          "path": "AstroApp/src/runtime/bootstrapTrace.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "KEEP",
+          "path": "AstroApp/src/runtime/installRoot.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "KEEP",
+          "path": "AstroApp/src/runtime/validateInstallation.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "release/constants.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "release/hash_utils.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_distribution_hardening_pipeline.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_installer_update_manager.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/audit_shadow_references.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_aevaran_distribution.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_android_release.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_calendar_artifact.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_installer_manifests.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_ios_release.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_linux_flatpak.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_static_frontend.py",
+          "reason": ""
+        }
+      ],
+      "term": "manifest"
+    },
+    {
+      "hit_count": 42,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/config/uiContract.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/context/BackendProviderRelease.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/hostEngineQuery.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/offlineGuardCore.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/releaseGuard.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/responseParse.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/installerBoot.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/runtimeIdentity.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/runtime/bootstrapTrace.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/screens/RuntimeIdentityScreen.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/services/apiClient.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/shared/contractValidator.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "release/artifact_scan.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "release/wasm_copy.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_release_report.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/ci_release_gate.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/golden_coverage.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/orae_aevara_launcher.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/release_certification_lib.py",
+          "reason": ""
+        }
+      ],
+      "term": "embed"
+    },
+    {
+      "hit_count": 6,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_14.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_frontend_provenance.py",
+          "reason": ""
+        }
+      ],
+      "term": "rebake"
+    },
+    {
+      "hit_count": 36,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/context/BackendProviderDev.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/context/BackendProviderRelease.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/calendar.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/cosmology.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/devTransport.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/facade.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/hostEngineQuery.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/transport/wasmTransportCore.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/transport/wasmTransportNode.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/wasmEngine.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/wasmEngineCore.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/wasmLoader.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/wasmMobileRuntime.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/lib/calendarApi.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/lib/cosmicApi.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/lib/observatoryTemporalMetadata.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/installerBoot.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/runtimeIdentity.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/runtime/bootstrapTrace.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/runtime/installRoot.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        }
+      ],
+      "term": "sync"
+    },
+    {
+      "hit_count": 22,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/runtime/installRoot.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/archive_legacy_installs.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/audit_shadow_references.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_android_release.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_linux_appimage.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_linux_release.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_project.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/ci_release_gate.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/dry_run_github_release.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/linux_package_common.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/repository_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_10_9H_installer_audit.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_10_9O_distribution_audit.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_10_9f_validation.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_10_9g_validation.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_14.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_16.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/tauri_bundle.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/verify_android_offline_mode.py",
+          "reason": ""
+        }
+      ],
+      "term": "staging"
+    },
+    {
+      "hit_count": 48,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/offlineGuardCore.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/transport/aevaran_engine_transport_interface.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/transport/wasmTransportCore.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/transport/wasmTransportNode.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/wasmMobileRuntime.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/transports/android/engine_transport_android.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/transports/desktop/engine_transport_tauri.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/transports/ios/engine_transport_ios.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/transports/web/engine_transport_web.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_distribution_hardening_pipeline.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_release_report.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_store_deployment_gate.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/ci_release_gate.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/generate_phase12_1_audit.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/generate_release_certification.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/github_release_publish.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/parity_snapshot.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/record_device_fingerprint.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/release_certification_lib.py",
+          "reason": ""
+        }
+      ],
+      "term": "parity"
+    },
+    {
+      "hit_count": 57,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/aevaraState.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/installerBoot.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/runtimeEntry.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "release/v1_retired.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "release/wasm_copy.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/_finalize_frontend_dist.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_distribution_hardening_pipeline.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_installer_update_manager.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_rollback_manager.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/aevaran_store_deployment_gate.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_android_release.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_app_icon_ico.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_installer_manifests.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_ios_release.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_linux_appimage.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_linux_flatpak.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_linux_release.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_orae_aevara_exe.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/build_orae_aevara_package.py",
+          "reason": ""
+        }
+      ],
+      "term": "installer"
+    },
+    {
+      "hit_count": 182,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/app/_layout.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/app/index.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/components/CalendarAstHeader.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/components/CalendarCellView.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/components/CalendarDayInspector.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/components/CalendarMonthPanel.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/components/CalendarSelectorBox.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/components/PanelBox.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/components/metadata/FieldTooltipPanel.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/components/observatory/AstrologyPlatform.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/components/observatory/AstronomyFieldRow.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/components/observatory/AstronomyPlatform.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/components/observatory/MayanAtomicPanel.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/components/observatory/PlatformSelector.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/context/BackendProviderRelease.tsx",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/cosmology.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/devTransport.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/hostEngineQuery.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/offlineGuardCore.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/engine/transport/aevaran_engine_transport_interface.ts",
+          "reason": ""
+        }
+      ],
+      "term": "TER"
+    },
+    {
+      "hit_count": 6,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_14.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_frontend_provenance.py",
+          "reason": ""
+        }
+      ],
+      "term": "rebake"
+    },
+    {
+      "hit_count": 10,
+      "hits": [
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/platform/runtimeIdentity.ts",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/runtime/bootstrapTrace.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "AstroApp/src/runtime/validateInstallation.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/audit_shadow_references.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_14.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_16.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_embedded_frontend_cert.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_frontend_provenance.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_phase26d1_installer_seal.py",
+          "reason": ""
+        }
+      ],
+      "term": "orae-frontend-provenance"
+    },
+    {
+      "hit_count": 10,
+      "hits": [
+        {
+          "classification": "KEEP",
+          "path": "AstroApp/src/runtime/bootstrapTrace.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "KEEP",
+          "path": "AstroApp/src/runtime/installRoot.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "KEEP",
+          "path": "AstroApp/src/runtime/validateInstallation.ts",
+          "reason": "Runtime reader \u2014 TS unchanged; writers retired in CLEAN-14"
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/artifact_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/audit_shadow_references.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/repository_forensics.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_13.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_14.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "scripts/run_phase_clean_16.py",
+          "reason": ""
+        },
+        {
+          "classification": "UNKNOWN",
+          "path": "tests/release/test_canonical_install.py",
+          "reason": ""
+        }
+      ],
+      "term": "install_manifest"
+    }
+  ],
+  "schema": "orae-vocabulary-audit/v1",
+  "terms_scanned": 21,
+  "timestamp": "2026-07-03T03:12:09+00:00"
+}

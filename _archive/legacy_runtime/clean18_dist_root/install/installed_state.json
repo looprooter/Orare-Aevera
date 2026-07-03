@@ -1,0 +1,9 @@
+{
+  "schema": "orae-installed-state/v1",
+  "active_release": "1.0.0",
+  "installed_releases": [
+    "1.0.0"
+  ],
+  "selected_at": "2026-07-01T01:29:40+00:00",
+  "install_root": "dist\\install\\releases\\1.0.0"
+}

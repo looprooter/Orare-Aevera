@@ -7,7 +7,7 @@ ENGINE_IMPLEMENTATION_VERSION = "3.0.0"
 CERTIFIED_ARTIFACT_ID = "calendar_v1-1-1"
 
 WASM_ENGINE_VERSION = "1.0.0"
-WASM_ENGINE_SHA256: str | None = "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7"
+WASM_ENGINE_SHA256: str | None = "c12bb01b40b68a4aaea1c503abfa74bf607d9726c93c0d152f6dceaff391c9b7"
 
 PRODUCT_RELEASE_VERSION = "1.0.1"
 RELEASE_FROZEN = True
@@ -33,6 +33,7 @@ CONTRACT_OPERATIONS: frozenset[str] = frozenset(
         "calendar.month",
         "calendar.registry",
         "calendar.zodiac",
+        "calendar.ast",
         "cosmology.live",
         "cosmology.state",
         "state.query",  # alias → cosmology.state

@@ -46,7 +46,8 @@ class InstallerSealD1Tests(unittest.TestCase):
     def test_inno_installer_cleans_stale_expo_bundles_on_upgrade(self) -> None:
         iss = (ROOT / "packaging" / "windows" / "OraeAevara.iss").read_text(encoding="utf-8")
         self.assertIn("[InstallDelete]", iss)
-        self.assertIn("frontend\\dist\\_expo\\static\\js\\web\\entry-*.js", iss)
+        self.assertIn("frontend\\dist\\_expo\\static\\js\\web", iss)
+        self.assertIn("filesandordirs", iss)
 
     def test_verify_installer_seal_accepts_minimal_tree(self) -> None:
         import sys

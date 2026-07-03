@@ -89,6 +89,8 @@ function opToPath(op: string, params: Record<string, unknown>): string {
       return "/cosmology/metadata/fields";
     case "calendar.now":
       return "/calendar/now";
+    case "calendar.ast":
+      return `/calendar/ast${qs}`;
     case "calendar.month":
       return `/calendar/month${qs}`;
     case "calendar.registry":

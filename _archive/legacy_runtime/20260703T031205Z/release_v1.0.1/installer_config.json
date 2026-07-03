@@ -1,0 +1,14 @@
+{
+  "calendar_artifact_id": "calendar_v1-1-1",
+  "engine_contract_version": "v1",
+  "product_name": "Orae Aevara",
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "android",
+    "ios",
+    "desktop-tauri"
+  ],
+  "version": "1.0.1",
+  "wasm_engine_version": "1.0.0"
+}

@@ -1,0 +1,20 @@
+Orae Aevara — License and Copyright Notice
+==========================================
+
+Copyright (C) 2026 Orae Aevara Project. All rights reserved.
+
+Product: Orae Aevara v1.0.1
+Description: Aevaran Observatory and Calendar
+
+This software bundle includes Orae Aevara application runtime components,
+certified calendar artifacts, reference astronomical data, and third-party
+open-source libraries embedded in the Python runtime distribution.
+
+Third-party components retain their respective licenses. See the embedded
+Python site-packages directories for component license texts.
+
+Unless otherwise agreed in writing, this distribution is provided for use
+subject to the project distribution terms. Redistribution, modification, or
+reverse engineering may be restricted.
+
+For licensing inquiries, contact the Orae Aevara Project maintainers.

@@ -1,0 +1,696 @@
+{
+  "active": [
+    {
+      "kind": "canonical_runtime_chain",
+      "path": "AstroApp/src/context/BackendProviderRelease.tsx"
+    },
+    {
+      "kind": "canonical_runtime_chain",
+      "path": "AstroApp/src/runtime/installRoot.ts"
+    },
+    {
+      "kind": "canonical_runtime_chain",
+      "path": "AstroApp/src/runtime/bootstrapTrace.ts"
+    },
+    {
+      "kind": "canonical_runtime_chain",
+      "path": "AstroApp/src/runtime/validateInstallation.ts"
+    },
+    {
+      "kind": "canonical_runtime_chain",
+      "path": "AstroApp/src/lib/calendarApi.ts"
+    },
+    {
+      "kind": "canonical_runtime_chain",
+      "path": "AstroApp/src/platform/runtimeIdentity.ts"
+    },
+    {
+      "kind": "canonical_runtime_chain",
+      "path": "AstroApp/src/engine/wasmLoader.ts"
+    },
+    {
+      "category": "active",
+      "path": "AstroApp/src/components/CalendarAstHeader.tsx",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "active",
+      "path": "AstroApp/src/components/CalendarDayInspector.tsx",
+      "symbol": "formatAstDate"
+    },
+    {
+      "category": "active",
+      "path": "AstroApp/src/engine/devTransport.ts",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "active",
+      "path": "AstroApp/src/lib/calendarApi.ts",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "active",
+      "path": "AstroApp/src/lib/calendarApi.ts",
+      "symbol": "fetchAstCalendarAt"
+    },
+    {
+      "category": "active",
+      "path": "AstroApp/src/lib/calendarPresentation.ts",
+      "symbol": "formatAstDate"
+    },
+    {
+      "category": "active",
+      "path": "AstroApp/src/lib/frontendAuthorityMarker.ts",
+      "symbol": "fetchAstCalendarAt"
+    },
+    {
+      "category": "active",
+      "path": "AstroApp/src/platform/runtimeIdentity.ts",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "active",
+      "path": "AstroApp/src/platform/runtimeIdentity.ts",
+      "symbol": "fetchAstCalendarAt"
+    },
+    {
+      "category": "active",
+      "path": "AstroApp/src/screens/CalendarScreen.tsx",
+      "symbol": "fetchAstCalendarAt"
+    },
+    {
+      "category": "active",
+      "path": "release/frontend_bundle_hygiene.py",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "active",
+      "path": "release/frontend_bundle_hygiene.py",
+      "symbol": "fetchAstCalendarAt"
+    },
+    {
+      "category": "active",
+      "path": "scripts/audit_shadow_references.py",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "active",
+      "path": "scripts/audit_shadow_references.py",
+      "symbol": "fetchAstCalendarAt"
+    },
+    {
+      "category": "active",
+      "path": "scripts/run_phase_10_9O_distribution_audit.py",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "active",
+      "path": "scripts/run_phase_10_9O_distribution_audit.py",
+      "symbol": "fetchAstCalendarAt"
+    },
+    {
+      "certified": true,
+      "kind": "entry_bundle",
+      "path": "dist/desktop-tauri/frontend/dist/_expo/static/js/web/entry-225daf1e401dfce46ddf9409ac91b23d.js"
+    },
+    {
+      "certified": true,
+      "kind": "entry_bundle",
+      "path": "frontend/dist/_expo/static/js/web/entry-225daf1e401dfce46ddf9409ac91b23d.js"
+    },
+    {
+      "certified": true,
+      "kind": "wasm",
+      "path": "wasm/target/wasm32-unknown-unknown/release/orae_engine_wasm.wasm"
+    },
+    {
+      "certified": true,
+      "kind": "wasm",
+      "path": "wasm/target/wasm32-unknown-unknown/release/deps/orae_engine_wasm.wasm"
+    }
+  ],
+  "dead": [
+    {
+      "certified": false,
+      "kind": "entry_bundle",
+      "path": "frontend/dist_build/_expo/static/js/web/entry-50a210eb527d34996d4e2da42ccf81fc.js"
+    },
+    {
+      "certified": false,
+      "kind": "entry_bundle",
+      "path": "frontend/dist_build_verify/_expo/static/js/web/entry-5c79921df8352fc900b8103ac1074ff4.js"
+    },
+    {
+      "kind": "duplicate_frontend_export",
+      "path": "frontend/dist_build_verify",
+      "reason": "non-canonical dist_build tree"
+    },
+    {
+      "kind": "duplicate_frontend_export",
+      "path": "frontend/dist_build",
+      "reason": "non-canonical dist_build tree"
+    },
+    {
+      "kind": "build_log_artifact",
+      "path": "dist/build_tauri_verify.log",
+      "reason": "dist/*.log"
+    },
+    {
+      "kind": "build_log_artifact",
+      "path": "dist/sealed_build_dry_run.log",
+      "reason": "dist/*.log"
+    },
+    {
+      "kind": "build_log_artifact",
+      "path": "dist/sealed_build_final.log",
+      "reason": "dist/*.log"
+    },
+    {
+      "kind": "build_log_artifact",
+      "path": "dist/sealed_build_final2.log",
+      "reason": "dist/*.log"
+    },
+    {
+      "kind": "build_log_artifact",
+      "path": "dist/sealed_build_full_run.log",
+      "reason": "dist/*.log"
+    },
+    {
+      "kind": "build_log_artifact",
+      "path": "dist/sealed_build_retry.log",
+      "reason": "dist/*.log"
+    },
+    {
+      "kind": "build_log_artifact",
+      "path": "dist/_keys.txt",
+      "reason": "dist/_*.txt"
+    },
+    {
+      "kind": "build_log_artifact",
+      "path": "dist/_provenance_report.txt",
+      "reason": "dist/_*.txt"
+    },
+    {
+      "kind": "build_log_artifact",
+      "path": "dist/_tauri_build_log.txt",
+      "reason": "dist/_*.txt"
+    },
+    {
+      "kind": "build_log_artifact",
+      "path": "dist/_snap.json",
+      "reason": "dist/_*.json"
+    },
+    {
+      "kind": "build_log_artifact",
+      "path": "dist/_rustc_test.pdb",
+      "reason": "dist/_*.pdb"
+    },
+    {
+      "certified": false,
+      "kind": "orphan_wasm",
+      "path": "tauri/src-tauri/target/wasm32-unknown-unknown/release/orae_engine_wasm.wasm"
+    },
+    {
+      "certified": false,
+      "kind": "orphan_wasm",
+      "path": "tauri/src-tauri/target/wasm32-unknown-unknown/release/deps/orae_engine_wasm.wasm"
+    }
+  ],
+  "shadow": [
+    {
+      "category": "shadow",
+      "path": "api/server.py",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "shadow",
+      "path": "contract/freeze/contract.freeze.lock.json",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "shadow",
+      "path": "dist/ci/phase_10_9o_distribution_audit_report.json",
+      "symbol": "findNowDayCell"
+    },
+    {
+      "category": "shadow",
+      "path": "dist/ci/phase_10_9o_distribution_audit_report.json",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "shadow",
+      "path": "dist/ci/phase_10_9o_distribution_audit_report.json",
+      "symbol": "fetchAstCalendarAt"
+    },
+    {
+      "category": "shadow",
+      "path": "dist/ci/truth_map.json",
+      "symbol": "formatAstDate"
+    },
+    {
+      "category": "shadow",
+      "path": "dist/ci/truth_map.json",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "shadow",
+      "path": "dist/ci/truth_map.json",
+      "symbol": "fetchAstCalendarAt"
+    },
+    {
+      "category": "shadow",
+      "path": "dist/desktop-tauri/frontend/dist/_expo/static/js/web/entry-225daf1e401dfce46ddf9409ac91b23d.js",
+      "symbol": "formatAstDate"
+    },
+    {
+      "category": "shadow",
+      "path": "dist/desktop-tauri/frontend/dist/_expo/static/js/web/entry-225daf1e401dfce46ddf9409ac91b23d.js",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "shadow",
+      "path": "dist/desktop-tauri/frontend/dist/_expo/static/js/web/entry-225daf1e401dfce46ddf9409ac91b23d.js",
+      "symbol": "fetchAstCalendarAt"
+    },
+    {
+      "category": "shadow",
+      "path": "dist/release/v1.0.1/desktop-tauri/frontend/dist/_expo/static/js/web/entry-3887caaccccb661a9cd76cb80ad3e749.js",
+      "symbol": "findNowDayCell"
+    },
+    {
+      "category": "shadow",
+      "path": "dist/release/v1.0.1/desktop-tauri/frontend/dist/_expo/static/js/web/entry-3887caaccccb661a9cd76cb80ad3e749.js",
+      "symbol": "isCurrentDayCell"
+    },
+    {
+      "category": "shadow",
+      "path": "dist/release/v1.0.1/desktop-tauri/frontend/dist/_expo/static/js/web/entry-3887caaccccb661a9cd76cb80ad3e749.js",
+      "symbol": "formatAstDate"
+    },
+    {
+      "category": "shadow",
+      "path": "dist/wasm/golden_coverage_report.json",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "shadow",
+      "path": "engine/contract_surface_manifest.json",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "shadow",
+      "path": "engine/engine_version.py",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "shadow",
+      "path": "engine/runtime_interface.py",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "shadow",
+      "path": "engine/wasm_entry_contract.json",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "shadow",
+      "path": "frontend/dist/_expo/static/js/web/entry-225daf1e401dfce46ddf9409ac91b23d.js",
+      "symbol": "formatAstDate"
+    },
+    {
+      "category": "shadow",
+      "path": "frontend/dist/_expo/static/js/web/entry-225daf1e401dfce46ddf9409ac91b23d.js",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "shadow",
+      "path": "frontend/dist/_expo/static/js/web/entry-225daf1e401dfce46ddf9409ac91b23d.js",
+      "symbol": "fetchAstCalendarAt"
+    },
+    {
+      "category": "shadow",
+      "path": "frontend/dist_build/_expo/static/js/web/entry-50a210eb527d34996d4e2da42ccf81fc.js",
+      "symbol": "findNowDayCell"
+    },
+    {
+      "category": "shadow",
+      "path": "frontend/dist_build/_expo/static/js/web/entry-50a210eb527d34996d4e2da42ccf81fc.js",
+      "symbol": "isCurrentDayCell"
+    },
+    {
+      "category": "shadow",
+      "path": "frontend/dist_build/_expo/static/js/web/entry-50a210eb527d34996d4e2da42ccf81fc.js",
+      "symbol": "formatAstDate"
+    },
+    {
+      "category": "shadow",
+      "path": "frontend/dist_build_verify/_expo/static/js/web/entry-5c79921df8352fc900b8103ac1074ff4.js",
+      "symbol": "findNowDayCell"
+    },
+    {
+      "category": "shadow",
+      "path": "frontend/dist_build_verify/_expo/static/js/web/entry-5c79921df8352fc900b8103ac1074ff4.js",
+      "symbol": "isCurrentDayCell"
+    },
+    {
+      "category": "shadow",
+      "path": "frontend/dist_build_verify/_expo/static/js/web/entry-5c79921df8352fc900b8103ac1074ff4.js",
+      "symbol": "formatAstDate"
+    },
+    {
+      "category": "shadow",
+      "path": "legacy/docs/cosmology/COSMOLOGY_PHASE18A2_HYGIENE_AUDIT.md",
+      "symbol": "formatAstDate"
+    },
+    {
+      "category": "shadow",
+      "path": "release/frontend_bundle_hygiene.py",
+      "symbol": "findNowDayCell"
+    },
+    {
+      "category": "shadow",
+      "path": "release/frontend_bundle_hygiene.py",
+      "symbol": "isCurrentDayCell"
+    },
+    {
+      "category": "shadow",
+      "path": "scripts/audit_shadow_references.py",
+      "symbol": "findNowDayCell"
+    },
+    {
+      "category": "shadow",
+      "path": "scripts/audit_shadow_references.py",
+      "symbol": "isCurrentDayCell"
+    },
+    {
+      "category": "shadow",
+      "path": "scripts/audit_shadow_references.py",
+      "symbol": "formatAstDate"
+    },
+    {
+      "category": "shadow",
+      "path": "scripts/run_phase_10_9O_distribution_audit.py",
+      "symbol": "findNowDayCell"
+    },
+    {
+      "category": "shadow",
+      "path": "scripts/run_phase_10_9O_distribution_audit.py",
+      "symbol": "isCurrentDayCell"
+    },
+    {
+      "category": "shadow",
+      "path": "tests/engine_contract/ui_coverage.json",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "shadow",
+      "path": "tests/release/test_frontend_provenance.py",
+      "symbol": "calendar.ast"
+    },
+    {
+      "category": "shadow",
+      "path": "tests/release/test_frontend_provenance.py",
+      "symbol": "fetchAstCalendarAt"
+    },
+    {
+      "category": "shadow",
+      "path": "wasm/src/calendar_artifact.rs",
+      "symbol": "calendar.ast"
+    },
+    {
+      "kind": "wasm_build_artifact",
+      "path": "tauri/src-tauri/target/wasm32-unknown-unknown/release/orae_engine_wasm.d"
+    },
+    {
+      "kind": "wasm_build_artifact",
+      "path": "tauri/src-tauri/target/wasm32-unknown-unknown/release/deps/orae_engine_wasm.d"
+    },
+    {
+      "kind": "wasm_build_artifact",
+      "path": "wasm/target/debug/deps/orae_engine_wasm-278d5ea081dd8c93.d"
+    },
+    {
+      "kind": "wasm_build_artifact",
+      "path": "wasm/target/debug/deps/orae_engine_wasm-278d5ea081dd8c93.exe"
+    },
+    {
+      "kind": "wasm_build_artifact",
+      "path": "wasm/target/debug/deps/orae_engine_wasm-278d5ea081dd8c93.pdb"
+    },
+    {
+      "kind": "wasm_build_artifact",
+      "path": "wasm/target/debug/deps/orae_engine_wasm-675456ac6294dae1.d"
+    },
+    {
+      "kind": "wasm_build_artifact",
+      "path": "wasm/target/debug/deps/orae_engine_wasm-675456ac6294dae1.exe"
+    },
+    {
+      "kind": "wasm_build_artifact",
+      "path": "wasm/target/debug/deps/orae_engine_wasm-675456ac6294dae1.pdb"
+    },
+    {
+      "kind": "wasm_build_artifact",
+      "path": "wasm/target/debug/deps/orae_engine_wasm-67e6a58b621a3833.d"
+    },
+    {
+      "kind": "wasm_build_artifact",
+      "path": "wasm/target/debug/deps/orae_engine_wasm-67e6a58b621a3833.exe"
+    },
+    {
+      "kind": "wasm_build_artifact",
+      "path": "wasm/target/debug/deps/orae_engine_wasm-67e6a58b621a3833.pdb"
+    },
+    {
+      "kind": "wasm_build_artifact",
+      "path": "wasm/target/release/deps/orae_engine_wasm-cec6d2d07661cba8.d"
+    },
+    {
+      "kind": "wasm_build_artifact",
+      "path": "wasm/target/release/deps/orae_engine_wasm-cec6d2d07661cba8.exe"
+    },
+    {
+      "kind": "wasm_build_artifact",
+      "path": "wasm/target/release/deps/orae_engine_wasm-cec6d2d07661cba8.pdb"
+    },
+    {
+      "kind": "wasm_build_artifact",
+      "path": "wasm/target/wasm32-unknown-unknown/release/orae_engine_wasm.d"
+    },
+    {
+      "kind": "wasm_build_artifact",
+      "path": "wasm/target/wasm32-unknown-unknown/release/deps/orae_engine_wasm.d"
+    },
+    {
+      "kind": "non_canonical_install_tree",
+      "path": "dist/test_install_clean",
+      "reason": "archive candidate \u2014 not Program Files canonical root"
+    }
+  ],
+  "unknown": [
+    {
+      "category": "unknown",
+      "path": "AstroApp/src/context/BackendProviderRelease.tsx",
+      "symbol": "resolveInstallRoot"
+    },
+    {
+      "category": "unknown",
+      "path": "AstroApp/src/context/BackendProviderRelease.tsx",
+      "symbol": "validateInstallation"
+    },
+    {
+      "category": "unknown",
+      "path": "AstroApp/src/engine/wasmLoader.ts",
+      "symbol": "resolveInstallRoot"
+    },
+    {
+      "category": "unknown",
+      "path": "AstroApp/src/platform/runtimeIdentity.ts",
+      "symbol": "runtime_identity.json"
+    },
+    {
+      "category": "unknown",
+      "path": "AstroApp/src/runtime/bootstrapTrace.ts",
+      "symbol": "resolveInstallRoot"
+    },
+    {
+      "category": "unknown",
+      "path": "AstroApp/src/runtime/bootstrapTrace.ts",
+      "symbol": "validateInstallation"
+    },
+    {
+      "category": "unknown",
+      "path": "AstroApp/src/runtime/bootstrapTrace.ts",
+      "symbol": "install_manifest.json"
+    },
+    {
+      "category": "unknown",
+      "path": "AstroApp/src/runtime/bootstrapTrace.ts",
+      "symbol": "runtime_identity.json"
+    },
+    {
+      "category": "unknown",
+      "path": "AstroApp/src/runtime/installRoot.ts",
+      "symbol": "resolveInstallRoot"
+    },
+    {
+      "category": "unknown",
+      "path": "AstroApp/src/runtime/installRoot.ts",
+      "symbol": "install_manifest.json"
+    },
+    {
+      "category": "unknown",
+      "path": "AstroApp/src/runtime/validateInstallation.ts",
+      "symbol": "resolveInstallRoot"
+    },
+    {
+      "category": "unknown",
+      "path": "AstroApp/src/runtime/validateInstallation.ts",
+      "symbol": "validateInstallation"
+    },
+    {
+      "category": "unknown",
+      "path": "AstroApp/src/runtime/validateInstallation.ts",
+      "symbol": "install_manifest.json"
+    },
+    {
+      "category": "unknown",
+      "path": "dist/ci/cleanup_report.json",
+      "symbol": "validateInstallation"
+    },
+    {
+      "category": "unknown",
+      "path": "dist/ci/cleanup_report.json",
+      "symbol": "orae_engine_wasm"
+    },
+    {
+      "category": "unknown",
+      "path": "dist/ci/phase_10_9o_distribution_audit_report.json",
+      "symbol": "runtime_identity.json"
+    },
+    {
+      "category": "unknown",
+      "path": "dist/ci/truth_map.json",
+      "symbol": "findNowDayCell"
+    },
+    {
+      "category": "unknown",
+      "path": "dist/ci/truth_map.json",
+      "symbol": "isCurrentDayCell"
+    },
+    {
+      "category": "unknown",
+      "path": "dist/ci/truth_map.json",
+      "symbol": "resolveInstallRoot"
+    },
+    {
+      "category": "unknown",
+      "path": "dist/ci/truth_map.json",
+      "symbol": "validateInstallation"
+    },
+    {
+      "category": "unknown",
+      "path": "dist/ci/truth_map.json",
+      "symbol": "install_manifest.json"
+    },
+    {
+      "category": "unknown",
+      "path": "dist/ci/truth_map.json",
+      "symbol": "runtime_identity.json"
+    },
+    {
+      "category": "unknown",
+      "path": "dist/ci/truth_map.json",
+      "symbol": "orae_engine_wasm"
+    },
+    {
+      "category": "unknown",
+      "path": "packaging/windows/OraeAevara.iss",
+      "symbol": "install_manifest.json"
+    },
+    {
+      "category": "unknown",
+      "path": "release/build_provenance_gate.py",
+      "symbol": "runtime_identity.json"
+    },
+    {
+      "category": "unknown",
+      "path": "release/canonical_install.py",
+      "symbol": "install_manifest.json"
+    },
+    {
+      "category": "unknown",
+      "path": "release/frontend_bake_sync.py",
+      "symbol": "runtime_identity.json"
+    },
+    {
+      "category": "unknown",
+      "path": "release/frontend_provenance.py",
+      "symbol": "runtime_identity.json"
+    },
+    {
+      "category": "unknown",
+      "path": "release/installer_assets.py",
+      "symbol": "runtime_identity.json"
+    },
+    {
+      "category": "unknown",
+      "path": "release/install_manifest.py",
+      "symbol": "install_manifest.json"
+    },
+    {
+      "category": "unknown",
+      "path": "release/runtime_identity.py",
+      "symbol": "runtime_identity.json"
+    },
+    {
+      "category": "unknown",
+      "path": "scripts/audit_shadow_references.py",
+      "symbol": "resolveInstallRoot"
+    },
+    {
+      "category": "unknown",
+      "path": "scripts/audit_shadow_references.py",
+      "symbol": "validateInstallation"
+    },
+    {
+      "category": "unknown",
+      "path": "scripts/audit_shadow_references.py",
+      "symbol": "install_manifest.json"
+    },
+    {
+      "category": "unknown",
+      "path": "scripts/audit_shadow_references.py",
+      "symbol": "runtime_identity.json"
+    },
+    {
+      "category": "unknown",
+      "path": "scripts/audit_shadow_references.py",
+      "symbol": "orae_engine_wasm"
+    },
+    {
+      "category": "unknown",
+      "path": "scripts/build_wasm_engine.py",
+      "symbol": "orae_engine_wasm"
+    },
+    {
+      "category": "unknown",
+      "path": "scripts/build_windows_installer.py",
+      "symbol": "install_manifest.json"
+    },
+    {
+      "category": "unknown",
+      "path": "scripts/clean_runtime_state.py",
+      "symbol": "orae_engine_wasm"
+    },
+    {
+      "category": "unknown",
+      "path": "scripts/run_phase_10_9O_distribution_audit.py",
+      "symbol": "runtime_identity.json"
+    },
+    {
+      "kind": "entry_bundle",
+      "path": "dist/release/v1.0.1/desktop-tauri/frontend/dist/_expo/static/js/web/entry-3887caaccccb661a9cd76cb80ad3e749.js"
+    }
+  ]
+}

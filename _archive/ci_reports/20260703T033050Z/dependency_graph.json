@@ -1,0 +1,3051 @@
+{
+  "edges": [
+    {
+      "from": "scripts/_finalize_frontend_dist.py",
+      "kind": "import",
+      "to": "release/v1_retired.py"
+    },
+    {
+      "from": "scripts/aevaran_distribution_hardening_pipeline.py",
+      "kind": "import",
+      "to": "scripts/release_certification_lib.py"
+    },
+    {
+      "from": "scripts/aevaran_distribution_hardening_pipeline.py",
+      "kind": "import",
+      "to": "scripts/verify_release_certification.py"
+    },
+    {
+      "from": "scripts/aevaran_installer_update_manager.py",
+      "kind": "import",
+      "to": "scripts/update_channel_lib.py"
+    },
+    {
+      "from": "scripts/aevaran_installer_update_manager.py",
+      "kind": "import",
+      "to": "scripts/update_channel_lib.py"
+    },
+    {
+      "from": "scripts/aevaran_installer_update_manager.py",
+      "kind": "import",
+      "to": "scripts/update_channel_lib.py"
+    },
+    {
+      "from": "scripts/aevaran_installer_update_manager.py",
+      "kind": "import",
+      "to": "scripts/update_channel_lib.py"
+    },
+    {
+      "from": "scripts/aevaran_release_report.py",
+      "kind": "import",
+      "to": "scripts/contract_integrity.py"
+    },
+    {
+      "from": "scripts/aevaran_release_report.py",
+      "kind": "import",
+      "to": "scripts/parity_snapshot.py"
+    },
+    {
+      "from": "scripts/aevaran_release_report.py",
+      "kind": "import",
+      "to": "release/embedded_frontend_cert.py"
+    },
+    {
+      "from": "scripts/aevaran_release_report.py",
+      "kind": "import",
+      "to": "release/frontend_provenance.py"
+    },
+    {
+      "from": "scripts/aevaran_rollback_manager.py",
+      "kind": "import",
+      "to": "scripts/aevaran_installer_update_manager.py"
+    },
+    {
+      "from": "scripts/aevaran_rollback_manager.py",
+      "kind": "import",
+      "to": "scripts/update_channel_lib.py"
+    },
+    {
+      "from": "scripts/aevaran_rollback_manager.py",
+      "kind": "import",
+      "to": "scripts/update_channel_lib.py"
+    },
+    {
+      "from": "scripts/aevaran_store_deployment_gate.py",
+      "kind": "import",
+      "to": "scripts/release_certification_lib.py"
+    },
+    {
+      "from": "scripts/aevaran_store_deployment_gate.py",
+      "kind": "import",
+      "to": "scripts/verify_release_certification.py"
+    },
+    {
+      "from": "scripts/aevaran_store_deployment_gate.py",
+      "kind": "import",
+      "to": "scripts/real_device_validation_lib.py"
+    },
+    {
+      "from": "scripts/audit_shadow_references.py",
+      "kind": "import",
+      "to": "release/hash_utils.py"
+    },
+    {
+      "from": "scripts/build_aevaran_distribution.py",
+      "kind": "import",
+      "to": "scripts/distribution_lib.py"
+    },
+    {
+      "from": "scripts/build_android_release.py",
+      "kind": "import",
+      "to": "release/installer_assets.py"
+    },
+    {
+      "from": "scripts/build_android_release.py",
+      "kind": "import",
+      "to": "release/installer_config.py"
+    },
+    {
+      "from": "scripts/build_app_icon_ico.py",
+      "kind": "import",
+      "to": "release/v1_retired.py"
+    },
+    {
+      "from": "scripts/build_installer_manifests.py",
+      "kind": "import",
+      "to": "scripts/update_channel_lib.py"
+    },
+    {
+      "from": "scripts/build_ios_release.py",
+      "kind": "import",
+      "to": "release/installer_assets.py"
+    },
+    {
+      "from": "scripts/build_ios_release.py",
+      "kind": "import",
+      "to": "release/installer_config.py"
+    },
+    {
+      "from": "scripts/build_linux_appimage.py",
+      "kind": "import",
+      "to": "release/installer_config.py"
+    },
+    {
+      "from": "scripts/build_linux_flatpak.py",
+      "kind": "import",
+      "to": "release/installer_config.py"
+    },
+    {
+      "from": "scripts/build_linux_release.py",
+      "kind": "import",
+      "to": "release/installer_assets.py"
+    },
+    {
+      "from": "scripts/build_linux_release.py",
+      "kind": "import",
+      "to": "release/installer_config.py"
+    },
+    {
+      "from": "scripts/build_orae_aevara_exe.py",
+      "kind": "import",
+      "to": "release/v1_retired.py"
+    },
+    {
+      "from": "scripts/build_orae_aevara_package.py",
+      "kind": "import",
+      "to": "release/v1_retired.py"
+    },
+    {
+      "from": "scripts/build_static_frontend.py",
+      "kind": "import",
+      "to": "release/artifact_scan.py"
+    },
+    {
+      "from": "scripts/build_static_frontend.py",
+      "kind": "import",
+      "to": "release/frontend_export_lock.py"
+    },
+    {
+      "from": "scripts/build_static_frontend.py",
+      "kind": "import",
+      "to": "release/hash_utils.py"
+    },
+    {
+      "from": "scripts/build_static_frontend.py",
+      "kind": "import",
+      "to": "release/wasm_copy.py"
+    },
+    {
+      "from": "scripts/build_wasm_engine.py",
+      "kind": "import",
+      "to": "scripts/golden_coverage.py"
+    },
+    {
+      "from": "scripts/build_wasm_engine.py",
+      "kind": "import",
+      "to": "scripts/pack_wasm_calendar_artifact.py"
+    },
+    {
+      "from": "scripts/build_wasm_engine.py",
+      "kind": "import",
+      "to": "scripts/stage_mobile_wasm.py"
+    },
+    {
+      "from": "scripts/build_wasm_engine.py",
+      "kind": "import",
+      "to": "scripts/update_contract_freeze.py"
+    },
+    {
+      "from": "scripts/build_wasm_engine.py",
+      "kind": "import",
+      "to": "scripts/generate_aevara_state.py"
+    },
+    {
+      "from": "scripts/build_windows_installer.py",
+      "kind": "import",
+      "to": "release/v1_retired.py"
+    },
+    {
+      "from": "scripts/check_frontend_dist_lock.py",
+      "kind": "import",
+      "to": "release/frontend_export_lock.py"
+    },
+    {
+      "from": "scripts/ci_release_gate.py",
+      "kind": "import",
+      "to": "release/wasmtime_guard.py"
+    },
+    {
+      "from": "scripts/ci_release_gate.py",
+      "kind": "import",
+      "to": "release/frontend_provenance.py"
+    },
+    {
+      "from": "scripts/ci_release_gate.py",
+      "kind": "import",
+      "to": "release/installer_config.py"
+    },
+    {
+      "from": "scripts/ci_release_gate.py",
+      "kind": "import",
+      "to": "release/installer_seal.py"
+    },
+    {
+      "from": "scripts/ci_release_gate.py",
+      "kind": "import",
+      "to": "release/certification.py"
+    },
+    {
+      "from": "scripts/ci_release_gate.py",
+      "kind": "import",
+      "to": "release/gate_stages.py"
+    },
+    {
+      "from": "scripts/ci_release_gate.py",
+      "kind": "import",
+      "to": "release/offline_seal.py"
+    },
+    {
+      "from": "scripts/ci_release_gate.py",
+      "kind": "import",
+      "to": "release/wasmtime_guard.py"
+    },
+    {
+      "from": "scripts/ci_release_gate.py",
+      "kind": "import",
+      "to": "release/artifact_contract.py"
+    },
+    {
+      "from": "scripts/dry_run_github_release.py",
+      "kind": "import",
+      "to": "release/artifact_contract.py"
+    },
+    {
+      "from": "scripts/dry_run_github_release.py",
+      "kind": "import",
+      "to": "release/constants.py"
+    },
+    {
+      "from": "scripts/fetch_drift_validation.py",
+      "kind": "import",
+      "to": "scripts/fetch_reference_data.py"
+    },
+    {
+      "from": "scripts/frontend_release_purity.py",
+      "kind": "import",
+      "to": "release/artifact_scan.py"
+    },
+    {
+      "from": "scripts/generate_aevara_state.py",
+      "kind": "import",
+      "to": "release/aevara_state.py"
+    },
+    {
+      "from": "scripts/generate_release_certification.py",
+      "kind": "import",
+      "to": "scripts/release_certification_lib.py"
+    },
+    {
+      "from": "scripts/github_release_publish.py",
+      "kind": "import",
+      "to": "release/artifact_contract.py"
+    },
+    {
+      "from": "scripts/github_release_publish.py",
+      "kind": "import",
+      "to": "release/certification.py"
+    },
+    {
+      "from": "scripts/github_release_publish.py",
+      "kind": "import",
+      "to": "release/constants.py"
+    },
+    {
+      "from": "scripts/linux_package_common.py",
+      "kind": "import",
+      "to": "release/installer_seal.py"
+    },
+    {
+      "from": "scripts/packaged_launchers.py",
+      "kind": "import",
+      "to": "release/v1_retired.py"
+    },
+    {
+      "from": "scripts/parity_snapshot.py",
+      "kind": "import",
+      "to": "scripts/golden_coverage.py"
+    },
+    {
+      "from": "scripts/real_device_validation_lib.py",
+      "kind": "import",
+      "to": "scripts/update_channel_lib.py"
+    },
+    {
+      "from": "scripts/record_device_fingerprint.py",
+      "kind": "import",
+      "to": "scripts/real_device_validation_lib.py"
+    },
+    {
+      "from": "scripts/record_device_fingerprint.py",
+      "kind": "import",
+      "to": "scripts/real_device_validation_lib.py"
+    },
+    {
+      "from": "scripts/release_certification_lib.py",
+      "kind": "import",
+      "to": "scripts/golden_coverage.py"
+    },
+    {
+      "from": "scripts/release_certification_lib.py",
+      "kind": "import",
+      "to": "scripts/parity_snapshot.py"
+    },
+    {
+      "from": "scripts/release_certification_lib.py",
+      "kind": "import",
+      "to": "release/embedded_frontend_cert.py"
+    },
+    {
+      "from": "scripts/release_certification_lib.py",
+      "kind": "import",
+      "to": "release/frontend_provenance.py"
+    },
+    {
+      "from": "scripts/run_phase_10_9g_validation.py",
+      "kind": "import",
+      "to": "release/aevara_state.py"
+    },
+    {
+      "from": "scripts/run_phase_10_9g_validation.py",
+      "kind": "import",
+      "to": "scripts/contract_integrity.py"
+    },
+    {
+      "from": "scripts/run_phase_10_9O_distribution_audit.py",
+      "kind": "import",
+      "to": "release/embedded_frontend_cert.py"
+    },
+    {
+      "from": "scripts/run_phase_10_9O_distribution_audit.py",
+      "kind": "import",
+      "to": "release/frontend_bundle_hygiene.py"
+    },
+    {
+      "from": "scripts/run_phase_10_9O_distribution_audit.py",
+      "kind": "import",
+      "to": "release/frontend_provenance.py"
+    },
+    {
+      "from": "scripts/run_phase_10_9O_distribution_audit.py",
+      "kind": "import",
+      "to": "release/hash_utils.py"
+    },
+    {
+      "from": "scripts/run_phase_10_9O_distribution_audit.py",
+      "kind": "import",
+      "to": "release/runtime_identity.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_12_cleanup.py",
+      "kind": "import",
+      "to": "release/v1_retired.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "import",
+      "to": "release/v1_retired.py"
+    },
+    {
+      "from": "scripts/sign_distribution.py",
+      "kind": "import",
+      "to": "scripts/distribution_lib.py"
+    },
+    {
+      "from": "scripts/stage_release_tree.py",
+      "kind": "import",
+      "to": "release/artifact_signer.py"
+    },
+    {
+      "from": "scripts/stage_release_tree.py",
+      "kind": "import",
+      "to": "release/constants.py"
+    },
+    {
+      "from": "scripts/stage_release_tree.py",
+      "kind": "import",
+      "to": "release/installer_config.py"
+    },
+    {
+      "from": "scripts/stage_release_tree.py",
+      "kind": "import",
+      "to": "release/manifest_builder.py"
+    },
+    {
+      "from": "scripts/sync_version_registry.py",
+      "kind": "import",
+      "to": "scripts/update_channel_lib.py"
+    },
+    {
+      "from": "scripts/tauri_bundle.py",
+      "kind": "import",
+      "to": "release/wasm_copy.py"
+    },
+    {
+      "from": "scripts/tauri_bundle.py",
+      "kind": "import",
+      "to": "release/v1_retired.py"
+    },
+    {
+      "from": "scripts/update_contract_freeze.py",
+      "kind": "import",
+      "to": "scripts/contract_integrity.py"
+    },
+    {
+      "from": "scripts/validate_installation.py",
+      "kind": "import",
+      "to": "release/v1_retired.py"
+    },
+    {
+      "from": "scripts/validate_windows_installer_protocol.py",
+      "kind": "import",
+      "to": "release/v1_retired.py"
+    },
+    {
+      "from": "scripts/verify_android_offline_mode.py",
+      "kind": "import",
+      "to": "release/artifact_scan.py"
+    },
+    {
+      "from": "scripts/verify_contract_integrity.py",
+      "kind": "import",
+      "to": "scripts/contract_integrity.py"
+    },
+    {
+      "from": "scripts/verify_contract_parity.py",
+      "kind": "import",
+      "to": "scripts/golden_coverage.py"
+    },
+    {
+      "from": "scripts/verify_distribution_integrity.py",
+      "kind": "import",
+      "to": "scripts/distribution_lib.py"
+    },
+    {
+      "from": "scripts/verify_embedded_frontend.py",
+      "kind": "import",
+      "to": "release/embedded_frontend_cert.py"
+    },
+    {
+      "from": "scripts/verify_embedded_frontend.py",
+      "kind": "import",
+      "to": "release/frontend_provenance.py"
+    },
+    {
+      "from": "scripts/verify_embedded_frontend.py",
+      "kind": "import",
+      "to": "release/frontend_provenance.py"
+    },
+    {
+      "from": "scripts/verify_golden_reproducibility.py",
+      "kind": "import",
+      "to": "scripts/contract_integrity.py"
+    },
+    {
+      "from": "scripts/verify_golden_reproducibility.py",
+      "kind": "import",
+      "to": "scripts/golden_coverage.py"
+    },
+    {
+      "from": "scripts/verify_release_certification.py",
+      "kind": "import",
+      "to": "scripts/contract_integrity.py"
+    },
+    {
+      "from": "scripts/verify_release_certification.py",
+      "kind": "import",
+      "to": "scripts/golden_coverage.py"
+    },
+    {
+      "from": "scripts/verify_release_certification.py",
+      "kind": "import",
+      "to": "scripts/parity_snapshot.py"
+    },
+    {
+      "from": "scripts/verify_release_certification.py",
+      "kind": "import",
+      "to": "scripts/release_certification_lib.py"
+    },
+    {
+      "from": "scripts/verify_release_offline_seal.py",
+      "kind": "import",
+      "to": "release/certification.py"
+    },
+    {
+      "from": "scripts/verify_release_offline_seal.py",
+      "kind": "import",
+      "to": "release/gate_stages.py"
+    },
+    {
+      "from": "scripts/verify_release_offline_seal.py",
+      "kind": "import",
+      "to": "release/release_tree.py"
+    },
+    {
+      "from": "scripts/verify_release_offline_seal.py",
+      "kind": "import",
+      "to": "release/installer_seal.py"
+    },
+    {
+      "from": "scripts/verify_release_offline_seal.py",
+      "kind": "import",
+      "to": "release/reproducibility_verify.py"
+    },
+    {
+      "from": "scripts/verify_release_offline_seal.py",
+      "kind": "import",
+      "to": "release/installer_seal.py"
+    },
+    {
+      "from": "scripts/verify_release_offline_seal.py",
+      "kind": "import",
+      "to": "release/offline_seal.py"
+    },
+    {
+      "from": "scripts/verify_release_offline_seal.py",
+      "kind": "import",
+      "to": "release/reproducibility_verify.py"
+    },
+    {
+      "from": "scripts/verify_release_reproducibility.py",
+      "kind": "import",
+      "to": "release/constants.py"
+    },
+    {
+      "from": "scripts/verify_release_reproducibility.py",
+      "kind": "import",
+      "to": "release/reproducibility_verify.py"
+    },
+    {
+      "from": "scripts/verify_update_channel_integrity.py",
+      "kind": "import",
+      "to": "scripts/update_channel_lib.py"
+    },
+    {
+      "from": "release/__init__.py",
+      "kind": "import",
+      "to": "release/hash_utils.py"
+    },
+    {
+      "from": "release/wasm_copy.py",
+      "kind": "import",
+      "to": "release/constants.py"
+    },
+    {
+      "from": "release/wasm_copy.py",
+      "kind": "import",
+      "to": "release/hash_utils.py"
+    },
+    {
+      "from": "scripts/aevaran_distribution_hardening_pipeline.py",
+      "kind": "subprocess",
+      "to": "scripts/build_aevaran_distribution.py"
+    },
+    {
+      "from": "scripts/aevaran_distribution_hardening_pipeline.py",
+      "kind": "subprocess",
+      "to": "scripts/build_installer_manifests.py"
+    },
+    {
+      "from": "scripts/aevaran_distribution_hardening_pipeline.py",
+      "kind": "subprocess",
+      "to": "scripts/run_device_simulation_gate.py"
+    },
+    {
+      "from": "scripts/aevaran_distribution_hardening_pipeline.py",
+      "kind": "subprocess",
+      "to": "scripts/run_real_device_gate.py"
+    },
+    {
+      "from": "scripts/aevaran_release_report.py",
+      "kind": "subprocess",
+      "to": "scripts/wasm_transport_lint.py"
+    },
+    {
+      "from": "scripts/aevaran_release_report.py",
+      "kind": "subprocess",
+      "to": "scripts/convenience_drift_scan.py"
+    },
+    {
+      "from": "scripts/aevaran_release_report.py",
+      "kind": "subprocess",
+      "to": "scripts/verify_contract_integrity.py"
+    },
+    {
+      "from": "scripts/aevaran_release_report.py",
+      "kind": "subprocess",
+      "to": "scripts/verify_golden_reproducibility.py"
+    },
+    {
+      "from": "scripts/aevaran_release_report.py",
+      "kind": "subprocess",
+      "to": "scripts/verify_contract_parity.py"
+    },
+    {
+      "from": "scripts/artifact_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_wasm_engine.py"
+    },
+    {
+      "from": "scripts/artifact_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/stage_mobile_wasm.py"
+    },
+    {
+      "from": "scripts/artifact_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_static_frontend.py"
+    },
+    {
+      "from": "scripts/artifact_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_tauri_release.py"
+    },
+    {
+      "from": "scripts/artifact_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/tauri_bundle.py"
+    },
+    {
+      "from": "scripts/artifact_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_project.py"
+    },
+    {
+      "from": "scripts/artifact_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_wasm_engine.py"
+    },
+    {
+      "from": "scripts/artifact_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/stage_mobile_wasm.py"
+    },
+    {
+      "from": "scripts/orae_aevara_launcher.py",
+      "kind": "subprocess",
+      "to": "scripts/build_tauri_release.py"
+    },
+    {
+      "from": "scripts/regenerate_all_audits.py",
+      "kind": "subprocess",
+      "to": "scripts/generate_phase6_audit.py"
+    },
+    {
+      "from": "scripts/regenerate_all_audits.py",
+      "kind": "subprocess",
+      "to": "scripts/generate_phase7_audit.py"
+    },
+    {
+      "from": "scripts/regenerate_all_audits.py",
+      "kind": "subprocess",
+      "to": "scripts/generate_phase9_audit.py"
+    },
+    {
+      "from": "scripts/regenerate_all_audits.py",
+      "kind": "subprocess",
+      "to": "scripts/generate_phase10_audit.py"
+    },
+    {
+      "from": "scripts/regenerate_all_audits.py",
+      "kind": "subprocess",
+      "to": "scripts/generate_phase11_audit.py"
+    },
+    {
+      "from": "scripts/regenerate_all_audits.py",
+      "kind": "subprocess",
+      "to": "scripts/generate_phase12_audit.py"
+    },
+    {
+      "from": "scripts/regenerate_all_audits.py",
+      "kind": "subprocess",
+      "to": "scripts/generate_phase12_1_audit.py"
+    },
+    {
+      "from": "scripts/regenerate_all_audits.py",
+      "kind": "subprocess",
+      "to": "scripts/generate_phase12_2_audit.py"
+    },
+    {
+      "from": "scripts/regenerate_all_audits.py",
+      "kind": "subprocess",
+      "to": "scripts/generate_phase12_25_audit.py"
+    },
+    {
+      "from": "scripts/regenerate_all_audits.py",
+      "kind": "subprocess",
+      "to": "scripts/generate_phase12_3_audit.py"
+    },
+    {
+      "from": "scripts/regenerate_all_audits.py",
+      "kind": "subprocess",
+      "to": "scripts/generate_phase12_5_audit.py"
+    },
+    {
+      "from": "scripts/regenerate_all_audits.py",
+      "kind": "subprocess",
+      "to": "scripts/generate_cosmology_closure_audit.py"
+    },
+    {
+      "from": "scripts/repository_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_windows_installer.py"
+    },
+    {
+      "from": "scripts/repository_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_orae_aevara_package.py"
+    },
+    {
+      "from": "scripts/repository_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_orae_aevara_exe.py"
+    },
+    {
+      "from": "scripts/repository_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/tauri_bundle.py"
+    },
+    {
+      "from": "scripts/repository_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_installer_manifests.py"
+    },
+    {
+      "from": "scripts/repository_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_windows_installer.py"
+    },
+    {
+      "from": "scripts/repository_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_installer_manifests.py"
+    },
+    {
+      "from": "scripts/repository_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/distribution_lib.py"
+    },
+    {
+      "from": "scripts/repository_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_aevaran_distribution.py"
+    },
+    {
+      "from": "scripts/repository_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/stage_mobile_wasm.py"
+    },
+    {
+      "from": "scripts/repository_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_windows_installer.py"
+    },
+    {
+      "from": "scripts/repository_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/stage_mobile_wasm.py"
+    },
+    {
+      "from": "scripts/repository_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_static_frontend.py"
+    },
+    {
+      "from": "scripts/repository_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_tauri_release.py"
+    },
+    {
+      "from": "scripts/repository_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_orae_aevara_package.py"
+    },
+    {
+      "from": "scripts/repository_forensics.py",
+      "kind": "subprocess",
+      "to": "scripts/build_orae_aevara_exe.py"
+    },
+    {
+      "from": "scripts/run_contract_frozen.py",
+      "kind": "subprocess",
+      "to": "scripts/wasm_transport_lint.py"
+    },
+    {
+      "from": "scripts/run_contract_frozen.py",
+      "kind": "subprocess",
+      "to": "scripts/convenience_drift_scan.py"
+    },
+    {
+      "from": "scripts/run_contract_frozen.py",
+      "kind": "subprocess",
+      "to": "scripts/verify_contract_integrity.py"
+    },
+    {
+      "from": "scripts/run_contract_frozen.py",
+      "kind": "subprocess",
+      "to": "scripts/verify_golden_reproducibility.py"
+    },
+    {
+      "from": "scripts/run_contract_frozen.py",
+      "kind": "subprocess",
+      "to": "scripts/verify_contract_parity.py"
+    },
+    {
+      "from": "scripts/run_contract_frozen.py",
+      "kind": "subprocess",
+      "to": "scripts/parity_snapshot.py"
+    },
+    {
+      "from": "scripts/run_contract_frozen.py",
+      "kind": "subprocess",
+      "to": "scripts/generate_aevara_state.py"
+    },
+    {
+      "from": "scripts/run_contract_frozen.py",
+      "kind": "subprocess",
+      "to": "scripts/aevaran_release_report.py"
+    },
+    {
+      "from": "scripts/run_device_simulation_gate.py",
+      "kind": "subprocess",
+      "to": "scripts/installer_transport_lint.py"
+    },
+    {
+      "from": "scripts/run_device_simulation_gate.py",
+      "kind": "subprocess",
+      "to": "scripts/build_installer_manifests.py"
+    },
+    {
+      "from": "scripts/run_distribution_gate.py",
+      "kind": "subprocess",
+      "to": "scripts/build_aevaran_distribution.py"
+    },
+    {
+      "from": "scripts/run_distribution_gate.py",
+      "kind": "subprocess",
+      "to": "scripts/sign_distribution.py"
+    },
+    {
+      "from": "scripts/run_distribution_gate.py",
+      "kind": "subprocess",
+      "to": "scripts/verify_distribution_integrity.py"
+    },
+    {
+      "from": "scripts/run_phase_10_9f_validation.py",
+      "kind": "subprocess",
+      "to": "scripts/build_wasm_engine.py"
+    },
+    {
+      "from": "scripts/run_phase_10_9f_validation.py",
+      "kind": "subprocess",
+      "to": "scripts/validate_windows_installer_protocol.py"
+    },
+    {
+      "from": "scripts/run_phase_10_9g_validation.py",
+      "kind": "subprocess",
+      "to": "scripts/generate_aevara_state.py"
+    },
+    {
+      "from": "scripts/run_phase_10_9g_validation.py",
+      "kind": "subprocess",
+      "to": "scripts/update_contract_freeze.py"
+    },
+    {
+      "from": "scripts/run_phase_10_9g_validation.py",
+      "kind": "subprocess",
+      "to": "scripts/run_phase_10_9f_validation.py"
+    },
+    {
+      "from": "scripts/run_phase_10_9g_validation.py",
+      "kind": "subprocess",
+      "to": "scripts/generate_aevara_state.py"
+    },
+    {
+      "from": "scripts/run_phase_10_9g_validation.py",
+      "kind": "subprocess",
+      "to": "scripts/validate_windows_installer_protocol.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/build_wasm_engine.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/stage_mobile_wasm.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/build_static_frontend.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/build_tauri_release.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/tauri_bundle.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/build_wasm_engine.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/stage_mobile_wasm.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/build_static_frontend.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/tauri_bundle.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/build_tauri_release.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/build_linux_release.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/build_android_release.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/build_ios_release.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/stage_release_tree.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/ci_release_gate.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/build_aevaran_distribution.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_14.py",
+      "kind": "subprocess",
+      "to": "scripts/build_installer_manifests.py"
+    },
+    {
+      "from": "scripts/run_phase_clean_16.py",
+      "kind": "subprocess",
+      "to": "scripts/build_release_all.py"
+    },
+    {
+      "from": "scripts/run_release_certification.py",
+      "kind": "subprocess",
+      "to": "scripts/run_contract_frozen.py"
+    },
+    {
+      "from": "scripts/run_release_certification.py",
+      "kind": "subprocess",
+      "to": "scripts/generate_release_certification.py"
+    },
+    {
+      "from": "scripts/run_release_certification.py",
+      "kind": "subprocess",
+      "to": "scripts/verify_release_certification.py"
+    },
+    {
+      "from": "scripts/run_update_channel_gate.py",
+      "kind": "subprocess",
+      "to": "scripts/verify_release_certification.py"
+    },
+    {
+      "from": "scripts/run_update_channel_gate.py",
+      "kind": "subprocess",
+      "to": "scripts/verify_distribution_integrity.py"
+    },
+    {
+      "from": "scripts/run_update_channel_gate.py",
+      "kind": "subprocess",
+      "to": "scripts/sync_version_registry.py"
+    },
+    {
+      "from": "scripts/run_update_channel_gate.py",
+      "kind": "subprocess",
+      "to": "scripts/verify_update_channel_integrity.py"
+    },
+    {
+      "from": "scripts/run_update_channel_gate.py",
+      "kind": "subprocess",
+      "to": "scripts/run_contract_frozen.py"
+    },
+    {
+      "from": "scripts/verify_release_certification.py",
+      "kind": "subprocess",
+      "to": "scripts/verify_contract_integrity.py"
+    },
+    {
+      "from": "scripts/verify_release_certification.py",
+      "kind": "subprocess",
+      "to": "scripts/verify_contract_parity.py"
+    },
+    {
+      "from": "scripts/verify_release_certification.py",
+      "kind": "subprocess",
+      "to": "scripts/parity_snapshot.py"
+    },
+    {
+      "from": "scripts/build_windows_installer.py",
+      "kind": "pipeline_v1",
+      "to": "scripts/stage_mobile_wasm.py"
+    },
+    {
+      "from": "scripts/stage_mobile_wasm.py",
+      "kind": "pipeline_v1",
+      "to": "scripts/build_static_frontend.py"
+    },
+    {
+      "from": "scripts/build_static_frontend.py",
+      "kind": "pipeline_v1",
+      "to": "scripts/build_tauri_release.py"
+    },
+    {
+      "from": "scripts/build_tauri_release.py",
+      "kind": "pipeline_v1",
+      "to": "scripts/build_orae_aevara_package.py"
+    },
+    {
+      "from": "scripts/build_orae_aevara_package.py",
+      "kind": "pipeline_v1",
+      "to": "scripts/build_orae_aevara_exe.py"
+    },
+    {
+      "from": "scripts/build_orae_aevara_exe.py",
+      "kind": "pipeline_v1",
+      "to": "release/install_manifest.py"
+    },
+    {
+      "from": "release/install_manifest.py",
+      "kind": "pipeline_v1",
+      "to": "release/frontend_provenance.py"
+    },
+    {
+      "from": "release/frontend_provenance.py",
+      "kind": "pipeline_v1",
+      "to": "release/runtime_identity.py"
+    },
+    {
+      "from": "release/runtime_identity.py",
+      "kind": "pipeline_v1",
+      "to": "release/build_provenance_gate.py"
+    },
+    {
+      "from": "release/build_provenance_gate.py",
+      "kind": "pipeline_v1",
+      "to": "packaging/windows/OraeAevara.iss"
+    }
+  ],
+  "installer_pipeline_v1": [
+    "scripts/build_windows_installer.py",
+    "scripts/stage_mobile_wasm.py",
+    "scripts/build_static_frontend.py",
+    "scripts/build_tauri_release.py",
+    "scripts/build_orae_aevara_package.py",
+    "scripts/build_orae_aevara_exe.py",
+    "release/install_manifest.py",
+    "release/frontend_provenance.py",
+    "release/runtime_identity.py",
+    "release/build_provenance_gate.py",
+    "packaging/windows/OraeAevara.iss"
+  ],
+  "nodes": {
+    "packaging/windows/OraeAevara.iss": {
+      "kind": "pipeline",
+      "production": true,
+      "tooling_only": false
+    },
+    "release/__init__.py": {
+      "imports": [
+        "release.hash_utils"
+      ],
+      "kind": "release_module",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "release/artifact_scan.py": {
+      "imports": [
+        "__future__",
+        "re",
+        "dataclasses",
+        "pathlib",
+        "typing"
+      ],
+      "kind": "release_module",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "release/build_provenance_gate.py": {
+      "kind": "pipeline",
+      "production": true,
+      "tooling_only": false
+    },
+    "release/constants.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "re",
+        "pathlib"
+      ],
+      "kind": "release_module",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "release/frontend_export_lock.py": {
+      "imports": [
+        "__future__",
+        "os",
+        "re",
+        "shutil",
+        "subprocess",
+        "sys",
+        "dataclasses",
+        "pathlib",
+        "ctypes",
+        "ctypes",
+        "ctypes",
+        "ctypes",
+        "ctypes"
+      ],
+      "kind": "release_module",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "release/frontend_provenance.py": {
+      "kind": "pipeline",
+      "production": true,
+      "tooling_only": false
+    },
+    "release/hash_utils.py": {
+      "imports": [
+        "__future__",
+        "hashlib",
+        "pathlib"
+      ],
+      "kind": "release_module",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "release/install_manifest.py": {
+      "kind": "pipeline",
+      "production": true,
+      "tooling_only": false
+    },
+    "release/runtime_identity.py": {
+      "kind": "pipeline",
+      "production": true,
+      "tooling_only": false
+    },
+    "release/v1_retired.py": {
+      "imports": [
+        "__future__"
+      ],
+      "kind": "release_module",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "release/wasm_copy.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "shutil",
+        "pathlib",
+        "release.constants",
+        "release.hash_utils"
+      ],
+      "kind": "release_module",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/_finalize_frontend_dist.py": {
+      "imports": [
+        "__future__",
+        "sys",
+        "pathlib",
+        "release.v1_retired"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/aevaran_distribution_hardening_pipeline.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "subprocess",
+        "sys",
+        "pathlib",
+        "typing",
+        "scripts.release_certification_lib",
+        "scripts.verify_release_certification"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/aevaran_installer_update_manager.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "shutil",
+        "sys",
+        "pathlib",
+        "typing",
+        "scripts.update_channel_lib",
+        "scripts.update_channel_lib",
+        "scripts.update_channel_lib",
+        "scripts.update_channel_lib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/aevaran_release_report.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "subprocess",
+        "sys",
+        "datetime",
+        "pathlib",
+        "typing",
+        "scripts.contract_integrity",
+        "scripts.parity_snapshot",
+        "release.embedded_frontend_cert",
+        "release.frontend_provenance",
+        "argparse",
+        "tauri_bundle"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/aevaran_rollback_manager.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "sys",
+        "pathlib",
+        "scripts.aevaran_installer_update_manager",
+        "scripts.update_channel_lib",
+        "scripts.update_channel_lib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/aevaran_store_deployment_gate.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "subprocess",
+        "sys",
+        "pathlib",
+        "typing",
+        "scripts.release_certification_lib",
+        "scripts.verify_release_certification",
+        "scripts.real_device_validation_lib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/archive_legacy_installs.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "shutil",
+        "datetime",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/artifact_forensics.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "re",
+        "collections",
+        "dataclasses",
+        "datetime",
+        "pathlib",
+        "typing"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/audit_shadow_references.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "re",
+        "sys",
+        "dataclasses",
+        "pathlib",
+        "typing",
+        "release.hash_utils"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_aevaran_distribution.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "sys",
+        "pathlib",
+        "scripts.distribution_lib"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_android_release.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "re",
+        "shutil",
+        "subprocess",
+        "sys",
+        "pathlib",
+        "release.installer_assets",
+        "release.installer_config"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_app_icon_ico.py": {
+      "imports": [
+        "__future__",
+        "sys",
+        "pathlib",
+        "release.v1_retired"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_calendar_artifact.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "sys",
+        "pathlib",
+        "CALENDAR.models.artifacts",
+        "CALENDAR.models.artifacts.registry",
+        "CALENDAR.config.calendar_settings"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_installer_manifests.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "sys",
+        "datetime",
+        "pathlib",
+        "scripts.update_channel_lib"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_ios_release.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "re",
+        "shutil",
+        "subprocess",
+        "sys",
+        "pathlib",
+        "release.installer_assets",
+        "release.installer_config"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_linux_appimage.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "os",
+        "shutil",
+        "subprocess",
+        "sys",
+        "pathlib",
+        "linux_package_common",
+        "release.installer_config"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_linux_flatpak.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "shutil",
+        "subprocess",
+        "sys",
+        "pathlib",
+        "release.installer_config"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_linux_package.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "sys",
+        "pathlib",
+        "linux_package_common"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_linux_release.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "subprocess",
+        "sys",
+        "pathlib",
+        "release.installer_assets",
+        "release.installer_config"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_orae_aevara_exe.py": {
+      "imports": [
+        "__future__",
+        "sys",
+        "pathlib",
+        "release.v1_retired"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_orae_aevara_package.py": {
+      "imports": [
+        "__future__",
+        "sys",
+        "pathlib",
+        "release.v1_retired"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_project.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "subprocess",
+        "sys",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_release_all.py": {
+      "imports": [
+        "__future__",
+        "sys",
+        "pathlib",
+        "build_project"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_static_frontend.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "os",
+        "shutil",
+        "subprocess",
+        "sys",
+        "pathlib",
+        "release.artifact_scan",
+        "release.frontend_export_lock",
+        "release.hash_utils",
+        "release.wasm_copy"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_tauri_release.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "sys",
+        "pathlib",
+        "tauri_bundle"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_wasm_engine.py": {
+      "imports": [
+        "__future__",
+        "hashlib",
+        "json",
+        "os",
+        "re",
+        "shutil",
+        "subprocess",
+        "sys",
+        "pathlib",
+        "scripts.golden_coverage",
+        "scripts.pack_wasm_calendar_artifact",
+        "scripts.stage_mobile_wasm",
+        "importlib",
+        "engine.engine_version",
+        "scripts.update_contract_freeze",
+        "scripts.generate_aevara_state",
+        "argparse"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/build_windows_installer.py": {
+      "imports": [
+        "__future__",
+        "sys",
+        "pathlib",
+        "release.v1_retired"
+      ],
+      "kind": "script",
+      "production": true,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/check_frontend_dist_lock.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "sys",
+        "pathlib",
+        "release.frontend_export_lock"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/ci_release_gate.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "subprocess",
+        "sys",
+        "dataclasses",
+        "pathlib",
+        "release.wasmtime_guard",
+        "release.frontend_provenance",
+        "release.installer_config",
+        "release.installer_seal",
+        "tauri_bundle",
+        "release.certification",
+        "release.gate_stages",
+        "release.offline_seal",
+        "release.wasmtime_guard",
+        "release.artifact_contract"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/clean_runtime_state.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "glob",
+        "os",
+        "shutil",
+        "sys",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/contract_integrity.py": {
+      "imports": [
+        "__future__",
+        "hashlib",
+        "json",
+        "datetime",
+        "pathlib",
+        "typing",
+        "engine.engine_version",
+        "engine.engine_version",
+        "engine.engine_version",
+        "engine.engine_version"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/convenience_drift_scan.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "re",
+        "sys",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/diag_swas_v2.py": {
+      "imports": [
+        "CALENDAR.api",
+        "CALENDAR.swas_reconciler.week_builder",
+        "CALENDAR.swas_reconciler.v2_reconciler"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/distribution_lib.py": {
+      "imports": [
+        "__future__",
+        "hashlib",
+        "json",
+        "shutil",
+        "datetime",
+        "pathlib",
+        "typing"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/dry_run_github_release.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "platform",
+        "subprocess",
+        "sys",
+        "dataclasses",
+        "pathlib",
+        "release.artifact_contract",
+        "release.constants"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/fetch_barycentric_reference.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "re",
+        "ssl",
+        "urllib.parse",
+        "urllib.request",
+        "datetime",
+        "pathlib",
+        "DATA.paths"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/fetch_drift_validation.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "hashlib",
+        "json",
+        "shutil",
+        "datetime",
+        "pathlib",
+        "COSMOLOGY.reference.drift_epochs",
+        "DATA.paths",
+        "sys",
+        "scripts.fetch_reference_data"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/fetch_horizons_snapshot.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "urllib.parse",
+        "urllib.request",
+        "datetime",
+        "pathlib",
+        "DATA.paths"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/fetch_reference_data.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "os",
+        "re",
+        "ssl",
+        "urllib.parse",
+        "urllib.request",
+        "datetime",
+        "pathlib",
+        "typing",
+        "DATA.paths",
+        "datetime",
+        "datetime",
+        "COSMOLOGY.time.atomic_time",
+        "COSMOLOGY.time.j2000",
+        "hashlib",
+        "COSMOLOGY.reference.validation_manifest",
+        "hashlib",
+        "COSMOLOGY.reference.validation_manifest"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/frontend_release_purity.py": {
+      "imports": [
+        "__future__",
+        "dataclasses",
+        "pathlib",
+        "release.artifact_scan"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_aevara_state.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "sys",
+        "pathlib",
+        "release.aevara_state"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_cosmology_closure_audit.py": {
+      "imports": [
+        "__future__",
+        "COSMOLOGY.observatory.cosmology_closure_audit"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_event_graphs.py": {
+      "imports": [
+        "__future__",
+        "sys",
+        "pathlib",
+        "CALENDAR.events.graphs.generator",
+        "CALENDAR.events.graphs.horizon",
+        "CALENDAR.events.graphs.validate"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_orae_aevara_icon.py": {
+      "imports": [
+        "__future__",
+        "math",
+        "pathlib",
+        "numpy",
+        "PIL"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_phase10_audit.py": {
+      "imports": [
+        "__future__",
+        "COSMOLOGY.accuracy.barycentric_accuracy_history",
+        "COSMOLOGY.observatory.barycentric_validation"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_phase11_audit.py": {
+      "imports": [
+        "__future__",
+        "COSMOLOGY.accuracy.barycentric_stability",
+        "COSMOLOGY.accuracy.drift_audit",
+        "COSMOLOGY.accuracy.drift_curves",
+        "COSMOLOGY.accuracy.emb_error_audit",
+        "COSMOLOGY.accuracy.lunar_error_budget",
+        "COSMOLOGY.accuracy.phase11_history",
+        "COSMOLOGY.accuracy.scientific_validity",
+        "COSMOLOGY.reference.reproducibility",
+        "COSMOLOGY.reference.validation_manifest"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_phase12_1_audit.py": {
+      "imports": [
+        "__future__",
+        "COSMOLOGY.observatory.elp_parity"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_phase12_25_audit.py": {
+      "imports": [
+        "__future__",
+        "COSMOLOGY.observatory.elp_coordinate_lineage",
+        "COSMOLOGY.observatory.elp_documentation_trace",
+        "COSMOLOGY.observatory.elp_pq_audit",
+        "COSMOLOGY.observatory.elp_reference_frame_audit"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_phase12_2_audit.py": {
+      "imports": [
+        "__future__",
+        "COSMOLOGY.accuracy.elp_validity_window",
+        "COSMOLOGY.observatory.elp_correction_breakdown",
+        "COSMOLOGY.observatory.elp_golden_tests",
+        "COSMOLOGY.observatory.elp_transformation_ladder"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_phase12_3_audit.py": {
+      "imports": [
+        "__future__",
+        "COSMOLOGY.observatory.elp_closure_audit"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_phase12_5_audit.py": {
+      "imports": [
+        "__future__",
+        "COSMOLOGY.observatory.solar_accuracy_audit"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_phase12_audit.py": {
+      "imports": [
+        "__future__",
+        "COSMOLOGY.observatory.emb_validation",
+        "COSMOLOGY.observatory.lunar_comparison",
+        "COSMOLOGY.observatory.phase12_scientific_audit"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_phase6_audit.py": {
+      "imports": [
+        "__future__",
+        "COSMOLOGY.accuracy.error_budget",
+        "COSMOLOGY.accuracy.report",
+        "COSMOLOGY.reference.reproducibility",
+        "COSMOLOGY.stability.report"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_phase7_audit.py": {
+      "imports": [
+        "__future__",
+        "COSMOLOGY.accuracy.planetary_audit",
+        "COSMOLOGY.accuracy.report",
+        "COSMOLOGY.observatory.vector_validation"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_phase9_audit.py": {
+      "imports": [
+        "__future__",
+        "COSMOLOGY.accuracy.planetary_accuracy_history",
+        "COSMOLOGY.accuracy.planetary_audit",
+        "COSMOLOGY.accuracy.report",
+        "COSMOLOGY.accuracy.velocity_stability",
+        "COSMOLOGY.observatory.vector_validation",
+        "COSMOLOGY.reference.reproducibility",
+        "COSMOLOGY.reference.validation_manifest"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_release_certification.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "subprocess",
+        "sys",
+        "pathlib",
+        "scripts.release_certification_lib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/generate_tauri_icons.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "shutil",
+        "subprocess",
+        "sys",
+        "pathlib",
+        "PIL",
+        "PIL"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/github_release_publish.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "subprocess",
+        "sys",
+        "dataclasses",
+        "pathlib",
+        "release.artifact_contract",
+        "release.certification",
+        "release.constants"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/golden_coverage.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "pathlib",
+        "typing",
+        "engine.engine_version",
+        "engine.contract_v1",
+        "os",
+        "sys",
+        "engine.json_serializer",
+        "engine.runtime_interface",
+        "os",
+        "sys",
+        "engine.json_serializer",
+        "engine.runtime_interface"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/installer_transport_lint.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "re",
+        "sys",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/linux_package_common.py": {
+      "imports": [
+        "__future__",
+        "shutil",
+        "sys",
+        "pathlib",
+        "packaged_launchers",
+        "release.installer_seal",
+        "tauri_bundle",
+        "argparse"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/orae_aevara_launcher.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "os",
+        "shutil",
+        "signal",
+        "subprocess",
+        "sys",
+        "time",
+        "urllib.error",
+        "urllib.request",
+        "webbrowser",
+        "dataclasses",
+        "pathlib",
+        "typing",
+        "runtime_layout",
+        "tauri_bundle"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/pack_wasm_calendar_artifact.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "os",
+        "sys",
+        "pathlib",
+        "CALENDAR.provider.artifact_loader",
+        "engine.json_serializer",
+        "engine.runtime_interface"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/packaged_launchers.py": {
+      "imports": [
+        "__future__",
+        "sys",
+        "pathlib",
+        "release.v1_retired"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/parity_snapshot.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "os",
+        "sys",
+        "datetime",
+        "pathlib",
+        "typing",
+        "scripts.golden_coverage",
+        "engine.runtime_interface",
+        "engine.runtime_wasm",
+        "engine.json_serializer"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/parse_vsop87d_imcce.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "re",
+        "ssl",
+        "urllib.request",
+        "collections",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/phase12_calendar_migration.py": {
+      "imports": [
+        "__future__",
+        "re",
+        "shutil",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/phase12_write_shims.py": {
+      "imports": [
+        "__future__",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/promote_calendar_artifact.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "sys",
+        "pathlib",
+        "CALENDAR.models.artifacts.registry"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/real_device_validation_lib.py": {
+      "imports": [
+        "__future__",
+        "hashlib",
+        "json",
+        "datetime",
+        "pathlib",
+        "typing",
+        "engine.wasm_bridge",
+        "scripts.update_channel_lib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/record_device_fingerprint.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "sys",
+        "pathlib",
+        "scripts.real_device_validation_lib",
+        "scripts.real_device_validation_lib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/refresh_artifact_purity_bundle.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "sys",
+        "pathlib",
+        "CALENDAR.config.calendar_settings",
+        "CALENDAR.models.artifacts"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/regenerate_all_audits.py": {
+      "imports": [
+        "__future__",
+        "subprocess",
+        "sys",
+        "COSMOLOGY.reference.validation_manifest"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/release_certification_lib.py": {
+      "imports": [
+        "__future__",
+        "hashlib",
+        "json",
+        "subprocess",
+        "datetime",
+        "pathlib",
+        "typing",
+        "sys",
+        "scripts.golden_coverage",
+        "sys",
+        "scripts.parity_snapshot",
+        "sys",
+        "release.embedded_frontend_cert",
+        "release.frontend_provenance",
+        "tauri_bundle"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/repository_forensics.py": {
+      "imports": [
+        "__future__",
+        "ast",
+        "json",
+        "re",
+        "sys",
+        "collections",
+        "dataclasses",
+        "datetime",
+        "pathlib",
+        "typing"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_contract_frozen.py": {
+      "imports": [
+        "__future__",
+        "subprocess",
+        "sys",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_device_simulation_gate.py": {
+      "imports": [
+        "__future__",
+        "subprocess",
+        "sys",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_distribution_gate.py": {
+      "imports": [
+        "__future__",
+        "subprocess",
+        "sys",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_phase11_12_audit.py": {
+      "imports": [
+        "__future__",
+        "pathlib",
+        "CALENDAR.api",
+        "CALENDAR.validation.phase11_12_lunar_phase_interval_audit"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_phase11_14_audit.py": {
+      "imports": [
+        "__future__",
+        "pathlib",
+        "CALENDAR.api",
+        "CALENDAR._archive.phase11_forensics.phase11_14_swas_reconciliation_audit"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_phase11_15_audit.py": {
+      "imports": [
+        "__future__",
+        "pathlib",
+        "sys",
+        "CALENDAR.api",
+        "CALENDAR._archive.phase11_forensics.phase11_15_swas_reconciler_decision_trace"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_phase11_16_audit.py": {
+      "imports": [
+        "__future__",
+        "pathlib",
+        "sys",
+        "CALENDAR.api",
+        "CALENDAR._archive.phase11_forensics.phase11_16_rule_c_exhaustion_audit"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_phase11_17_audit.py": {
+      "imports": [
+        "__future__",
+        "pathlib",
+        "sys",
+        "CALENDAR.api",
+        "CALENDAR._archive.phase11_forensics.phase11_17_production_patch_equivalence_audit"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_phase4_validation.py": {
+      "imports": [
+        "__future__",
+        "sys",
+        "time",
+        "tracemalloc",
+        "pathlib",
+        "CALENDAR.models.calendar_live.builder",
+        "CALENDAR.indexer.dynamic",
+        "CALENDAR.events.graphs.horizon",
+        "CALENDAR.events.graphs.storage",
+        "CALENDAR.validation.audit",
+        "CALENDAR.validation.coverage",
+        "CALENDAR.indexer.dynamic"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_phase_10_9H_installer_audit.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "hashlib",
+        "json",
+        "re",
+        "subprocess",
+        "sys",
+        "dataclasses",
+        "datetime",
+        "pathlib",
+        "typing"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_phase_10_9O_distribution_audit.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "sys",
+        "dataclasses",
+        "datetime",
+        "pathlib",
+        "typing",
+        "release.embedded_frontend_cert",
+        "release.frontend_bundle_hygiene",
+        "release.frontend_provenance",
+        "release.hash_utils",
+        "release.runtime_identity"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_phase_10_9f_validation.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "hashlib",
+        "json",
+        "re",
+        "subprocess",
+        "sys",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_phase_10_9g_validation.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "subprocess",
+        "sys",
+        "pathlib",
+        "release.aevara_state",
+        "scripts.contract_integrity"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_phase_clean_12_cleanup.py": {
+      "imports": [
+        "__future__",
+        "sys",
+        "pathlib",
+        "release.v1_retired"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_phase_clean_13.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "shutil",
+        "sys",
+        "datetime",
+        "pathlib",
+        "repository_forensics"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_phase_clean_14.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "ast",
+        "json",
+        "re",
+        "shutil",
+        "sys",
+        "collections",
+        "datetime",
+        "pathlib",
+        "typing",
+        "release.v1_retired"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_phase_clean_15.py": {
+      "imports": [
+        "__future__",
+        "sys",
+        "pathlib",
+        "artifact_forensics"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_phase_clean_16.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "shutil",
+        "sys",
+        "datetime",
+        "pathlib",
+        "artifact_forensics",
+        "repository_forensics"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_real_device_gate.py": {
+      "imports": [
+        "__future__",
+        "subprocess",
+        "sys",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_release_certification.py": {
+      "imports": [
+        "__future__",
+        "subprocess",
+        "sys",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/run_update_channel_gate.py": {
+      "imports": [
+        "__future__",
+        "subprocess",
+        "sys",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/runtime_layout.py": {
+      "imports": [
+        "__future__",
+        "sys",
+        "dataclasses",
+        "pathlib",
+        "os"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/sign_distribution.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "sys",
+        "pathlib",
+        "scripts.distribution_lib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/stage_mobile_wasm.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "hashlib",
+        "json",
+        "re",
+        "shutil",
+        "sys",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/stage_release_tree.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "shutil",
+        "sys",
+        "pathlib",
+        "release.artifact_signer",
+        "release.constants",
+        "release.installer_config",
+        "release.manifest_builder"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/swas_histogram.py": {
+      "imports": [
+        "collections",
+        "CALENDAR.api",
+        "CALENDAR.swas_reconciler.week_builder"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/sync_version_registry.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "sys",
+        "pathlib",
+        "scripts.update_channel_lib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/tauri_bundle.py": {
+      "imports": [
+        "__future__",
+        "os",
+        "platform",
+        "shutil",
+        "subprocess",
+        "sys",
+        "pathlib",
+        "release.wasm_copy",
+        "release.v1_retired"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/update_channel_lib.py": {
+      "imports": [
+        "__future__",
+        "hashlib",
+        "json",
+        "datetime",
+        "pathlib",
+        "typing"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/update_contract_freeze.py": {
+      "imports": [
+        "__future__",
+        "sys",
+        "pathlib",
+        "scripts.contract_integrity"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/validate_installation.py": {
+      "imports": [
+        "__future__",
+        "sys",
+        "pathlib",
+        "release.v1_retired"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/validate_windows_installer_protocol.py": {
+      "imports": [
+        "__future__",
+        "sys",
+        "pathlib",
+        "release.v1_retired"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/verify_android_offline_mode.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "sys",
+        "pathlib",
+        "release.artifact_scan"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/verify_contract_integrity.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "sys",
+        "pathlib",
+        "scripts.contract_integrity"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/verify_contract_parity.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "sys",
+        "pathlib",
+        "engine.engine_version",
+        "scripts.golden_coverage"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/verify_distribution_integrity.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "sys",
+        "pathlib",
+        "typing",
+        "scripts.distribution_lib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/verify_documentation_sync.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "re",
+        "sys",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/verify_embedded_frontend.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "sys",
+        "pathlib",
+        "release.embedded_frontend_cert",
+        "release.frontend_provenance",
+        "tauri_bundle",
+        "release.frontend_provenance",
+        "tauri_bundle"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/verify_golden_reproducibility.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "sys",
+        "pathlib",
+        "scripts.contract_integrity",
+        "scripts.golden_coverage"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/verify_macos_tauri_build.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "plistlib",
+        "re",
+        "sys",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/verify_release_certification.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "subprocess",
+        "sys",
+        "pathlib",
+        "typing",
+        "scripts.contract_integrity",
+        "scripts.golden_coverage",
+        "scripts.parity_snapshot",
+        "scripts.release_certification_lib",
+        "argparse"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/verify_release_offline_seal.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "sys",
+        "pathlib",
+        "release.certification",
+        "release.gate_stages",
+        "release.release_tree",
+        "release.installer_seal",
+        "release.reproducibility_verify",
+        "release.installer_seal",
+        "release.offline_seal",
+        "release.reproducibility_verify"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/verify_release_reproducibility.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "sys",
+        "pathlib",
+        "release.constants",
+        "release.reproducibility_verify",
+        "wasmtime"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/verify_release_toolchain.py": {
+      "imports": [
+        "__future__",
+        "argparse",
+        "os",
+        "platform",
+        "shutil",
+        "subprocess",
+        "sys",
+        "dataclasses",
+        "pathlib",
+        "wasmtime"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/verify_update_channel_integrity.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "sys",
+        "pathlib",
+        "typing",
+        "scripts.update_channel_lib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    },
+    "scripts/wasm_transport_lint.py": {
+      "imports": [
+        "__future__",
+        "json",
+        "re",
+        "sys",
+        "pathlib"
+      ],
+      "kind": "script",
+      "production": false,
+      "tests_only": false,
+      "tooling_only": true
+    }
+  },
+  "schema": "orae-dependency-graph/v1"
+}

@@ -1,0 +1,9 @@
+{
+  "platform": "android",
+  "bundle_type": "expo",
+  "engine_mode": "WASM_TRANSPORT",
+  "entry": "AstroApp",
+  "engine_contract_version": "v1",
+  "release_version": "1.0.0",
+  "wasm_bundle_sha256": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7"
+}

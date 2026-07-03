@@ -1,0 +1,49 @@
+{
+  "estimated_removable_fraction": "30-45% of release/ tooling modules and dist/ historical trees",
+  "findings": [
+    {
+      "id": "wasm_sync_certified_vocab",
+      "recommendation": "Rename to release/wasm_copy.py; use freeze-lock wording only",
+      "severity": "medium",
+      "summary": "release/wasm_sync.py retains V1 'certified' language"
+    },
+    {
+      "id": "frontend_dist_v1_sidecars",
+      "recommendation": "DELETE on next clean export or explicit CLEAN-15 cleanup pass",
+      "severity": "high",
+      "summary": "frontend/dist still has FPR, install_manifest, runtime_identity from last V1 build"
+    },
+    {
+      "id": "release_folder_bloat",
+      "recommendation": "Remove stubs; move legacy CI imports to _archive or retire ci_release_gate",
+      "severity": "high",
+      "summary": "9 V1 stub modules + ~10 legacy CI modules remain in release/"
+    },
+    {
+      "id": "dist_duplicate_trees",
+      "recommendation": "Archive staging/windows; single canonical: frontend/dist + dist/desktop-tauri",
+      "severity": "high",
+      "summary": "dist/desktop-tauri, dist/OraeAevara_staging, dist/windows duplicate frontend/wasm"
+    },
+    {
+      "id": "build_release_all_name",
+      "recommendation": "Rename to build_project.py in V2 prep",
+      "severity": "low",
+      "summary": "'release' in build_release_all.py implies packaging"
+    },
+    {
+      "id": "wasm_mirrors",
+      "recommendation": "V2: one canonical wasm + explicit copy step in pipeline graph",
+      "severity": "medium",
+      "summary": "4+ engine.wasm copies across repo"
+    },
+    {
+      "id": "scripts_import_v1_stubs",
+      "recommendation": "Retire or archive those scripts; they are not in minimal chain",
+      "severity": "medium",
+      "summary": "ci_release_gate, build_linux_release, verify_embedded_frontend still import retired modules"
+    }
+  ],
+  "schema": "orae-redundancy-report/v1",
+  "timestamp": "2026-07-03T03:12:09+00:00"
+}

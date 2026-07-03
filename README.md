@@ -27,7 +27,7 @@ The product is **not** a generic calendar app or a fitted ephemeris lookup table
 | **Cosmology** | `COSMOLOGY/` | Physical state engine (VSOP87B, ELP lunar theory, IAU precession/nutation) |
 | **Calendar** | `CALENDAR/` | Structure compiler: events → cycles → panels → certified artifact |
 | **Engine** | `engine/` + `wasm/` | Contract v1 routing; production = `engine.wasm` |
-| **UI** | `AstroApp/` → `frontend/dist/` | Expo/React source; static export for desktop; native mobile shells |
+| **UI** | `AstroApp/` → `dist/artifacts/frontend/` | Expo/React source; static export for desktop; native mobile shells |
 | **API** | `api/` | **Development only** — FastAPI reference host for debugging |
 | **Data** | `DATA/` | Reference ephemeris coefficients, Horizons validation vectors |
 | **Divination** | `DIVINATION/` | Future symbolic layer (skeleton; not on v1.0.1 runtime path) |
@@ -145,41 +145,35 @@ poetry run pytest tests -q
 
 ```bash
 poetry run python scripts/build_static_frontend.py --runtime-mode release
+# implementation: scripts/build/build_static_frontend.py
 ```
 
 ---
 
 ## Build pipeline (maintainers)
 
-Single authoritative release orchestrator:
+Minimal production build chain (post CLEAN-17). See `docs/development/BUILD_GRAPH.md`.
 
 ```
-scripts/build_release_all.py
+scripts/build_project.py
         ↓
-scripts/verify_release_offline_seal.py
+scripts/build/build_wasm_engine.py      → dist/artifacts/wasm/engine.wasm
         ↓
-scripts/verify_release_reproducibility.py
+scripts/build/stage_mobile_wasm.py      → AstroApp/assets/wasm/
         ↓
-scripts/ci_release_gate.py
+scripts/build/build_static_frontend.py  → dist/artifacts/frontend/
         ↓
-Signed Release
-  ├── dist/release/v1.0.1/
-  ├── dist/release/release_certification.json
-  └── dist/release/RELEASE_REPORT.md
+scripts/build/build_tauri_release.py    → dist/artifacts/desktop/
 ```
 
 ```bash
-# Full release build (platform-specific steps run on matching host)
-poetry run python scripts/build_release_all.py
-
-# Verify offline seal + write certification report
-poetry run python scripts/verify_release_offline_seal.py --write-report --strict
-
-# CI certification gate
-poetry run python scripts/ci_release_gate.py --skip-build
+poetry run python scripts/build_project.py
 ```
 
-See [docs/ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md](docs/ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md) and [docs/ORAE_AEVARA_BUILD_PIPELINE.md](docs/ORAE_AEVARA_BUILD_PIPELINE.md).
+Installer Pipeline V1 (certification, Windows installer, staging trees) is retired.
+Archived under `_archive/installer_pipeline_v1/`.
+
+See [docs/development/ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md](docs/development/ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md) and [docs/development/ORAE_AEVARA_BUILD_PIPELINE.md](docs/development/ORAE_AEVARA_BUILD_PIPELINE.md).
 
 ---
 

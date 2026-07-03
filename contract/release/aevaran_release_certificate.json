@@ -3,14 +3,19 @@
   "release_version": "1.0.0",
   "engine_contract_version": "v1",
   "contract_frozen": true,
-  "freeze_lock_hash": "229b1d5b9562b1b2292aae4cdfde60acc03b726e69fbba4c5c4021a3c4bccab2",
-  "golden_coverage_hash": "76a2b452bfe776602b90d2333b2632470e85bf673efbd6415eeda85ac6199993",
-  "wasm_bundle_hash": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7",
-  "python_engine_commit": "3e0385f8a4e4657c6d2edd9e1932c8fc55a9b72c",
-  "wasm_build_commit": "3e0385f8a4e4657c6d2edd9e1932c8fc55a9b72c",
-  "ui_wire_manifest_hash": "9ca5bd7f36a1fa6535fd9f2ece6a3c52f08d7f8fccbae5fadfff5f17661f064a",
+  "freeze_lock_hash": "efde3f0f979489651e5d5c61ce447c7f51a672118479286e146b72c9241f922e",
+  "golden_coverage_hash": "34ed4c545daa228aa7ff9d982fe364d0e39d41a5bb32b91e3d100614392f2cd9",
+  "wasm_bundle_hash": "9c2b774d3d4aebced145dd420dff609892a78d20ef41dbe27dc06c119a0eae44",
+  "python_engine_commit": "f0e05d223c48966c73470afe54b39a7e7e3abc83",
+  "wasm_build_commit": "f0e05d223c48966c73470afe54b39a7e7e3abc83",
+  "ui_wire_manifest_hash": "f9447daa7f8fdbd0a9419dd89788bd791f588bea142372b862a1b8d8958d2da0",
   "ci_verified": true,
-  "parity_verified": true,
+  "parity_verified": false,
   "strict_contract_null_policy": true,
-  "timestamp": "2026-07-01T01:14:15+00:00"
+  "timestamp": "2026-07-02T02:23:59+00:00",
+  "embedded_frontend": {
+    "frontend_dist_hash": "ed70c96cc0bae51db5bb9a81a640c6ea7744543059e2224bfd8f2d12ac306af9",
+    "embedded_frontend_hash": "ed70c96cc0bae51db5bb9a81a640c6ea7744543059e2224bfd8f2d12ac306af9",
+    "match": true
+  }
 }

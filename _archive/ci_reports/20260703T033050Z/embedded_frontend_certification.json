@@ -1,0 +1,16 @@
+{
+  "cargo_binary_sha256": "8ecc2ac17f21d1bd3eff45ca779fa423ba90c2f6eed8f14edb6f8e240448198e",
+  "certified_wasm_sha256": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7",
+  "embedded_entry_bundle": "entry-f8ebcf187d498c68c7ccf8686b614b29.js",
+  "embedded_frontend_hash": "0d9b32e3201bb4e692737ea6b2b246150ffb01023c71fc923d01ad3f91a8eef3",
+  "entry_bundle": "entry-f8ebcf187d498c68c7ccf8686b614b29.js",
+  "errors": [],
+  "frontend_dist_hash": "0d9b32e3201bb4e692737ea6b2b246150ffb01023c71fc923d01ad3f91a8eef3",
+  "frontend_runtime_wasm_sha256": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7",
+  "live_frontend_dist_hash": "0d9b32e3201bb4e692737ea6b2b246150ffb01023c71fc923d01ad3f91a8eef3",
+  "match": true,
+  "ok": true,
+  "schema": "orae-embedded-frontend-certification/v1",
+  "tree_match": true,
+  "wasm_match": true
+}

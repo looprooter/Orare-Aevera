@@ -1,0 +1,92 @@
+{
+  "archived_dist_destination": "_archive/legacy_runtime",
+  "archived_dist_trees": [
+    "dist/OraeAevara_staging",
+    "dist/windows",
+    "dist/release/v1.0.1"
+  ],
+  "archived_release_destination": "_archive/installer_pipeline_v1/release/clean_16_legacy",
+  "archived_release_modules": [
+    "release/aevara_state.py",
+    "release/artifact_contract.py",
+    "release/artifact_signer.py",
+    "release/build_provenance_gate.py",
+    "release/canonical_install.py",
+    "release/certification.py",
+    "release/certification_report.py",
+    "release/embedded_frontend_cert.py",
+    "release/frontend_bake_sync.py",
+    "release/frontend_bundle_hygiene.py",
+    "release/frontend_provenance.py",
+    "release/gate_stages.py",
+    "release/install_manifest.py",
+    "release/installer_assets.py",
+    "release/installer_config.py",
+    "release/installer_seal.py",
+    "release/manifest_builder.py",
+    "release/manifest_verify.py",
+    "release/offline_seal.py",
+    "release/release_tree.py",
+    "release/reproducibility_lock.py",
+    "release/reproducibility_verify.py",
+    "release/runtime_identity.py",
+    "release/wasmtime_guard.py",
+    "release/wasm_sync.py"
+  ],
+  "audit_outputs": {
+    "artifact_dependency_graph": "dist/ci/artifact_dependency_graph.json",
+    "artifact_ownership_report": "dist/ci/artifact_ownership_report.json",
+    "cache_cleanup_report": "dist/ci/cache_cleanup_report.json",
+    "cleanup_report": "dist/ci/cleanup_report.json",
+    "dependency_graph": "dist/ci/dependency_graph.json",
+    "dist_audit": "dist/ci/dist_audit.json",
+    "duplicate_systems": "dist/ci/duplicate_systems.json",
+    "redundancy_report": "dist/ci/redundancy_report.json",
+    "release_folder_audit": "dist/ci/release_folder_audit.json",
+    "repository_inventory": "dist/ci/repository_inventory.json",
+    "vocabulary_audit": "dist/ci/vocabulary_audit.json",
+    "writable_directory_report": "dist/ci/writable_directory_report.json"
+  },
+  "import_verification_errors": [],
+  "release_modules_remaining": [
+    "__init__.py",
+    "artifact_scan.py",
+    "constants.py",
+    "frontend_export_lock.py",
+    "hash_utils.py",
+    "v1_retired.py",
+    "wasm_copy.py"
+  ],
+  "removed_sidecars": [
+    "frontend/dist/.orae-frontend-provenance.json",
+    "frontend/dist/install_manifest.json",
+    "frontend/dist/runtime_identity.json",
+    "dist/desktop-tauri/frontend/dist/.orae-frontend-provenance.json",
+    "dist/OraeAevara_staging/frontend/dist/.orae-frontend-provenance.json",
+    "dist/release/v1.0.1/desktop-tauri/frontend/dist/.orae-frontend-provenance.json",
+    "dist/desktop-tauri/frontend/dist/install_manifest.json",
+    "dist/OraeAevara_staging/install_manifest.json",
+    "dist/OraeAevara_staging/frontend/dist/install_manifest.json",
+    "dist/desktop-tauri/frontend/dist/runtime_identity.json",
+    "dist/desktop-tauri/release/runtime_identity.json",
+    "dist/OraeAevara_staging/frontend/dist/runtime_identity.json",
+    "dist/OraeAevara_staging/release/runtime_identity.json",
+    "AstroApp/assets/runtime_identity.json"
+  ],
+  "renamed_files": [
+    {
+      "from": "release/wasm_sync.py",
+      "to": "release/wasm_copy.py"
+    },
+    {
+      "from": "scripts/build_release_all.py",
+      "to": "scripts/build_project.py (alias kept)"
+    }
+  ],
+  "schema": "orae-clean-16-report/v1",
+  "timestamp": "2026-07-03T03:12:26+00:00",
+  "unknown_items_deferred": [
+    "release/__init__.py \u2014 kept (package marker)",
+    "Legacy scripts (ci_release_gate, build_linux_*) still reference archived modules \u2014 not in minimal chain"
+  ]
+}

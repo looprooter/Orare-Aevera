@@ -20,6 +20,7 @@
           "calendar.snapshot",
           "calendar.month",
           "calendar.registry",
+          "calendar.ast",
           "calendar.zodiac",
           "cosmology.live",
           "cosmology.state",

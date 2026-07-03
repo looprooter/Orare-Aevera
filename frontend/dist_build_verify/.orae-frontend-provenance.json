@@ -1,8 +1,0 @@
-{
-  "dist_tree_sha256": "d8a358c22d9df425176658042a8bb5f9af6e4368188e5db0247d766c748be02c",
-  "entry_bundle": "entry-5c79921df8352fc900b8103ac1074ff4.js",
-  "entry_bundle_sha256": "30370b9b1ab09aa9f5fa91eda061bf2779934ee3a2bb7fb5b6e5032816f4b68f",
-  "index_html_sha256": "f5a60c9b2013acdb883104febd62443d0aad0df76f48f2bb909a2ef983e63f51",
-  "runtime_mode": "release",
-  "schema": "orae-frontend-provenance/v1"
-}

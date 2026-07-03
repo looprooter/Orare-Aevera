@@ -2,6 +2,7 @@
 
 import { mayanAtomicSecondsToDate } from "@/core/time/systemClock";
 import type {
+  AstCalendarDate,
   CalendarDayCell,
   CalendarMonthPanel,
   CalendarRegistrySummary,
@@ -20,13 +21,6 @@ export function formatPanelHeader(panel: CalendarMonthPanel): PanelHeaderDisplay
     monthLabel: panel.header.month_label,
     zodiacLabel: panel.header.zodiac_label,
   };
-}
-
-export function isCurrentDayCell(day: CalendarDayCell, mayanAtomicS: number | null): boolean {
-  if (mayanAtomicS == null || day.start_mayan_atomic_s == null || day.end_mayan_atomic_s == null) {
-    return false;
-  }
-  return mayanAtomicS >= day.start_mayan_atomic_s && mayanAtomicS < day.end_mayan_atomic_s;
 }
 
 /**
@@ -48,18 +42,14 @@ export function isLunarWeekAnchorPhase(label: string | null | undefined): boolea
   return LUNAR_WEEK_ANCHOR_PHASE_LABELS.has(display);
 }
 
-export function findNowDayCell(
-  panel: CalendarMonthPanel,
-  mayanAtomicS: number,
-): CalendarDayCell | null {
-  for (const week of panel.lunar_weeks) {
-    for (const day of week.days) {
-      if (isCurrentDayCell(day, mayanAtomicS)) {
-        return day;
-      }
-    }
-  }
-  return null;
+/** Highlight today by canonical AST ordinal — no interval scanning. */
+export function isTodayCellByOrdinal(
+  day: CalendarDayCell,
+  astOrdinal: number | null | undefined,
+): boolean {
+  if (astOrdinal == null || day.is_padding) return false;
+  const ordinal = day.day_ordinal ?? day.day_index;
+  return ordinal != null && ordinal === astOrdinal;
 }
 
 /** UTC civil date from SI-day start (mayan_atomic_s on cell). */
@@ -93,19 +83,19 @@ export function formatAstClockUtc(date: Date = new Date()): string {
   return `${formatAstTimeUtc(date)} AST`;
 }
 
-/**
- * AST calendar date (d/m/y) for a mayan_atomic_s instant — no suffix label.
- * Requires month panel from CalendarQueryAPI at the same instant.
- */
-export function formatAstCalendarDateOnly(
-  mayanAtomicS: number | null | undefined,
-  panel: CalendarMonthPanel | null,
-  registry?: CalendarRegistrySummary | null,
+/** AST calendar date (d/m/y) from canonical authority — no cell lookup. */
+export function formatAstCalendarDateFromAuthority(
+  ast: AstCalendarDate | null | undefined,
 ): string | null {
-  if (mayanAtomicS == null || panel == null) return null;
-  const cell = findNowDayCell(panel, mayanAtomicS);
-  if (cell == null) return null;
-  return formatAstDate(cell, panel, registry).replace(/ AST$/, "");
+  if (ast == null) return null;
+  return `${ast.day}/${ast.month}/${ast.year}`;
+}
+
+/** AST calendar date (d/m/y) for a mayan_atomic_s instant via canonical authority. */
+export function formatAstCalendarDateOnly(
+  ast: AstCalendarDate | null | undefined,
+): string | null {
+  return formatAstCalendarDateFromAuthority(ast);
 }
 
 /** UTC clock for a mayan_atomic_s instant — no suffix label. */
@@ -121,10 +111,9 @@ export function formatUtcClockFromMayanAtomic(
  */
 export function formatAstCalendarLine(
   mayanAtomicS: number | null | undefined,
-  panel: CalendarMonthPanel | null,
-  registry?: CalendarRegistrySummary | null,
+  ast: AstCalendarDate | null | undefined,
 ): string | null {
-  const datePart = formatAstCalendarDateOnly(mayanAtomicS, panel, registry);
+  const datePart = formatAstCalendarDateOnly(ast);
   const timePart = formatUtcClockFromMayanAtomic(mayanAtomicS);
   if (datePart && timePart) return `${datePart} ${timePart}`;
   return datePart ?? timePart;
@@ -132,20 +121,14 @@ export function formatAstCalendarLine(
 
 /** Current calendar date + UTC time, e.g. "12/4/4 14:32:10 AST". */
 export function formatAstNowDateTime(
-  mayanAtomicS: number | null,
-  nowPanel: CalendarMonthPanel | null,
-  registry: CalendarRegistrySummary | null | undefined,
+  ast: AstCalendarDate | null | undefined,
   utcDate: Date = new Date(),
 ): string {
   const timePart = formatAstTimeUtc(utcDate);
-  if (mayanAtomicS == null || nowPanel == null) {
+  const datePart = formatAstCalendarDateFromAuthority(ast);
+  if (!datePart) {
     return `${timePart} AST`;
   }
-  const cell = findNowDayCell(nowPanel, mayanAtomicS);
-  if (cell == null) {
-    return `${timePart} AST`;
-  }
-  const datePart = formatAstDate(cell, nowPanel, registry).replace(/ AST$/, "");
   return `${datePart} ${timePart} AST`;
 }
 

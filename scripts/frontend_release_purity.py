@@ -1,21 +1,10 @@
-"""Phase 27C.5 — production frontend bundle purity scanner."""
+#!/usr/bin/env python3
+"""Wrapper → scripts/dev/frontend_release_purity.py (CLEAN-17)."""
 
-from __future__ import annotations
-
-from dataclasses import dataclass, field
+import runpy
+import sys
 from pathlib import Path
 
-from release.artifact_scan import scan_ui_bundle_strict
-
-
-@dataclass
-class FrontendPurityResult:
-    ok: bool
-    hits: list[str] = field(default_factory=list)
-
-
-def scan_frontend_dist(dist_dir: Path, *, limit_files: int | None = None) -> FrontendPurityResult:
-    """Scan frontend/dist for forbidden dev transport strings (UI strict mode)."""
-    del limit_files  # full-tree scan via artifact_scan authority
-    scan = scan_ui_bundle_strict(dist_dir)
-    return FrontendPurityResult(ok=scan.ok, hits=list(scan.forbidden_hits))
+ROOT = Path(__file__).resolve().parents[1]
+target = ROOT / "scripts" / "dev" / "frontend_release_purity.py"
+sys.exit(runpy.run_path(str(target), run_name='__main__') or 0)

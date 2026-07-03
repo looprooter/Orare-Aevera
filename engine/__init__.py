@@ -9,6 +9,7 @@ active query context when ``ORAE_PRODUCT_RUNTIME=release`` or ``wasm``.
 """
 
 from engine.calendar import (
+    get_ast_calendar_at,
     get_calendar,
     get_calendar_month,
     get_calendar_now,
@@ -45,6 +46,7 @@ __all__ = [
     "get_calendar_month",
     "get_calendar_registry",
     "get_zodiac_state",
+    "get_ast_calendar_at",
     "navigate_calendar_month",
     "navigate_calendar_year",
 ]

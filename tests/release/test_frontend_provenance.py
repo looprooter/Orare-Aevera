@@ -87,12 +87,80 @@ class FrontendProvenanceTests(unittest.TestCase):
 
     def test_build_scripts_reference_provenance(self) -> None:
         static = (ROOT / "scripts" / "build_static_frontend.py").read_text(encoding="utf-8")
+        installer = (ROOT / "scripts" / "build_windows_installer.py").read_text(encoding="utf-8")
         tauri = (ROOT / "scripts" / "build_tauri_release.py").read_text(encoding="utf-8")
         seal = (ROOT / "release" / "installer_seal.py").read_text(encoding="utf-8")
-        self.assertIn("write_fpr", static)
+        self.assertIn("certify_frontend_export", static)
+        self.assertIn("assert_build_provenance_gate", installer)
         self.assertIn("--stage-only", tauri)
         self.assertNotIn("--skip-build", tauri)
         self.assertIn("verify_tree_embed_parity", seal)
+
+    def test_rebake_patches_stale_entry_in_compiled_js(self) -> None:
+        from release.frontend_bake_sync import (
+            assert_baked_identity_in_entry,
+            finalize_entry_identity_bake,
+            rebake_runtime_identity_in_entry,
+        )
+        from release.frontend_provenance import write_fpr
+        from release.runtime_identity import write_runtime_identity
+
+        with tempfile.TemporaryDirectory() as tmp:
+            dist = Path(tmp)
+            certified = "a" * 32
+            stale = "b" * 32
+            stale_sha = "d" * 64
+            certified_bundle = f"entry-{certified}.js"
+            js_dir = dist / "_expo" / "static" / "js" / "web"
+            js_dir.mkdir(parents=True)
+            (dist / "index.html").write_text(
+                f'<script src="{certified_bundle}"></script>',
+                encoding="utf-8",
+            )
+            (js_dir / certified_bundle).write_text(
+                f'entry-{stale}.js {stale_sha}',
+                encoding="utf-8",
+            )
+            write_fpr(dist, runtime_mode="release")
+            write_runtime_identity(dist_dir=dist)
+            changed = rebake_runtime_identity_in_entry(dist)
+            self.assertTrue(changed)
+            text = (js_dir / certified_bundle).read_text(encoding="utf-8")
+            self.assertIn(certified_bundle, text)
+            self.assertNotIn(f"entry-{stale}.js", text)
+            finalize_entry_identity_bake(dist)
+            assert_baked_identity_in_entry(dist)
+
+    def test_build_provenance_gate_passes_minimal_tree(self) -> None:
+        from release.build_provenance_gate import assert_build_provenance_gate
+        from release.frontend_bake_sync import finalize_entry_identity_bake
+        from release.frontend_provenance import write_fpr
+        from release.runtime_identity import write_runtime_identity
+
+        with tempfile.TemporaryDirectory() as tmp:
+            dist = Path(tmp)
+            entry = "c" * 32
+            entry_bundle = f"entry-{entry}.js"
+            js_dir = dist / "_expo" / "static" / "js" / "web"
+            js_dir.mkdir(parents=True)
+            for html in ("index.html", "calendar.html", "observatory.html"):
+                (dist / html).write_text(
+                    f'<script src="{entry_bundle}"></script>',
+                    encoding="utf-8",
+                )
+            entry_path = js_dir / entry_bundle
+            entry_path.write_text(
+                (
+                    f"{entry_bundle} {'e' * 64} "
+                    "fetchAstCalendarAt calendar.ast isTodayCellByOrdinal"
+                ),
+                encoding="utf-8",
+            )
+            write_fpr(dist, runtime_mode="release")
+            write_runtime_identity(dist_dir=dist)
+            finalize_entry_identity_bake(dist)
+            report = assert_build_provenance_gate(dist_dir=dist)
+            self.assertTrue(report.ok)
 
 
 if __name__ == "__main__":

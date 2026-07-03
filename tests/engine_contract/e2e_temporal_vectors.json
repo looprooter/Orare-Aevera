@@ -1,0 +1,25 @@
+{
+  "schema": "orae-e2e-temporal-vectors/v1",
+  "description": "Fixed semantic vectors for Phase 10.9F/10.9G temporal fingerprint (certification only)",
+  "fixed_utc_ms": 1650000000000,
+  "certified_t": 631152000,
+  "vectors": [
+    { "id": "calendar_now", "op": "calendar.now", "params": {} },
+    { "id": "calendar_snapshot_default", "op": "calendar.snapshot", "params": {} },
+    {
+      "id": "cosmology_live_certified",
+      "op": "cosmology.live",
+      "params": { "t": 631152000 }
+    },
+    {
+      "id": "calendar_month_162",
+      "op": "calendar.month",
+      "params": { "zodiac_window_index": 162 }
+    },
+    {
+      "id": "observatory_chain",
+      "op": "cosmology.live",
+      "params": { "t": 144667703 }
+    }
+  ]
+}

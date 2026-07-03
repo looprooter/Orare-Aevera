@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "desktop_frontend": "frontend\\dist",
+    "mobile_wasm": "AstroApp\\assets\\wasm\\engine.wasm",
+    "wasm_dist": "dist\\wasm\\engine.wasm"
+  },
+  "calendar_artifact_id": "calendar_v1-1-1",
+  "engine_contract_version": "v1",
+  "engine_implementation_version": "3.0.0",
+  "hashes": {
+    "calendar_tree_sha256": "6034731e776e521cd07dd72a5330c47d8baebfa72a078e7ed15ccbc2ade19bf0",
+    "cosmology_tree_sha256": "d65eff61f8917467740fe3a37e5ef0cc3b8508b665948b25633428aa96fa828b",
+    "desktop_bundle_sha256": "aa14dc4d81921c1fa78d2a124416d4f7c98d6604e384c0a7ab8a263b25f2b220",
+    "mobile_wasm_manifest_sha256": "4e06ff2f59927baf8328fb9448c1e784dbc447c96832cdea2d527cd33e780abe",
+    "mobile_wasm_sha256": "2dcef6646bb87ffa64c5ec5481971daf3b2a0a20e7bebd038547830c1f8f274d",
+    "wasm_binary_sha256": "2dcef6646bb87ffa64c5ec5481971daf3b2a0a20e7bebd038547830c1f8f274d"
+  },
+  "manifest_version": "c6-v1",
+  "product_release_version": "1.0.1",
+  "release_frozen": true,
+  "wasm_engine_version": "1.0.0"
+}

@@ -1,0 +1,25 @@
+{
+  "cache_locations": [
+    {
+      "absolute_path": "C:\\Users\\Omar\\Code\\OraeAevara\\wasm\\target",
+      "exists": true,
+      "kind": "cargo_wasm",
+      "path": "wasm/target",
+      "safe_delete": false
+    },
+    {
+      "absolute_path": "C:\\Users\\Omar\\Code\\OraeAevara\\tauri\\src-tauri\\target",
+      "exists": true,
+      "kind": "cargo_tauri",
+      "path": "tauri/src-tauri/target",
+      "safe_delete": false
+    }
+  ],
+  "pycache_bytes": 87361,
+  "pycache_dirs": 2,
+  "recommended_deletions": [
+    "**/__pycache__"
+  ],
+  "schema": "orae-cache-cleanup-report/v1",
+  "timestamp": "2026-07-03T03:12:26+00:00"
+}

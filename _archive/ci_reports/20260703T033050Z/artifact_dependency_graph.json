@@ -1,0 +1,93 @@
+{
+  "edges": [
+    {
+      "from": "wasm/source",
+      "to": "dist/wasm/engine.wasm",
+      "via": "build_wasm_engine.py"
+    },
+    {
+      "from": "dist/wasm/engine.wasm",
+      "to": "AstroApp/assets/wasm",
+      "via": "stage_mobile_wasm.py"
+    },
+    {
+      "from": "dist/wasm/engine.wasm",
+      "to": "frontend/dist",
+      "via": "build_static_frontend.py + wasm_copy"
+    },
+    {
+      "from": "AstroApp/src",
+      "to": "frontend/dist",
+      "via": "build_static_frontend.py (Expo export)"
+    },
+    {
+      "from": "frontend/dist",
+      "to": "dist/desktop-tauri",
+      "via": "build_tauri_release.py"
+    },
+    {
+      "from": "dist/desktop-tauri",
+      "to": "runtime/webview",
+      "via": "Tauri embed"
+    },
+    {
+      "from": "frontend/dist",
+      "to": "runtime/webview",
+      "via": "direct static serve (dev)"
+    }
+  ],
+  "multiple_writers": [
+    "engine.wasm \u2014 build_wasm_engine (create), wasm_sync (mirror), stage_mobile_wasm (copy)"
+  ],
+  "no_readers": [
+    "dist/ci/* reports \u2014 forensic only",
+    "dist/release/_test_* \u2014 archived tests"
+  ],
+  "nodes": [
+    {
+      "id": "wasm/source",
+      "kind": "source",
+      "path": "wasm/src/"
+    },
+    {
+      "id": "dist/wasm/engine.wasm",
+      "kind": "artifact",
+      "path": "dist/wasm/engine.wasm"
+    },
+    {
+      "id": "AstroApp/assets/wasm",
+      "kind": "artifact",
+      "path": "AstroApp/assets/wasm/"
+    },
+    {
+      "id": "frontend/dist",
+      "kind": "artifact",
+      "path": "frontend/dist/"
+    },
+    {
+      "id": "dist/desktop-tauri",
+      "kind": "artifact",
+      "path": "dist/desktop-tauri/"
+    },
+    {
+      "id": "dist/windows",
+      "kind": "artifact",
+      "path": "dist/windows/",
+      "status": "V1_retired"
+    },
+    {
+      "id": "runtime/webview",
+      "kind": "consumer",
+      "path": "AstroApp Tauri WebView"
+    }
+  ],
+  "orphan_artifacts": [
+    "frontend/dist/.orae-frontend-provenance.json \u2014 no active writer (V1)",
+    "frontend/dist/install_manifest.json \u2014 no active writer (V1)",
+    "frontend/dist/runtime_identity.json \u2014 no active writer (V1)",
+    "dist/OraeAevara_staging \u2014 V1 staging, no active writer",
+    "dist/windows/OraeAevara_Setup.exe \u2014 V1 installer, no active writer"
+  ],
+  "schema": "orae-artifact-dependency-graph/v1",
+  "timestamp": "2026-07-03T03:12:09+00:00"
+}

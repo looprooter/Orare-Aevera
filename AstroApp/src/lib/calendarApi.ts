@@ -1,12 +1,17 @@
 import { apiGet, getCalendar, getCosmologyLive } from "@/engine/facade";
 
 import type {
+  AstCalendarDate,
   CalendarMonthPanel,
   CalendarNavigateResponse,
   CalendarNowResponse,
   CalendarRegistrySummary,
   CalendarSnapshot,
 } from "@/types/calendar";
+
+export async function fetchAstCalendarAt(t?: number): Promise<AstCalendarDate> {
+  return apiGet<AstCalendarDate>("calendar.ast", t === undefined ? {} : { t });
+}
 
 export async function fetchCalendarSnapshot(t?: number): Promise<CalendarSnapshot> {
   return apiGet<CalendarSnapshot>("calendar.snapshot", t === undefined ? {} : { t });

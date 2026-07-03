@@ -1,0 +1,28 @@
+{
+  "schema": "orae-contract-freeze/v1",
+  "engine_contract_version": "v1",
+  "contract_operations": [
+    "calendar",
+    "calendar.month",
+    "calendar.navigate.month",
+    "calendar.navigate.year",
+    "calendar.now",
+    "calendar.registry",
+    "calendar.snapshot",
+    "calendar.zodiac",
+    "cosmology.live",
+    "cosmology.metadata.fields",
+    "cosmology.state",
+    "health",
+    "state.query",
+    "validation.snapshot"
+  ],
+  "contract_operations_sha256": "325dd6f59b9a02b694b5d2c3440d54c2d91adb56ea32659a3b3abb733d0f1a7b",
+  "ui_coverage_sha256": "9ca5bd7f36a1fa6535fd9f2ece6a3c52f08d7f8fccbae5fadfff5f17661f064a",
+  "golden_coverage_sha256": "76a2b452bfe776602b90d2333b2632470e85bf673efbd6415eeda85ac6199993",
+  "wasm_golden_bundle_sha256": "76a2b452bfe776602b90d2333b2632470e85bf673efbd6415eeda85ac6199993",
+  "wasm_artifact_sha256": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7",
+  "engine_version_wasm_sha256": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7",
+  "golden_entry_count": 26,
+  "certified_at": "2026-07-01T00:35:54+00:00"
+}

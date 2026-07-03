@@ -3,6 +3,7 @@
   "engine_contract_version": "v1",
   "contract_operations": [
     "calendar",
+    "calendar.ast",
     "calendar.month",
     "calendar.navigate.month",
     "calendar.navigate.year",
@@ -17,12 +18,14 @@
     "state.query",
     "validation.snapshot"
   ],
-  "contract_operations_sha256": "325dd6f59b9a02b694b5d2c3440d54c2d91adb56ea32659a3b3abb733d0f1a7b",
-  "ui_coverage_sha256": "9ca5bd7f36a1fa6535fd9f2ece6a3c52f08d7f8fccbae5fadfff5f17661f064a",
-  "golden_coverage_sha256": "51c600e08d018fd0ee0727f53010d05a6340ea110fc8511a6c993f40e7999e73",
-  "wasm_golden_bundle_sha256": "51c600e08d018fd0ee0727f53010d05a6340ea110fc8511a6c993f40e7999e73",
-  "wasm_artifact_sha256": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7",
-  "engine_version_wasm_sha256": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7",
-  "golden_entry_count": 26,
-  "certified_at": "2026-07-01T18:27:08+00:00"
+  "contract_operations_sha256": "62f3c497eee423acb8d1350d10f480b0c79bbca73db06067287e30837a60f25e",
+  "ui_coverage_sha256": "b7c18f5008deb1f0849977122da2a6bb6009cd9b5814278a0f8b06558958104f",
+  "golden_coverage_sha256": "cf35e83cc61504cdce32cdf00b756d077edc920fdfa194364c1a11f4c42a60af",
+  "wasm_golden_bundle_sha256": "cf35e83cc61504cdce32cdf00b756d077edc920fdfa194364c1a11f4c42a60af",
+  "wasm_artifact_sha256": "c12bb01b40b68a4aaea1c503abfa74bf607d9726c93c0d152f6dceaff391c9b7",
+  "engine_version_wasm_sha256": "c12bb01b40b68a4aaea1c503abfa74bf607d9726c93c0d152f6dceaff391c9b7",
+  "e2e_temporal_vectors_sha256": "e7296b0cecec4ce51df964ee22201b4569e5ae5af21d821d52c3cc40022629d1",
+  "golden_entry_count": 9,
+  "certified_at": "2026-07-02T04:37:58+00:00",
+  "temporal_fingerprint_sha256": "ecc754969b2e609b902055e0ab313726367d4496857d1401caf8d19603cfbf04"
 }

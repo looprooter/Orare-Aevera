@@ -69,3 +69,22 @@ def navigate_calendar_year(
 ) -> dict[str, Any]:
     _guard()
     return get_calendar_api().navigate_year(zodiac_window_index, direction)
+
+
+def get_ast_calendar_at(t: float | None = None) -> dict[str, Any]:
+    """Canonical AST calendar date at Mayan Atomic instant."""
+    _guard()
+    api = get_calendar_api()
+    if t is None:
+        t = api.now_mayan_atomic_s()
+    ast = api.ast_calendar_at(t)
+    if ast is None:
+        raise ValueError(f"No AST calendar at t={t}")
+    snap = api.calendar_snapshot(t)
+    return {
+        "day": ast["day"],
+        "month": ast["month"],
+        "year": ast["year"],
+        "ordinal": ast["day"],
+        "panel_index": snap.get("zodiac_window_index"),
+    }

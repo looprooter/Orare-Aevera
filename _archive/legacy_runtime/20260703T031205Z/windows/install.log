@@ -1,0 +1,385 @@
+﻿2026-07-01 13:08:57.762   Log opened. (Time zone: UTC-04:00)
+2026-07-01 13:08:57.763   Setup version: Inno Setup version 6.7.3
+2026-07-01 13:08:57.763   Original Setup EXE: C:\Users\Omar\Code\OraeAevara\dist\windows\OraeAevara_Setup.exe
+2026-07-01 13:08:57.763   Setup command line: /SL5="$505DA,2687430,865792,C:\Users\Omar\Code\OraeAevara\dist\windows\OraeAevara_Setup.exe" /SPAWNWND=$205E6 /FIRSTWND=$205EE /SILENT /SUPPRESSMSGBOXES /NORESTART /LOG=C:\Users\Omar\Code\OraeAevara\dist\windows\install.log 
+2026-07-01 13:08:57.763   Compatibility mode: Yes (Installer)
+2026-07-01 13:08:57.763   Windows version: 10.0.19045
+2026-07-01 13:08:57.763   Windows architecture: x64 (64-bit)
+2026-07-01 13:08:57.763   Machine types supported by system: x86 x64
+2026-07-01 13:08:57.763   User privileges: Administrative
+2026-07-01 13:08:57.766   Administrative install mode: Yes
+2026-07-01 13:08:57.766   Install mode root key: HKEY_LOCAL_MACHINE
+2026-07-01 13:08:57.766   64-bit install mode: Yes
+2026-07-01 13:08:57.767   RedirectionGuard status for current process: Enabled in enforcing mode
+2026-07-01 13:08:57.768   Created protected temporary directory: C:\Users\Omar\AppData\Local\Temp\is-JPPJA92OI5.tmp
+2026-07-01 13:08:57.773   Message box (OK):
+                          Warning: staging bundle is missing WASM engine. Rebuild with build_windows_installer.py.
+2026-07-01 13:09:03.964   User chose OK.
+2026-07-01 13:09:04.202   Found 2 files to register with RestartManager.
+2026-07-01 13:09:04.202   Calling RestartManager's RmGetList.
+2026-07-01 13:09:04.215   RmGetList finished successfully.
+2026-07-01 13:09:04.215   RestartManager found no applications using one of our files.
+2026-07-01 13:09:04.244   Starting the installation process.
+2026-07-01 13:09:04.256   Directory for uninstall files: C:\Program Files\Orae Aevara
+2026-07-01 13:09:04.267   Will append to existing uninstall log: C:\Program Files\Orae Aevara\unins000.dat
+2026-07-01 13:09:04.282   -- File entry --
+2026-07-01 13:09:04.283   Dest filename: C:\Program Files\Orae Aevara\unins000.exe
+2026-07-01 13:09:04.283   Non-default bitness: 32-bit
+2026-07-01 13:09:04.286   Time stamp of our file: 2026-07-01 13:08:57.497
+2026-07-01 13:09:04.286   Dest file exists.
+2026-07-01 13:09:04.286   Time stamp of existing file: 2026-06-30 22:38:50.363
+2026-07-01 13:09:04.286   Version of our file: 51.1054.0.0
+2026-07-01 13:09:04.286   Version of existing file: 51.1054.0.0
+2026-07-01 13:09:04.286   Installing the file.
+2026-07-01 13:09:04.300   Leaving temporary file in place for now.
+2026-07-01 13:09:04.300   -- File entry --
+2026-07-01 13:09:04.301   Dest filename: C:\Program Files\Orae Aevara\OraeAevara.bat
+2026-07-01 13:09:04.301   Time stamp of our file: 2026-07-01 13:06:44.000
+2026-07-01 13:09:04.301   Dest file exists.
+2026-07-01 13:09:04.301   Time stamp of existing file: 2026-06-30 17:52:28.000
+2026-07-01 13:09:04.302   Installing the file.
+2026-07-01 13:09:04.303   Successfully installed the file.
+2026-07-01 13:09:04.303   -- File entry --
+2026-07-01 13:09:04.304   Dest filename: C:\Program Files\Orae Aevara\OraeAevara.exe
+2026-07-01 13:09:04.304   Time stamp of our file: 2026-07-01 13:07:12.000
+2026-07-01 13:09:04.304   Dest file exists.
+2026-07-01 13:09:04.304   Time stamp of existing file: 2026-06-30 17:52:30.000
+2026-07-01 13:09:04.304   Installing the file.
+2026-07-01 13:09:04.308   Successfully installed the file.
+2026-07-01 13:09:04.308   -- File entry --
+2026-07-01 13:09:04.310   Dest filename: C:\Program Files\Orae Aevara\README_FIRST_RUN.md
+2026-07-01 13:09:04.310   Time stamp of our file: 2026-06-28 19:51:04.000
+2026-07-01 13:09:04.310   Dest file exists.
+2026-07-01 13:09:04.310   Time stamp of existing file: 2026-06-28 19:51:04.000
+2026-07-01 13:09:04.310   Installing the file.
+2026-07-01 13:09:04.312   Successfully installed the file.
+2026-07-01 13:09:04.312   -- File entry --
+2026-07-01 13:09:04.313   Dest filename: C:\Program Files\Orae Aevara\stop_orae_aevara.bat
+2026-07-01 13:09:04.313   Time stamp of our file: 2026-07-01 13:06:44.000
+2026-07-01 13:09:04.314   Dest file exists.
+2026-07-01 13:09:04.314   Time stamp of existing file: 2026-06-30 17:52:28.000
+2026-07-01 13:09:04.314   Installing the file.
+2026-07-01 13:09:04.315   Successfully installed the file.
+2026-07-01 13:09:04.315   -- File entry --
+2026-07-01 13:09:04.316   Dest filename: C:\Program Files\Orae Aevara\assets\engine.wasm
+2026-07-01 13:09:04.317   Time stamp of our file: 2026-06-30 20:34:56.000
+2026-07-01 13:09:04.317   Dest file exists.
+2026-07-01 13:09:04.317   Time stamp of existing file: 2026-06-30 20:34:56.000
+2026-07-01 13:09:04.317   Installing the file.
+2026-07-01 13:09:04.388   Successfully installed the file.
+2026-07-01 13:09:04.388   -- File entry --
+2026-07-01 13:09:04.389   Dest filename: C:\Program Files\Orae Aevara\assets\wasmManifest.json
+2026-07-01 13:09:04.389   Time stamp of our file: 2026-07-01 12:53:52.000
+2026-07-01 13:09:04.389   Dest file exists.
+2026-07-01 13:09:04.389   Time stamp of existing file: 2026-06-30 16:43:26.000
+2026-07-01 13:09:04.389   Installing the file.
+2026-07-01 13:09:04.391   Successfully installed the file.
+2026-07-01 13:09:04.391   -- File entry --
+2026-07-01 13:09:04.392   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\+not-found.html
+2026-07-01 13:09:04.392   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.392   Dest file exists.
+2026-07-01 13:09:04.392   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.392   Installing the file.
+2026-07-01 13:09:04.395   Successfully installed the file.
+2026-07-01 13:09:04.395   -- File entry --
+2026-07-01 13:09:04.396   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\.orae-frontend-provenance.json
+2026-07-01 13:09:04.396   Time stamp of our file: 2026-07-01 12:54:34.000
+2026-07-01 13:09:04.396   Dest file exists.
+2026-07-01 13:09:04.396   Time stamp of existing file: 2026-06-30 17:49:16.000
+2026-07-01 13:09:04.396   Installing the file.
+2026-07-01 13:09:04.398   Successfully installed the file.
+2026-07-01 13:09:04.402   -- File entry --
+2026-07-01 13:09:04.403   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\calendar.html
+2026-07-01 13:09:04.404   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.404   Dest file exists.
+2026-07-01 13:09:04.404   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.404   Installing the file.
+2026-07-01 13:09:04.408   Successfully installed the file.
+2026-07-01 13:09:04.410   -- File entry --
+2026-07-01 13:09:04.411   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\favicon.ico
+2026-07-01 13:09:04.411   Time stamp of our file: 2026-06-25 00:52:32.000
+2026-07-01 13:09:04.411   Dest file exists.
+2026-07-01 13:09:04.411   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.411   Installing the file.
+2026-07-01 13:09:04.413   Successfully installed the file.
+2026-07-01 13:09:04.413   -- File entry --
+2026-07-01 13:09:04.414   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\index.html
+2026-07-01 13:09:04.414   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.414   Dest file exists.
+2026-07-01 13:09:04.414   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.414   Installing the file.
+2026-07-01 13:09:04.417   Successfully installed the file.
+2026-07-01 13:09:04.418   -- File entry --
+2026-07-01 13:09:04.419   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\observatory.html
+2026-07-01 13:09:04.420   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.420   Dest file exists.
+2026-07-01 13:09:04.420   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.420   Installing the file.
+2026-07-01 13:09:04.422   Successfully installed the file.
+2026-07-01 13:09:04.423   -- File entry --
+2026-07-01 13:09:04.424   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\_sitemap.html
+2026-07-01 13:09:04.424   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.424   Dest file exists.
+2026-07-01 13:09:04.424   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.424   Installing the file.
+2026-07-01 13:09:04.427   Successfully installed the file.
+2026-07-01 13:09:04.428   -- File entry --
+2026-07-01 13:09:04.429   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\wasmManifest.json
+2026-07-01 13:09:04.429   Time stamp of our file: 2026-07-01 12:53:52.000
+2026-07-01 13:09:04.429   Dest file exists.
+2026-07-01 13:09:04.429   Time stamp of existing file: 2026-06-30 16:43:26.000
+2026-07-01 13:09:04.429   Installing the file.
+2026-07-01 13:09:04.432   Successfully installed the file.
+2026-07-01 13:09:04.438   -- File entry --
+2026-07-01 13:09:04.439   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\assets\wasm\engine.f77d4b437dabe1c36960a5bc29629966.wasm
+2026-07-01 13:09:04.439   Time stamp of our file: 2026-06-30 20:34:56.000
+2026-07-01 13:09:04.439   Installing the file.
+2026-07-01 13:09:04.512   Successfully installed the file.
+2026-07-01 13:09:04.513   -- File entry --
+2026-07-01 13:09:04.513   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png
+2026-07-01 13:09:04.513   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.513   Dest file exists.
+2026-07-01 13:09:04.514   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.514   Installing the file.
+2026-07-01 13:09:04.515   Successfully installed the file.
+2026-07-01 13:09:04.516   -- File entry --
+2026-07-01 13:09:04.516   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\error.d1ea1496f9057eb392d5bbf3732a61b7.png
+2026-07-01 13:09:04.517   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.517   Dest file exists.
+2026-07-01 13:09:04.517   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.517   Installing the file.
+2026-07-01 13:09:04.518   Successfully installed the file.
+2026-07-01 13:09:04.518   -- File entry --
+2026-07-01 13:09:04.519   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\file.19eeb73b9593a38f8e9f418337fc7d10.png
+2026-07-01 13:09:04.520   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.520   Dest file exists.
+2026-07-01 13:09:04.520   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.520   Installing the file.
+2026-07-01 13:09:04.521   Successfully installed the file.
+2026-07-01 13:09:04.521   -- File entry --
+2026-07-01 13:09:04.522   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\forward.d8b800c443b8972542883e0b9de2bdc6.png
+2026-07-01 13:09:04.522   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.522   Dest file exists.
+2026-07-01 13:09:04.522   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.522   Installing the file.
+2026-07-01 13:09:04.524   Successfully installed the file.
+2026-07-01 13:09:04.524   -- File entry --
+2026-07-01 13:09:04.526   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\pkg.ab19f4cbc543357183a20571f68380a3.png
+2026-07-01 13:09:04.526   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.526   Dest file exists.
+2026-07-01 13:09:04.526   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.526   Installing the file.
+2026-07-01 13:09:04.528   Successfully installed the file.
+2026-07-01 13:09:04.528   -- File entry --
+2026-07-01 13:09:04.529   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png
+2026-07-01 13:09:04.529   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.529   Dest file exists.
+2026-07-01 13:09:04.529   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.529   Installing the file.
+2026-07-01 13:09:04.531   Successfully installed the file.
+2026-07-01 13:09:04.531   -- File entry --
+2026-07-01 13:09:04.532   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\unmatched.20e71bdf79e3a97bf55fd9e164041578.png
+2026-07-01 13:09:04.532   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.532   Dest file exists.
+2026-07-01 13:09:04.532   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.532   Installing the file.
+2026-07-01 13:09:04.535   Successfully installed the file.
+2026-07-01 13:09:04.535   -- File entry --
+2026-07-01 13:09:04.536   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\react-navigation\elements\back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png
+2026-07-01 13:09:04.536   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.536   Dest file exists.
+2026-07-01 13:09:04.536   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.536   Installing the file.
+2026-07-01 13:09:04.538   Successfully installed the file.
+2026-07-01 13:09:04.538   -- File entry --
+2026-07-01 13:09:04.539   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\react-navigation\elements\back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png
+2026-07-01 13:09:04.540   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.540   Dest file exists.
+2026-07-01 13:09:04.540   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.540   Installing the file.
+2026-07-01 13:09:04.541   Successfully installed the file.
+2026-07-01 13:09:04.541   -- File entry --
+2026-07-01 13:09:04.542   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\react-navigation\elements\clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png
+2026-07-01 13:09:04.542   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.542   Dest file exists.
+2026-07-01 13:09:04.542   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.543   Installing the file.
+2026-07-01 13:09:04.544   Successfully installed the file.
+2026-07-01 13:09:04.544   -- File entry --
+2026-07-01 13:09:04.545   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\react-navigation\elements\clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@2x.png
+2026-07-01 13:09:04.545   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.545   Dest file exists.
+2026-07-01 13:09:04.545   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.546   Installing the file.
+2026-07-01 13:09:04.547   Successfully installed the file.
+2026-07-01 13:09:04.547   -- File entry --
+2026-07-01 13:09:04.548   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\react-navigation\elements\clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@3x.png
+2026-07-01 13:09:04.548   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.548   Dest file exists.
+2026-07-01 13:09:04.548   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.549   Installing the file.
+2026-07-01 13:09:04.550   Successfully installed the file.
+2026-07-01 13:09:04.551   -- File entry --
+2026-07-01 13:09:04.551   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\react-navigation\elements\clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@4x.png
+2026-07-01 13:09:04.552   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.552   Dest file exists.
+2026-07-01 13:09:04.552   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.552   Installing the file.
+2026-07-01 13:09:04.553   Successfully installed the file.
+2026-07-01 13:09:04.554   -- File entry --
+2026-07-01 13:09:04.554   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\react-navigation\elements\close-icon.808e1b1b9b53114ec2838071a7e6daa7.png
+2026-07-01 13:09:04.555   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.555   Dest file exists.
+2026-07-01 13:09:04.555   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.555   Installing the file.
+2026-07-01 13:09:04.557   Successfully installed the file.
+2026-07-01 13:09:04.557   -- File entry --
+2026-07-01 13:09:04.557   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\react-navigation\elements\close-icon.808e1b1b9b53114ec2838071a7e6daa7@2x.png
+2026-07-01 13:09:04.558   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.558   Dest file exists.
+2026-07-01 13:09:04.558   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.558   Installing the file.
+2026-07-01 13:09:04.560   Successfully installed the file.
+2026-07-01 13:09:04.560   -- File entry --
+2026-07-01 13:09:04.561   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\react-navigation\elements\close-icon.808e1b1b9b53114ec2838071a7e6daa7@3x.png
+2026-07-01 13:09:04.561   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.561   Dest file exists.
+2026-07-01 13:09:04.561   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.561   Installing the file.
+2026-07-01 13:09:04.563   Successfully installed the file.
+2026-07-01 13:09:04.563   -- File entry --
+2026-07-01 13:09:04.564   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\react-navigation\elements\close-icon.808e1b1b9b53114ec2838071a7e6daa7@4x.png
+2026-07-01 13:09:04.564   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.564   Dest file exists.
+2026-07-01 13:09:04.564   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.564   Installing the file.
+2026-07-01 13:09:04.566   Successfully installed the file.
+2026-07-01 13:09:04.566   -- File entry --
+2026-07-01 13:09:04.567   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\node_modules\expo-router\assets\react-navigation\elements\search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png
+2026-07-01 13:09:04.567   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.567   Dest file exists.
+2026-07-01 13:09:04.567   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.567   Installing the file.
+2026-07-01 13:09:04.569   Successfully installed the file.
+2026-07-01 13:09:04.569   -- File entry --
+2026-07-01 13:09:04.570   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\assets\wasm\engine.wasm
+2026-07-01 13:09:04.570   Time stamp of our file: 2026-06-30 20:34:56.000
+2026-07-01 13:09:04.570   Dest file exists.
+2026-07-01 13:09:04.570   Time stamp of existing file: 2026-06-30 20:34:56.000
+2026-07-01 13:09:04.570   Installing the file.
+2026-07-01 13:09:04.623   Successfully installed the file.
+2026-07-01 13:09:04.623   -- File entry --
+2026-07-01 13:09:04.624   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\_expo\.routes.json
+2026-07-01 13:09:04.624   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.624   Dest file exists.
+2026-07-01 13:09:04.624   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.624   Installing the file.
+2026-07-01 13:09:04.625   Successfully installed the file.
+2026-07-01 13:09:04.626   -- File entry --
+2026-07-01 13:09:04.626   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\_expo\static\js\web\empty-module-c70c7aeb52b4b0a76f2db38f324c2c5b.js
+2026-07-01 13:09:04.627   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.627   Installing the file.
+2026-07-01 13:09:04.628   Successfully installed the file.
+2026-07-01 13:09:04.629   -- File entry --
+2026-07-01 13:09:04.629   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\_expo\static\js\web\entry-aa82428487d576a4fffcf54b9cb14cdc.js
+2026-07-01 13:09:04.630   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.630   Installing the file.
+2026-07-01 13:09:04.658   Successfully installed the file.
+2026-07-01 13:09:04.659   -- File entry --
+2026-07-01 13:09:04.659   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\_expo\static\js\web\index-634e7d2f3edcbf16ed19f698e72ff63a.js
+2026-07-01 13:09:04.660   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.660   Dest file exists.
+2026-07-01 13:09:04.660   Time stamp of existing file: 2026-06-30 17:46:48.000
+2026-07-01 13:09:04.660   Installing the file.
+2026-07-01 13:09:04.662   Successfully installed the file.
+2026-07-01 13:09:04.662   -- File entry --
+2026-07-01 13:09:04.663   Dest filename: C:\Program Files\Orae Aevara\frontend\dist\_expo\static\js\web\legacy-f73050cd5ac2b26815a86826c7c3fad4.js
+2026-07-01 13:09:04.663   Time stamp of our file: 2026-07-01 12:54:32.000
+2026-07-01 13:09:04.663   Dest file exists.
+2026-07-01 13:09:04.663   Time stamp of existing file: 2026-06-29 23:20:20.000
+2026-07-01 13:09:04.663   Installing the file.
+2026-07-01 13:09:04.665   Successfully installed the file.
+2026-07-01 13:09:04.665   -- File entry --
+2026-07-01 13:09:04.666   Dest filename: C:\Program Files\Orae Aevara\release\frontend_provenance.json
+2026-07-01 13:09:04.666   Time stamp of our file: 2026-07-01 12:54:34.000
+2026-07-01 13:09:04.666   Dest file exists.
+2026-07-01 13:09:04.667   Time stamp of existing file: 2026-06-30 17:52:28.000
+2026-07-01 13:09:04.667   Installing the file.
+2026-07-01 13:09:04.668   Successfully installed the file.
+2026-07-01 13:09:04.668   -- File entry --
+2026-07-01 13:09:04.669   Dest filename: C:\Program Files\Orae Aevara\release\OFFLINE_ONLY.flag
+2026-07-01 13:09:04.669   Time stamp of our file: 2026-07-01 13:00:00.000
+2026-07-01 13:09:04.669   Dest file exists.
+2026-07-01 13:09:04.669   Time stamp of existing file: 2026-06-30 17:52:30.000
+2026-07-01 13:09:04.669   Installing the file.
+2026-07-01 13:09:04.670   Successfully installed the file.
+2026-07-01 13:09:04.671   -- File entry --
+2026-07-01 13:09:04.671   Dest filename: C:\Program Files\Orae Aevara\release\release_manifest.json
+2026-07-01 13:09:04.672   Time stamp of our file: 2026-07-01 13:00:00.000
+2026-07-01 13:09:04.672   Dest file exists.
+2026-07-01 13:09:04.672   Time stamp of existing file: 2026-06-30 17:52:30.000
+2026-07-01 13:09:04.672   Installing the file.
+2026-07-01 13:09:04.673   Successfully installed the file.
+2026-07-01 13:09:04.673   -- File entry --
+2026-07-01 13:09:04.674   Dest filename: C:\Program Files\Orae Aevara\release\signature.txt
+2026-07-01 13:09:04.674   Time stamp of our file: 2026-07-01 13:00:00.000
+2026-07-01 13:09:04.674   Dest file exists.
+2026-07-01 13:09:04.675   Time stamp of existing file: 2026-06-30 17:52:30.000
+2026-07-01 13:09:04.675   Installing the file.
+2026-07-01 13:09:04.676   Successfully installed the file.
+2026-07-01 13:09:04.676   -- File entry --
+2026-07-01 13:09:04.676   Dest filename: C:\Program Files\Orae Aevara\release\tauri_embed_stamp.json
+2026-07-01 13:09:04.677   Time stamp of our file: 2026-07-01 12:57:34.000
+2026-07-01 13:09:04.677   Dest file exists.
+2026-07-01 13:09:04.677   Time stamp of existing file: 2026-06-30 17:52:28.000
+2026-07-01 13:09:04.677   Installing the file.
+2026-07-01 13:09:04.678   Successfully installed the file.
+2026-07-01 13:09:04.678   -- File entry --
+2026-07-01 13:09:04.679   Dest filename: C:\Program Files\Orae Aevara\release\wasmManifest.json
+2026-07-01 13:09:04.679   Time stamp of our file: 2026-07-01 12:53:52.000
+2026-07-01 13:09:04.679   Dest file exists.
+2026-07-01 13:09:04.679   Time stamp of existing file: 2026-06-30 16:43:26.000
+2026-07-01 13:09:04.680   Installing the file.
+2026-07-01 13:09:04.681   Successfully installed the file.
+2026-07-01 13:09:04.682   -- File entry --
+2026-07-01 13:09:04.682   Dest filename: C:\Program Files\Orae Aevara\release\wasm\engine.wasm
+2026-07-01 13:09:04.683   Time stamp of our file: 2026-06-30 20:34:56.000
+2026-07-01 13:09:04.683   Dest file exists.
+2026-07-01 13:09:04.683   Time stamp of existing file: 2026-06-30 20:34:56.000
+2026-07-01 13:09:04.683   Installing the file.
+2026-07-01 13:09:04.739   Successfully installed the file.
+2026-07-01 13:09:04.739   -- File entry --
+2026-07-01 13:09:04.740   Dest filename: C:\Program Files\Orae Aevara\tauri\.orae-tauri-embed-stamp.json
+2026-07-01 13:09:04.740   Time stamp of our file: 2026-07-01 12:57:34.000
+2026-07-01 13:09:04.740   Installing the file.
+2026-07-01 13:09:04.741   Successfully installed the file.
+2026-07-01 13:09:04.741   -- File entry --
+2026-07-01 13:09:04.742   Dest filename: C:\Program Files\Orae Aevara\tauri\OraeAevara.exe
+2026-07-01 13:09:04.742   Time stamp of our file: 2026-07-01 12:57:34.000
+2026-07-01 13:09:04.742   Dest file exists.
+2026-07-01 13:09:04.742   Time stamp of existing file: 2026-06-30 17:51:58.000
+2026-07-01 13:09:04.742   Installing the file.
+2026-07-01 13:09:04.844   Successfully installed the file.
+2026-07-01 13:09:04.845   -- Icon entry --
+2026-07-01 13:09:04.845   Dest filename: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Orae Aevara\Orae Aevara.lnk
+2026-07-01 13:09:04.846   Creating the icon.
+2026-07-01 13:09:04.914   Successfully created the icon.
+2026-07-01 13:09:04.922   -- Icon entry --
+2026-07-01 13:09:04.922   Dest filename: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Orae Aevara\Release Notes.lnk
+2026-07-01 13:09:04.923   Creating the icon.
+2026-07-01 13:09:04.925   Successfully created the icon.
+2026-07-01 13:09:04.928   -- Icon entry --
+2026-07-01 13:09:04.928   Dest filename: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Orae Aevara\Uninstall Orae Aevara.lnk
+2026-07-01 13:09:04.929   Creating the icon.
+2026-07-01 13:09:04.932   Successfully created the icon.
+2026-07-01 13:09:04.937   Saving uninstall information.
+2026-07-01 13:09:04.937   Renaming uninstaller.
+2026-07-01 13:09:04.938   Deleting uninstall key left over from previous administrative 64-bit install.
+2026-07-01 13:09:04.939   Creating new uninstall key: HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Uninstall\{B4E8F2A1-9C3D-4F6E-A1B2-3D4E5F607182}_is1
+2026-07-01 13:09:04.939   Writing uninstall key values.
+2026-07-01 13:09:04.939   Detected previous non administrative install? No
+2026-07-01 13:09:04.939   Detected previous administrative 32-bit install? No
+2026-07-01 13:09:04.942   Installation process succeeded.
+2026-07-01 13:09:04.953   Need to restart Windows? No
+2026-07-01 13:09:04.965   Deinitializing Setup.
+2026-07-01 13:09:04.976   Log closed.

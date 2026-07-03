@@ -1,0 +1,24 @@
+{
+  "artifact_scan_clean": true,
+  "calendar_artifact": "calendar_v1-1-1",
+  "certification_hash": "sha256:83ee4046ed9ab9213faa801ddbde3b6ed4532e54243b54ff91d3e05c757ffb01",
+  "certified": false,
+  "engine_contract": "v1",
+  "errors": [
+    "pytest certification stages failed"
+  ],
+  "git_commit": "7f04679433586652889ba6a2b213cb2370ff8a42",
+  "installer_seal": true,
+  "manifest_verified": true,
+  "offline_seal": true,
+  "pytest_passed": false,
+  "reproducibility_verified": true,
+  "timestamp": "2026-06-30T17:54:55Z",
+  "version": "1.0.1",
+  "warnings": [
+    "linux: no AppImage/Flatpak bundle detected (metadata-only?)",
+    "linux: missing release_manifest.json",
+    "linux: missing signature.txt"
+  ],
+  "wasm_engine": "1.0.0"
+}

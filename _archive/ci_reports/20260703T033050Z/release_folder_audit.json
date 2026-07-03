@@ -1,0 +1,83 @@
+{
+  "by_kind": {
+    "SOURCE": 1,
+    "TOOLING": 5,
+    "UNKNOWN": 1
+  },
+  "modules": [
+    {
+      "imported_by": [],
+      "kind": "UNKNOWN",
+      "lines": 5,
+      "module": "release/__init__.py",
+      "note": "",
+      "survives_v2": "unknown",
+      "v1": "unknown"
+    },
+    {
+      "imported_by": [],
+      "kind": "TOOLING",
+      "lines": 278,
+      "module": "release/artifact_scan.py",
+      "note": "Frontend purity scan",
+      "survives_v2": "yes",
+      "v1": "no"
+    },
+    {
+      "imported_by": [],
+      "kind": "SOURCE",
+      "lines": 52,
+      "module": "release/constants.py",
+      "note": "Version constants",
+      "survives_v2": "yes",
+      "v1": "no"
+    },
+    {
+      "imported_by": [],
+      "kind": "TOOLING",
+      "lines": 659,
+      "module": "release/frontend_export_lock.py",
+      "note": "Export directory lock",
+      "survives_v2": "maybe",
+      "v1": "no"
+    },
+    {
+      "imported_by": [],
+      "kind": "TOOLING",
+      "lines": 59,
+      "module": "release/hash_utils.py",
+      "note": "SHA256 helpers",
+      "survives_v2": "yes",
+      "v1": "no"
+    },
+    {
+      "imported_by": [],
+      "kind": "TOOLING",
+      "lines": 70,
+      "module": "release/v1_retired.py",
+      "note": "Retirement guard",
+      "survives_v2": "yes",
+      "v1": "no"
+    },
+    {
+      "imported_by": [],
+      "kind": "TOOLING",
+      "lines": 75,
+      "module": "release/wasm_copy.py",
+      "note": "Canonical WASM copy from freeze lock",
+      "survives_v2": "yes",
+      "v1": "no"
+    }
+  ],
+  "schema": "orae-release-folder-audit/v1",
+  "timestamp": "2026-07-03T03:12:09+00:00",
+  "v2_candidates_for_removal": [],
+  "v2_survivors_recommended": [
+    "release/hash_utils.py",
+    "release/constants.py",
+    "release/artifact_scan.py",
+    "release/v1_retired.py",
+    "release/wasm_sync.py (rename, drop 'certified' vocab)"
+  ],
+  "verdict": "release/ is primarily TOOLING + V1_STUBs. It is SOURCE (Python library), not GENERATED. ~40% of modules are V1 stubs; ~35% are legacy CI/certification; ~25% are active minimal-build helpers."
+}

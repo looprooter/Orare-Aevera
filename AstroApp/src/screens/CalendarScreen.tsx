@@ -13,6 +13,7 @@ import { CalendarAstHeader } from "@/components/CalendarAstHeader";
 import { CalendarDayInspector } from "@/components/CalendarDayInspector";
 import { CalendarMonthPanelView } from "@/components/CalendarMonthPanel";
 import {
+  fetchAstCalendarAt,
   fetchCalendarMonth,
   fetchCalendarRegistry,
   navigateCalendarMonth,
@@ -20,7 +21,7 @@ import {
 import { firstWindowInYear } from "@/lib/calendarPresentation";
 import { aevaraFontSize } from "@/lib/presentation/aevaraPresentationContract";
 import { getCalendar } from "@/engine/facade";
-import type { CalendarDayCell, CalendarMonthPanel, CalendarRegistrySummary } from "@/types/calendar";
+import type { AstCalendarDate, CalendarDayCell, CalendarMonthPanel, CalendarRegistrySummary } from "@/types/calendar";
 
 export default function CalendarScreen() {
   const [panel, setPanel] = useState<CalendarMonthPanel | null>(null);
@@ -28,8 +29,7 @@ export default function CalendarScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedDay, setSelectedDay] = useState<CalendarDayCell | null>(null);
-  const [nowTime, setNowTime] = useState<number | null>(null);
-  const [nowPanel, setNowPanel] = useState<CalendarMonthPanel | null>(null);
+  const [astNow, setAstNow] = useState<AstCalendarDate | null>(null);
 
   const applyPanel = useCallback((next: CalendarMonthPanel) => {
     setPanel(next);
@@ -56,8 +56,8 @@ export default function CalendarScreen() {
     setError(null);
     try {
       const data = await getCalendar();
-      setNowTime(data.mayan_atomic_s);
-      setNowPanel(data.month_panel);
+      const ast = await fetchAstCalendarAt(data.mayan_atomic_s);
+      setAstNow(ast);
       if (data.month_panel) {
         applyPanel(data.month_panel);
       } else if (data.zodiac_window_index != null) {
@@ -167,15 +167,13 @@ export default function CalendarScreen() {
             <CalendarAstHeader
               onNow={loadNow}
               loading={loading}
-              nowMayanAtomicS={nowTime}
-              nowPanel={nowPanel}
-              registry={registry}
+              astNow={astNow}
             />
 
             <CalendarMonthPanelView
               panel={panel}
               registry={registry}
-              highlightMayanAtomicS={nowTime}
+              highlightDayOrdinal={astNow?.ordinal ?? null}
               loading={loading}
               onDayPress={setSelectedDay}
               onSelectYear={onSelectYear}

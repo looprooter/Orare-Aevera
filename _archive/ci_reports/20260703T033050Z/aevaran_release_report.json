@@ -1,0 +1,24 @@
+{
+  "schema": "orae-aevaran-release-report/v1",
+  "release_version": "1.0.0",
+  "engine_contract_version": "v1",
+  "build_timestamp": "2026-07-01T01:29:29+00:00",
+  "hashes": {
+    "contract_operations_sha256": "325dd6f59b9a02b694b5d2c3440d54c2d91adb56ea32659a3b3abb733d0f1a7b",
+    "golden_coverage_sha256": "76a2b452bfe776602b90d2333b2632470e85bf673efbd6415eeda85ac6199993",
+    "wasm_golden_bundle_sha256": "76a2b452bfe776602b90d2333b2632470e85bf673efbd6415eeda85ac6199993",
+    "wasm_artifact_sha256": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7",
+    "engine_contract_version": "v1"
+  },
+  "parity": {
+    "matched": true,
+    "mismatch_count": 0,
+    "unresolved_count": 0,
+    "checked": 18
+  },
+  "gates": {},
+  "gate_details": {},
+  "certified_at": "2026-07-01T01:29:27+00:00",
+  "golden_entry_count": 26,
+  "release_ready": true
+}

@@ -1,0 +1,249 @@
+{
+  "schema": "orae-windows-installer-validation-report/v1",
+  "protocol": "Windows Installer Validation Protocol (LOCAL ONLY)",
+  "validated_at": "2026-07-02T02:24:16+00:00",
+  "overall": "FAIL",
+  "steps": [
+    {
+      "step": "0_preconditions",
+      "ok": true,
+      "checks": [
+        {
+          "artifact": "dist/wasm/engine.wasm",
+          "exists": true,
+          "required": true
+        },
+        {
+          "artifact": "contract/freeze/contract.freeze.lock.json",
+          "exists": true,
+          "required": true
+        },
+        {
+          "artifact": "contract/release/aevaran_release_certificate.json",
+          "exists": true,
+          "required": true
+        },
+        {
+          "artifact": "dist/windows/OraeAevara_Setup.exe",
+          "exists": true,
+          "required": true
+        },
+        {
+          "artifact": "dist/installer/windows/manifest.json",
+          "exists": false,
+          "required": false
+        },
+        {
+          "artifact": "dist/distribution/windows_bundle/",
+          "exists": false,
+          "required": false
+        },
+        {
+          "artifact": "dist/ci/golden_coverage_report.json",
+          "exists": true,
+          "required": false
+        },
+        {
+          "artifact": "contract/release/distribution.lock.json",
+          "exists": true,
+          "required": false
+        },
+        {
+          "artifact": "dist/windows/OraeAevara_Portable.zip",
+          "exists": true,
+          "required": false
+        }
+      ],
+      "errors": [],
+      "warnings": [
+        "optional missing: dist/installer/windows/manifest.json",
+        "optional missing: dist/distribution/windows_bundle/"
+      ],
+      "wasm_sha256": "9c2b774d3d4aebced145dd420dff609892a78d20ef41dbe27dc06c119a0eae44",
+      "expected_hashes": {
+        "freeze_lock.wasm_artifact_sha256": "9c2b774d3d4aebced145dd420dff609892a78d20ef41dbe27dc06c119a0eae44",
+        "release_certificate.wasm_bundle_hash": "9c2b774d3d4aebced145dd420dff609892a78d20ef41dbe27dc06c119a0eae44",
+        "distribution.lock.wasm_bundle_sha256": "9c2b774d3d4aebced145dd420dff609892a78d20ef41dbe27dc06c119a0eae44"
+      },
+      "golden_coverage_sha256": "34ed4c545daa228aa7ff9d982fe364d0e39d41a5bb32b91e3d100614392f2cd9",
+      "golden_coverage_report_present": true
+    },
+    {
+      "step": "1_install_execution",
+      "ok": null,
+      "manual": true,
+      "instruction": "Run dist/windows/OraeAevara_Setup.exe or extract OraeAevara_Portable.zip, then re-run with --install-dir <path>",
+      "setup_exe_exists": true,
+      "portable_zip_exists": true
+    },
+    {
+      "step": "3_runtime_launch",
+      "ok": null,
+      "manual": true,
+      "authoritative_chain": [
+        "runtimeEntry.ts",
+        "wasmMobileRuntime.ts",
+        "wasmLoader.ts",
+        "wasmEngineCore.ts",
+        "engine.wasm"
+      ],
+      "note": "installerBoot.ts is declarative only \u2014 not validated at launch"
+    },
+    {
+      "step": "2_installed_file_integrity",
+      "install_dir": "C:\\Users\\Omar\\Code\\OraeAevara\\dist\\OraeAevara_staging",
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "aevaran_release_certificate.json not at install root (expected for distribution bundle; sealed desktop uses release/release_manifest.json \u2014 validated at build time only)",
+        "distribution.lock.json not at install root (expected for distribution bundle; sealed desktop uses release/release_manifest.json \u2014 validated at build time only)"
+      ],
+      "wasm_copies": [
+        {
+          "path": "assets\\engine.wasm",
+          "sha256": "9c2b774d3d4aebced145dd420dff609892a78d20ef41dbe27dc06c119a0eae44"
+        },
+        {
+          "path": "frontend\\dist\\assets\\wasm\\engine.wasm",
+          "sha256": "9c2b774d3d4aebced145dd420dff609892a78d20ef41dbe27dc06c119a0eae44"
+        },
+        {
+          "path": "release\\wasm\\engine.wasm",
+          "sha256": "9c2b774d3d4aebced145dd420dff609892a78d20ef41dbe27dc06c119a0eae44"
+        }
+      ]
+    },
+    {
+      "step": "6_wasm_identity",
+      "ok": true,
+      "reference_hash": "9c2b774d3d4aebced145dd420dff609892a78d20ef41dbe27dc06c119a0eae44",
+      "copies": [
+        {
+          "path": "assets\\engine.wasm",
+          "sha256": "9c2b774d3d4aebced145dd420dff609892a78d20ef41dbe27dc06c119a0eae44"
+        },
+        {
+          "path": "frontend\\dist\\assets\\wasm\\engine.wasm",
+          "sha256": "9c2b774d3d4aebced145dd420dff609892a78d20ef41dbe27dc06c119a0eae44"
+        },
+        {
+          "path": "release\\wasm\\engine.wasm",
+          "sha256": "9c2b774d3d4aebced145dd420dff609892a78d20ef41dbe27dc06c119a0eae44"
+        }
+      ]
+    },
+    {
+      "step": "6b_embedded_frontend_certification",
+      "ok": true,
+      "errors": [],
+      "frontend_dist_hash": "ed70c96cc0bae51db5bb9a81a640c6ea7744543059e2224bfd8f2d12ac306af9",
+      "embedded_frontend_hash": "ed70c96cc0bae51db5bb9a81a640c6ea7744543059e2224bfd8f2d12ac306af9",
+      "match": true,
+      "runtime_wasm_sha256": "9c2b774d3d4aebced145dd420dff609892a78d20ef41dbe27dc06c119a0eae44"
+    },
+    {
+      "step": "7_no_engine_leakage",
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "frontend\\dist\\_expo\\static\\js\\web\\entry-1853e839d7f6f1522c53753f65a28702.js: contains 'resetWasmEngineCacheForTests'",
+        "frontend\\dist\\_expo\\static\\js\\web\\entry-1853e839d7f6f1522c53753f65a28702.js: contains 'resetEngineForTests'",
+        "frontend/dist/assets/node_modules present (Expo router static assets \u2014 not Python engine; verify no engine logic)"
+      ]
+    },
+    {
+      "step": "4_5_9_deterministic_parity",
+      "ok": false,
+      "errors": [
+        "invalid_op_unresolved: expected error UNRESOLVED_CONTRACT_STATE, got host engine unavailable",
+        "invalid_op_unresolved: expected reason_code golden_key_miss, got None"
+      ],
+      "warnings": [
+        "calendar_now: no golden entry for wire key (may be UNRESOLVED in WASM replay)",
+        "calendar_month_t: no golden entry for wire key (may be UNRESOLVED in WASM replay)",
+        "calendar_navigate_month: no golden entry for wire key (may be UNRESOLVED in WASM replay)",
+        "calendar_navigate_year: no golden entry for wire key (may be UNRESOLVED in WASM replay)"
+      ],
+      "vector_results": [
+        {
+          "id": "calendar_now",
+          "status": "ok",
+          "error": null,
+          "reason_code": null,
+          "envelope_hash": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb",
+          "stable_across_repeat": true,
+          "golden_wire_key": "{\"op\":\"calendar.now\",\"params\":{}}",
+          "golden_present": false
+        },
+        {
+          "id": "calendar_month_t",
+          "status": "ok",
+          "error": null,
+          "reason_code": null,
+          "envelope_hash": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb",
+          "stable_across_repeat": true,
+          "golden_wire_key": "{\"op\":\"calendar.month\",\"params\":{\"t\":631152000}}",
+          "golden_present": false
+        },
+        {
+          "id": "calendar_navigate_month",
+          "status": "error",
+          "error": "calendar.navigate.month requires zodiac_window_index",
+          "reason_code": null,
+          "envelope_hash": "e0fea8d155c993d78bab0c93f54df0c2c4dfe85236f7d4cd147b15d4e5ebbe65",
+          "stable_across_repeat": true,
+          "golden_wire_key": "{\"op\":\"calendar.navigate.month\",\"params\":{\"direction\":1,\"zodiac_window_index_from\":0}}",
+          "golden_present": false
+        },
+        {
+          "id": "calendar_navigate_year",
+          "status": "error",
+          "error": "calendar.navigate.year requires zodiac_window_index",
+          "reason_code": null,
+          "envelope_hash": "d1a988c13aebea18bf53d752826e8eea313b739998aed501aa22cce3f2c32824",
+          "stable_across_repeat": true,
+          "golden_wire_key": "{\"op\":\"calendar.navigate.year\",\"params\":{\"direction\":1,\"zodiac_window_index_from\":0}}",
+          "golden_present": false
+        },
+        {
+          "id": "cosmology_live_empty",
+          "status": "ok",
+          "error": null,
+          "reason_code": null,
+          "envelope_hash": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb",
+          "stable_across_repeat": true,
+          "golden_wire_key": "{\"op\":\"cosmology.live\",\"params\":{}}",
+          "golden_present": true
+        },
+        {
+          "id": "cosmology_live_t",
+          "status": "ok",
+          "error": null,
+          "reason_code": null,
+          "envelope_hash": "fcf26cc24f425c781b6247ae1d76ff20ac6b0f1ea232ae08f09ba4275055b5eb",
+          "stable_across_repeat": true,
+          "golden_wire_key": "{\"op\":\"cosmology.live\",\"params\":{\"t\":631152000}}",
+          "golden_present": true
+        },
+        {
+          "id": "invalid_op_unresolved",
+          "status": "error",
+          "error": "host engine unavailable",
+          "reason_code": null,
+          "envelope_hash": "60bf123107eb40b9a2e6e47f1ae2fa808ac9adcfee4b2843c1026081c44f0590",
+          "stable_across_repeat": true,
+          "golden_wire_key": "{\"op\":\"cosmology.invalid_test\",\"params\":{}}",
+          "golden_present": false
+        }
+      ],
+      "wasm_sha256": "9c2b774d3d4aebced145dd420dff609892a78d20ef41dbe27dc06c119a0eae44"
+    },
+    {
+      "step": "8_offline_mode",
+      "ok": null,
+      "manual": true,
+      "instruction": "Disconnect network, launch OraeAevara.exe, run calendar.now and cosmology.live in UI. Outputs must match Step 4 hashes. WASM replay requires no network by design."
+    }
+  ],
+  "install_dir": "C:\\Users\\Omar\\Code\\OraeAevara\\dist\\OraeAevara_staging"
+}

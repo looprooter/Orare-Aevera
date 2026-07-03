@@ -1,5 +1,8 @@
-//! WASM transport — certification replay I/O only (no dispatch, validation, or normalization).
-//! Golden envelopes are embedded at build time from ReleaseEngineRuntime (engine authority).
+//! WASM transport — calendar artifact execution; cosmology via host engine mirror (Phase 10.9D).
+
+mod calendar_artifact;
+mod engine_time;
+mod host_engine;
 
 use serde_json::{Map, Value};
 use std::sync::OnceLock;
@@ -16,6 +19,8 @@ static GOLDEN: OnceLock<Map<String, Value>> = OnceLock::new();
 static mut OUTPUT: [u8; MAX_IO_BYTES] = [0; MAX_IO_BYTES];
 static mut OUTPUT_LEN: usize = 0;
 
+/// Certification oracle only — not used in runtime execute path (Phase 10.9D).
+#[allow(dead_code)]
 fn golden_map() -> &'static Map<String, Value> {
     GOLDEN.get_or_init(|| {
         let root: Value = serde_json::from_str(GOLDEN_JSON)
@@ -46,6 +51,18 @@ fn build_metadata(operation: &str) -> Map<String, Value> {
         );
     }
     meta
+}
+
+fn success_envelope(operation: &str, result: Value) -> String {
+    let mut envelope = Map::new();
+    envelope.insert("status".into(), Value::String("ok".into()));
+    envelope.insert("result".into(), result);
+    envelope.insert(
+        "metadata".into(),
+        Value::Object(build_metadata(operation)),
+    );
+    envelope.insert("ok".into(), Value::Bool(true));
+    serde_json::to_string(&Value::Object(envelope)).unwrap_or_else(|_| "{}".into())
 }
 
 fn error_envelope(operation: &str, message: &str) -> String {
@@ -79,21 +96,6 @@ fn params_from_input(input: &str) -> Map<String, Value> {
         .unwrap_or_default()
 }
 
-fn unresolved_envelope(input: &str) -> String {
-    let op = op_from_input(input);
-    let params = params_from_input(input);
-    let mut details = Map::new();
-    details.insert("op".into(), Value::String(op.clone()));
-    details.insert("params".into(), Value::Object(params));
-    details.insert(
-        "reason_code".into(),
-        Value::String("golden_key_miss".into()),
-    );
-    details.insert("missing_fields".into(), Value::Array(vec![]));
-    details.insert("wire_key".into(), Value::String(input.to_string()));
-    error_envelope_with_details(&op, UNRESOLVED, Some(details))
-}
-
 fn op_from_input(input: &str) -> String {
     serde_json::from_str::<Value>(input)
         .ok()
@@ -106,12 +108,27 @@ fn op_from_input(input: &str) -> String {
         .unwrap_or_else(|| "unknown".to_string())
 }
 
-/// Certification replay: lookup precomputed envelope by build-time canonical request key.
-fn execute(input: &str) -> String {
-    match golden_map().get(input) {
-        Some(Value::String(cached)) => cached.clone(),
-        _ => unresolved_envelope(input),
+/// Delegate to host reference engine (Python mirror) — cosmology, health, etc.
+fn execute_via_host(input: &str) -> String {
+    let op = op_from_input(input);
+    let mut buf = vec![0u8; MAX_IO_BYTES];
+    match host_engine::try_host_query(input, &mut buf) {
+        Some(envelope) => envelope,
+        None => error_envelope(&op, "host engine unavailable"),
     }
+}
+
+/// Calendar → embedded artifact; all other ops → host engine (Python mirror).
+fn execute(input: &str) -> String {
+    let op = op_from_input(input);
+    if calendar_artifact::is_calendar_op(&op) {
+        let params = params_from_input(input);
+        return match calendar_artifact::resolve_calendar(&op, &params) {
+            Ok(result) => success_envelope(&op, result),
+            Err(message) => error_envelope(&op, &message),
+        };
+    }
+    execute_via_host(input)
 }
 
 fn write_output(payload: &str) -> i32 {
@@ -127,7 +144,7 @@ fn write_output(payload: &str) -> i32 {
     }
 }
 
-/// WASM transport export: JSON request in → certification envelope JSON out.
+/// WASM transport export: JSON request in → contract envelope JSON out.
 #[no_mangle]
 pub extern "C" fn engine_query(input_ptr: *const u8, input_len: i32) -> i32 {
     if input_len <= 0 {
@@ -156,7 +173,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn golden_embedded() {
+    fn golden_embedded_for_certification_only() {
         assert!(!golden_map().is_empty());
     }
 }

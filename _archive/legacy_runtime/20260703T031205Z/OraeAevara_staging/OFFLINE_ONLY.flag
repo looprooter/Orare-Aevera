@@ -1,0 +1,3 @@
+offline_only=1
+engine_contract=v1
+runtime=wasm

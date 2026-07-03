@@ -1,0 +1,17 @@
+{
+  "schema": "orae-distribution-hardening-report/v1",
+  "pipeline_status": "FAIL",
+  "release_allowed": false,
+  "stages": [
+    {
+      "step": "build_verification",
+      "ok": false,
+      "errors": [
+        "WASM bundle hash != distribution.lock.json",
+        "release certificate freeze lock hash mismatch",
+        "release certification parity skipped (wasmtime unavailable): wasmtime is required for WASM execution \u2014 install with: poetry install --with wasm"
+      ]
+    }
+  ],
+  "device_validation": null
+}

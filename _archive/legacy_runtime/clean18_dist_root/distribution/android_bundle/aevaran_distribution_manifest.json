@@ -1,0 +1,32 @@
+{
+  "schema": "orae-aevaran-distribution-manifest/v1",
+  "distribution_version": "1.0.0",
+  "engine_contract_version": "v1",
+  "release_version": "1.0.0",
+  "platforms": {
+    "ios": {
+      "bundle_type": "expo",
+      "engine_mode": "WASM_TRANSPORT",
+      "entry": "AstroApp"
+    },
+    "android": {
+      "bundle_type": "expo",
+      "engine_mode": "WASM_TRANSPORT",
+      "entry": "AstroApp"
+    },
+    "desktop": {
+      "bundle_type": "tauri",
+      "engine_mode": "WASM_TRANSPORT",
+      "entry": "AstroApp"
+    },
+    "web": {
+      "bundle_type": "wasm",
+      "engine_mode": "WASM_TRANSPORT",
+      "entry": "AstroApp"
+    }
+  },
+  "certification_seal": "e4ed013653ea524d9b899e46f5b83b9c7767cc9644ae70670c853fb8622d25a1",
+  "engine_attestation": "4004843f85f376581a8de9bbf80cdf0be8587c0de3e2fc16401d9b40ac6568f3",
+  "wasm_bundle_hash": "1d1acbeda6ba274ada33049734fe7b317aae111e04ecff6d40a1c0e57f344de7",
+  "timestamp": "2026-07-01T01:22:30+00:00"
+}

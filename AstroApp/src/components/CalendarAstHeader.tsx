@@ -3,25 +3,20 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-nati
 
 import { PanelBox } from "@/components/PanelBox";
 import { formatAstNowDateTime } from "@/lib/calendarPresentation";
-import type { CalendarMonthPanel, CalendarRegistrySummary } from "@/types/calendar";
+import type { AstCalendarDate } from "@/types/calendar";
 
 type Props = {
   onNow: () => void;
   loading?: boolean;
-  /** Authoritative now from CalendarQueryAPI — calendar date source. */
-  nowMayanAtomicS?: number | null;
-  /** Month panel at current zodiac window (from /calendar/now). */
-  nowPanel?: CalendarMonthPanel | null;
-  registry?: CalendarRegistrySummary | null;
+  /** Canonical AST date from calendar.ast at nowMayanAtomicS. */
+  astNow?: AstCalendarDate | null;
 };
 
 /** AST now (day/month/year + time) + NOW — own panel above the calendar month panel. */
 export function CalendarAstHeader({
   onNow,
   loading,
-  nowMayanAtomicS = null,
-  nowPanel = null,
-  registry = null,
+  astNow = null,
 }: Props) {
   const [utcNow, setUtcNow] = useState(() => new Date());
 
@@ -30,7 +25,7 @@ export function CalendarAstHeader({
     return () => clearInterval(id);
   }, []);
 
-  const display = formatAstNowDateTime(nowMayanAtomicS, nowPanel, registry, utcNow);
+  const display = formatAstNowDateTime(astNow, utcNow);
   const astSuffix = " AST";
   const withoutAst = display.endsWith(astSuffix) ? display.slice(0, -astSuffix.length) : display;
   const lastSpace = withoutAst.lastIndexOf(" ");

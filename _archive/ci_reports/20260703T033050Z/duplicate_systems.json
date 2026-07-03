@@ -1,0 +1,204 @@
+{
+  "schema": "orae-duplicate-systems/v1",
+  "systems": [
+    {
+      "canonical": "scripts/build_windows_installer.py",
+      "description": "Windows/desktop installer assembly entrypoints",
+      "id": "installer_generators",
+      "members": [
+        {
+          "exists": true,
+          "kind": "path",
+          "path": "scripts/build_windows_installer.py"
+        },
+        {
+          "exists": true,
+          "kind": "path",
+          "path": "scripts/build_orae_aevara_package.py"
+        },
+        {
+          "exists": true,
+          "kind": "path",
+          "path": "scripts/build_orae_aevara_exe.py"
+        },
+        {
+          "exists": true,
+          "kind": "path",
+          "path": "scripts/tauri_bundle.py"
+        },
+        {
+          "exists": true,
+          "kind": "path",
+          "path": "scripts/build_installer_manifests.py"
+        }
+      ],
+      "status": "overlapping \u2014 V1 preserved; V2 not started"
+    },
+    {
+      "canonical": "release/install_manifest.py (runtime) + release/manifest_builder.py (dist/release_manifest.json)",
+      "description": "Release/install manifest writers",
+      "id": "manifest_writers",
+      "members": [
+        {
+          "exists": false,
+          "kind": "path",
+          "path": "release/manifest_builder.py"
+        },
+        {
+          "exists": false,
+          "kind": "path",
+          "path": "release/install_manifest.py"
+        },
+        {
+          "exists": true,
+          "kind": "path",
+          "path": "scripts/build_installer_manifests.py"
+        },
+        {
+          "exists": true,
+          "kind": "path",
+          "path": "scripts/distribution_lib.py"
+        },
+        {
+          "exists": true,
+          "kind": "path",
+          "path": "scripts/build_aevaran_distribution.py"
+        }
+      ],
+      "status": "distinct scopes \u2014 document boundaries"
+    },
+    {
+      "canonical": "release/frontend_provenance.py (FPR) + release/runtime_identity.py",
+      "description": "Frontend provenance and identity certification",
+      "id": "provenance_writers",
+      "members": [
+        {
+          "exists": false,
+          "kind": "path",
+          "path": "release/frontend_provenance.py"
+        },
+        {
+          "exists": false,
+          "kind": "path",
+          "path": "release/runtime_identity.py"
+        },
+        {
+          "exists": false,
+          "kind": "path",
+          "path": "release/frontend_bake_sync.py"
+        },
+        {
+          "exists": false,
+          "kind": "path",
+          "path": "release/build_provenance_gate.py"
+        },
+        {
+          "exists": false,
+          "kind": "path",
+          "path": "release/embedded_frontend_cert.py"
+        }
+      ],
+      "status": "active V1 chain \u2014 do not collapse during CLEAN-13"
+    },
+    {
+      "canonical": "dist/wasm/engine.wasm",
+      "description": "Certified engine.wasm propagation mirrors",
+      "id": "wasm_copy_paths",
+      "members": [
+        {
+          "exists": true,
+          "kind": "path",
+          "path": "dist/wasm/engine.wasm"
+        },
+        {
+          "exists": true,
+          "kind": "path",
+          "path": "AstroApp/assets/wasm/engine.wasm"
+        },
+        {
+          "exists": true,
+          "kind": "path",
+          "path": "frontend/dist/assets/wasm/engine.wasm"
+        },
+        {
+          "exists": false,
+          "kind": "path",
+          "path": "dist/OraeAevara_staging/wasm/engine.wasm"
+        },
+        {
+          "exists": false,
+          "kind": "path",
+          "path": "dist/OraeAevara_staging/frontend/dist/assets/wasm/engine.wasm"
+        },
+        {
+          "exists": true,
+          "kind": "symbol",
+          "path": "release/installer_assets.py::copy_certified_wasm"
+        },
+        {
+          "exists": true,
+          "kind": "path",
+          "path": "scripts/stage_mobile_wasm.py"
+        },
+        {
+          "exists": true,
+          "kind": "symbol",
+          "path": "scripts/build_static_frontend.py::_stage_wasm_in_export"
+        }
+      ],
+      "status": "intentional mirrors \u2014 single certified source"
+    },
+    {
+      "canonical": "dist/OraeAevara_staging (Windows installer staging)",
+      "description": "Desktop/install staging directory trees",
+      "id": "staging_roots",
+      "members": [
+        {
+          "exists": false,
+          "kind": "tree",
+          "path": "dist/OraeAevara_staging"
+        },
+        {
+          "exists": true,
+          "kind": "tree",
+          "path": "dist/desktop-tauri"
+        },
+        {
+          "exists": false,
+          "kind": "path",
+          "path": "dist/OraeAevara_v1.0.1"
+        },
+        {
+          "exists": false,
+          "kind": "path",
+          "path": "dist/release/v1.0.1"
+        }
+      ],
+      "status": "parallel trees \u2014 archive historical copies"
+    },
+    {
+      "canonical": "frontend/dist",
+      "description": "Static frontend export locations",
+      "id": "frontend_export_roots",
+      "members": [
+        {
+          "exists": true,
+          "kind": "tree",
+          "path": "frontend/dist"
+        },
+        {
+          "exists": true,
+          "kind": "tree",
+          "path": "dist/desktop-tauri/frontend/dist"
+        },
+        {
+          "exists": false,
+          "kind": "tree",
+          "path": "dist/OraeAevara_staging/frontend/dist"
+        }
+      ],
+      "status": "workspace export + staged copies"
+    }
+  ],
+  "timestamp": "2026-07-03T03:12:26+00:00"
+}

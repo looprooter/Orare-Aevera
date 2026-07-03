@@ -1,0 +1,19 @@
+{
+  "schema": "orae-distribution-lock/v1",
+  "release_version": "1.0.0",
+  "engine_contract_version": "v1",
+  "hashes": {
+    "wasm_bundle_sha256": "9c2b774d3d4aebced145dd420dff609892a78d20ef41dbe27dc06c119a0eae44",
+    "golden_coverage_sha256": "34ed4c545daa228aa7ff9d982fe364d0e39d41a5bb32b91e3d100614392f2cd9",
+    "contract_freeze_lock_sha256": "efde3f0f979489651e5d5c61ce447c7f51a672118479286e146b72c9241f922e",
+    "ui_wire_manifest_sha256": "f9447daa7f8fdbd0a9419dd89788bd791f588bea142372b862a1b8d8958d2da0",
+    "release_certificate_sha256": "6c1b1bdabb8794659898608c675ba9503dd6c793c1789934a2d2e219284725fc"
+  },
+  "build_timestamp": "2026-07-02T02:23:59+00:00",
+  "platform_targets": [
+    "ios",
+    "android",
+    "desktop",
+    "wasm_web"
+  ]
+}

@@ -1,5 +1,5 @@
 /**
- * Transport purity — WASM must not patch params; certification replay only.
+ * Transport purity — WASM must not patch params; cosmology via host engine (Phase 10.9D).
  * Run: npm run test:wasm-contract (from AstroApp/)
  */
 
@@ -51,7 +51,7 @@ async function testEmptyParamsNotPatchedInJs(): Promise<void> {
 async function testExplicitTResolves(): Promise<void> {
   const raw = await resolveWasmAtPath("cosmology.live", { t: GOLDEN_DEFAULT_T });
   const envelope = JSON.parse(raw) as { status: string };
-  assert(envelope.status === "ok", "explicit t must hit golden registry");
+  assert(envelope.status === "ok", "explicit t must resolve via host engine");
 }
 
 async function main(): Promise<void> {
@@ -62,7 +62,7 @@ async function main(): Promise<void> {
   console.log("  ok empty params not patched in JS");
 
   await testExplicitTResolves();
-  console.log("  ok explicit t golden lookup");
+  console.log("  ok explicit t → host engine");
 
   console.log("\nWASM_CONTRACT_AUTHORITY_OK");
 }

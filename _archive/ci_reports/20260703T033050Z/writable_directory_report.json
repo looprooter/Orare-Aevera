@@ -1,0 +1,110 @@
+{
+  "directories": [
+    {
+      "exists": true,
+      "file_count": 14,
+      "notes": "Expo static export; may contain stale V1 sidecars until next clean export",
+      "path": "frontend/dist",
+      "regenerate_command": "python scripts/build_static_frontend.py --runtime-mode release",
+      "total_bytes": 24183913
+    },
+    {
+      "exists": true,
+      "file_count": 102,
+      "notes": "All build outputs; gitignored; mix of canonical + V1 + legacy platform",
+      "path": "dist",
+      "regenerate_command": null,
+      "total_bytes": 93571108
+    },
+    {
+      "exists": true,
+      "file_count": 36,
+      "notes": "Mobile WASM staging from stage_mobile_wasm.py",
+      "path": "AstroApp/assets",
+      "regenerate_command": null,
+      "total_bytes": 12505944
+    },
+    {
+      "exists": true,
+      "file_count": 1,
+      "notes": "",
+      "path": "AstroApp/src/assets",
+      "regenerate_command": null,
+      "total_bytes": 239
+    },
+    {
+      "exists": true,
+      "file_count": 3486,
+      "notes": "",
+      "path": "tauri/src-tauri/target",
+      "regenerate_command": "python scripts/build_tauri_release.py (cargo)",
+      "total_bytes": 1517499154
+    },
+    {
+      "exists": true,
+      "file_count": 828,
+      "notes": "",
+      "path": "wasm/target",
+      "regenerate_command": "python scripts/build_wasm_engine.py (cargo)",
+      "total_bytes": 292054241
+    },
+    {
+      "exists": true,
+      "file_count": 1603,
+      "notes": "",
+      "path": "embedded_python",
+      "regenerate_command": null,
+      "total_bytes": 39980121
+    },
+    {
+      "exists": true,
+      "file_count": 1,
+      "notes": "",
+      "path": "packaging/windows",
+      "regenerate_command": null,
+      "total_bytes": 27242
+    },
+    {
+      "exists": true,
+      "file_count": 10,
+      "notes": "Source-controlled locks and certificates",
+      "path": "contract",
+      "regenerate_command": null,
+      "total_bytes": 12362
+    },
+    {
+      "exists": true,
+      "file_count": 191,
+      "notes": "Forensic archives from CLEAN phases",
+      "path": "_archive",
+      "regenerate_command": null,
+      "total_bytes": 135329279
+    },
+    {
+      "exists": true,
+      "file_count": 1,
+      "notes": "",
+      "path": "logs",
+      "regenerate_command": null,
+      "total_bytes": 1119
+    },
+    {
+      "exists": false,
+      "file_count": 0,
+      "notes": "",
+      "path": ".pytest_cache",
+      "regenerate_command": null,
+      "total_bytes": 0
+    },
+    {
+      "exists": false,
+      "file_count": 0,
+      "notes": "",
+      "path": "AstroApp/.expo",
+      "regenerate_command": null,
+      "total_bytes": 0
+    }
+  ],
+  "schema": "orae-writable-directory-report/v1",
+  "timestamp": "2026-07-03T03:12:06+00:00"
+}

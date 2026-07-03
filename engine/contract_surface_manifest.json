@@ -3,6 +3,7 @@
   "engine_contract_version": "v1",
   "contract_operations": [
     "calendar",
+    "calendar.ast",
     "calendar.month",
     "calendar.navigate.month",
     "calendar.navigate.year",
@@ -18,6 +19,7 @@
     "validation.snapshot"
   ],
   "ui_static_ops": [
+    "calendar.ast",
     "calendar.now",
     "calendar.registry",
     "calendar.snapshot",
@@ -28,6 +30,7 @@
     "health"
   ],
   "ui_derived_ops": [
+    "calendar.ast",
     "calendar.month",
     "calendar.navigate.month",
     "calendar.navigate.year",
@@ -35,6 +38,7 @@
     "cosmology.live"
   ],
   "ui_required_ops": [
+    "calendar.ast",
     "calendar.month",
     "calendar.navigate.month",
     "calendar.navigate.year",
@@ -42,6 +46,22 @@
     "calendar.registry",
     "calendar.snapshot",
     "calendar.zodiac",
+    "cosmology.live",
+    "cosmology.metadata.fields",
+    "cosmology.state",
+    "health"
+  ],
+  "ui_wasm_artifact_ops": [
+    "calendar.ast",
+    "calendar.month",
+    "calendar.navigate.month",
+    "calendar.navigate.year",
+    "calendar.now",
+    "calendar.registry",
+    "calendar.snapshot",
+    "calendar.zodiac"
+  ],
+  "ui_golden_ops": [
     "cosmology.live",
     "cosmology.metadata.fields",
     "cosmology.state",

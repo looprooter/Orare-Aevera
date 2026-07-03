@@ -1,0 +1,316 @@
+{
+  "schema": "orae-golden-coverage-report/v1",
+  "entry_count": 9,
+  "entries": [
+    {
+      "id": "calendar_now",
+      "op": "calendar.now",
+      "params": {},
+      "lookup_key_kind": "wasm_artifact",
+      "lookup_key": null,
+      "source": "ui_static",
+      "status": "ok",
+      "bytes": null
+    },
+    {
+      "id": "health",
+      "op": "health",
+      "params": {},
+      "lookup_key_kind": "wire",
+      "lookup_key": "{\"op\":\"health\",\"params\":{}}",
+      "source": "v1_vector",
+      "status": "ok",
+      "bytes": 214
+    },
+    {
+      "id": "calendar_snapshot_fixed_t",
+      "op": "calendar.snapshot",
+      "params": {
+        "t": 631152000.0
+      },
+      "lookup_key_kind": "wasm_artifact",
+      "lookup_key": null,
+      "source": "v1_vector",
+      "status": "ok",
+      "bytes": null
+    },
+    {
+      "id": "cosmology_live_fixed_t",
+      "op": "cosmology.live",
+      "params": {
+        "t": 631152000.0
+      },
+      "lookup_key_kind": "wire",
+      "lookup_key": "{\"op\":\"cosmology.live\",\"params\":{\"t\":631152000.0}}",
+      "source": "v1_vector",
+      "status": "ok",
+      "bytes": 294558
+    },
+    {
+      "id": "cosmology_live_fixed_t",
+      "op": "cosmology.live",
+      "params": {
+        "t": 631152000.0
+      },
+      "lookup_key_kind": "canonical",
+      "lookup_key": "{\"op\":\"cosmology.live\",\"params\":{\"t\":631152000}}",
+      "source": "v1_vector",
+      "status": "ok",
+      "bytes": 294558
+    },
+    {
+      "id": "calendar_zodiac_fixed_t",
+      "op": "calendar.zodiac",
+      "params": {
+        "t": 631152000.0
+      },
+      "lookup_key_kind": "wasm_artifact",
+      "lookup_key": null,
+      "source": "v1_vector",
+      "status": "ok",
+      "bytes": null
+    },
+    {
+      "id": "artifact_registry_calendar_v1_1_1",
+      "op": "calendar.registry",
+      "params": {},
+      "lookup_key_kind": "wasm_artifact",
+      "lookup_key": null,
+      "source": "v1_vector",
+      "status": "ok",
+      "bytes": null
+    },
+    {
+      "id": "state_query_alias",
+      "op": "cosmology.state",
+      "params": {
+        "t": 631152000.0
+      },
+      "lookup_key_kind": "wire",
+      "lookup_key": "{\"op\":\"cosmology.state\",\"params\":{\"t\":631152000.0}}",
+      "source": "v1_vector",
+      "status": "ok",
+      "bytes": 16476
+    },
+    {
+      "id": "state_query_alias",
+      "op": "cosmology.state",
+      "params": {
+        "t": 631152000.0
+      },
+      "lookup_key_kind": "canonical",
+      "lookup_key": "{\"op\":\"cosmology.state\",\"params\":{\"t\":631152000}}",
+      "source": "v1_vector",
+      "status": "ok",
+      "bytes": 16476
+    },
+    {
+      "id": "calendar_now_golden",
+      "op": "calendar.now",
+      "params": {},
+      "lookup_key_kind": "wasm_artifact",
+      "lookup_key": null,
+      "source": "v1_vector",
+      "status": "ok",
+      "bytes": null
+    },
+    {
+      "id": "cosmology_metadata_fields",
+      "op": "cosmology.metadata.fields",
+      "params": {},
+      "lookup_key_kind": "wire",
+      "lookup_key": "{\"op\":\"cosmology.metadata.fields\",\"params\":{}}",
+      "source": "v1_vector",
+      "status": "ok",
+      "bytes": 60575
+    },
+    {
+      "id": "calendar_registry",
+      "op": "calendar.registry",
+      "params": {},
+      "lookup_key_kind": "wasm_artifact",
+      "lookup_key": null,
+      "source": "ui_static",
+      "status": "ok",
+      "bytes": null
+    },
+    {
+      "id": "cosmology_live_empty",
+      "op": "cosmology.live",
+      "params": {},
+      "lookup_key_kind": "wire",
+      "lookup_key": "{\"op\":\"cosmology.live\",\"params\":{}}",
+      "source": "ui_static",
+      "status": "ok",
+      "bytes": 294299
+    },
+    {
+      "id": "cosmology_state_empty",
+      "op": "cosmology.state",
+      "params": {},
+      "lookup_key_kind": "wire",
+      "lookup_key": "{\"op\":\"cosmology.state\",\"params\":{}}",
+      "source": "ui_static",
+      "status": "ok",
+      "bytes": 16527
+    },
+    {
+      "id": "calendar_snapshot_empty",
+      "op": "calendar.snapshot",
+      "params": {},
+      "lookup_key_kind": "wasm_artifact",
+      "lookup_key": null,
+      "source": "ui_static",
+      "status": "ok",
+      "bytes": null
+    },
+    {
+      "id": "calendar_snapshot_certified_t",
+      "op": "calendar.snapshot",
+      "params": {
+        "t": 631152000
+      },
+      "lookup_key_kind": "wasm_artifact",
+      "lookup_key": null,
+      "source": "ui_static",
+      "status": "ok",
+      "bytes": null
+    },
+    {
+      "id": "calendar_zodiac_certified_t",
+      "op": "calendar.zodiac",
+      "params": {
+        "t": 631152000
+      },
+      "lookup_key_kind": "wasm_artifact",
+      "lookup_key": null,
+      "source": "ui_static",
+      "status": "ok",
+      "bytes": null
+    },
+    {
+      "id": "calendar_month_zw",
+      "op": "calendar.month",
+      "params": {
+        "zodiac_window_index": 162
+      },
+      "lookup_key_kind": "wasm_artifact",
+      "lookup_key": null,
+      "source": "ui_derived",
+      "status": "ok",
+      "bytes": null
+    },
+    {
+      "id": "calendar_snapshot_t",
+      "op": "calendar.snapshot",
+      "params": {
+        "t": 426862970.200361
+      },
+      "lookup_key_kind": "wasm_artifact",
+      "lookup_key": null,
+      "source": "ui_derived",
+      "status": "ok",
+      "bytes": null
+    },
+    {
+      "id": "cosmology_live_t",
+      "op": "cosmology.live",
+      "params": {
+        "t": 426862970.200361
+      },
+      "lookup_key_kind": "wire",
+      "lookup_key": "{\"op\":\"cosmology.live\",\"params\":{\"t\":426862970.200361}}",
+      "source": "ui_derived",
+      "status": "ok",
+      "bytes": 294561
+    },
+    {
+      "id": "navigate_month_fwd",
+      "op": "calendar.navigate.month",
+      "params": {
+        "zodiac_window_index": 162,
+        "direction": 1
+      },
+      "lookup_key_kind": "wasm_artifact",
+      "lookup_key": null,
+      "source": "ui_derived",
+      "status": "ok",
+      "bytes": null
+    },
+    {
+      "id": "navigate_month_back",
+      "op": "calendar.navigate.month",
+      "params": {
+        "zodiac_window_index": 162,
+        "direction": -1
+      },
+      "lookup_key_kind": "wasm_artifact",
+      "lookup_key": null,
+      "source": "ui_derived",
+      "status": "ok",
+      "bytes": null
+    },
+    {
+      "id": "navigate_year_fwd",
+      "op": "calendar.navigate.year",
+      "params": {
+        "zodiac_window_index": 162,
+        "direction": 1
+      },
+      "lookup_key_kind": "wasm_artifact",
+      "lookup_key": null,
+      "source": "ui_derived",
+      "status": "ok",
+      "bytes": null
+    },
+    {
+      "id": "navigate_year_back",
+      "op": "calendar.navigate.year",
+      "params": {
+        "zodiac_window_index": 162,
+        "direction": -1
+      },
+      "lookup_key_kind": "wasm_artifact",
+      "lookup_key": null,
+      "source": "ui_derived",
+      "status": "ok",
+      "bytes": null
+    }
+  ],
+  "ui_required_ops": [
+    "calendar.month",
+    "calendar.navigate.month",
+    "calendar.navigate.year",
+    "calendar.now",
+    "calendar.registry",
+    "calendar.snapshot",
+    "calendar.zodiac",
+    "cosmology.live",
+    "cosmology.metadata.fields",
+    "cosmology.state",
+    "health"
+  ],
+  "ui_golden_ops": [
+    "cosmology.live",
+    "cosmology.metadata.fields",
+    "cosmology.state",
+    "health"
+  ],
+  "ui_wasm_artifact_ops": [
+    "calendar.month",
+    "calendar.navigate.month",
+    "calendar.navigate.year",
+    "calendar.now",
+    "calendar.registry",
+    "calendar.snapshot",
+    "calendar.zodiac"
+  ],
+  "covered_ops": [
+    "cosmology.live",
+    "cosmology.metadata.fields",
+    "cosmology.state",
+    "health"
+  ],
+  "missing_ui_ops": [],
+  "complete": true
+}

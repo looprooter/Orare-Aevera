@@ -1,0 +1,159 @@
+{
+  "schema": "orae-phase-10-9o-distribution-audit/v1",
+  "audited_at": "2026-07-02T16:45:11.892180+00:00",
+  "ok": true,
+  "summary": {
+    "pass": 6,
+    "warn": 1,
+    "fail": 0,
+    "info": 3
+  },
+  "findings": [
+    {
+      "part": "A",
+      "check_id": "built_fpr",
+      "status": "info",
+      "message": "Certified build export FPR",
+      "evidence": {
+        "entry_bundle": "entry-bfff5d98ce232a08f373e103e7998e03.js",
+        "entry_bundle_sha256": "331220c7a1183cf917301375457dc957f7e67b94bc54f83cf551c16154a83dac",
+        "dist_tree_sha256": "42aa398004bd57b69a8ebd34e1f071557285d2203ea8ca49f0d57b9b42773fec"
+      }
+    },
+    {
+      "part": "A",
+      "check_id": "staging_executing_frontend",
+      "status": "pass",
+      "message": "staging: Tauri binary embed is the runtime execution authority (not loose disk copies under frontend/dist)",
+      "evidence": {
+        "executable": "C:\\Users\\Omar\\Code\\OraeAevara\\dist\\OraeAevara_staging\\tauri\\OraeAevara.exe",
+        "embedded_entry_bundle": "entry-bfff5d98ce232a08f373e103e7998e03.js",
+        "embedded_exe_sha256": "452683679a582980ee7933fd93a8184633920563bd9df5992094bb04b6db3463",
+        "disk_entry_bundle_count": 1,
+        "disk_entry_bundles": [
+          {
+            "path": "_expo/static/js/web/entry-bfff5d98ce232a08f373e103e7998e03.js",
+            "filename": "entry-bfff5d98ce232a08f373e103e7998e03.js",
+            "sha256": "331220c7a1183cf917301375457dc957f7e67b94bc54f83cf551c16154a83dac",
+            "has_fetchAstCalendarAt": true,
+            "has_findNowDayCell": false,
+            "legacy_symbols": [],
+            "canonical_symbols": [
+              "fetchAstCalendarAt",
+              "calendar.ast",
+              "isTodayCellByOrdinal"
+            ]
+          }
+        ],
+        "fpr_entry_bundle": "entry-bfff5d98ce232a08f373e103e7998e03.js",
+        "runtime_asset_path": "tauri embed \u2192 tauri.localhost \u2192 calendar.html \u2192 index entry script"
+      }
+    },
+    {
+      "part": "B",
+      "check_id": "resolution_chain",
+      "status": "info",
+      "message": "Frontend loading chain (desktop Tauri)",
+      "evidence": {
+        "chain": [
+          "OraeAevara.exe (launcher) \u2192 tauri/OraeAevara.exe",
+          "Tauri WebView loads embedded frontendDist (NOT Program Files loose files)",
+          "calendar.html (or observatory.html)",
+          "index.html script tag \u2192 entry-<hash>.js",
+          "lazy chunks under _expo/static/js/web/",
+          "React mount \u2192 CalendarScreen"
+        ],
+        "authority": "TER embedded_entry_bundle in tauri binary bytes",
+        "not_authority": [
+          "Program Files\\frontend\\dist\\ entry-*.js orphans",
+          "AppData cache (offline guard blocks network)"
+        ]
+      }
+    },
+    {
+      "part": "C",
+      "check_id": "install_delete_policy",
+      "status": "info",
+      "message": "Inno Setup replacement policy",
+      "evidence": {
+        "flags_ignoreversion": "recursesubdirs on [Files] \u2014 copies new files but may leave orphans",
+        "install_delete": "Phase 10.9O: deletes entire frontend/dist/_expo/static/js/web before install",
+        "prior_failure": "Wildcard entry-*.js in one folder only; non-recursive; does not affect Tauri embed anyway",
+        "iss_has_recursive_web_delete": false
+      }
+    },
+    {
+      "part": "D",
+      "check_id": "mobile_runtime_identity",
+      "status": "warn",
+      "message": "Mobile bundled runtime_identity.json",
+      "evidence": {
+        "aevara_state_sha256": "pending-build",
+        "artifact_pack_version": "calendar_v1-1-1",
+        "build_id": "dev-unbuilt",
+        "calendar_version": "calendar_v1-1-1",
+        "cosmology_version": "3.0.0",
+        "distribution_lock_sha256": "pending-build",
+        "engine_version": "3.0.0",
+        "engine_wasm_sha256": "c12bb01b40b68a4aaea1c503abfa74bf607d9726c93c0d152f6dceaff391c9b7",
+        "frontend_bundle": "pending-build",
+        "frontend_bundle_sha256": "pending-build",
+        "frontend_dist_tree_sha256": "pending-build",
+        "release_certificate_sha256": "pending-build",
+        "schema": "orae-runtime-identity/v1"
+      }
+    },
+    {
+      "part": "D",
+      "check_id": "built_identity_record",
+      "status": "pass",
+      "message": "Build-time runtime identity record (from FPR + aevara_state)",
+      "evidence": {
+        "schema": "orae-runtime-identity/v1",
+        "build_id": "42aa398004bd57b6",
+        "frontend_bundle": "entry-bfff5d98ce232a08f373e103e7998e03.js",
+        "frontend_bundle_sha256": "331220c7a1183cf917301375457dc957f7e67b94bc54f83cf551c16154a83dac",
+        "frontend_dist_tree_sha256": "42aa398004bd57b69a8ebd34e1f071557285d2203ea8ca49f0d57b9b42773fec",
+        "engine_wasm_sha256": "c12bb01b40b68a4aaea1c503abfa74bf607d9726c93c0d152f6dceaff391c9b7",
+        "artifact_pack_version": "calendar_v1-1-1",
+        "aevara_state_sha256": "d10b6c725f8c678cd7594a1f6e8d399b3b467aafa5e537f0e1dba7c1a60ba1ca",
+        "distribution_lock_sha256": "ac6e35ec8753c7ba95b32df12cbc136dd4cf180089754bde36039cad00df1851",
+        "release_certificate_sha256": "b3932f2da079a6fb12b3bbe5c7202e6efb2f15be027648310641b1f2012e1632",
+        "calendar_version": "calendar_v1-1-1",
+        "cosmology_version": "3.0.0",
+        "engine_version": "3.0.0",
+        "engine_contract_version": "v1",
+        "distribution_release_version": "1.0.0",
+        "release_certificate_version": "1.0.0"
+      }
+    },
+    {
+      "part": "E",
+      "check_id": "module_frontend_bundle_hygiene",
+      "status": "pass",
+      "message": "Hardening module present: release\\frontend_bundle_hygiene.py",
+      "evidence": {}
+    },
+    {
+      "part": "E",
+      "check_id": "module_runtime_identity",
+      "status": "pass",
+      "message": "Hardening module present: release\\runtime_identity.py",
+      "evidence": {}
+    },
+    {
+      "part": "E",
+      "check_id": "module_runtimeIdentity",
+      "status": "pass",
+      "message": "Hardening module present: AstroApp\\src\\platform\\runtimeIdentity.ts",
+      "evidence": {}
+    },
+    {
+      "part": "E",
+      "check_id": "module_RuntimeIdentityScreen",
+      "status": "pass",
+      "message": "Hardening module present: AstroApp\\src\\screens\\RuntimeIdentityScreen.tsx",
+      "evidence": {}
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "active_build_scripts": [
+    "scripts/build_wasm_engine.py",
+    "scripts/stage_mobile_wasm.py",
+    "scripts/build_static_frontend.py",
+    "scripts/build_tauri_release.py",
+    "scripts/tauri_bundle.py"
+  ],
+  "archived": {
+    "packaging": [
+      "packaging/windows/OraeAevara.iss",
+      "packaging/windows/OraeAevaraLauncher.cs"
+    ],
+    "release": [
+      "release/install_manifest.py",
+      "release/frontend_bake_sync.py",
+      "release/frontend_provenance.py",
+      "release/runtime_identity.py",
+      "release/build_provenance_gate.py",
+      "release/embedded_frontend_cert.py",
+      "release/installer_seal.py",
+      "release/frontend_bundle_hygiene.py",
+      "release/installer_assets.py"
+    ],
+    "scripts": [
+      "scripts/build_windows_installer.py",
+      "scripts/build_orae_aevara_package.py",
+      "scripts/build_orae_aevara_exe.py",
+      "scripts/build_app_icon_ico.py",
+      "scripts/packaged_launchers.py",
+      "scripts/validate_windows_installer_protocol.py",
+      "scripts/validate_installation.py",
+      "scripts/_finalize_frontend_dist.py",
+      "scripts/run_phase_clean_12_cleanup.py"
+    ]
+  },
+  "dry_run": false,
+  "production_build_authority_reduced": true,
+  "schema": "orae-v1-retirement-report/v1",
+  "timestamp": "2026-07-02T22:20:39+00:00",
+  "v2_implemented": false
+}

@@ -1,0 +1,14 @@
+{
+  "artifact_version": "1.0.1",
+  "build_mode": "sealed",
+  "calendar_artifact": "calendar_v1-1-1",
+  "certification_hash": "sha256:0e12e317a9153592f2b425f8a0ee9a1dc649b2a54c80bc157d5a4cf9c6881ad1",
+  "certified": false,
+  "ci_gate_version": "27B-certified",
+  "dry_run": true,
+  "engine_contract": "v1",
+  "git_commit": "74104574ca220ece2be4acc1155b8f9dac1bfb5c",
+  "publish_status": "pending_external_auth_setup",
+  "wasm_binary_sha256": "2dcef6646bb87ffa64c5ec5481971daf3b2a0a20e7bebd038547830c1f8f274d",
+  "wasm_engine": "1.0.0"
+}

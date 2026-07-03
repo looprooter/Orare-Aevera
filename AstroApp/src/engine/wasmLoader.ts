@@ -9,7 +9,11 @@
 import { Platform } from "react-native";
 
 import wasmManifest from "@/assets/wasmManifest.json";
+import { isWasmRuntime } from "@/config/runtimeMode";
 import { assertOfflineMode } from "@/engine/offlineGuard";
+import { verifyAevaranLockState } from "@/platform/aevaraState";
+import { resolveInstallRoot } from "@/runtime/installRoot";
+import { RuntimeDeterminismError } from "@/runtime/runtimeDeterminismError";
 import {
   executeWasmQuery,
   instantiateWasmEngine,
@@ -21,11 +25,37 @@ export type { WasmEngineInstance } from "@/engine/wasmEngineCore";
 
 let cachedInstance: WasmEngineInstance | null = null;
 
-const WEB_WASM_PATHS = [
-  "assets/wasm/engine.wasm",
-  "./assets/wasm/engine.wasm",
-  "/assets/wasm/engine.wasm",
-];
+const WEB_WASM_PATHS = isWasmRuntime()
+  ? ["/assets/wasm/engine.wasm"]
+  : [
+      "assets/wasm/engine.wasm",
+      "./assets/wasm/engine.wasm",
+      "/assets/wasm/engine.wasm",
+    ];
+
+async function sha256HexBuffer(buffer: ArrayBuffer): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", buffer);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function assertSingleCertifiedWasm(bytes: ArrayBuffer): Promise<void> {
+  if (!isWasmRuntime()) {
+    return;
+  }
+  const root = await resolveInstallRoot();
+  const expected =
+    root.manifest?.wasm_sha256 ??
+    (wasmManifest as { wasm_engine_sha256?: string }).wasm_engine_sha256;
+  if (!expected) {
+    throw new RuntimeDeterminismError("missing certified wasm SHA256 for runtime load");
+  }
+  const live = await sha256HexBuffer(bytes);
+  if (live !== expected) {
+    throw new RuntimeDeterminismError(
+      `WASM hash mismatch — expected certified ${expected}, got ${live}`,
+    );
+  }
+}
 
 async function loadWasmBytesFromPath(path: string): Promise<ArrayBuffer> {
   if (typeof process !== "undefined" && process.versions?.node) {
@@ -46,7 +76,13 @@ function resolveWebWasmUrl(relativePath: string): string {
 async function loadWasmBytesFromWebExport(): Promise<ArrayBuffer> {
   assertOfflineMode("wasmLoader");
   let lastError: Error | null = null;
-  for (const relativePath of WEB_WASM_PATHS) {
+  const candidates = WEB_WASM_PATHS;
+  if (isWasmRuntime() && candidates.length !== 1) {
+    throw new RuntimeDeterminismError(
+      `multiple WASM load candidates forbidden in production: ${candidates.join(", ")}`,
+    );
+  }
+  for (const relativePath of candidates) {
     const url = resolveWebWasmUrl(relativePath);
     try {
       const response = await fetch(url);
@@ -93,6 +129,9 @@ async function loadWasmBytesFromBundle(): Promise<ArrayBuffer> {
 export async function loadWasmEngine(options?: {
   wasmPath?: string;
 }): Promise<WasmEngineInstance> {
+  if (!options?.wasmPath && isWasmRuntime()) {
+    verifyAevaranLockState();
+  }
   if (cachedInstance && !options?.wasmPath) {
     return cachedInstance;
   }
@@ -100,6 +139,10 @@ export async function loadWasmEngine(options?: {
   const bytes = options?.wasmPath
     ? await loadWasmBytesFromPath(options.wasmPath)
     : await loadWasmBytesFromBundle();
+
+  if (!options?.wasmPath) {
+    await assertSingleCertifiedWasm(bytes);
+  }
 
   const instance = await instantiateWasmEngine(bytes);
   if (!options?.wasmPath) {

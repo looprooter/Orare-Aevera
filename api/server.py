@@ -220,6 +220,16 @@ def calendar_now() -> dict:
     return _dispatch_result("calendar.now")
 
 
+@app.get("/calendar/ast")
+def calendar_ast(
+    t: float | None = Query(None, description="Mayan atomic seconds; defaults to live now"),
+) -> dict:
+    params: dict = {}
+    if t is not None:
+        params["t"] = t
+    return _dispatch_result("calendar.ast", params)
+
+
 @app.get("/calendar/navigate/month")
 def calendar_navigate_month(
     zodiac_window_index: int = Query(..., ge=0),

@@ -1,0 +1,11 @@
+{
+  "phase": "CLEAN-16",
+  "report": "dist/ci/clean_16_report.json",
+  "schema": "orae-clean-16-cleanup-report/v1",
+  "summary": {
+    "dist_trees_archived": 3,
+    "modules_archived": 25,
+    "sidecars_removed": 14
+  },
+  "timestamp": "2026-07-03T03:12:26+00:00"
+}

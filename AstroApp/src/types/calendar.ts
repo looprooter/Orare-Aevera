@@ -1,5 +1,13 @@
 /** Graph-driven calendar types — sourced from CalendarQueryAPI only. */
 
+export type AstCalendarDate = {
+  day: number;
+  month: number;
+  year: number;
+  ordinal: number;
+  panel_index: number | null;
+};
+
 export type CalendarDayCell = {
   /** Authoritative day number from ZodiacDayInstance (1..N). */
   day_ordinal: number | null;

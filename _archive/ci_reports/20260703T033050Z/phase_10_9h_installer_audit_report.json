@@ -1,0 +1,202 @@
+{
+  "schema": "orae-phase-10-9h-audit/v1",
+  "audited_at": "2026-07-02T04:47:43+00:00",
+  "ok": true,
+  "summary": {
+    "pass": 25,
+    "warn": 1,
+    "fail": 0
+  },
+  "findings": [
+    {
+      "step": "1_installer_artifact_chain",
+      "check_id": "lock_mobile_byte_identical",
+      "status": "pass",
+      "message": "contract/temporal/aevara_state.lock.json is byte-identical to AstroApp/assets/aevara_state.json",
+      "evidence": {}
+    },
+    {
+      "step": "1_installer_artifact_chain",
+      "check_id": "embed_copies_lock_not_rebuild",
+      "status": "pass",
+      "message": "installer embed copies locked state (assert_aevara_state_locked) - does not rebuild at package time",
+      "evidence": {}
+    },
+    {
+      "step": "1_installer_artifact_chain",
+      "check_id": "inno_no_regeneration",
+      "status": "pass",
+      "message": "Inno Setup only verifies aevara_state.json presence - no install-time regeneration",
+      "evidence": {}
+    },
+    {
+      "step": "1_installer_artifact_chain",
+      "check_id": "embed_method",
+      "status": "pass",
+      "message": "embed_installer_assets delegates to copy_aevara_state_to_release (lock snapshot write)",
+      "evidence": {}
+    },
+    {
+      "step": "1_installer_artifact_chain",
+      "check_id": "staging_embed_matches_lock",
+      "status": "pass",
+      "message": "staged dist\\OraeAevara_staging\\release\\aevara_state.json canonically matches lock",
+      "evidence": {
+        "staging_sha256": "d10b6c725f8c678cd7594a1f6e8d399b3b467aafa5e537f0e1dba7c1a60ba1ca"
+      }
+    },
+    {
+      "step": "1_runtime_verify_not_recompute",
+      "check_id": "no_runtime_generation",
+      "status": "pass",
+      "message": "aevaraState.ts has no fingerprint generation",
+      "evidence": {}
+    },
+    {
+      "step": "1_runtime_verify_not_recompute",
+      "check_id": "no_runtime_clock_from_state",
+      "status": "pass",
+      "message": "verifyAevaranLockState does not use certified_at or Date.now - CHECK only",
+      "evidence": {
+        "certified_at_in_type_only": true
+      }
+    },
+    {
+      "step": "1_runtime_verify_not_recompute",
+      "check_id": "state_not_passed_to_engine",
+      "status": "pass",
+      "message": "aevara state is not passed into WASM/host engine query path",
+      "evidence": {}
+    },
+    {
+      "step": "1_runtime_verify_not_recompute",
+      "check_id": "get_state_scope",
+      "status": "pass",
+      "message": "getAevaraState is scoped to verification module only",
+      "evidence": {}
+    },
+    {
+      "step": "2_temporal_integrity",
+      "check_id": "facade_independent",
+      "status": "pass",
+      "message": "facade does not chain calendar to cosmology via aevara_state",
+      "evidence": {}
+    },
+    {
+      "step": "2_temporal_integrity",
+      "check_id": "observatory_independent",
+      "status": "pass",
+      "message": "Observatory uses cosmology.live only",
+      "evidence": {}
+    },
+    {
+      "step": "2_temporal_integrity",
+      "check_id": "wasm_core_independent",
+      "status": "pass",
+      "message": "wasmEngineCore UTC hook is Date.now() only - not aevara_state",
+      "evidence": {}
+    },
+    {
+      "step": "2_temporal_integrity",
+      "check_id": "wasm_calendar_independent",
+      "status": "pass",
+      "message": "WASM calendar uses engine_time host UTC - not aevara_state",
+      "evidence": {}
+    },
+    {
+      "step": "2_temporal_integrity",
+      "check_id": "lock_no_runtime_clock_fields",
+      "status": "pass",
+      "message": "aevara_state.json contains no runtime clock fields (t/mayan_atomic_s)",
+      "evidence": {}
+    },
+    {
+      "step": "2_temporal_integrity",
+      "check_id": "fresh_temporal_firewall",
+      "status": "pass",
+      "message": "fresh 10.9E temporal firewall run confirms live boundary (not trusting prior output)",
+      "evidence": {}
+    },
+    {
+      "step": "3_wasm_init_contract",
+      "check_id": "lock_hook_present",
+      "status": "pass",
+      "message": "verifyAevaranLockState wired in wasmMobileRuntime + wasmLoader",
+      "evidence": {}
+    },
+    {
+      "step": "3_wasm_init_contract",
+      "check_id": "init_order",
+      "status": "warn",
+      "message": "verifyAevaranLockState runs before WASM bytes load (bundled JSON + manifest check only)",
+      "evidence": {
+        "order": "verify_lock -> load_bytes -> instantiate"
+      }
+    },
+    {
+      "step": "3_wasm_init_contract",
+      "check_id": "state_not_engine_config",
+      "status": "pass",
+      "message": "loader/mobile do not import aevara JSON directly",
+      "evidence": {}
+    },
+    {
+      "step": "4_cross_platform_parity",
+      "check_id": "wasm_sha_parity",
+      "status": "pass",
+      "message": "mobile wasmManifest SHA matches aevara_state wasm_sha256",
+      "evidence": {
+        "sha256": "c12bb01b40b68a4aaea1c503abfa74bf607d9726c93c0d152f6dceaff391c9b7"
+      }
+    },
+    {
+      "step": "4_cross_platform_parity",
+      "check_id": "contract_version_parity",
+      "status": "pass",
+      "message": "contract_version matches across mobile bundle artifacts",
+      "evidence": {}
+    },
+    {
+      "step": "4_cross_platform_parity",
+      "check_id": "temporal_policy",
+      "status": "pass",
+      "message": "shared UTC policy signature across platforms",
+      "evidence": {}
+    },
+    {
+      "step": "4_cross_platform_parity",
+      "check_id": "wasm_binary_parity",
+      "status": "pass",
+      "message": "staged mobile WASM == dist/wasm/engine.wasm",
+      "evidence": {}
+    },
+    {
+      "step": "5_architectural_truth",
+      "check_id": "seal_not_dependency",
+      "status": "pass",
+      "message": "aevara_state absence/mismatch -> AevaranLockError (strict failure); no fallback clock mode detected",
+      "evidence": {}
+    },
+    {
+      "step": "5_architectural_truth",
+      "check_id": "time_resolved_not_loaded",
+      "status": "pass",
+      "message": "WASM calendar boundary resolves UTC via host import - aevara_state not in engine_time.rs",
+      "evidence": {}
+    },
+    {
+      "step": "5_architectural_truth",
+      "check_id": "minimal_aevara_surface",
+      "status": "pass",
+      "message": "aevara_state referenced only in aevaraState.ts (+ verify imports in loader/mobile)",
+      "evidence": {}
+    },
+    {
+      "step": "5_architectural_truth",
+      "check_id": "golden_rule",
+      "status": "pass",
+      "message": "Aevaran Temporal Law enforced statically: aevara_state.json = proof (integrity), NOT clock input",
+      "evidence": {}
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "artifact_version": "1.0.1",
+  "calendar_artifact": "calendar_v1-1-1",
+  "engine_contract": "v1",
+  "manifest_rebuild_errors": [],
+  "manifest_rebuild_stable": true,
+  "release_frozen": true,
+  "wasm_engine": "1.0.0"
+}

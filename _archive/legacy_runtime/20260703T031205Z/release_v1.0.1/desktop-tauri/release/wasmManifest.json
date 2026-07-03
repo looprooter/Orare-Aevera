@@ -1,0 +1,7 @@
+{
+  "contract_version": "v1",
+  "wasm_engine_version": "1.0.0",
+  "wasm_engine_sha256": "2dcef6646bb87ffa64c5ec5481971daf3b2a0a20e7bebd038547830c1f8f274d",
+  "artifact": "assets/wasm/engine.wasm",
+  "entry_export": "engine_query"
+}

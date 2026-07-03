@@ -5,8 +5,8 @@ import { CalendarCellView } from "@/components/CalendarCellView";
 import { CalendarSelectorBox, type SelectorOption } from "@/components/CalendarSelectorBox";
 import {
   formatPanelHeader,
-  isCurrentDayCell,
   isLunarWeekAnchorPhase,
+  isTodayCellByOrdinal,
   uniqueSolarYears,
   windowsInYear,
   zodiacLabelForSign,
@@ -20,8 +20,8 @@ import type {
 type Props = {
   panel: CalendarMonthPanel;
   registry: CalendarRegistrySummary | null;
-  /** Authoritative "now" from CalendarQueryAPI — highlights today only. */
-  highlightMayanAtomicS?: number | null;
+  /** Canonical AST day ordinal — highlights today only. */
+  highlightDayOrdinal?: number | null;
   loading?: boolean;
   onDayPress?: (day: CalendarDayCell) => void;
   onSelectYear?: (calendarSolarYearIndex: number) => void;
@@ -34,7 +34,7 @@ type Props = {
 export function CalendarMonthPanelView({
   panel,
   registry,
-  highlightMayanAtomicS = null,
+  highlightDayOrdinal = null,
   loading,
   onDayPress,
   onSelectYear,
@@ -134,7 +134,7 @@ export function CalendarMonthPanelView({
                 key={`cell-${week.week_index}-${day.lunar_week_day_index}`}
                 day={day}
                 weekIndex={week.week_index}
-                isToday={isCurrentDayCell(day, highlightMayanAtomicS)}
+                isToday={isTodayCellByOrdinal(day, highlightDayOrdinal)}
                 isPhaseAnchor={isLunarWeekAnchorPhase(day.lunar_phase_label)}
                 onPress={onDayPress}
               />

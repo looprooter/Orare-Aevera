@@ -1,0 +1,7 @@
+{
+  "cargo_binary_sha256": "bf7bb429d266e9f801e233165d9a3b967670ce2d02d22f77dd045ef7d99a946c",
+  "embedded_entry_bundle": "entry-d62d3abced75d8ad92b451992079671b.js",
+  "frontend_provenance_dist_tree_sha256": "a2daec60aec655637ef6f09de5163cf60d59e2f90843d2f85a8e6c5aa9d19b70",
+  "schema": "orae-tauri-embed-stamp/v1",
+  "tauri_build_command": "npm exec tauri build"
+}
