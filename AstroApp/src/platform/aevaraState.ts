@@ -1,6 +1,8 @@
 /**
- * Phase 10.9G — Locked Aevaran temporal state verification at runtime.
- * Strict failure mode: no silent fallback when installer binding is violated.
+ * Crystallization Phase 01 — minimal bundled integrity (build-generated assets only).
+ *
+ * Runtime checks aevara_state.json ↔ wasmManifest.json alignment.
+ * Mismatches warn only — they do not block Oracle execution.
  */
 
 import aevaraStateDoc from "@/assets/aevara_state.json";
@@ -24,55 +26,61 @@ export type AevaraState = {
   certified_at?: string;
 };
 
-export class AevaranLockError extends Error {
-  readonly code = AEAVARAN_LOCK_ERROR;
+export type AevaranLockStatus = {
+  ok: boolean;
+  warnings: string[];
+};
 
-  constructor(message: string) {
-    super(message);
-    this.name = "AevaranLockError";
-  }
-}
-
-let verified = false;
+let checked = false;
 
 export function getAevaraState(): AevaraState {
   return aevaraStateDoc as AevaraState;
 }
 
-/** Verify bundled WASM manifest and contract identity against locked temporal state. */
-export function verifyAevaranLockState(): void {
+/** Non-blocking integrity check — bundled manifest vs build-generated state lock. */
+export function checkAevaranLockState(): AevaranLockStatus {
+  const warnings: string[] = [];
   if (!isWasmRuntime()) {
-    return;
-  }
-  if (verified) {
-    return;
+    return { ok: true, warnings };
   }
 
   const state = getAevaraState();
   if (state.schema !== "orae-aevara-state/v1") {
-    throw new AevaranLockError(`invalid aevara state schema: ${state.schema}`);
+    warnings.push(`unexpected aevara state schema: ${state.schema}`);
   }
 
   if (state.utc_policy_signature !== "orae_host_utc_unix_ms+engine_time.rs:v1") {
-    throw new AevaranLockError("utc policy signature mismatch — temporal authority drift");
+    warnings.push("utc policy signature mismatch — temporal authority drift");
   }
 
   if (wasmManifest.wasm_engine_sha256 !== state.wasm_sha256) {
-    throw new AevaranLockError(
-      "WASM SHA lock mismatch — installer temporal binding violated",
+    warnings.push(
+      `wasmManifest SHA (${wasmManifest.wasm_engine_sha256}) != aevara_state (${state.wasm_sha256})`,
     );
   }
 
   if (wasmManifest.contract_version !== state.engine_contract_version) {
-    throw new AevaranLockError(
+    warnings.push(
       `contract version mismatch: manifest=${wasmManifest.contract_version} state=${state.engine_contract_version}`,
     );
   }
 
-  verified = true;
+  return { ok: warnings.length === 0, warnings };
 }
 
-/** Test hook — reset one-shot verification guard. */
+/** Log bundled integrity warnings once per session (does not throw). */
+export function verifyAevaranLockState(): void {
+  if (!isWasmRuntime() || checked) {
+    return;
+  }
+  checked = true;
+  const status = checkAevaranLockState();
+  for (const warning of status.warnings) {
+    console.warn(`[aevara-state] ${warning}`);
+  }
+}
+
+/** Test hook — reset one-shot check guard. */
 export function resetAevaranLockVerificationForTests(): void {
-  verified = false;
+  checked = false;
 }

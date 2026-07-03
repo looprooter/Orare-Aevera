@@ -1,9 +1,9 @@
 /**
- * WASM engine loader — Active Runtime Transport (Phase 25.C5 / 26C P0).
+ * WASM engine loader — Active Runtime Transport (Phase 25.C5 / Crystallization 01).
  *
  * Part of: runtimeEntry → wasmMobileRuntime → wasmLoader → wasmEngineCore → engine.wasm
  *
- * wasmManifest.json is build-time metadata; SHA integrity is validated at CI only, not at load.
+ * Loads bundled engine.wasm only. Integrity SHA check is warn-only (wasmManifest authority).
  */
 
 import { Platform } from "react-native";
@@ -12,7 +12,6 @@ import wasmManifest from "@/assets/wasmManifest.json";
 import { isWasmRuntime } from "@/config/runtimeMode";
 import { assertOfflineMode } from "@/engine/offlineGuard";
 import { verifyAevaranLockState } from "@/platform/aevaraState";
-import { resolveInstallRoot } from "@/runtime/installRoot";
 import { RuntimeDeterminismError } from "@/runtime/runtimeDeterminismError";
 import {
   executeWasmQuery,
@@ -38,21 +37,18 @@ async function sha256HexBuffer(buffer: ArrayBuffer): Promise<string> {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function assertSingleCertifiedWasm(bytes: ArrayBuffer): Promise<void> {
+async function warnWasmShaMismatch(bytes: ArrayBuffer): Promise<void> {
   if (!isWasmRuntime()) {
     return;
   }
-  const root = await resolveInstallRoot();
-  const expected =
-    root.manifest?.wasm_sha256 ??
-    (wasmManifest as { wasm_engine_sha256?: string }).wasm_engine_sha256;
+  const expected = (wasmManifest as { wasm_engine_sha256?: string }).wasm_engine_sha256;
   if (!expected) {
-    throw new RuntimeDeterminismError("missing certified wasm SHA256 for runtime load");
+    return;
   }
   const live = await sha256HexBuffer(bytes);
   if (live !== expected) {
-    throw new RuntimeDeterminismError(
-      `WASM hash mismatch — expected certified ${expected}, got ${live}`,
+    console.warn(
+      `[wasmLoader] WASM SHA mismatch — wasmManifest=${expected.slice(0, 16)}… live=${live.slice(0, 16)}…`,
     );
   }
 }
@@ -141,7 +137,7 @@ export async function loadWasmEngine(options?: {
     : await loadWasmBytesFromBundle();
 
   if (!options?.wasmPath) {
-    await assertSingleCertifiedWasm(bytes);
+    await warnWasmShaMismatch(bytes);
   }
 
   const instance = await instantiateWasmEngine(bytes);

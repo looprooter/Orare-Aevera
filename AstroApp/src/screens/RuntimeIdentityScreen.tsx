@@ -34,8 +34,8 @@ export default function RuntimeIdentityScreen() {
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>Orae Aevara Runtime Identity</Text>
-        <Text style={styles.subtitle}>Diagnostic only — Phase 10.9O</Text>
+        <Text style={styles.title}>Orae Aevara Bundle Diagnostics</Text>
+        <Text style={styles.subtitle}>Crystallization — diagnostics only, not startup gate</Text>
 
         {error ? <Text style={styles.fail}>Error: {error}</Text> : null}
 
@@ -47,22 +47,15 @@ export default function RuntimeIdentityScreen() {
                 report.certification === "PASS" ? styles.pass : styles.fail,
               ]}
             >
-              Certification: {report.certification}
+              Bundle check: {report.certification}
             </Text>
 
-            <Row label="Frontend Bundle" value={report.frontendBundle} />
-            <Row label="Frontend SHA (certified)" value={report.frontendSha256} />
-            <Row label="Frontend SHA (executing)" value={report.executingFrontendSha256} />
-            <Row label="Embedded Entry Bundle" value={report.embeddedEntryBundle} />
             <Row label="Engine WASM SHA" value={report.engineWasmSha256} />
-            <Row label="Artifact Pack" value={report.artifactSha256} />
-            <Row label="Aevara State SHA" value={report.aevaraStateSha256} />
-            <Row label="Distribution Lock SHA" value={report.distributionLockSha256} />
-            <Row label="Release Certificate SHA" value={report.releaseCertificateSha256} />
-            <Row label="Build ID" value={report.buildId} />
+            <Row label="Aevara State WASM SHA" value={report.aevaraStateSha256} />
+            <Row label="Engine Contract" value={report.engineContractVersion} />
             <Row label="Calendar Version" value={report.calendarVersion} />
             <Row label="Cosmology Version" value={report.cosmologyVersion} />
-            <Row label="Engine Version" value={report.engineVersion} />
+            <Row label="Frontend SHA (executing)" value={report.executingFrontendSha256} />
             <Row
               label="Authority Marker"
               value={report.authorityMarkerPresent ? "present" : "missing"}
@@ -74,7 +67,7 @@ export default function RuntimeIdentityScreen() {
 
             {report.errors.length > 0 ? (
               <View style={styles.errorsBox}>
-                <Text style={styles.errorsTitle}>Errors</Text>
+                <Text style={styles.errorsTitle}>Notes</Text>
                 {report.errors.map((msg) => (
                   <Text key={msg} style={styles.errorLine}>
                     • {msg}
@@ -84,7 +77,7 @@ export default function RuntimeIdentityScreen() {
             ) : null}
           </>
         ) : (
-          <Text style={styles.loading}>Collecting runtime identity…</Text>
+          <Text style={styles.loading}>Collecting bundle diagnostics…</Text>
         )}
       </ScrollView>
     </SafeAreaView>

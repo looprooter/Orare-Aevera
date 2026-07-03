@@ -1,24 +1,10 @@
 /**
  * Installer Boot Specification (Declarative Only) — Phase 8.
- *
- * IMPORTANT:
- * This file is NOT executed at runtime.
- * It is a declarative specification used for:
- * - documentation
- * - CI validation alignment
- * - installer design reference
- *
- * The actual runtime boot path is defined in:
- * runtimeEntry.ts → wasmMobileRuntime.ts → wasmLoader.ts → wasmEngineCore.ts
- *
- * Steps listed in INSTALLER_BOOT_SEQUENCE describe certification alignment
- * and build-time orchestration — not live execution order.
- * Hash, certificate, and distribution lock checks are validated at build time only.
+ * ARCHIVED — Crystallization Phase 01. See README.md.
  */
 
 import { DISTRIBUTION_RUNTIME, detectPlatform, getPlatformBundleConfig } from "@/platform/runtimeEntry";
 
-/** Embedded release pointer — synced from contract/update at build time (not loaded at runtime). */
 export const INSTALLER_BOOT = {
   update_channel_version: "1.0.0",
   engine_contract_version: "v1",
@@ -26,7 +12,6 @@ export const INSTALLER_BOOT = {
   update_strategy: "append_only_versions" as const,
 };
 
-/** Installer Boot Specification steps (all platforms) — declarative only, not executed. */
 export const INSTALLER_BOOT_SEQUENCE = [
   "load_distribution_lock",
   "verify_sha256_integrity",
@@ -44,7 +29,6 @@ export type InstallerBootContext = {
   release: typeof DISTRIBUTION_RUNTIME;
   boot: typeof INSTALLER_BOOT;
   sequence: typeof INSTALLER_BOOT_SEQUENCE;
-  /** Hash pointers from staged active_release (build-time attestation; not verified at runtime). */
   attestation?: {
     active_release?: string;
     wasm_bundle_hash?: string;
@@ -53,7 +37,6 @@ export type InstallerBootContext = {
   };
 };
 
-/** Resolve installer boot specification context (metadata only — not runtime boot). */
 export function resolveInstallerBoot(): InstallerBootContext {
   return {
     platform: detectPlatform(),

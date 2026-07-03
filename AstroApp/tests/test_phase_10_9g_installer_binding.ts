@@ -1,5 +1,5 @@
 /**
- * Phase 10.9G — Installer binding + runtime lock verification tests.
+ * Phase 10.9G / Crystallization 01 — bundled state lock verification tests.
  * Run: npm run test:phase-10-9g-installer-binding (from AstroApp/)
  */
 
@@ -11,14 +11,26 @@ import wasmManifest from "../assets/wasmManifest.json";
 import aevaraState from "../assets/aevara_state.json";
 import {
   assert,
-  readRepoFile,
   REPO_ROOT,
   sha256File,
 } from "./temporal/temporalFirewallHelpers";
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
 const LOCK_PATH = path.join(REPO_ROOT, "contract/temporal/aevara_state.lock.json");
 const MOBILE_STATE_PATH = path.join(REPO_ROOT, "AstroApp/assets/aevara_state.json");
+
+function checkBundledLockWarnings(
+  manifest: typeof wasmManifest,
+  state: typeof aevaraState,
+): string[] {
+  const warnings: string[] = [];
+  if (manifest.wasm_engine_sha256 !== state.wasm_sha256) {
+    warnings.push("wasmManifest SHA != aevara_state wasm_sha256");
+  }
+  if (manifest.contract_version !== state.engine_contract_version) {
+    warnings.push("contract version mismatch");
+  }
+  return warnings;
+}
 
 function testLockFileMatchesMobileAsset(): void {
   assert(fs.existsSync(LOCK_PATH), `missing lock: ${LOCK_PATH}`);
@@ -32,40 +44,19 @@ function testLockFileMatchesMobileAsset(): void {
   );
 }
 
-function verifyBundledLockOrThrow(): void {
-  if (wasmManifest.wasm_engine_sha256 !== aevaraState.wasm_sha256) {
-    throw new Error("WASM SHA lock mismatch — installer temporal binding violated");
-  }
-  if (wasmManifest.contract_version !== aevaraState.engine_contract_version) {
-    throw new Error("contract version mismatch");
-  }
+function testBundledLockAligned(): void {
+  const warnings = checkBundledLockWarnings(wasmManifest, aevaraState);
+  assert(warnings.length === 0, `expected no warnings, got: ${warnings.join("; ")}`);
 }
 
-function testRuntimeLockAcceptsBundledState(): void {
-  verifyBundledLockOrThrow();
-}
-
-function testRuntimeLockRejectsWasmDrift(): void {
+function testBundledLockWarnsOnWasmDrift(): void {
   const drifted = { ...aevaraState, wasm_sha256: "0".repeat(64) };
-  let threw = false;
-  try {
-    if (wasmManifest.wasm_engine_sha256 !== drifted.wasm_sha256) {
-      throw new Error("WASM SHA lock mismatch — installer temporal binding violated");
-    }
-  } catch (error) {
-    threw = error instanceof Error && error.message.includes("WASM SHA lock mismatch");
-  }
-  assert(threw, "runtime must enter Aevaran lock state on WASM SHA drift");
-}
-
-function testInstallerEmbedSourcePresent(): void {
-  const installerAssets = readRepoFile("release/installer_assets.py");
+  const warnings = checkBundledLockWarnings(wasmManifest, drifted);
+  assert(warnings.length > 0, "expected warnings when WASM SHA drifted");
   assert(
-    installerAssets.includes("copy_aevara_state_to_release"),
-    "installer_assets must embed aevara_state.json",
+    warnings.some((w) => w.includes("wasmManifest SHA")),
+    "expected wasmManifest mismatch warning",
   );
-  const seal = readRepoFile("release/installer_seal.py");
-  assert(seal.includes("aevara_state.json"), "installer seal must require aevara_state.json");
 }
 
 function testAevaraStateSchema(): void {
@@ -79,7 +70,7 @@ function testAevaraStateSchema(): void {
 }
 
 async function main(): Promise<void> {
-  console.log("Phase 10.9G — Installer binding tests...\n");
+  console.log("Phase 10.9G — Bundled state lock tests (Crystallization 01)...\n");
 
   testLockFileMatchesMobileAsset();
   console.log("  ok lock file matches mobile asset");
@@ -87,19 +78,16 @@ async function main(): Promise<void> {
   testAevaraStateSchema();
   console.log("  ok aevara state schema + UTC policy");
 
-  testInstallerEmbedSourcePresent();
-  console.log("  ok installer embed + seal requirements");
+  testBundledLockAligned();
+  console.log("  ok wasmManifest ↔ aevara_state aligned");
 
-  testRuntimeLockAcceptsBundledState();
-  console.log("  ok runtime lock accepts bundled state (manifest ↔ aevara_state)");
-
-  testRuntimeLockRejectsWasmDrift();
-  console.log("  ok runtime lock rejects WASM drift");
+  testBundledLockWarnsOnWasmDrift();
+  console.log("  ok drift produces warnings (non-blocking at runtime)");
 
   console.log("\nPHASE_10_9G_INSTALLER_BINDING_OK");
 }
 
 main().catch((error) => {
-  console.error("\nPhase 10.9G installer binding FAILED:", error);
+  console.error("\nPhase 10.9G bundled state lock FAILED:", error);
   process.exit(1);
 });

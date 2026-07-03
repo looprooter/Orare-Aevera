@@ -9,6 +9,7 @@ Installer Pipeline V1 is retired. See _archive/installer_pipeline_v1/V1_RETIREME
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -52,16 +53,20 @@ def build_project(
     if not skip_tauri:
         _run([sys.executable, str(ROOT / "scripts" / "build" / "build_tauri_release.py")])
 
-    from buildlib.dist_compat import ensure_compat_links
 
-    ensure_compat_links()
+    if not os.environ.get("ORAE_SKIP_ARTIFACT_VERIFY"):
+        sys.path.insert(0, str(ROOT / "scripts" / "audit"))
+        from artifact_integrity_snapshot import run_artifact_snapshot
+        from validate_artifacts import run_artifact_validation
+
+        run_artifact_snapshot()
+        run_artifact_validation()
 
     print("\nProject build complete.")
     print("  dist/artifacts/wasm/engine.wasm")
     print("  AstroApp/assets/wasm/")
     print("  dist/artifacts/frontend/")
     print("  dist/artifacts/desktop/")
-    print("  (compat: frontend/dist, dist/wasm, dist/desktop-tauri)")
     print("\nBUILD_PROJECT_OK")
 
 

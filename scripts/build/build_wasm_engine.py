@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Expand build_wasm_engine golden generation via scripts/golden_coverage.py."""
+"""Build Orae Aevara WASM engine for the production build chain."""
 
 from __future__ import annotations
 
@@ -15,24 +15,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 GOLDEN_DIR = ROOT / "wasm" / "golden"
 GOLDEN_PATH = GOLDEN_DIR / "canonical_outputs.json"
-sys.path.insert(0, str(ROOT))
-from buildlib.dist_layout import ARTIFACT_WASM, ARTIFACT_WASM_ENGINE
-
-DIST_DIR = ARTIFACT_WASM
-DIST_WASM = ARTIFACT_WASM_ENGINE
 ENGINE_VERSION = ROOT / "engine" / "engine_version.py"
 WASM_ENGINE_VERSION = "1.0.0"
 
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts" / "build"))
+from buildlib.aevara_state import write_aevara_state_lock
+from buildlib.contract_freeze import write_freeze_lock
+from buildlib.dist_layout import ARTIFACT_WASM, ARTIFACT_WASM_ENGINE
+from buildlib.golden_coverage import generate_golden_outputs
 
-def _generate_golden_outputs() -> dict[str, str]:
-    sys.path.insert(0, str(ROOT / "scripts" / "dev"))
-    from golden_coverage import generate_golden_outputs
+from pack_wasm_calendar_artifact import pack as pack_calendar_artifact
 
-    golden, report = generate_golden_outputs()
-    if not report["complete"]:
-        missing = ", ".join(op for op in report["missing_ui_ops"])
-        raise RuntimeError(f"UI golden coverage incomplete — missing ops: {missing}")
-    return golden
+DIST_DIR = ARTIFACT_WASM
+DIST_WASM = ARTIFACT_WASM_ENGINE
 
 
 def _write_golden(golden: dict[str, str]) -> None:
@@ -99,10 +95,7 @@ def _optimize_wasm(src: Path, dst: Path) -> None:
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     if shutil.which("wasm-opt"):
         print("Running wasm-opt...")
-        subprocess.run(
-            ["wasm-opt", "-Oz", str(src), "-o", str(dst)],
-            check=True,
-        )
+        subprocess.run(["wasm-opt", "-Oz", str(src), "-o", str(dst)], check=True)
     else:
         shutil.copy2(src, dst)
         print("wasm-opt not found — copied release artifact unchanged")
@@ -144,12 +137,13 @@ def _update_engine_version_hash(digest: str) -> None:
 
 
 def build(*, skip_cargo: bool = False) -> Path:
-    print("=== Orae Aevara WASM build (C4) ===")
-    sys.path.insert(0, str(ROOT))
-    from scripts.pack_wasm_calendar_artifact import pack as pack_calendar_artifact
+    print("=== Orae Aevara WASM build ===")
 
     pack_calendar_artifact()
-    golden = _generate_golden_outputs()
+    golden, report = generate_golden_outputs()
+    if not report["complete"]:
+        missing = ", ".join(report["missing_ui_ops"])
+        raise RuntimeError(f"UI golden coverage incomplete — missing ops: {missing}")
     _write_golden(golden)
     _write_golden_lookup_manifest(golden)
 
@@ -168,26 +162,10 @@ def build(*, skip_cargo: bool = False) -> Path:
     print(f"WASM artifact: {DIST_WASM} ({DIST_WASM.stat().st_size} bytes)")
     print(f"SHA-256: {digest}")
 
-    sys.path.insert(0, str(ROOT / "scripts" / "build"))
-    from stage_mobile_wasm import stage as stage_mobile_wasm
-
-    stage_mobile_wasm()
-
-    import importlib
-
-    import engine.engine_version as engine_version_mod
-
-    importlib.reload(engine_version_mod)
-    sys.path.insert(0, str(ROOT / "scripts" / "dev"))
-    from update_contract_freeze import main as update_freeze
-
-    if update_freeze() != 0:
+    if write_freeze_lock() is None:
         raise RuntimeError("contract freeze lock update failed")
 
-    from generate_aevara_state import main as generate_aevara_state
-
-    if generate_aevara_state() != 0:
-        raise RuntimeError("aevara temporal state lock generation failed")
+    write_aevara_state_lock()
 
     return DIST_WASM
 

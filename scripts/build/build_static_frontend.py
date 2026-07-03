@@ -171,11 +171,6 @@ def _stage_wasm_in_export(output_dir: Path) -> None:
         f"  canonical WASM synchronized under export ({len(updated)} engine*.wasm, sha256={wasm_hash[:16]}…)"
     )
 
-    from buildlib.dist_compat import ensure_compat_links
-
-    ensure_compat_links()
-    _trace("compat links refreshed for frontend/dist and legacy dist paths")
-
     manifest_src = ASTRO_APP / "assets" / "wasmManifest.json"
     if manifest_src.is_file():
         assets_root = output_dir / "assets"

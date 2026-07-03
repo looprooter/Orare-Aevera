@@ -1,11 +1,12 @@
 /**
  * Phase CLEAN-11 — structured startup execution trace (read-only diagnostics).
+ * ARCHIVED — Crystallization Phase 01. See README.md.
  */
 
 import certifiedIdentityDoc from "@/assets/runtime_identity.json";
 import { isWasmRuntime } from "@/config/runtimeMode";
-import { readFrontendProvenance } from "@/runtime/validateInstallation";
-import { resolveInstallRoot } from "@/runtime/installRoot";
+import { readFrontendProvenance } from "./validateInstallation";
+import { resolveInstallRoot } from "./installRoot";
 
 export type BootstrapTrace = {
   exePath: string | null;

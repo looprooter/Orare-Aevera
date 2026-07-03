@@ -105,9 +105,6 @@ def _compile_tauri_release(*, skip_npm: bool = False) -> None:
         )
 
     if not skip_npm:
-        from buildlib.dist_compat import ensure_compat_links
-
-        ensure_compat_links()
         npm = _resolve_npm()
         _run([npm, "install", "--no-audit", "--no-fund"], cwd=TAURI_DIR)
 
@@ -191,18 +188,8 @@ def stage_desktop_tauri_tree(
         encoding="utf-8",
     )
 
-    from buildlib.dist_compat import ensure_compat_links
-
-    ensure_compat_links()
-
     print(f"Desktop Tauri tree -> {out.relative_to(ROOT)}")
     return out
-
-
-def copy_desktop_tree_into(package_root: Path, *, stage: Path | None = None) -> None:
-    from buildlib.v1_retired import raise_v1_retired
-
-    raise_v1_retired("tauri_bundle.copy_desktop_tree_into (V1 package assembly)")
 
 
 def bundled_tauri_binary(package_root: Path) -> Path | None:

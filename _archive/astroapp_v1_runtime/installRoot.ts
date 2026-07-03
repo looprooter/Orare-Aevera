@@ -1,5 +1,6 @@
 /**
  * Phase CLEAN-11 — single canonical install root resolution (desktop production).
+ * ARCHIVED — Crystallization Phase 01. See README.md.
  */
 
 import { isWasmRuntime } from "@/config/runtimeMode";

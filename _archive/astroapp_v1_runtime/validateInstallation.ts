@@ -1,5 +1,6 @@
 /**
  * Phase CLEAN-11 — post-install / startup installation validation (read-only checks).
+ * ARCHIVED — Crystallization Phase 01. See README.md.
  */
 
 import { isWasmRuntime } from "@/config/runtimeMode";
@@ -8,7 +9,7 @@ import {
   isCanonicalInstallRoot,
   resolveInstallRoot,
   type InstallManifest,
-} from "@/runtime/installRoot";
+} from "./installRoot";
 import { RuntimeDeterminismError } from "@/runtime/runtimeDeterminismError";
 
 export type FrontendProvenance = {

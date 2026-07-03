@@ -26,6 +26,15 @@ scripts/build/build_project.py
 
 **END** — no further build steps in production.
 
+Post-build verification (ARTIFACT-VERIFY-01, read-only):
+
+```
+artifact_integrity_snapshot.py  → dist/ci/current/artifact_snapshot.json
+validate_artifacts.py           → dist/ci/current/artifact_validation_report.json
+```
+
+These run automatically at the end of `build_project.py` unless `ORAE_SKIP_ARTIFACT_VERIFY=1`.
+
 ---
 
 ## Artifact ownership
@@ -33,7 +42,7 @@ scripts/build/build_project.py
 | Artifact | Canonical path | Producer | Mirrors (copied, not authoritative) |
 |----------|----------------|----------|-------------------------------------|
 | WASM engine | `dist/artifacts/wasm/engine.wasm` | `build_wasm_engine.py` | `AstroApp/assets/wasm/`, `dist/artifacts/frontend/assets/wasm/`, `dist/artifacts/desktop/assets/` |
-| Static UI | `dist/artifacts/frontend/` | `build_static_frontend.py` | `dist/artifacts/desktop/dist/artifacts/frontend/` |
+| Static UI | `dist/artifacts/frontend/` | `build_static_frontend.py` | `dist/artifacts/desktop/frontend/dist/` |
 | Desktop shell | `dist/artifacts/desktop/tauri/OraeAevara.exe` | `build_tauri_release.py` | — |
 
 ---
@@ -48,11 +57,12 @@ Python build helpers live in **`buildlib/`** (formerly `release/`).
 | `buildlib/hash_utils.py` | SHA256 helpers |
 | `buildlib/artifact_scan.py` | Frontend purity scan |
 | `buildlib/frontend_export_lock.py` | Export directory guard |
-| `buildlib/v1_retired.py` | V1 retirement guard |
+| `buildlib/contract_freeze.py` | Contract freeze lock read/write |
+| `buildlib/aevara_state.py` | Temporal state lock for WASM build |
+| `buildlib/golden_coverage.py` | Golden oracle coverage for WASM build |
+| `buildlib/dist_layout.py` | Canonical `dist/artifacts/` paths |
 
-The `release/` package is a **compatibility shim** only.
-
-Legacy paths (`frontend/dist`, `dist/wasm`, `dist/desktop-tauri`) are **junction views** to `dist/artifacts/*` for Tauri config and installed runtime — not authoritative copies.
+The `release/` package is a **compatibility shim** for tests only — not part of the active build chain.
 
 ---
 

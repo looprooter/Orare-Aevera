@@ -1,21 +1,13 @@
 /**
  * ACTIVE RUNTIME ENTRY POINT (AUTHORITATIVE)
  *
- * This file defines the ONLY live execution path.
+ * Crystallization Phase 01 — sole Oracle execution path:
  *
- * All installer boot specs, CI artifacts, and transport simulations
- * must conform to this runtime chain:
+ * runtimeEntry.queryEngine(op, params)
+ *   → engine/core → wasmMobileRuntime → wasmLoader → engine.wasm
  *
- * runtimeEntry.ts
- *   → wasmMobileRuntime.ts
- *     → wasmLoader.ts
- *       → wasmEngineCore.ts
- *
- * No other boot model is executed.
- *
- * Installer specification models (installerBoot.ts) and reference transports
- * (platform/transports/*) are not part of production runtime.
- * Hash, certificate, and distribution lock validation is build-time only (CI).
+ * Runtime MUST NOT depend on installation, manifests, FPR, or certification gates.
+ * Distribution-layer concerns belong to Installer Pipeline V2 and CI.
  */
 
 import { Platform } from "react-native";
@@ -25,7 +17,6 @@ import type { EngineTransport } from "@/engine/types";
 
 export type PlatformId = "ios" | "android" | "desktop" | "web";
 
-/** Shipping map mirror — must match contract/distribution/aevaran_distribution_manifest.json */
 const PLATFORM_ENGINE_MODE: Record<PlatformId, "WASM_TRANSPORT"> = {
   ios: "WASM_TRANSPORT",
   android: "WASM_TRANSPORT",
@@ -34,7 +25,6 @@ const PLATFORM_ENGINE_MODE: Record<PlatformId, "WASM_TRANSPORT"> = {
 };
 
 export const DISTRIBUTION_RUNTIME = {
-  /** Build-time / presentation constants — not loaded from certificate at runtime. */
   distribution_version: "1.0.0",
   engine_contract_version: "v1",
   release_version: "1.0.0",
@@ -71,7 +61,7 @@ export function getPlatformBundleConfig(): {
 
 let transportInstance: EngineTransport | null = null;
 
-/** Certified transport — forwards op + params without reinterpretation. */
+/** WASM transport — forwards op + params without reinterpretation. */
 export function getRuntimeTransport(): EngineTransport {
   if (!transportInstance) {
     const engine = getEngine();
@@ -82,7 +72,7 @@ export function getRuntimeTransport(): EngineTransport {
   return transportInstance;
 }
 
-/** Contract query entry — sole allowed engine access from platform layer. */
+/** Contract query entry — sole allowed engine access from application layer. */
 export function queryEngine<T>(
   op: string,
   params: Record<string, unknown> = {},

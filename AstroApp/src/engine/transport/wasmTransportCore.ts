@@ -1,7 +1,7 @@
 /**
  * Reference Transport Layer — shared WASM forward helper (Phase 8).
  *
- * Used by platform/transports/* for parity and simulation only.
+ * Used by Node parity tests only (wasmTransportNode.ts).
  * NOT part of the Active Runtime Transport chain (see wasmMobileRuntime.ts).
  */
 
