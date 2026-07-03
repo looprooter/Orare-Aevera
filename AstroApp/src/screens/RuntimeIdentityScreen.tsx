@@ -6,6 +6,8 @@ import {
   collectRuntimeIdentityReport,
   type RuntimeIdentityReport,
 } from "@/platform/runtimeIdentity";
+import { ArtifactPolicyPanel } from "@/components/diagnostics/ArtifactPolicyPanel";
+import { resolveEngineArtifacts } from "@/engine/resolveEngineArtifacts";
 import { aevaraFontSize } from "@/lib/presentation/aevaraPresentationContract";
 
 function Row({ label, value }: { label: string; value: string | null | undefined }) {
@@ -24,6 +26,9 @@ export default function RuntimeIdentityScreen() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    resolveEngineArtifacts().catch(() => {
+      /* policy layer records fatal WASM issues */
+    });
     collectRuntimeIdentityReport()
       .then(setReport)
       .catch((e: unknown) => {
@@ -75,6 +80,8 @@ export default function RuntimeIdentityScreen() {
                 ))}
               </View>
             ) : null}
+
+            <ArtifactPolicyPanel />
           </>
         ) : (
           <Text style={styles.loading}>Collecting bundle diagnostics…</Text>

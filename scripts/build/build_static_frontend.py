@@ -143,6 +143,12 @@ def build(*, api_url: str | None, runtime_mode: str, output_dir: Path) -> None:
                 print(f"  x {hit}", file=sys.stderr)
             sys.exit(1)
         print("  release frontend purity: PASS")
+        from buildlib.dist_layout import ARTIFACT_UNIFIED
+        from buildlib.uaec import assemble_unified_bundle, mirror_unified_to_frontend_assets
+
+        if not (ARTIFACT_UNIFIED / "engine.wasm").is_file():
+            assemble_unified_bundle()
+        mirror_unified_to_frontend_assets(output_dir)
     else:
         _trace("SKIP _stage_wasm_in_export: runtime_mode=dev")
 

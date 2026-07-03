@@ -1,10 +1,11 @@
 /**
  * ACTIVE RUNTIME ENTRY POINT (AUTHORITATIVE)
  *
- * Crystallization Phase 01 — sole Oracle execution path:
+ * Crystallization Core — sole Oracle execution path:
  *
  * runtimeEntry.queryEngine(op, params)
- *   → engine/core → wasmMobileRuntime → wasmLoader → engine.wasm
+ *   → engine/core → wasmMobileRuntime → wasmLoader → resolveEngineArtifacts
+ *       → artifactPolicy (RELAXED) → wasmEngineCore
  *
  * Runtime MUST NOT depend on installation, manifests, FPR, or certification gates.
  * Distribution-layer concerns belong to Installer Pipeline V2 and CI.

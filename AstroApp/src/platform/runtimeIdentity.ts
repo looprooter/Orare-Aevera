@@ -5,9 +5,9 @@
  * sealed runtime_identity.json at the distribution layer.
  */
 
-import aevaraStateDoc from "@/assets/aevara_state.json";
 import wasmManifest from "@/assets/wasmManifest.json";
-import { checkAevaranLockState } from "@/platform/aevaraState";
+import { getArtifactPolicyIssues } from "@/engine/policy/artifactPolicy";
+import { getAevaraStateSync } from "@/engine/state/getAevaraState";
 import { ORAE_FRONTEND_AUTHORITY_MARKER } from "@/lib/frontendAuthorityMarker";
 
 export type RuntimeIdentityReport = {
@@ -65,18 +65,14 @@ async function loadExecutingEntrySource(): Promise<string | null> {
 
 export async function collectRuntimeIdentityReport(): Promise<RuntimeIdentityReport> {
   const errors: string[] = [];
-  const lockStatus = checkAevaranLockState();
-  errors.push(...lockStatus.warnings);
+  for (const issue of getArtifactPolicyIssues("WARN")) {
+    errors.push(issue.message);
+  }
 
-  const state = aevaraStateDoc as {
-    wasm_sha256?: string;
-    calendar_model_id?: string;
-    cosmology_version?: string;
-    engine_contract_version?: string;
-  };
+  const state = getAevaraStateSync();
 
   const engineWasmSha256 = wasmManifest.wasm_engine_sha256 ?? null;
-  if (engineWasmSha256 !== state.wasm_sha256) {
+  if (state && engineWasmSha256 !== state.wasm_sha256) {
     errors.push("bundled wasmManifest SHA != aevara_state wasm_sha256");
   }
 
@@ -108,10 +104,10 @@ export async function collectRuntimeIdentityReport(): Promise<RuntimeIdentityRep
     certification: errors.length === 0 ? "PASS" : "FAIL",
     errors,
     engineWasmSha256,
-    aevaraStateSha256: state.wasm_sha256 ?? null,
-    calendarVersion: state.calendar_model_id ?? null,
-    cosmologyVersion: state.cosmology_version ?? null,
-    engineContractVersion: state.engine_contract_version ?? null,
+    aevaraStateSha256: state?.wasm_sha256 ?? null,
+    calendarVersion: state?.calendar_model_id ?? null,
+    cosmologyVersion: state?.cosmology_version ?? null,
+    engineContractVersion: state?.engine_contract_version ?? null,
     executingFrontendSha256,
     authorityMarkerPresent,
     legacySymbolsAbsent,

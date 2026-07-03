@@ -40,6 +40,17 @@ def build_project(
     if not skip_mobile:
         _run([sys.executable, str(ROOT / "scripts" / "build" / "stage_mobile_wasm.py")])
 
+    from buildlib.uaec import (
+        assemble_unified_bundle,
+        mirror_unified_to_desktop,
+        mirror_unified_to_expo,
+        mirror_unified_to_frontend_assets,
+    )
+    from buildlib.dist_layout import ARTIFACT_DESKTOP, ARTIFACT_FRONTEND
+
+    assemble_unified_bundle()
+    mirror_unified_to_expo()
+
     if not skip_frontend:
         _run(
             [
@@ -49,22 +60,27 @@ def build_project(
                 "release",
             ]
         )
+        mirror_unified_to_frontend_assets(ARTIFACT_FRONTEND)
 
     if not skip_tauri:
         _run([sys.executable, str(ROOT / "scripts" / "build" / "build_tauri_release.py")])
-
+        mirror_unified_to_desktop(ARTIFACT_DESKTOP)
 
     if not os.environ.get("ORAE_SKIP_ARTIFACT_VERIFY"):
         sys.path.insert(0, str(ROOT / "scripts" / "audit"))
         from artifact_integrity_snapshot import run_artifact_snapshot
         from validate_artifacts import run_artifact_validation
 
+        from buildlib.validate_uaec_export import validate_uaec_export
+
+        validate_uaec_export()
         run_artifact_snapshot()
         run_artifact_validation()
 
     print("\nProject build complete.")
+    print("  dist/artifacts/unified/  (UAEC source of truth)")
     print("  dist/artifacts/wasm/engine.wasm")
-    print("  AstroApp/assets/wasm/")
+    print("  AstroApp/assets/")
     print("  dist/artifacts/frontend/")
     print("  dist/artifacts/desktop/")
     print("\nBUILD_PROJECT_OK")

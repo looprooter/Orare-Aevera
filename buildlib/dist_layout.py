@@ -15,6 +15,7 @@ DIST = ROOT / "dist"
 ARTIFACTS = DIST / "artifacts"
 ARTIFACT_WASM = ARTIFACTS / "wasm"
 ARTIFACT_WASM_ENGINE = ARTIFACT_WASM / "engine.wasm"
+ARTIFACT_UNIFIED = ARTIFACTS / "unified"
 ARTIFACT_FRONTEND = ARTIFACTS / "frontend"
 ARTIFACT_DESKTOP = ARTIFACTS / "desktop"
 
@@ -37,6 +38,7 @@ COMPAT_DESKTOP = DIST / "desktop-tauri"
 def ensure_dist_skeleton() -> None:
     for path in (
         ARTIFACT_WASM,
+        ARTIFACT_UNIFIED,
         ARTIFACT_FRONTEND,
         ARTIFACT_DESKTOP,
         PACKAGES_INSTALLER,

@@ -171,17 +171,9 @@ def stage_desktop_tauri_tree(
 
     _copy_tree(_frontend_dist_dir(), out / "frontend" / "dist")
 
-    sys.path.insert(0, str(ROOT))
-    from buildlib.wasm_copy import assert_wasm_matches_freeze_lock, copy_canonical_wasm
+    from buildlib.uaec import mirror_unified_to_desktop
 
-    assert_wasm_matches_freeze_lock()
-    assets = out / "assets"
-    assets.mkdir(parents=True)
-    copy_canonical_wasm(assets / "engine.wasm")
-
-    manifest_src = ROOT / "AstroApp" / "assets" / "wasmManifest.json"
-    if manifest_src.is_file():
-        _copy_file(manifest_src, assets / "wasmManifest.json")
+    mirror_unified_to_desktop(out)
 
     (out / "OFFLINE_ONLY.flag").write_text(
         "offline_only=1\nengine_contract=v1\nruntime=wasm\n",

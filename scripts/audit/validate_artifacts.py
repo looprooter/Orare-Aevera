@@ -38,7 +38,7 @@ from artifact_integrity_snapshot import (
 
 SCHEMA = "orae-artifact-validation/v1"
 DEFAULT_REPORT_PATH = CI_CURRENT / "artifact_validation_report.json"
-ALLOWED_ARTIFACT_DIRS = frozenset({"wasm", "frontend", "desktop"})
+ALLOWED_ARTIFACT_DIRS = frozenset({"wasm", "frontend", "desktop", "unified"})
 
 
 def _now() -> str:

@@ -9,7 +9,7 @@
  *
  * They are NOT part of production runtime execution.
  *
- * Active Runtime Transport: runtimeEntry.ts → wasmMobileRuntime.ts → wasmLoader.ts
+ * Active Runtime Transport: runtimeEntry.ts → wasmMobileRuntime.ts → resolveEngineArtifacts
  *
  * Pure I/O: forward { op, params } to certified WASM replay transport.
  */

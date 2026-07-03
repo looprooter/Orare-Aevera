@@ -6,11 +6,10 @@
  *
  * It is the real entry into WASM execution for mobile/web/desktop shells.
  *
- * Chain: runtimeEntry.ts → wasmMobileRuntime.ts → wasmLoader.ts → wasmEngineCore.ts
+ * Chain: runtimeEntry.ts → wasmMobileRuntime.ts → wasmLoader.ts → resolveEngineArtifacts
  */
 
 import { isWasmRuntime } from "@/config/runtimeMode";
-import { verifyAevaranLockState } from "@/platform/aevaraState";
 import { assertOfflineMode, installOfflineFetchGuard } from "@/engine/offlineGuard";
 import { parseEngineResponse } from "@/engine/responseParse";
 import type { EngineFacade, EngineTransport } from "@/engine/types";
@@ -66,7 +65,6 @@ export function createWasmMobileEngine(): EngineFacade {
   if (!isWasmRuntime()) {
     throw new Error("createWasmMobileEngine() requires EXPO_PUBLIC_RUNTIME_MODE=wasm");
   }
-  verifyAevaranLockState();
   installOfflineFetchGuard();
   const transport = new WasmMobileTransport();
 
