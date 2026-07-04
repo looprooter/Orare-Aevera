@@ -1,10 +1,20 @@
 import type { CalendarNowResponse } from "@/types/calendar";
 import type { CosmologyLiveResponse } from "@/types/cosmologyLive";
 
+export type UaecHealthDiagnostics = {
+  wasm: string;
+  artifact_policy: string;
+  engine_bridge: string;
+};
+
 export type HealthResponse = {
   status: string;
   version?: string;
   runtime?: string;
+  mode?: string;
+  engine?: string;
+  host_dependency?: string;
+  diagnostics?: UaecHealthDiagnostics;
 };
 
 export type EngineQueryRequest = {

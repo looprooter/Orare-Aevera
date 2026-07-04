@@ -2,6 +2,7 @@
 const { getDefaultConfig } = require("expo/metro-config");
 const { resolve: metroResolve } = require("metro-resolver");
 const path = require("path");
+const { attachUaecHostMiddleware } = require("./metro.uaecHost");
 
 const OFFLINE_BUILD =
   process.env.EXPO_PUBLIC_RUNTIME_MODE === "release" ||
@@ -17,6 +18,9 @@ const OFFLINE_STUBS = {
 
 const config = getDefaultConfig(__dirname);
 config.resolver.assetExts.push("wasm");
+
+/** Present UAEC /assets/* contract on Metro dev server (parity with static export). */
+attachUaecHostMiddleware(config, __dirname);
 
 if (OFFLINE_BUILD) {
   const originalResolveRequest = config.resolver.resolveRequest;

@@ -12,7 +12,8 @@
 import { isWasmRuntime } from "@/config/runtimeMode";
 import { assertOfflineMode, installOfflineFetchGuard } from "@/engine/offlineGuard";
 import { parseEngineResponse } from "@/engine/responseParse";
-import type { EngineFacade, EngineTransport } from "@/engine/types";
+import type { EngineFacade, EngineTransport, HealthResponse } from "@/engine/types";
+import { getUaecBrowserHealth, isUaecBrowserShell } from "@/engine/uaecHealth";
 import { debugLogWasmEngineResolve, resolveWasmEngine } from "@/engine/wasmEngine";
 import { callWasmEngine } from "@/engine/wasmLoader";
 import {
@@ -34,6 +35,10 @@ export class WasmMobileTransport implements EngineTransport {
     }
     assertOfflineMode("wasmMobileRuntime");
     installOfflineFetchGuard();
+
+    if (op === "health" && isUaecBrowserShell()) {
+      return (await getUaecBrowserHealth()) as T;
+    }
 
     debugLogWasmEngineResolve(op, params);
     const raw = await resolveWasmEngine(op, params);
@@ -69,7 +74,8 @@ export function createWasmMobileEngine(): EngineFacade {
   const transport = new WasmMobileTransport();
 
   return {
-    getHealth: () => transport.query("health"),
+    getHealth: (): Promise<HealthResponse> =>
+      isUaecBrowserShell() ? getUaecBrowserHealth() : transport.query<HealthResponse>("health"),
     getCosmologyLive: (t?) =>
       transport.query<CosmologyLiveResponse>("cosmology.live", passParams(t)),
     getCalendar: () => transport.query<CalendarNowResponse>("calendar.now"),

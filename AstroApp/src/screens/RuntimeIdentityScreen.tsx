@@ -7,6 +7,9 @@ import {
   type RuntimeIdentityReport,
 } from "@/platform/runtimeIdentity";
 import { ArtifactPolicyPanel } from "@/components/diagnostics/ArtifactPolicyPanel";
+import { CertificationSnapshotPanel } from "@/components/diagnostics/CertificationSnapshotPanel";
+import { RuntimeAttestationPanel } from "@/components/diagnostics/RuntimeAttestationPanel";
+import { RuntimeGatePreviewPanel } from "@/components/diagnostics/RuntimeGatePreviewPanel";
 import { resolveEngineArtifacts } from "@/engine/resolveEngineArtifacts";
 import { aevaraFontSize } from "@/lib/presentation/aevaraPresentationContract";
 
@@ -82,6 +85,9 @@ export default function RuntimeIdentityScreen() {
             ) : null}
 
             <ArtifactPolicyPanel />
+            <RuntimeAttestationPanel />
+            <CertificationSnapshotPanel />
+            <RuntimeGatePreviewPanel />
           </>
         ) : (
           <Text style={styles.loading}>Collecting bundle diagnostics…</Text>
