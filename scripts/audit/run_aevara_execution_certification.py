@@ -243,26 +243,63 @@ def _run_node_verification() -> dict[str, Any]:
 
 
 def _tauri_verification() -> dict[str, Any]:
+    attestation = _load_attestation_file("_tauri_attestation.json")
     artifact_checks = _artifact_checks()
     desktop_wasm = ARTIFACT_DESKTOP / "frontend" / "dist" / "assets" / "wasm" / "engine.wasm"
     tauri_exe = ARTIFACT_DESKTOP / "tauri" / "OraeAevara.exe"
     disk_ok = desktop_wasm.is_file()
     legacy_ok = artifact_checks["legacy_strings"]["absent"]
-    artifact_pass = disk_ok and legacy_ok
+    independent_artifact = "pass" if (disk_ok and legacy_ok) else "fail"
+
+    if not attestation or attestation.get("collection_method") == "not_collected":
+        return {
+            "artifact": independent_artifact,
+            "runtime": "not_run",
+            "execution": "not_run",
+            "capabilities": {},
+            "host_dependency": "unknown",
+            "diagnostics": {
+                "embedded_wasm": disk_ok,
+                "tauri_binary": tauri_exe.is_file(),
+                "artifact_checks": artifact_checks,
+                "attestation": attestation,
+                "attestation_collected": False,
+                "note": "collectRuntimeAttestation not available — launch Tauri and collect _tauri_attestation.json",
+            },
+            "attestation_match": None,
+            "attestation_mismatches": ["collectRuntimeAttestation not collected"],
+        }
+
+    levels = attestation.get("levels", {})
+    capabilities = attestation.get("capabilities", {})
+    host_dep = attestation.get("host_dependency", "none")
+    artifact = levels.get("artifact", "fail")
+    runtime = levels.get("runtime", "fail")
+    execution = levels.get("oracle", levels.get("execution", "not_run"))
+
+    mismatches: list[str] = []
+    if independent_artifact == "pass" and artifact != "pass":
+        mismatches.append(f"independent artifact pass but attestation reports {artifact}")
+    if independent_artifact == "fail" and artifact == "pass":
+        mismatches.append("attestation artifact pass but independent disk checks failed")
 
     return {
-        "artifact": "pass" if artifact_pass else "fail",
-        "runtime": "not_run",
-        "execution": "not_run",
-        "capabilities": {},
-        "host_dependency": "unknown",
+        "artifact": artifact,
+        "runtime": runtime,
+        "execution": execution,
+        "capabilities": capabilities,
+        "host_dependency": host_dep,
         "diagnostics": {
             "embedded_wasm": disk_ok,
             "tauri_binary": tauri_exe.is_file(),
             "artifact_checks": artifact_checks,
-            "attestation_collection": "not_instrumented",
-            "note": "Tauri runtime chain not instrumented in this pass",
+            "independent_artifact": independent_artifact,
+            "attestation": attestation,
+            "attestation_collected": True,
+            "collection_method": attestation.get("collection_method"),
         },
+        "attestation_match": len(mismatches) == 0,
+        "attestation_mismatches": mismatches,
     }
 
 

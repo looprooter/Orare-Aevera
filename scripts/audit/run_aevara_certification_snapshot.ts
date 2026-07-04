@@ -81,12 +81,13 @@ function buildSnapshot(): Record<string, unknown> {
   const nodeInput = runNodeProbeInput();
   const expoRaw = loadJson("_expo_web_attestation.json");
   const staticRaw = loadJson("_browser_static_attestation.json");
+  const tauriRaw = loadJson("_tauri_attestation.json");
 
   const evidence: Record<string, CertificationInput | null> = {
     node: nodeInput,
     "expo-web": expoRaw ? attestationJsonToInput(expoRaw) : null,
     static: staticRaw ? attestationJsonToInput(staticRaw) : null,
-    tauri: null,
+    tauri: tauriRaw ? attestationJsonToInput(tauriRaw) : null,
   };
 
   const perTarget: Record<string, unknown> = {};
