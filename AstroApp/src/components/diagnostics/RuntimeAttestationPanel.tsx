@@ -1,17 +1,22 @@
 import { StyleSheet, Text, View } from "react-native";
-import { useEffect, useState } from "react";
 
+import { useRuntimeTruth } from "@/context/RuntimeTruthProvider";
+import { CAPABILITY_TIER_A, CAPABILITY_TIER_B } from "@/engine/attestation";
 import {
-  CAPABILITY_TIER_A,
-  CAPABILITY_TIER_B,
-  collectRuntimeAttestation,
-  type RuntimeAttestation,
-} from "@/engine/attestation";
+  labelArtifact,
+  labelCapability,
+  labelOracle,
+  labelRuntime,
+} from "@/lib/presentation/runtimeTruthLabels";
 import { aevaraFontSize } from "@/lib/presentation/aevaraPresentationContract";
 
 function LevelRow({ label, value }: { label: string; value: string }) {
   const tone =
-    value === "pass" || value === "ok" ? styles.pass : value === "not_run" ? styles.muted : styles.fail;
+    value.includes("PASS") || value.includes("OK") || value.includes("EXECUTING") || value.includes("INITIALIZED")
+      ? styles.pass
+      : value.includes("NOT") || value.includes("FAIL") || value.includes("ERROR")
+        ? styles.fail
+        : styles.muted;
   return (
     <View style={styles.row}>
       <Text style={styles.label}>{label}</Text>
@@ -24,43 +29,40 @@ function CapabilityGroup({
   title,
   keys,
   capabilities,
+  tier,
 }: {
   title: string;
   keys: readonly string[];
   capabilities: Record<string, string>;
+  tier: "C-A" | "C-B";
 }) {
   return (
     <View style={styles.group}>
       <Text style={styles.groupTitle}>{title}</Text>
       {keys.map((key) => (
-        <LevelRow key={key} label={key} value={capabilities[key] ?? "—"} />
+        <LevelRow
+          key={key}
+          label={key}
+          value={labelCapability(capabilities[key] as "ok" | "unavailable" | "error" | undefined, tier)}
+        />
       ))}
     </View>
   );
 }
 
 export function RuntimeAttestationPanel() {
-  const [attestation, setAttestation] = useState<RuntimeAttestation | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    collectRuntimeAttestation()
-      .then(setAttestation)
-      .catch((e: unknown) => {
-        setError(e instanceof Error ? e.message : String(e));
-      });
-  }, []);
+  const { attestation, loading, error } = useRuntimeTruth();
 
   if (error) {
     return (
       <View style={styles.panel}>
         <Text style={styles.heading}>Runtime Attestation</Text>
-        <Text style={styles.fail}>Error: {error}</Text>
+        <Text style={styles.fail}>Attestation collection error: {error}</Text>
       </View>
     );
   }
 
-  if (!attestation) {
+  if (loading || !attestation) {
     return (
       <View style={styles.panel}>
         <Text style={styles.heading}>Runtime Attestation</Text>
@@ -75,16 +77,16 @@ export function RuntimeAttestationPanel() {
   return (
     <View style={styles.panel}>
       <Text style={styles.heading}>Runtime Attestation</Text>
-      <Text style={styles.meta}>Observational only — not a startup gate</Text>
+      <Text style={styles.meta}>Single source of truth — observational only</Text>
 
-      <Text style={styles.section}>Health (L0 + L1)</Text>
-      <Text style={styles.hint}>Initialized — can the runtime boot?</Text>
-      <LevelRow label="L0 Artifact" value={attestation.levels.artifact} />
-      <LevelRow label="L1 Runtime" value={attestation.levels.runtime} />
+      <Text style={styles.section}>L0 Artifact</Text>
+      <LevelRow label="Artifact" value={labelArtifact(attestation.levels.artifact)} />
 
-      <Text style={styles.section}>Oracle (L2)</Text>
-      <Text style={styles.hint}>Executing — does the Aevaran Engine compute?</Text>
-      <LevelRow label="L2 Oracle" value={attestation.levels.oracle} />
+      <Text style={styles.section}>L1 Runtime</Text>
+      <LevelRow label="Runtime" value={labelRuntime(attestation.levels.runtime)} />
+
+      <Text style={styles.section}>L2 Oracle — Aevaran Engine</Text>
+      <LevelRow label="Engine" value={labelOracle(attestation.levels.oracle)} />
       {attestation.diagnostics.oracle_probe ? (
         <Text style={styles.detail}>probe: {attestation.diagnostics.oracle_probe}</Text>
       ) : null}
@@ -92,16 +94,18 @@ export function RuntimeAttestationPanel() {
         <Text style={styles.failDetail}>{attestation.diagnostics.oracle_error}</Text>
       ) : null}
 
-      <Text style={styles.section}>Capabilities (L3)</Text>
+      <Text style={styles.section}>L3 Capabilities</Text>
       <CapabilityGroup
         title="C-A — Artifact Oracle"
         keys={tierAKeys}
         capabilities={attestation.capabilities}
+        tier="C-A"
       />
       <CapabilityGroup
         title="C-B — Host Oracle"
         keys={tierBKeys}
         capabilities={attestation.capabilities}
+        tier="C-B"
       />
 
       <LevelRow label="Host dependency" value={attestation.host_dependency} />
@@ -131,7 +135,6 @@ const styles = StyleSheet.create({
     marginTop: 12,
     marginBottom: 4,
   },
-  hint: { color: "#666", fontSize: 11, marginBottom: 8, fontStyle: "italic" },
   group: { marginTop: 8, marginBottom: 4 },
   groupTitle: { color: "#8af", fontSize: 12, fontWeight: "600", marginBottom: 6 },
   row: { flexDirection: "row", justifyContent: "space-between", marginBottom: 6 },

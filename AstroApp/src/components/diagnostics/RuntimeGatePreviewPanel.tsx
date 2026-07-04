@@ -7,16 +7,7 @@ import { aevaraFontSize } from "@/lib/presentation/aevaraPresentationContract";
 
 const TARGET_ORDER: TargetEnvironment[] = ["node", "expo-web", "static", "tauri"];
 
-function decisionLabel(decision: GateDecision): string {
-  switch (decision) {
-    case "ALLOW":
-      return "ALLOW";
-    case "ALLOW_WITH_WARNINGS":
-      return "ALLOW (Warnings)";
-    case "BLOCK_ELIGIBLE":
-      return "Would Be Blocked (Future)";
-  }
-}
+import { labelGate } from "@/lib/presentation/runtimeTruthLabels";
 
 function decisionStyle(decision: GateDecision) {
   switch (decision) {
@@ -70,7 +61,7 @@ export function RuntimeGatePreviewPanel() {
           <View key={target} style={styles.targetBlock}>
             <Text style={styles.targetTitle}>{target}</Text>
             <Text style={[styles.decision, decisionStyle(preview.decision)]}>
-              {decisionLabel(preview.decision)}
+              {labelGate(preview.decision)}
             </Text>
             <Text style={styles.detail}>Future: {preview.futureBehavior}</Text>
             <Text style={styles.explanation}>{preview.explanation}</Text>

@@ -1,20 +1,17 @@
 import {
   createContext,
-  useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useState,
   type ReactNode,
 } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { getHealth } from "@/engine/facade";
+import { RuntimeTruthBanner } from "@/components/diagnostics/RuntimeTruthBanner";
+import { RuntimeTruthProvider, useRuntimeTruth } from "@/context/RuntimeTruthProvider";
 
 type BackendContextValue = {
   runtimeMode: "release";
   apiBaseUrl: null;
+  /** Projection from L2 Oracle attestation — not an independent health check */
   engineReady: boolean | null;
   engineChecking: boolean;
   retryHealthCheck: () => Promise<void>;
@@ -30,90 +27,32 @@ export function useBackend(): BackendContextValue {
   return ctx;
 }
 
-export function BackendProviderRelease({ children }: { children: ReactNode }) {
-  const insets = useSafeAreaInsets();
-  const [engineReady, setEngineReady] = useState<boolean | null>(null);
-  const [engineChecking, setEngineChecking] = useState(true);
-
-  const [engineError, setEngineError] = useState<string | null>(null);
-
-  const retryHealthCheck = useCallback(async () => {
-    setEngineChecking(true);
-    setEngineError(null);
-    try {
-      const health = await getHealth();
-      setEngineReady(health.status === "ok");
-    } catch (error) {
-      setEngineReady(false);
-      setEngineError(error instanceof Error ? error.message : String(error));
-    } finally {
-      setEngineChecking(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    retryHealthCheck();
-  }, [retryHealthCheck]);
+function BackendReleaseInner({ children }: { children: ReactNode }) {
+  const truth = useRuntimeTruth();
 
   const value = useMemo(
-    () => ({
-      runtimeMode: "release" as const,
+    (): BackendContextValue => ({
+      runtimeMode: "release",
       apiBaseUrl: null,
-      engineReady,
-      engineChecking,
-      retryHealthCheck,
+      engineReady: truth.oracleExecuting,
+      engineChecking: truth.loading,
+      retryHealthCheck: truth.refresh,
     }),
-    [engineReady, engineChecking, retryHealthCheck],
+    [truth.oracleExecuting, truth.loading, truth.refresh],
   );
 
   return (
     <BackendContext.Provider value={value}>
-      {engineReady === false && !engineChecking ? (
-        <View style={[styles.banner, { paddingTop: insets.top + 4 }]}>
-          <Text style={styles.bannerTitle}>Embedded engine unavailable</Text>
-          <Text style={styles.bannerText} numberOfLines={6}>
-            {engineError ??
-              "Release mode requires the bundled Orae engine. Rebuild the application bundle."}
-          </Text>
-          <Pressable style={styles.bannerButton} onPress={retryHealthCheck}>
-            <Text style={styles.bannerButtonText}>Retry</Text>
-          </Pressable>
-        </View>
-      ) : null}
+      <RuntimeTruthBanner />
       {children}
     </BackendContext.Provider>
   );
 }
 
-const styles = StyleSheet.create({
-  banner: {
-    backgroundColor: "#2a1515",
-    borderBottomWidth: 1,
-    borderBottomColor: "#552222",
-    paddingHorizontal: 16,
-    paddingBottom: 10,
-  },
-  bannerTitle: {
-    color: "#f88",
-    fontWeight: "700",
-    fontSize: 13,
-    marginBottom: 4,
-  },
-  bannerText: {
-    color: "#ccc",
-    fontSize: 11,
-    marginBottom: 8,
-  },
-  bannerButton: {
-    alignSelf: "flex-start",
-    backgroundColor: "#3a2020",
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 4,
-  },
-  bannerButtonText: {
-    color: "#f88",
-    fontSize: 12,
-    fontWeight: "600",
-  },
-});
+export function BackendProviderRelease({ children }: { children: ReactNode }) {
+  return (
+    <RuntimeTruthProvider>
+      <BackendReleaseInner>{children}</BackendReleaseInner>
+    </RuntimeTruthProvider>
+  );
+}

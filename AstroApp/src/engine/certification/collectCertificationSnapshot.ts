@@ -35,6 +35,8 @@ export type CertificationSnapshot = {
   timestamp: string;
   currentTarget: TargetEnvironment | "unknown";
   attestationTimestamp: string;
+  /** Authoritative runtime attestation captured for this snapshot (Phase 5D UI truth). */
+  attestation: RuntimeAttestation;
   input: CertificationInput;
   targets: Record<TargetEnvironment, CertificationStatus>;
   summaries: Record<TargetEnvironment, CertificationSummary>;
@@ -100,6 +102,7 @@ export async function collectCertificationSnapshot(): Promise<CertificationSnaps
     timestamp: new Date().toISOString(),
     currentTarget: detectCertificationTarget(),
     attestationTimestamp: attestation.timestamp,
+    attestation,
     input,
     targets,
     summaries: getCertificationSummaryForAllTargets(input),

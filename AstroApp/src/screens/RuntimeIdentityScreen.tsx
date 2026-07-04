@@ -6,7 +6,6 @@ import {
   collectRuntimeIdentityReport,
   type RuntimeIdentityReport,
 } from "@/platform/runtimeIdentity";
-import { ArtifactPolicyPanel } from "@/components/diagnostics/ArtifactPolicyPanel";
 import { CertificationSnapshotPanel } from "@/components/diagnostics/CertificationSnapshotPanel";
 import { RuntimeAttestationPanel } from "@/components/diagnostics/RuntimeAttestationPanel";
 import { RuntimeGatePreviewPanel } from "@/components/diagnostics/RuntimeGatePreviewPanel";
@@ -84,7 +83,6 @@ export default function RuntimeIdentityScreen() {
               </View>
             ) : null}
 
-            <ArtifactPolicyPanel />
             <RuntimeAttestationPanel />
             <CertificationSnapshotPanel />
             <RuntimeGatePreviewPanel />
