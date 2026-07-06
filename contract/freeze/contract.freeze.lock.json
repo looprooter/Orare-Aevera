@@ -20,12 +20,12 @@
   ],
   "contract_operations_sha256": "62f3c497eee423acb8d1350d10f480b0c79bbca73db06067287e30837a60f25e",
   "ui_coverage_sha256": "b7c18f5008deb1f0849977122da2a6bb6009cd9b5814278a0f8b06558958104f",
-  "golden_coverage_sha256": "4dbf2b2faa1d5122bae00e5f099350858624a2255f8da5e573b01f7f8224ad02",
-  "wasm_golden_bundle_sha256": "4dbf2b2faa1d5122bae00e5f099350858624a2255f8da5e573b01f7f8224ad02",
-  "wasm_artifact_sha256": "c12bb01b40b68a4aaea1c503abfa74bf607d9726c93c0d152f6dceaff391c9b7",
-  "engine_version_wasm_sha256": "c12bb01b40b68a4aaea1c503abfa74bf607d9726c93c0d152f6dceaff391c9b7",
+  "golden_coverage_sha256": "7dadddde65435e8cdce6d864c92568dca94a1a8076dbdc3b3f1a8c0be3987526",
+  "wasm_golden_bundle_sha256": "7dadddde65435e8cdce6d864c92568dca94a1a8076dbdc3b3f1a8c0be3987526",
+  "wasm_artifact_sha256": "994a4a5533791fd0b71308ef65c287350f2b60751d227f780bf70fcd972fd719",
+  "engine_version_wasm_sha256": "994a4a5533791fd0b71308ef65c287350f2b60751d227f780bf70fcd972fd719",
   "e2e_temporal_vectors_sha256": "f028eed948d213e285c8fd5382403dda2fa672a7bec468a80490c2795e2127c0",
   "golden_entry_count": 9,
-  "certified_at": "2026-07-03T04:37:30+00:00",
-  "temporal_fingerprint_sha256": "f2de2ff5e179739ec260ad9b95e3b66694adb06ba3dca7a658113379f98508e8"
+  "certified_at": "2026-07-05T18:16:54+00:00",
+  "temporal_fingerprint_sha256": "ac493ccc8f6e69d70f8bd4a95c7e1b262ecb2d31bc822d5c1c81a788e3e52e30"
 }

@@ -8,13 +8,18 @@ Phase 18D.4: calendar resolution is delegated to CalendarQueryAPI.ast_calendar_a
 COSMOLOGY does not access registry, cache, or indexer modules.
 
 Phase 18D.5B: acquires CalendarQueryAPI via CALENDAR.runtime.get_calendar_api.
+Phase 5F: Pyodide runtime omits CALENDAR — resolver returns None unless injected.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Callable
 
-from CALENDAR.runtime import get_calendar_api
+AstCalendarPayload = dict[str, int]
+AstCalendarResolver = Callable[[float], AstCalendarPayload | None]
+
+_calendar_resolver: AstCalendarResolver | None = None
 
 
 @dataclass(frozen=True)
@@ -27,9 +32,25 @@ class AstOracleCalendar:
         return {"day": self.day, "month": self.month, "year": self.year}
 
 
+def set_ast_calendar_resolver(resolver: AstCalendarResolver | None) -> None:
+    """Inject WASM calendar.ast snapshot resolver for Pyodide live output."""
+    global _calendar_resolver
+    _calendar_resolver = resolver
+
+
+def _resolve_calendar_payload(mayan_atomic_s: float) -> AstCalendarPayload | None:
+    if _calendar_resolver is not None:
+        return _calendar_resolver(mayan_atomic_s)
+    try:
+        from CALENDAR.runtime import get_calendar_api
+    except ImportError:
+        return None
+    return get_calendar_api().ast_calendar_at(mayan_atomic_s)
+
+
 def resolve_ast_oracle_calendar(mayan_atomic_s: float) -> AstOracleCalendar | None:
     """Aevaran calendar d/m/y components for a Mayan Atomic instant."""
-    payload = get_calendar_api().ast_calendar_at(mayan_atomic_s)
+    payload = _resolve_calendar_payload(mayan_atomic_s)
     if payload is None:
         return None
     return AstOracleCalendar(

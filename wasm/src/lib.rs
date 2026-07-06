@@ -1,8 +1,8 @@
-//! WASM transport — calendar artifact execution; cosmology via host engine mirror (Phase 10.9D).
+//! WASM transport — calendar artifact execution only (Phase 5F).
+//! Cosmology ops are routed to Pyodide in the TypeScript transport layer.
 
 mod calendar_artifact;
 mod engine_time;
-mod host_engine;
 
 use serde_json::{Map, Value};
 use std::sync::OnceLock;
@@ -108,17 +108,7 @@ fn op_from_input(input: &str) -> String {
         .unwrap_or_else(|| "unknown".to_string())
 }
 
-/// Delegate to host reference engine (Python mirror) — cosmology, health, etc.
-fn execute_via_host(input: &str) -> String {
-    let op = op_from_input(input);
-    let mut buf = vec![0u8; MAX_IO_BYTES];
-    match host_engine::try_host_query(input, &mut buf) {
-        Some(envelope) => envelope,
-        None => error_envelope(&op, "host engine unavailable"),
-    }
-}
-
-/// Calendar → embedded artifact; all other ops → host engine (Python mirror).
+/// Calendar → embedded artifact; cosmology and other ops → Pyodide (TS transport).
 fn execute(input: &str) -> String {
     let op = op_from_input(input);
     if calendar_artifact::is_calendar_op(&op) {
@@ -128,7 +118,10 @@ fn execute(input: &str) -> String {
             Err(message) => error_envelope(&op, &message),
         };
     }
-    execute_via_host(input)
+    error_envelope(
+        &op,
+        "operation requires pyodide cosmology runtime (routed outside WASM)",
+    )
 }
 
 fn write_output(payload: &str) -> i32 {

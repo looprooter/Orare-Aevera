@@ -28,7 +28,9 @@
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "4.25.2",
     "react-native-web": "~0.21.0",
-    "react-native-worklets": "0.8.3"
+    "react-native-worklets": "0.8.3",
+    "pyodide": "^0.27.7",
+    "fflate": "^0.8.2"
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
@@ -43,6 +45,8 @@
     "test:wasm-contract": "tsx tests/test_wasm_contract_authority.ts",
     "test:contract-versioning": "tsx tests/test_contract_versioning.ts",
     "test:strict-contract": "tsx tests/test_strict_contract_null_behavior.ts",
+    "test:pyodide-cosmology": "tsx tests/test_pyodide_cosmology.ts",
+    "build:pyodide-cosmology-bundle": "cd .. && python scripts/build/build_pyodide_cosmology_bundle.py",
     "test:temporal-firewall": "tsx tests/test_temporal_regression_firewall.ts",
     "test:phase-10-9f-e2e-temporal": "tsx tests/test_phase_10_9f_e2e_temporal.ts",
     "test:phase-10-9f": "cd .. && python scripts/run_phase_10_9f_validation.py",

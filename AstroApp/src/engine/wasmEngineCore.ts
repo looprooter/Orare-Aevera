@@ -1,14 +1,8 @@
 /**
- * Platform-agnostic WASM engine_query FFI (Phase 25.C5 / 10.9D host mirror).
+ * Platform-agnostic WASM engine_query FFI (Phase 5F — calendar transport only).
  */
 
-import { resolveHostEngineQuery } from "@/engine/hostEngineQuery";
-
 export const WASM_INPUT_OFFSET = 8;
-
-const HOST_QUERY_OK = 1;
-const HOST_QUERY_UNAVAILABLE = 0;
-const HOST_QUERY_ERROR = -1;
 
 export type WasmEngineInstance = {
   memory: WebAssembly.Memory;
@@ -22,43 +16,17 @@ export function ensureWebAssemblyAvailable(): void {
   }
 }
 
-function buildHostImports(getMemory: () => WebAssembly.Memory): WebAssembly.Imports {
+function buildHostImports(): WebAssembly.Imports {
   return {
     orae_host: {
       orae_host_utc_unix_ms: (): number => Date.now(),
-      orae_host_engine_query: (
-        inputPtr: number,
-        inputLen: number,
-        outputPtr: number,
-        outputCap: number,
-      ): number => {
-        const memory = getMemory();
-        const view = new Uint8Array(memory.buffer);
-        const input = new TextDecoder().decode(view.slice(inputPtr, inputPtr + inputLen));
-        const host = resolveHostEngineQuery();
-        if (!host) {
-          return HOST_QUERY_UNAVAILABLE;
-        }
-        const envelope = host(input);
-        if (!envelope) {
-          return HOST_QUERY_ERROR;
-        }
-        const bytes = new TextEncoder().encode(envelope);
-        if (bytes.length + 1 > outputCap) {
-          return HOST_QUERY_ERROR;
-        }
-        view.set(bytes, outputPtr);
-        view[outputPtr + bytes.length] = 0;
-        return HOST_QUERY_OK;
-      },
     },
   };
 }
 
 export async function instantiateWasmEngine(bytes: ArrayBuffer): Promise<WasmEngineInstance> {
   ensureWebAssemblyAvailable();
-  let memory!: WebAssembly.Memory;
-  const imports = buildHostImports(() => memory);
+  const imports = buildHostImports();
   const { instance } = await WebAssembly.instantiate(bytes, imports);
   const exports = instance.exports as Record<string, WebAssembly.ExportValue>;
 
@@ -76,7 +44,7 @@ export async function instantiateWasmEngine(bytes: ArrayBuffer): Promise<WasmEng
     throw new Error("WASM module missing engine_query_output_ptr export");
   }
 
-  memory = mem;
+  const memory = mem;
 
   return {
     memory,

@@ -14,8 +14,8 @@ import { assertOfflineMode, installOfflineFetchGuard } from "@/engine/offlineGua
 import { parseEngineResponse } from "@/engine/responseParse";
 import type { EngineFacade, EngineTransport, HealthResponse } from "@/engine/types";
 import { getUaecBrowserHealth, isUaecBrowserShell } from "@/engine/uaecHealth";
-import { debugLogWasmEngineResolve, resolveWasmEngine } from "@/engine/wasmEngine";
-import { callWasmEngine } from "@/engine/wasmLoader";
+import { debugLogWasmEngineResolve } from "@/engine/wasmEngine";
+import { resolveEngineQuery } from "@/engine/engineTransport";
 import {
   parseContractEnvelope,
   validateContractOutput,
@@ -41,7 +41,7 @@ export class WasmMobileTransport implements EngineTransport {
     }
 
     debugLogWasmEngineResolve(op, params);
-    const raw = await resolveWasmEngine(op, params);
+    const raw = await resolveEngineQuery(op, params);
     const envelope = parseContractEnvelope<T>(raw);
     debugLogWasmEngineResolve(op, params, {
       status: envelope.status,
@@ -85,7 +85,9 @@ export function createWasmMobileEngine(): EngineFacade {
 
 /** Execute contract v1 input and return canonical envelope JSON (parity / tests). */
 export async function wasmMobileQueryRaw(input: Record<string, unknown>): Promise<string> {
-  const raw = await callWasmEngine(JSON.stringify(input));
+  const op = String(input.op ?? input.operation ?? "unknown");
+  const params = (input.params ?? {}) as Record<string, unknown>;
+  const raw = await resolveEngineQuery(op, params);
   const envelope = parseContractEnvelope(raw);
   validateContractOutput(envelope);
   return JSON.stringify(envelope);

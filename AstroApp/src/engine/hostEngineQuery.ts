@@ -1,6 +1,8 @@
 /**
- * Host reference-engine query for WASM temporal cosmology (Phase 10.8).
- * Used when bundled engine.wasm delegates compute ops to the Python engine.
+ * Host reference-engine query — DEV / CI ONLY (Phase 5F).
+ *
+ * Production cosmology runs via Pyodide (`wasm/pyodide_bridge`). This module remains
+ * for legacy parity tests that explicitly inject a host override.
  */
 
 declare global {
