@@ -12,7 +12,7 @@ from buildlib.hash_utils import sha256_bytes, sha256_file
 
 AEAVARA_STATE_SCHEMA = "orae-aevara-state/v1"
 STATE_SIGNATURE_PREFIX = "ORAE-AEVARA-STATE-SIGNATURE-V1:"
-UTC_POLICY_SIGNATURE = "orae_host_utc_unix_ms+engine_time.rs:v1"
+UTC_POLICY_SIGNATURE = "orae_host_utc_unix_ms+cosmology_transport_constants:v1"
 
 LOCK_PATH = ROOT / "contract" / "temporal" / "aevara_state.lock.json"
 E2E_VECTORS_PATH = ROOT / "tests" / "engine_contract" / "e2e_temporal_vectors.json"

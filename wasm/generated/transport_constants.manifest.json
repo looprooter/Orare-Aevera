@@ -1,0 +1,14 @@
+{
+  "constants": {
+    "MAYAN_EPOCH_UNIX_MS": {
+      "cosmology_key": "MAYAN_EPOCH",
+      "rust_type": "f64",
+      "value": 1356088297000
+    }
+  },
+  "generated_rust": "wasm/generated/transport_constants.rs",
+  "generated_rust_sha256": "7c93c1c0ef79501e5d9f4532d474669043a63239d6c61159c5cdf00445a3ccd4",
+  "schema": "orae-transport-constants/v1",
+  "source": "COSMOLOGY/utils/constants.py",
+  "source_sha256": "c5546a2ec87b2ff7d791b220f3b1976b7ab6b2919e55b5094baf12ca0b80059e"
+}

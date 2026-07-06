@@ -517,8 +517,8 @@ mod tests {
         let ast = resolve_calendar("calendar.ast", &Map::from_iter([("t".into(), json!(t))]))
             .expect("calendar.ast");
         assert_eq!(ast.get("day").and_then(Value::as_i64), Some(1));
-        assert_eq!(ast.get("month").and_then(Value::as_i64), Some(1));
-        assert_eq!(ast.get("year").and_then(Value::as_i64), Some(0));
+        assert_eq!(ast.get("month").and_then(Value::as_i64), Some(10));
+        assert_eq!(ast.get("year").and_then(Value::as_i64), Some(20));
         assert_eq!(ast.get("ordinal").and_then(Value::as_i64), Some(1));
     }
 }

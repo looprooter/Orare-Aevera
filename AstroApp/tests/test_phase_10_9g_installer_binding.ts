@@ -64,7 +64,7 @@ function testAevaraStateSchema(): void {
   assert(typeof aevaraState.temporal_fingerprint_sha256 === "string", "fingerprint required");
   assert(typeof aevaraState.contract_verification_signature === "string", "signature required");
   assert(
-    aevaraState.utc_policy_signature === "orae_host_utc_unix_ms+engine_time.rs:v1",
+    aevaraState.utc_policy_signature === "orae_host_utc_unix_ms+cosmology_transport_constants:v1",
     "UTC policy signature must match Phase 10.8B boundary",
   );
 }

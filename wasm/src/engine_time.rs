@@ -1,7 +1,11 @@
-//! Engine current time — mirrors COSMOLOGY/time/atomic_time.py (Phase 10.8).
+//! Engine current time — consumes COSMOLOGY-synchronized transport constants (Phase 5J).
 
-/// Mayan epoch: 2012-12-21 11:11:37 UTC in Unix milliseconds.
-const MAYAN_EPOCH_UNIX_MS: f64 = 1_355_332_297_000.0;
+include!(concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/generated/transport_constants.rs"
+));
+
+const _: () = assert!(MAYAN_EPOCH_UNIX_MS == 1_356_088_297_000.0);
 
 #[link(wasm_import_module = "orae_host")]
 extern "C" {
@@ -22,4 +26,14 @@ pub fn resolve_current_mayan_atomic_s() -> f64 {
         .map(|d| d.as_secs_f64() * 1000.0)
         .unwrap_or(MAYAN_EPOCH_UNIX_MS);
     (utc_ms - MAYAN_EPOCH_UNIX_MS) / 1000.0
+}
+
+#[cfg(test)]
+mod tests {
+    use super::MAYAN_EPOCH_UNIX_MS;
+
+    #[test]
+    fn mayan_epoch_unix_ms_matches_cosmology_export() {
+        assert_eq!(MAYAN_EPOCH_UNIX_MS, 1_356_088_297_000.0);
+    }
 }

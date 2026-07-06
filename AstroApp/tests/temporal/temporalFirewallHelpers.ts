@@ -11,10 +11,26 @@ import type { WasmEngineInstance } from "../../src/engine/wasmEngineCore";
 import { WASM_INPUT_OFFSET } from "../../src/engine/wasmEngineCore";
 import { resolveHostEngineQuery, setHostEngineQueryOverride } from "../../src/engine/hostEngineQuery";
 
-/** Matches wasm/src/engine_time.rs — authoritative for WASM calendar boundary tests. */
-export const WASM_MAYAN_EPOCH_UNIX_MS = 1_355_332_297_000;
-
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+
+/** Loaded from wasm/generated/transport_constants.manifest.json — COSMOLOGY-synchronized. */
+function loadTransportMayanEpochUnixMs(): number {
+  const manifestPath = path.join(
+    REPO_ROOT,
+    "wasm/generated/transport_constants.manifest.json",
+  );
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8")) as {
+    constants?: { MAYAN_EPOCH_UNIX_MS?: { value?: number } };
+  };
+  const value = manifest.constants?.MAYAN_EPOCH_UNIX_MS?.value;
+  if (typeof value !== "number") {
+    throw new Error(`missing MAYAN_EPOCH_UNIX_MS in ${manifestPath}`);
+  }
+  return value;
+}
+
+export const WASM_MAYAN_EPOCH_UNIX_MS = loadTransportMayanEpochUnixMs();
+
 export const WASM_PATH = path.join(REPO_ROOT, "AstroApp/assets/wasm/engine.wasm");
 export const DIST_WASM_PATH = path.join(REPO_ROOT, "dist/wasm/engine.wasm");
 export const PACK_PATH = path.join(REPO_ROOT, "wasm/calendar/artifact_pack.json");

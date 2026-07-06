@@ -24,6 +24,10 @@ from buildlib.aevara_state import write_aevara_state_lock
 from buildlib.contract_freeze import write_freeze_lock
 from buildlib.dist_layout import ARTIFACT_WASM, ARTIFACT_WASM_ENGINE
 from buildlib.golden_coverage import generate_golden_outputs
+from buildlib.transport_constants_sync import (
+    assert_engine_time_consumes_generated,
+    export_transport_constants,
+)
 
 from pack_wasm_calendar_artifact import pack as pack_calendar_artifact
 
@@ -63,7 +67,7 @@ def _cargo_build() -> Path:
         subprocess.run(["rustup", "target", "add", target], check=True)
 
     env = os.environ.copy()
-    env.setdefault("CARGO_TARGET_DIR", str(ROOT / "wasm" / "target"))
+    env["CARGO_TARGET_DIR"] = str(ROOT / "wasm" / "target")
 
     print("Building WASM via cargo...")
     subprocess.run(
@@ -138,6 +142,9 @@ def _update_engine_version_hash(digest: str) -> None:
 
 def build(*, skip_cargo: bool = False) -> Path:
     print("=== Orae Aevara WASM build ===")
+
+    export_transport_constants()
+    assert_engine_time_consumes_generated()
 
     pack_calendar_artifact()
     golden, report = generate_golden_outputs()

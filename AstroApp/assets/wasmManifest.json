@@ -1,11 +1,11 @@
 {
   "contract_version": "v1",
   "wasm_engine_version": "1.0.0",
-  "wasm_engine_sha256": "9daaee37147d4acc0a4524328b2a29c52126137ab7d1e15f909b62614e9e2123",
+  "wasm_engine_sha256": "ea38a59114b8de64d84ae6c5093f9eee6ff371284ca58ce752316b3d39decf77",
   "artifact": "assets/wasm/engine.wasm",
   "entry_export": "engine_query",
   "golden_lookup_keys": [
-    "{\"op\":\"cosmology.live\",\"params\":{\"t\":427187113.141295}}",
+    "{\"op\":\"cosmology.live\",\"params\":{\"t\":427270248.243662}}",
     "{\"op\":\"cosmology.live\",\"params\":{\"t\":631152000.0}}",
     "{\"op\":\"cosmology.live\",\"params\":{\"t\":631152000}}",
     "{\"op\":\"cosmology.live\",\"params\":{}}",

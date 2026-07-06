@@ -196,11 +196,11 @@ async function applyArtifactPolicyChecks(
     warnArtifact("STATE", `unexpected aevara state schema: ${aevaraState.schema}`);
   }
 
-  if (aevaraState.utc_policy_signature !== "orae_host_utc_unix_ms+engine_time.rs:v1") {
+  if (aevaraState.utc_policy_signature !== "orae_host_utc_unix_ms+cosmology_transport_constants:v1") {
     warnArtifact(
       "STATE",
       "UTC policy signature mismatch — temporal authority drift",
-      "orae_host_utc_unix_ms+engine_time.rs:v1",
+      "orae_host_utc_unix_ms+cosmology_transport_constants:v1",
       aevaraState.utc_policy_signature,
     );
   }
