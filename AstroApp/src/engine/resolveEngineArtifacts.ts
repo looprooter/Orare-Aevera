@@ -1,14 +1,15 @@
 /**
  * Aevara Artifact Resolver — UAEC contract loader (Phase 03).
  *
- * Loads pre-built unified artifacts only. No environment guessing or fallback paths.
- * Integrity hints route through artifactPolicy (RELAXED).
+ * Loads pre-built unified artifacts only. Release mode enforces release.lock.json
+ * authority via STRICT artifact policy.
  */
 
 import { Platform } from "react-native";
 
 import aevaraStateBundled from "@/assets/aevara_state.json";
 import wasmManifestBundled from "@/assets/wasmManifest.json";
+import { getRuntimeMode } from "@/config/runtimeMode";
 import type { AevaraState } from "@/engine/aevaraState";
 import {
   errorArtifact,
@@ -24,6 +25,7 @@ export const UAEC_PATHS = {
   wasm: "/assets/wasm/engine.wasm",
   manifest: "/assets/wasmManifest.json",
   state: "/assets/aevara_state.json",
+  releaseLock: "/assets/release.lock.json",
 } as const;
 
 const WASM_MAGIC = new Uint8Array([0x00, 0x61, 0x73, 0x6d]);
@@ -37,20 +39,45 @@ export type WasmManifest = {
   golden_lookup_keys?: string[];
 };
 
+export type ReleaseLockWasm = {
+  engine_sha256: string;
+  aevara_state_sha256: string;
+  wasmManifest_sha256: string;
+};
+
+export type ReleaseLock = {
+  schema: string;
+  release_id: string;
+  release_lock_signature: string;
+  wasm: ReleaseLockWasm;
+  parity: {
+    exe_embed_matches_frontend_export: boolean;
+    frontend_wasm_matches_canonical: boolean;
+    manifests_aligned: boolean;
+  };
+};
+
 export type EngineArtifactSource = "expo" | "web" | "tauri" | "dev" | "static";
 
 export type EngineArtifacts = {
   engineWasm: ArrayBuffer;
   wasmManifest: WasmManifest;
   aevaraState: AevaraState;
+  releaseLock?: ReleaseLock;
   integrity?: {
     wasmShaMatch?: boolean;
     stateMatch?: boolean;
+    manifestShaMatch?: boolean;
+    releaseLockMatch?: boolean;
   };
   source: EngineArtifactSource;
 };
 
 let cachedArtifacts: EngineArtifacts | null = null;
+
+function isReleaseArtifactPolicy(): boolean {
+  return getRuntimeMode() === "release";
+}
 
 function isWebShell(): boolean {
   return typeof window !== "undefined";
@@ -85,6 +112,13 @@ async function sha256HexBuffer(buffer: ArrayBuffer): Promise<string | null> {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+async function sha256HexText(text: string): Promise<string | null> {
+  if (typeof TextEncoder === "undefined") {
+    return null;
+  }
+  return sha256HexBuffer(new TextEncoder().encode(text).buffer);
+}
+
 function isValidWasmBytes(bytes: ArrayBuffer): boolean {
   if (bytes.byteLength < WASM_MAGIC.length) {
     return false;
@@ -100,6 +134,15 @@ async function fetchRequiredArrayBuffer(relativePath: string): Promise<ArrayBuff
     throw new Error(`[Aevara] UAEC artifact missing at ${relativePath} (${response.status})`);
   }
   return response.arrayBuffer();
+}
+
+async function fetchRequiredText(relativePath: string): Promise<string> {
+  const url = resolveAssetUrl(relativePath);
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`[Aevara] UAEC artifact missing at ${relativePath} (${response.status})`);
+  }
+  return response.text();
 }
 
 async function loadWasmFromUaecBundle(): Promise<ArrayBuffer> {
@@ -134,18 +177,49 @@ async function loadWasmFromNodePath(path: string): Promise<ArrayBuffer> {
   return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
 }
 
-function loadManifestFromUaecBundle(): WasmManifest {
+async function loadManifestFromUaecBundle(): Promise<WasmManifest> {
+  if (isReleaseArtifactPolicy() && Platform.OS === "web") {
+    const text = await fetchRequiredText(UAEC_PATHS.manifest);
+    return JSON.parse(text) as WasmManifest;
+  }
   return wasmManifestBundled as WasmManifest;
 }
 
-function loadStateFromUaecBundle(): AevaraState {
+async function loadStateFromUaecBundle(): Promise<AevaraState> {
+  if (isReleaseArtifactPolicy() && Platform.OS === "web") {
+    const text = await fetchRequiredText(UAEC_PATHS.state);
+    return JSON.parse(text) as AevaraState;
+  }
   return aevaraStateBundled as AevaraState;
+}
+
+async function loadReleaseLock(): Promise<ReleaseLock> {
+  const text = await fetchRequiredText(UAEC_PATHS.releaseLock);
+  const lock = JSON.parse(text) as ReleaseLock;
+  if (lock.schema !== "orae-release-lock/v1") {
+    errorArtifact("MANIFEST", `unsupported release lock schema: ${lock.schema}`);
+    throw new Error("RELEASE_LOCK_FATAL_INVALID_SCHEMA");
+  }
+  for (const flag of [
+    "exe_embed_matches_frontend_export",
+    "frontend_wasm_matches_canonical",
+    "manifests_aligned",
+  ] as const) {
+    if (lock.parity?.[flag] !== true) {
+      errorArtifact("MANIFEST", `release lock parity.${flag} is not true`);
+      throw new Error("RELEASE_LOCK_FATAL_PARITY");
+    }
+  }
+  return lock;
 }
 
 async function applyArtifactPolicyChecks(
   engineWasm: ArrayBuffer,
   wasmManifest: WasmManifest,
   aevaraState: AevaraState,
+  releaseLock: ReleaseLock | undefined,
+  manifestBytes: string | null,
+  stateBytes: string | null,
 ): Promise<EngineArtifacts["integrity"]> {
   if (!engineWasm.byteLength) {
     errorArtifact("WASM", "engine.wasm missing — runtime cannot start");
@@ -158,26 +232,61 @@ async function applyArtifactPolicyChecks(
   }
 
   const integrity: NonNullable<EngineArtifacts["integrity"]> = {};
+  const liveWasmSha = await sha256HexBuffer(engineWasm);
 
-  const expectedWasmSha = wasmManifest.wasm_engine_sha256;
-  if (expectedWasmSha) {
-    const liveSha = await sha256HexBuffer(engineWasm);
-    if (liveSha) {
-      integrity.wasmShaMatch = liveSha === expectedWasmSha;
-      if (!integrity.wasmShaMatch) {
-        warnArtifact("WASM", "WASM SHA mismatch detected", expectedWasmSha, liveSha);
+  if (releaseLock) {
+    const expectedWasmSha = releaseLock.wasm.engine_sha256;
+    integrity.releaseLockMatch = liveWasmSha === expectedWasmSha;
+    if (!integrity.releaseLockMatch) {
+      errorArtifact("WASM", "engine.wasm SHA mismatch with release.lock", expectedWasmSha, liveWasmSha ?? undefined);
+      throw new Error("WASM_FATAL_RELEASE_LOCK_MISMATCH");
+    }
+
+    if (manifestBytes) {
+      const manifestSha = await sha256HexText(manifestBytes);
+      integrity.manifestShaMatch = manifestSha === releaseLock.wasm.wasmManifest_sha256;
+      if (!integrity.manifestShaMatch) {
+        errorArtifact(
+          "MANIFEST",
+          "wasmManifest.json SHA mismatch with release.lock",
+          releaseLock.wasm.wasmManifest_sha256,
+          manifestSha ?? undefined,
+        );
+        throw new Error("MANIFEST_FATAL_RELEASE_LOCK_MISMATCH");
       }
     }
-  }
 
-  integrity.stateMatch = wasmManifest.wasm_engine_sha256 === aevaraState.wasm_sha256;
-  if (!integrity.stateMatch) {
-    warnArtifact(
-      "STATE",
-      "Aevara state mismatch with WASM manifest",
-      wasmManifest.wasm_engine_sha256,
-      aevaraState.wasm_sha256,
-    );
+    if (stateBytes) {
+      const stateSha = await sha256HexText(stateBytes);
+      integrity.stateMatch = stateSha === releaseLock.wasm.aevara_state_sha256;
+      if (!integrity.stateMatch) {
+        errorArtifact(
+          "STATE",
+          "aevara_state.json SHA mismatch with release.lock",
+          releaseLock.wasm.aevara_state_sha256,
+          stateSha ?? undefined,
+        );
+        throw new Error("STATE_FATAL_RELEASE_LOCK_MISMATCH");
+      }
+    }
+  } else {
+    const expectedWasmSha = wasmManifest.wasm_engine_sha256;
+    if (expectedWasmSha && liveWasmSha) {
+      integrity.wasmShaMatch = liveWasmSha === expectedWasmSha;
+      if (!integrity.wasmShaMatch) {
+        warnArtifact("WASM", "WASM SHA mismatch detected", expectedWasmSha, liveWasmSha);
+      }
+    }
+
+    integrity.stateMatch = wasmManifest.wasm_engine_sha256 === aevaraState.wasm_sha256;
+    if (!integrity.stateMatch) {
+      warnArtifact(
+        "STATE",
+        "Aevara state mismatch with WASM manifest",
+        wasmManifest.wasm_engine_sha256,
+        aevaraState.wasm_sha256,
+      );
+    }
   }
 
   if (
@@ -218,17 +327,34 @@ export async function resolveEngineArtifacts(options?: {
   }
 
   const source = labelSource();
+  const releasePolicy = isReleaseArtifactPolicy() && Platform.OS === "web";
+  const manifestBytes = releasePolicy ? await fetchRequiredText(UAEC_PATHS.manifest) : null;
+  const stateBytes = releasePolicy ? await fetchRequiredText(UAEC_PATHS.state) : null;
+  const releaseLock = releasePolicy ? await loadReleaseLock() : undefined;
+
   const engineWasm = options?.wasmPath
     ? await loadWasmFromNodePath(options.wasmPath)
     : await loadWasmFromUaecBundle();
-  const wasmManifest = loadManifestFromUaecBundle();
-  const aevaraState = loadStateFromUaecBundle();
-  const integrity = await applyArtifactPolicyChecks(engineWasm, wasmManifest, aevaraState);
+  const wasmManifest = manifestBytes
+    ? (JSON.parse(manifestBytes) as WasmManifest)
+    : await loadManifestFromUaecBundle();
+  const aevaraState = stateBytes
+    ? (JSON.parse(stateBytes) as AevaraState)
+    : await loadStateFromUaecBundle();
+  const integrity = await applyArtifactPolicyChecks(
+    engineWasm,
+    wasmManifest,
+    aevaraState,
+    releaseLock,
+    manifestBytes,
+    stateBytes,
+  );
 
   const artifacts: EngineArtifacts = {
     engineWasm,
     wasmManifest,
     aevaraState,
+    releaseLock,
     integrity,
     source,
   };

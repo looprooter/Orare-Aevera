@@ -1,11 +1,18 @@
 /**
  * Artifact Policy Layer (Crystallization Phase 02).
  *
- * Governs how integrity mismatches are recorded, surfaced, and logged.
  * RELAXED mode (default): WARN on mismatch, ERROR only for fatal WASM failure.
+ * STRICT mode (release): mismatches throw before engine execution.
  */
 
 export type ArtifactSeverity = "INFO" | "WARN" | "ERROR";
+
+export class ArtifactPolicyViolation extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ArtifactPolicyViolation";
+  }
+}
 
 export type ArtifactIssue = {
   id: string;
@@ -66,6 +73,13 @@ function logIssue(issue: ArtifactIssue): void {
 export function recordArtifactIssue(issue: ArtifactIssue): void {
   artifactPolicyState.issues.push(issue);
   logIssue(issue);
+  if (artifactPolicyState.mode === "STRICT" && issue.severity !== "INFO") {
+    const detail =
+      issue.expected !== undefined || issue.actual !== undefined
+        ? ` expected=${issue.expected ?? "—"} actual=${issue.actual ?? "—"}`
+        : "";
+    throw new ArtifactPolicyViolation(`[${issue.module}] ${issue.message}${detail}`);
+  }
   notifyListeners();
 }
 
@@ -141,6 +155,10 @@ export function subscribeArtifactPolicy(listener: PolicyListener): () => void {
   return () => {
     listeners.delete(listener);
   };
+}
+
+export function isStrictArtifactPolicy(): boolean {
+  return artifactPolicyState.mode === "STRICT";
 }
 
 export function setArtifactPolicyMode(mode: ArtifactPolicyMode): void {

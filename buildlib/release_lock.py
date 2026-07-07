@@ -8,6 +8,7 @@ witnesses into one signed release.lock.json record.
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -272,7 +273,70 @@ def assemble_release_lock(
     out = release_lock_path(desktop_dir=desktop)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    frontend_lock = ARTIFACT_FRONTEND / "assets" / RELEASE_LOCK_FILENAME
+    frontend_lock.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(out, frontend_lock)
+
     return out
+
+
+def validate_release_lock_for_launch(
+    lock_path: Path,
+    *,
+    exe_path: Path,
+) -> list[str]:
+    """Launcher-time validation — self-contained, no repository witnesses required."""
+    errors: list[str] = []
+
+    if not lock_path.is_file():
+        return [f"release lock missing: {lock_path}"]
+
+    if not exe_path.is_file():
+        return [f"executable missing: {exe_path}"]
+
+    try:
+        record = _read_json(lock_path)
+    except json.JSONDecodeError as exc:
+        return [f"invalid release lock JSON: {exc}"]
+    except ReleaseLockError as exc:
+        return [str(exc)]
+
+    if record.get("schema") != RELEASE_LOCK_SCHEMA:
+        errors.append(f"schema must be {RELEASE_LOCK_SCHEMA}")
+
+    expected_id = compute_release_id(record)
+    if record.get("release_id") != expected_id:
+        errors.append(f"release_id mismatch ({record.get('release_id')} != {expected_id})")
+
+    if not verify_release_lock_signature(record):
+        errors.append("release_lock_signature invalid")
+
+    parity = record.get("parity") or {}
+    for flag in (
+        "exe_embed_matches_frontend_export",
+        "frontend_wasm_matches_canonical",
+        "manifests_aligned",
+    ):
+        if parity.get(flag) is not True:
+            errors.append(f"parity.{flag} is not true")
+
+    locked_exe_sha = (record.get("tauri") or {}).get("cargo_binary_sha256")
+    live_exe_sha = sha256_file(exe_path)
+    if not locked_exe_sha:
+        errors.append("release lock missing tauri.cargo_binary_sha256")
+    elif locked_exe_sha != live_exe_sha:
+        errors.append(
+            f"executable SHA mismatch: lock={locked_exe_sha} live={live_exe_sha}"
+        )
+
+    return errors
+
+
+def assert_release_lock_for_launch(lock_path: Path, *, exe_path: Path) -> None:
+    errors = validate_release_lock_for_launch(lock_path, exe_path=exe_path)
+    if errors:
+        raise ReleaseLockError("release lock launch verification failed:\n  " + "\n  ".join(errors))
 
 
 def validate_release_lock(

@@ -5,16 +5,22 @@
  *
  * runtimeEntry.queryEngine(op, params)
  *   → engine/core → wasmMobileRuntime → wasmLoader → resolveEngineArtifacts
- *       → artifactPolicy (RELAXED) → wasmEngineCore
+ *       → artifactPolicy → wasmEngineCore
  *
- * Runtime MUST NOT depend on installation, manifests, FPR, or certification gates.
- * Distribution-layer concerns belong to Installer Pipeline V2 and CI.
+ * Runtime depends on artifact self-integrity (release.lock + UAEC) in release mode.
+ * Launcher verification is distribution-layer enforcement; not duplicated here.
  */
 
 import { Platform } from "react-native";
 
+import { isReleaseRuntime } from "@/config/runtimeMode";
+import { setArtifactPolicyMode } from "@/engine/policy/artifactPolicy";
 import { getEngine } from "@/engine/core";
 import type { EngineTransport } from "@/engine/types";
+
+if (isReleaseRuntime() && Platform.OS === "web") {
+  setArtifactPolicyMode("STRICT");
+}
 
 export type PlatformId = "ios" | "android" | "desktop" | "web";
 
