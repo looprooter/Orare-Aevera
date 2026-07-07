@@ -149,6 +149,10 @@ def build(*, api_url: str | None, runtime_mode: str, output_dir: Path) -> None:
         if not (ARTIFACT_UNIFIED / "engine.wasm").is_file():
             assemble_unified_bundle()
         mirror_unified_to_frontend_assets(output_dir)
+        from buildlib.release_provenance import write_fpr
+
+        fpr_out = write_fpr(output_dir, runtime_mode=runtime_mode)
+        print(f"  FPR written -> {fpr_out.relative_to(ROOT)}")
     else:
         _trace("SKIP _stage_wasm_in_export: runtime_mode=dev")
 

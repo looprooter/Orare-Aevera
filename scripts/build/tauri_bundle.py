@@ -20,6 +20,15 @@ TAURI_DIR = ROOT / "tauri"
 TAURI_SRC = TAURI_DIR / "src-tauri"
 sys.path.insert(0, str(ROOT))
 from buildlib.dist_layout import ARTIFACT_DESKTOP, ARTIFACT_FRONTEND
+from buildlib.release_provenance import (
+    ProvenanceError,
+    assert_embed_parity,
+    needs_tauri_rebuild,
+    read_fpr,
+    read_ter,
+    ter_path,
+    write_ter,
+)
 
 DESKTOP_TAURI_DIR = ARTIFACT_DESKTOP
 
@@ -118,19 +127,50 @@ def _compile_tauri_release(*, skip_npm: bool = False) -> None:
 
 
 def build_tauri_release(*, skip_npm: bool = False, stage_only: bool = False) -> Path:
-    """Compile or reuse Tauri release binary (no V1 provenance gates)."""
+    """Compile or reuse Tauri release binary when FPR/TER parity still holds."""
+    dist_dir = _frontend_dist_dir()
+    try:
+        fpr = read_fpr(dist_dir=dist_dir)
+    except ProvenanceError as exc:
+        raise FileNotFoundError(
+            "dist/artifacts/frontend/.orae-frontend-provenance.json missing — "
+            "run scripts/build/build_static_frontend.py --runtime-mode release"
+        ) from exc
+
+    cargo_release = tauri_cargo_release_dir()
     exe = find_tauri_cargo_binary()
-    if exe is None:
+    ter: dict | None = None
+    if exe is not None:
+        ter_file = ter_path(cargo_release)
+        if ter_file.is_file():
+            try:
+                ter = read_ter(ter_file)
+            except ProvenanceError:
+                ter = None
+
+    rebuilt = False
+    if exe is None or needs_tauri_rebuild(fpr, ter, exe):
         if stage_only:
             raise FileNotFoundError(
-                "Tauri release binary missing — remove --stage-only and run a full build"
+                "Tauri release binary missing or stale — remove --stage-only and run a full build"
             )
+        print("  Tauri rebuild required (FPR/TER mismatch or missing binary)")
         _compile_tauri_release(skip_npm=skip_npm)
         exe = find_tauri_cargo_binary()
+        rebuilt = True
+    else:
+        print(f"  Reusing Tauri binary (FPR/TER parity): {exe.relative_to(ROOT)}")
+
     if exe is None:
         raise FileNotFoundError(
-            f"Tauri build completed but release binary not found under {tauri_cargo_release_dir().relative_to(ROOT)}"
+            f"Tauri build completed but release binary not found under {cargo_release.relative_to(ROOT)}"
         )
+
+    if rebuilt:
+        ter_out = write_ter(exe, fpr, cargo_release_dir=cargo_release)
+        print(f"  TER written -> {ter_out.relative_to(ROOT)}")
+
+    assert_embed_parity(dist_dir=dist_dir, exe_path=exe, ter_file=ter_path(cargo_release))
     return exe
 
 

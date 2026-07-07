@@ -169,10 +169,10 @@ def build(*, skip_cargo: bool = False) -> Path:
     print(f"WASM artifact: {DIST_WASM} ({DIST_WASM.stat().st_size} bytes)")
     print(f"SHA-256: {digest}")
 
+    write_aevara_state_lock()
+
     if write_freeze_lock() is None:
         raise RuntimeError("contract freeze lock update failed")
-
-    write_aevara_state_lock()
 
     return DIST_WASM
 

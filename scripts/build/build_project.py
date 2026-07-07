@@ -66,6 +66,35 @@ def build_project(
         _run([sys.executable, str(ROOT / "scripts" / "build" / "build_tauri_release.py")])
         mirror_unified_to_desktop(ARTIFACT_DESKTOP)
 
+        from buildlib.release_lock import assemble_release_lock, assert_release_lock
+        from buildlib.release_provenance import fpr_path, ter_path
+
+        sys.path.insert(0, str(ROOT / "scripts" / "build"))
+        from tauri_bundle import find_tauri_cargo_binary, tauri_cargo_release_dir
+
+        exe = find_tauri_cargo_binary()
+        if exe is None:
+            raise RuntimeError("Tauri binary missing after build — cannot assemble release.lock.json")
+
+        if not fpr_path(ARTIFACT_FRONTEND).is_file():
+            raise RuntimeError(
+                "FPR missing — dist/artifacts/frontend/.orae-frontend-provenance.json required"
+            )
+        if not ter_path(tauri_cargo_release_dir()).is_file():
+            raise RuntimeError(
+                "TER missing — tauri/src-tauri/target/release/.orae-tauri-embed-stamp.json required"
+            )
+
+        lock_path = assemble_release_lock(
+            exe_path=exe,
+            dist_dir=ARTIFACT_FRONTEND,
+            cargo_release_dir=tauri_cargo_release_dir(),
+            desktop_dir=ARTIFACT_DESKTOP,
+            build_command="poetry run python scripts/build/build_project.py",
+        )
+        assert_release_lock(lock_path, exe_path=exe, dist_dir=ARTIFACT_FRONTEND)
+        print(f"  release.lock -> {lock_path.relative_to(ROOT)}")
+
     if not os.environ.get("ORAE_SKIP_ARTIFACT_VERIFY"):
         sys.path.insert(0, str(ROOT / "scripts" / "audit"))
         from artifact_integrity_snapshot import run_artifact_snapshot
@@ -83,6 +112,8 @@ def build_project(
     print("  AstroApp/assets/")
     print("  dist/artifacts/frontend/")
     print("  dist/artifacts/desktop/")
+    if not skip_tauri:
+        print("  dist/artifacts/desktop/release.lock.json")
     print("\nBUILD_PROJECT_OK")
 
 
