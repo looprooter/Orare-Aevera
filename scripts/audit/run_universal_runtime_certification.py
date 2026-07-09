@@ -49,11 +49,10 @@ RUNTIME_SCAN_ROOTS = [
 INFRASTRUCTURE_ALLOWLIST = {
     "resolveEngineArtifacts.ts",
     "uaecHealth.ts",
-    "wasmMobileRuntime.ts",
+    "runtimeContractClient.ts",
     "offlineGuardCore.ts",
     "collectCertificationSnapshot.ts",
     "runtimeEntry.ts",
-    "wasmLoader.ts",
     "hostEngineQuery.ts",
 }
 

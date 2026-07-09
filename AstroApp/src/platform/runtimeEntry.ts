@@ -1,22 +1,16 @@
 /**
- * ACTIVE RUNTIME ENTRY POINT (AUTHORITATIVE)
+ * Platform runtime entry — shell detection and distribution bootstrap (Phase R-5C).
  *
- * Crystallization Core — sole Oracle execution path:
+ * Execution is owned by the Application SDK:
+ *   facade → RuntimeContractClient → RuntimeKernel.executeQuery()
  *
- * runtimeEntry.queryEngine(op, params)
- *   → engine/core → wasmMobileRuntime → wasmLoader → resolveEngineArtifacts
- *       → artifactPolicy → wasmEngineCore
- *
- * Runtime depends on artifact self-integrity (release.lock + UAEC) in release mode.
- * Launcher verification is distribution-layer enforcement; not duplicated here.
+ * This module does not execute contract operations.
  */
 
 import { Platform } from "react-native";
 
 import { isReleaseRuntime } from "@/config/runtimeMode";
 import { setArtifactPolicyMode } from "@/engine/policy/artifactPolicy";
-import { getEngine } from "@/engine/core";
-import type { EngineTransport } from "@/engine/types";
 
 if (isReleaseRuntime() && Platform.OS === "web") {
   setArtifactPolicyMode("STRICT");
@@ -64,30 +58,4 @@ export function getPlatformBundleConfig(): {
     engine_mode: PLATFORM_ENGINE_MODE[platform],
     entry: "AstroApp",
   };
-}
-
-let transportInstance: EngineTransport | null = null;
-
-/** WASM transport — forwards op + params without reinterpretation. */
-export function getRuntimeTransport(): EngineTransport {
-  if (!transportInstance) {
-    const engine = getEngine();
-    transportInstance = {
-      query: (op, params) => engine.apiGet(op, params ?? {}),
-    };
-  }
-  return transportInstance;
-}
-
-/** Contract query entry — sole allowed engine access from application layer. */
-export function queryEngine<T>(
-  op: string,
-  params: Record<string, unknown> = {},
-): Promise<T> {
-  return getRuntimeTransport().query<T>(op, params);
-}
-
-/** Reset transport singleton (tests only). */
-export function resetRuntimeTransportForTests(): void {
-  transportInstance = null;
 }

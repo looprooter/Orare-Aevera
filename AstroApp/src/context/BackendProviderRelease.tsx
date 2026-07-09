@@ -11,7 +11,7 @@ import { RuntimeTruthProvider, useRuntimeTruth } from "@/context/RuntimeTruthPro
 type BackendContextValue = {
   runtimeMode: "release";
   apiBaseUrl: null;
-  /** Projection from L2 Oracle attestation — not an independent health check */
+  /** Kernel-derived readiness projection — not an independent health check */
   engineReady: boolean | null;
   engineChecking: boolean;
   retryHealthCheck: () => Promise<void>;
@@ -34,11 +34,11 @@ function BackendReleaseInner({ children }: { children: ReactNode }) {
     (): BackendContextValue => ({
       runtimeMode: "release",
       apiBaseUrl: null,
-      engineReady: truth.oracleExecuting,
+      engineReady: truth.engineReady,
       engineChecking: truth.loading,
       retryHealthCheck: truth.refresh,
     }),
-    [truth.oracleExecuting, truth.loading, truth.refresh],
+    [truth.engineReady, truth.loading, truth.refresh],
   );
 
   return (

@@ -1,6 +1,6 @@
 /**
- * Phase 5D — single UI truth binding for attestation + certification + gate.
- * Presentation layer only; does not alter runtime execution.
+ * Phase 5D / R-4C — UI truth binding via RuntimeKernel projections.
+ * Presentation orchestrator only; does not probe backends or execute runtime ops.
  */
 
 import {
@@ -15,11 +15,19 @@ import {
 
 import type { RuntimeAttestation } from "@/engine/attestation/types";
 import {
-  collectCertificationSnapshot,
+  buildCertificationSnapshot,
   type CertificationSnapshot,
 } from "@/engine/certification/collectCertificationSnapshot";
 import type { TargetEnvironment } from "@/engine/certification/aevaraCertificationPolicy";
 import type { CertificationTargetGate } from "@/engine/certification/collectCertificationSnapshot";
+import type { RuntimeHealth, RuntimeStatus } from "@/engine/runtime/public";
+import {
+  collectRuntimeTruth,
+  projectRuntimeAttestation,
+  projectEngineReady,
+  projectOracleExecuting,
+} from "@/engine/runtime/public";
+import { getCachedEngineArtifacts } from "@/engine/resolveEngineArtifacts";
 import {
   attestationSummaryLine,
   bannerFromAttestation,
@@ -28,11 +36,15 @@ import {
 export type RuntimeTruthState = {
   attestation: RuntimeAttestation | null;
   snapshot: CertificationSnapshot | null;
+  runtimeStatus: RuntimeStatus | null;
+  runtimeHealth: RuntimeHealth | null;
   loading: boolean;
   error: string | null;
   refresh: () => Promise<void>;
-  /** L2 oracle pass — projection for legacy engineReady consumers */
+  /** Kernel-derived readiness projection for legacy consumers */
   oracleExecuting: boolean | null;
+  /** Kernel-derived engine readiness projection */
+  engineReady: boolean | null;
   currentHostGate: CertificationTargetGate | null;
   banner: { title: string; detail: string } | null;
   summaryLine: string | null;
@@ -43,6 +55,8 @@ const RuntimeTruthContext = createContext<RuntimeTruthState | null>(null);
 export function RuntimeTruthProvider({ children }: { children: ReactNode }) {
   const [attestation, setAttestation] = useState<RuntimeAttestation | null>(null);
   const [snapshot, setSnapshot] = useState<CertificationSnapshot | null>(null);
+  const [runtimeStatus, setRuntimeStatus] = useState<RuntimeStatus | null>(null);
+  const [runtimeHealth, setRuntimeHealth] = useState<RuntimeHealth | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -50,12 +64,21 @@ export function RuntimeTruthProvider({ children }: { children: ReactNode }) {
     setLoading(true);
     setError(null);
     try {
-      const next = await collectCertificationSnapshot();
-      setAttestation(next.attestation);
-      setSnapshot(next);
+      const truth = await collectRuntimeTruth();
+      const cached = getCachedEngineArtifacts();
+      const projected = projectRuntimeAttestation(truth.status, truth.health, {
+        artifactSource: cached?.source,
+      });
+      const nextSnapshot = buildCertificationSnapshot(projected);
+      setRuntimeStatus(truth.status);
+      setRuntimeHealth(truth.health);
+      setAttestation(projected);
+      setSnapshot(nextSnapshot);
     } catch (e: unknown) {
       setAttestation(null);
       setSnapshot(null);
+      setRuntimeStatus(null);
+      setRuntimeHealth(null);
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setLoading(false);
@@ -74,13 +97,25 @@ export function RuntimeTruthProvider({ children }: { children: ReactNode }) {
     const ca = attestation?.capabilities["calendar.now"];
     const cb = attestation?.capabilities.health;
 
+    const oracleExecuting =
+      runtimeStatus && runtimeHealth
+        ? projectOracleExecuting(runtimeStatus, runtimeHealth)
+        : null;
+    const engineReady =
+      runtimeStatus && runtimeHealth
+        ? projectEngineReady(runtimeStatus, runtimeHealth)
+        : null;
+
     return {
       attestation,
       snapshot,
+      runtimeStatus,
+      runtimeHealth,
       loading,
       error,
       refresh,
-      oracleExecuting: attestation ? attestation.levels.oracle === "pass" : null,
+      oracleExecuting,
+      engineReady,
       currentHostGate,
       banner: attestation ? bannerFromAttestation(attestation.levels) : null,
       summaryLine: attestation
@@ -93,7 +128,7 @@ export function RuntimeTruthProvider({ children }: { children: ReactNode }) {
           })
         : null,
     };
-  }, [attestation, snapshot, loading, error, refresh]);
+  }, [attestation, snapshot, runtimeStatus, runtimeHealth, loading, error, refresh]);
 
   return (
     <RuntimeTruthContext.Provider value={value}>{children}</RuntimeTruthContext.Provider>

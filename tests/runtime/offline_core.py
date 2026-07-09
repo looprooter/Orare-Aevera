@@ -254,9 +254,9 @@ def test_transport_separation_files() -> None:
     assert not (ROOT / "AstroApp" / "modules" / "orae-engine").is_dir()
 
     dev = (ROOT / "AstroApp" / "src" / "engine" / "devTransport.ts").read_text(encoding="utf-8")
-    wasm = (ROOT / "AstroApp" / "src" / "engine" / "wasmMobileRuntime.ts").read_text(encoding="utf-8")
+    client = (ROOT / "AstroApp" / "src" / "engine" / "runtimeContractClient.ts").read_text(encoding="utf-8")
     assert "DevHttpTransport" in dev
-    assert "WasmMobileTransport" in wasm
+    assert "RuntimeContractClient" in client
 
 
 # ============================================================

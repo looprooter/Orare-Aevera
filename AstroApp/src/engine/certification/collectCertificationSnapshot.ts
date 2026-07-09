@@ -91,9 +91,10 @@ function buildGatePreviews(
   return out;
 }
 
-/** Collect certification snapshot for all policy targets using live attestation. */
-export async function collectCertificationSnapshot(): Promise<CertificationSnapshot> {
-  const attestation = await collectRuntimeAttestation();
+/** Build certification snapshot from projected attestation evidence. */
+export function buildCertificationSnapshot(
+  attestation: RuntimeAttestation,
+): CertificationSnapshot {
   const input = attestationToCertificationInput(attestation);
   const targets = getCertificationStatusForAllTargets(input);
 
@@ -108,6 +109,12 @@ export async function collectCertificationSnapshot(): Promise<CertificationSnaps
     summaries: getCertificationSummaryForAllTargets(input),
     gatePreviews: buildGatePreviews(targets),
   };
+}
+
+/** Collect certification snapshot for all policy targets using live attestation. */
+export async function collectCertificationSnapshot(): Promise<CertificationSnapshot> {
+  const attestation = await collectRuntimeAttestation();
+  return buildCertificationSnapshot(attestation);
 }
 
 export { ALL_CERTIFICATION_TARGETS };

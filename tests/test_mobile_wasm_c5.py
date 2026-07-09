@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ASTRO = ROOT / "AstroApp"
 WASM_ASSET = ASTRO / "assets" / "wasm" / "engine.wasm"
 MANIFEST = ASTRO / "assets" / "wasmManifest.json"
-CORE_TS = ASTRO / "src" / "engine" / "core.ts"
-WASM_RUNTIME_TS = ASTRO / "src" / "engine" / "wasmMobileRuntime.ts"
+FACADE_TS = ASTRO / "src" / "engine" / "facade.ts"
+CONTRACT_CLIENT_TS = ASTRO / "src" / "engine" / "runtimeContractClient.ts"
 EAS_JSON = ASTRO / "eas.json"
 
 
@@ -29,13 +29,14 @@ class MobileWasmC5Tests(unittest.TestCase):
         self.assertEqual(manifest["contract_version"], "v1")
         self.assertIn("wasm_engine_sha256", manifest)
 
-    def test_core_routes_wasm_mode(self) -> None:
-        text = CORE_TS.read_text(encoding="utf-8")
-        self.assertIn("createWasmMobileEngine", text)
+    def test_facade_routes_contract_client(self) -> None:
+        text = FACADE_TS.read_text(encoding="utf-8")
+        self.assertIn("getRuntimeContractClient", text)
+        self.assertNotIn("queryEngine", text)
         self.assertNotIn("createEmbeddedEngine", text)
 
-    def test_wasm_runtime_has_no_http(self) -> None:
-        text = WASM_RUNTIME_TS.read_text(encoding="utf-8")
+    def test_contract_client_has_no_http(self) -> None:
+        text = CONTRACT_CLIENT_TS.read_text(encoding="utf-8")
         for token in ("fetch(", "getApiBaseUrl", "DevHttpTransport", "http://"):
             self.assertNotIn(token, text, f"forbidden token {token!r}")
 

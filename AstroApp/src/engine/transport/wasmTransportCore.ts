@@ -2,10 +2,10 @@
  * Reference Transport Layer — shared WASM forward helper (Phase 8).
  *
  * Used by Node parity tests only (wasmTransportNode.ts).
- * NOT part of the Active Runtime Transport chain (see wasmMobileRuntime.ts).
+ * NOT part of the production execution chain (see runtimeContractClient.ts).
  */
 
-import { callWasmEngine } from "@/engine/wasmLoader";
+import { calendarCallWasmEngine } from "@/engine/runtime/backends/calendarBackend";
 import type {
   AevaranEngineTransport,
   AevaranPlatformId,
@@ -23,7 +23,7 @@ export async function forwardWasmQuery(
   params: Record<string, unknown>,
 ): Promise<EngineResponse> {
   const wire = JSON.stringify({ op, params });
-  const raw = await callWasmEngine(wire);
+  const raw = await calendarCallWasmEngine(wire);
   const envelope = parseContractEnvelope(raw);
   return {
     status: envelope.status,

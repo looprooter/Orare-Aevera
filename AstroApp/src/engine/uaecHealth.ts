@@ -1,16 +1,14 @@
 /**
- * UAEC browser health — WASM-native capability probe (Crystallization Phase 03).
+ * UAEC browser health — projects RuntimeKernel health (Phase R-4C).
  *
- * Browser shells do not require a host engine bridge. Health reflects artifact
- * resolution and WASM load success, not host-backed execution.
+ * Browser shells do not require a host engine bridge. Health reflects kernel
+ * operational truth, not direct WASM probing.
  */
 
 import { Platform } from "react-native";
 
-import { getArtifactPolicyState } from "@/engine/policy/artifactPolicy";
-import { resolveEngineArtifacts } from "@/engine/resolveEngineArtifacts";
+import { getRuntimeKernel, projectUaecHealth } from "@/engine/runtime/public";
 import type { HealthResponse } from "@/engine/types";
-import { loadWasmEngine } from "@/engine/wasmLoader";
 
 export function isUaecBrowserShell(): boolean {
   if (Platform.OS !== "web") {
@@ -32,23 +30,8 @@ export function isUaecBrowserShell(): boolean {
   return true;
 }
 
-/** Health for static web / Expo web after UAEC artifacts and WASM are ready. */
+/** Health for static web / Expo web — projected from RuntimeKernel.health(). */
 export async function getUaecBrowserHealth(): Promise<HealthResponse> {
-  await resolveEngineArtifacts();
-  await loadWasmEngine();
-
-  const { mode } = getArtifactPolicyState();
-
-  return {
-    status: "ok",
-    mode: "wasm",
-    runtime: "uaec-browser",
-    engine: "active",
-    host_dependency: "none",
-    diagnostics: {
-      wasm: "loaded",
-      artifact_policy: mode,
-      engine_bridge: "not_required",
-    },
-  };
+  const health = await getRuntimeKernel().health();
+  return projectUaecHealth(health);
 }

@@ -27,7 +27,7 @@ def _release_launcher_block() -> str:
 def runtime_surface() -> str:
     """Production/offline execution surfaces only (excludes dev-routing and build-host scripts)."""
     paths = [
-        ROOT / "AstroApp" / "src" / "engine" / "wasmMobileRuntime.ts",
+        ROOT / "AstroApp" / "src" / "engine" / "runtimeContractClient.ts",
         ROOT / "tauri" / "src-tauri" / "src" / "main.rs",
         ROOT / "packaging" / "launchers" / "OraeAevara.bat",
         ROOT / "packaging" / "launchers" / "OraeAevara.sh",
@@ -54,8 +54,8 @@ def runtime_mode() -> str:
 def repo_surface() -> str:
     """Production routing sources used for dev vs WASM separation checks."""
     paths = [
-        ROOT / "AstroApp" / "src" / "engine" / "core.ts",
-        ROOT / "AstroApp" / "src" / "engine" / "wasmMobileRuntime.ts",
+        ROOT / "AstroApp" / "src" / "engine" / "facade.ts",
+        ROOT / "AstroApp" / "src" / "engine" / "runtimeContractClient.ts",
     ]
     return "\n".join(_read(p) for p in paths)
 
@@ -63,8 +63,8 @@ def repo_surface() -> str:
 def android_bundle() -> str:
     """Android/mobile offline configuration surface."""
     paths = [
-        ROOT / "AstroApp" / "src" / "engine" / "core.ts",
-        ROOT / "AstroApp" / "src" / "engine" / "wasmMobileRuntime.ts",
+        ROOT / "AstroApp" / "src" / "engine" / "facade.ts",
+        ROOT / "AstroApp" / "src" / "engine" / "runtimeContractClient.ts",
         ROOT / "AstroApp" / "app.config.js",
         ROOT / "AstroApp" / "eas.json",
     ]

@@ -2,7 +2,9 @@
  * Thin WASM transport bridge — serializes { op, params } to engine.wasm.
  */
 
-import { callWasmEngine, loadWasmEngine } from "@/engine/wasmLoader";
+import {
+  calendarCallWasmEngine,
+} from "@/engine/runtime/backends/calendarBackend";
 
 export { ENGINE_CONTRACT_VERSION, isContractCompatible } from "@/engine/wasmEngineVersion";
 
@@ -16,7 +18,7 @@ export async function resolveWasmEngine(
   params: Record<string, unknown> = {},
   options?: ResolveWasmEngineOptions,
 ): Promise<string> {
-  return callWasmEngine(JSON.stringify({ op, params }), options);
+  return calendarCallWasmEngine(JSON.stringify({ op, params }), options);
 }
 
 export function isWasmEngineDebugEnabled(): boolean {
