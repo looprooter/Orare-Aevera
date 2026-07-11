@@ -32,48 +32,33 @@ const config = getDefaultConfig(projectRoot);
 config.watchFolders = [...config.watchFolders, pyodideBridgeRoot];
 config.resolver.nodeModulesPaths = [path.resolve(projectRoot, "node_modules")];
 
-const PYODIDE_WEB_SHIMS = {
-  runtime: path.join(projectRoot, "src", "engine", "pyodide_web", "runtime.web"),
-  loader: path.join(projectRoot, "src", "engine", "pyodide_web", "loader.web"),
-};
-
-function resolvePyodideBridgeWebShim(context, moduleName, platform) {
-  if (platform !== "web" || !moduleName.startsWith(".")) {
-    return null;
-  }
-  const originDir = path.normalize(path.dirname(context.originModulePath));
-  const bridgeDir = path.normalize(pyodideBridgeLink);
-  if (originDir !== bridgeDir && !originDir.startsWith(`${bridgeDir}${path.sep}`)) {
-    return null;
-  }
-  const absBase = path.resolve(originDir, moduleName);
-  const relFile = path.relative(pyodideBridgeLink, absBase).replace(/\\/g, "/");
-  const shimBase = PYODIDE_WEB_SHIMS[relFile.split("/")[0]];
-  if (!shimBase) {
-    return null;
-  }
-  return resolveSourceFile(shimBase, context);
-}
-
-function resolveSourceFile(basePath, context) {
+function resolveSourceFile(basePath, context, platform) {
   const sourceExts = context.sourceExts ?? ["ts", "tsx", "js", "jsx", "json"];
-  for (const ext of sourceExts) {
-    const candidate = `${basePath}.${ext}`;
-    if (fs.existsSync(candidate)) {
-      return { type: "sourceFile", filePath: candidate };
+  const platformSuffixes = platform ? [`.${platform}`, ""] : [""];
+
+  for (const platformSuffix of platformSuffixes) {
+    for (const ext of sourceExts) {
+      const candidate = `${basePath}${platformSuffix}.${ext}`;
+      if (fs.existsSync(candidate)) {
+        return { type: "sourceFile", filePath: candidate };
+      }
     }
   }
-  for (const ext of sourceExts) {
-    const candidate = path.join(basePath, `index.${ext}`);
-    if (fs.existsSync(candidate)) {
-      return { type: "sourceFile", filePath: candidate };
+
+  for (const platformSuffix of platformSuffixes) {
+    for (const ext of sourceExts) {
+      const candidate = path.join(basePath, `index${platformSuffix}.${ext}`);
+      if (fs.existsSync(candidate)) {
+        return { type: "sourceFile", filePath: candidate };
+      }
     }
   }
+
   return null;
 }
 
 /** Metro blocks relative imports outside projectRoot; redirect wasm imports to the in-app junction. */
-function resolveMonorepoWasmImport(context, moduleName) {
+function resolveMonorepoWasmImport(context, moduleName, platform) {
   if (!moduleName.startsWith(".")) {
     return null;
   }
@@ -83,7 +68,7 @@ function resolveMonorepoWasmImport(context, moduleName) {
     return null;
   }
   const inProjectBase = path.join(pyodideBridgeLink, relative);
-  return resolveSourceFile(inProjectBase, context);
+  return resolveSourceFile(inProjectBase, context, platform);
 }
 
 config.resolver.assetExts.push("wasm");
@@ -93,12 +78,7 @@ attachUaecHostMiddleware(config, __dirname);
 
 const expoResolveRequest = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
-  const webShim = resolvePyodideBridgeWebShim(context, moduleName, platform);
-  if (webShim) {
-    return webShim;
-  }
-
-  const monorepoHit = resolveMonorepoWasmImport(context, moduleName);
+  const monorepoHit = resolveMonorepoWasmImport(context, moduleName, platform);
   if (monorepoHit) {
     return monorepoHit;
   }

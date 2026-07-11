@@ -1,0 +1,744 @@
+{
+  "subsystem": "engine",
+  "t": 631152000,
+  "tt_seconds_since_j2000": 1040512366.184029,
+  "julian_date": 2463587.966400463,
+  "time": {
+    "t_atomic": 631152000,
+    "t_utc": 631152000,
+    "t_tai": 631152002,
+    "t_tt": 631152034.184,
+    "t_tdb": 631152034.1836232,
+    "jd": 2463587.966400463,
+    "jd_utc": 2463587.966400463,
+    "jd_epoch": 2456282.966400463,
+    "jd_tt": 2463587.967201204,
+    "jd_tdb": 2463587.9672012,
+    "utc_iso": "2032-12-21T11:11:37+00:00",
+    "tai_iso": "2032-12-21T11:12:14+00:00",
+    "tt_iso": "2032-12-21T11:12:46.184000+00:00",
+    "tdb_iso": "2032-12-21T11:12:46.183623+00:00",
+    "note": "UTC is synchronization/display only; ephemeris uses TT/TDB",
+    "offsets": {
+      "tai_minus_utc_seconds": 37,
+      "tt_minus_tai_seconds": 32.184,
+      "tdb_minus_tt_seconds": -0.0003767641261957414
+    }
+  },
+  "sun": {
+    "name": "sun",
+    "ecliptic_longitude_deg": 269.76172856510476,
+    "ecliptic_latitude_deg": -0.00023591675150892017,
+    "distance_au": 0.9837011096008906,
+    "ra_deg": 269.7403066761897,
+    "dec_deg": -23.435076659928,
+    "tropical_longitude_deg": 269.76172856510476,
+    "state_vector": {
+      "x_au": -0.004090828352352148,
+      "y_au": -0.983692603477839,
+      "z_au": -0.000004050413000823521,
+      "vx_au_per_day": 0.017478578959860547,
+      "vy_au_per_day": -0.000011176763035081194,
+      "vz_au_per_day": 2.436229720596036e-7
+    },
+    "frame": "ECLIPTIC_J2000",
+    "center": "geocentric",
+    "ephemeris_source": "VSOP87",
+    "metadata": [
+      {
+        "name": "sun ecliptic longitude",
+        "value": 269.76172856510476,
+        "unit": "deg",
+        "meaning": "Apparent ecliptic longitude (λ)",
+        "source": "VSOP87",
+        "frame": "ECLIPTIC_J2000",
+        "subsystem": "engine"
+      },
+      {
+        "name": "sun ecliptic latitude",
+        "value": -0.00023591675150892017,
+        "unit": "deg",
+        "meaning": "Apparent ecliptic latitude (β)",
+        "source": "VSOP87",
+        "frame": "ECLIPTIC_J2000",
+        "subsystem": "engine"
+      },
+      {
+        "name": "sun distance",
+        "value": 0.9837011096008906,
+        "unit": "AU",
+        "meaning": "Range from geocentric center",
+        "source": "VSOP87",
+        "frame": null,
+        "subsystem": "engine"
+      },
+      {
+        "name": "sun right ascension",
+        "value": 269.7403066761897,
+        "unit": "deg",
+        "meaning": "Equatorial right ascension (derived from state vector)",
+        "source": "VSOP87",
+        "frame": "TRUE_EQUATOR_OF_DATE",
+        "subsystem": "engine"
+      },
+      {
+        "name": "sun declination",
+        "value": -23.435076659928,
+        "unit": "deg",
+        "meaning": "Equatorial declination (derived from state vector)",
+        "source": "VSOP87",
+        "frame": "TRUE_EQUATOR_OF_DATE",
+        "subsystem": "engine"
+      }
+    ]
+  },
+  "moon": {
+    "name": "moon",
+    "ecliptic_longitude_deg": 143.30372352946165,
+    "ecliptic_latitude_deg": -4.599768697305603,
+    "distance_au": 0.002687675770691098,
+    "ra_deg": 144.10653927901248,
+    "dec_deg": 9.39937361990053,
+    "tropical_longitude_deg": 143.30372352946165,
+    "state_vector": {
+      "x_au": -0.002148076477840565,
+      "y_au": 0.0016009097137052323,
+      "z_au": -0.0002155378905721461
+    },
+    "frame": "MEAN_ECLIPTIC_OF_DATE",
+    "center": "geocentric",
+    "ephemeris_source": "MEEUS_LUNAR",
+    "metadata": [
+      {
+        "name": "moon ecliptic longitude",
+        "value": 143.30372352946165,
+        "unit": "deg",
+        "meaning": "Apparent ecliptic longitude (λ)",
+        "source": "MEEUS_LUNAR",
+        "frame": "MEAN_ECLIPTIC_OF_DATE",
+        "subsystem": "engine"
+      },
+      {
+        "name": "moon ecliptic latitude",
+        "value": -4.599768697305603,
+        "unit": "deg",
+        "meaning": "Apparent ecliptic latitude (β)",
+        "source": "MEEUS_LUNAR",
+        "frame": "MEAN_ECLIPTIC_OF_DATE",
+        "subsystem": "engine"
+      },
+      {
+        "name": "moon distance",
+        "value": 0.002687675770691098,
+        "unit": "AU",
+        "meaning": "Range from geocentric center",
+        "source": "MEEUS_LUNAR",
+        "frame": null,
+        "subsystem": "engine"
+      },
+      {
+        "name": "moon right ascension",
+        "value": 144.10653927901248,
+        "unit": "deg",
+        "meaning": "Equatorial right ascension (derived from state vector)",
+        "source": "MEEUS_LUNAR",
+        "frame": "TRUE_EQUATOR_OF_DATE",
+        "subsystem": "engine"
+      },
+      {
+        "name": "moon declination",
+        "value": 9.39937361990053,
+        "unit": "deg",
+        "meaning": "Equatorial declination (derived from state vector)",
+        "source": "MEEUS_LUNAR",
+        "frame": "TRUE_EQUATOR_OF_DATE",
+        "subsystem": "engine"
+      }
+    ]
+  },
+  "earth": {
+    "name": "earth",
+    "ecliptic_longitude_deg": 89.7652247617509,
+    "ecliptic_latitude_deg": 0.0002359167515089201,
+    "distance_au": 0.9837011096567786,
+    "ra_deg": 89.74411719172365,
+    "dec_deg": 23.43508291597988,
+    "tropical_longitude_deg": 89.7652247617509,
+    "state_vector": {
+      "x_au": 0.004030803281893871,
+      "y_au": 0.9836928513252875,
+      "z_au": 0.00000405041300105364,
+      "vx_au_per_day": -0.017478646997139483,
+      "vy_au_per_day": 0.000010110493802173437,
+      "vz_au_per_day": -2.4362297207363044e-7
+    },
+    "frame": "ECLIPTIC_J2000",
+    "center": "heliocentric",
+    "ephemeris_source": "VSOP87B_FULL",
+    "metadata": [
+      {
+        "name": "earth ecliptic longitude",
+        "value": 89.7652247617509,
+        "unit": "deg",
+        "meaning": "Apparent ecliptic longitude (λ)",
+        "source": "VSOP87B_FULL",
+        "frame": "ECLIPTIC_J2000",
+        "subsystem": "engine"
+      },
+      {
+        "name": "earth ecliptic latitude",
+        "value": 0.0002359167515089201,
+        "unit": "deg",
+        "meaning": "Apparent ecliptic latitude (β)",
+        "source": "VSOP87B_FULL",
+        "frame": "ECLIPTIC_J2000",
+        "subsystem": "engine"
+      },
+      {
+        "name": "earth distance",
+        "value": 0.9837011096567786,
+        "unit": "AU",
+        "meaning": "Range from heliocentric center",
+        "source": "VSOP87B_FULL",
+        "frame": null,
+        "subsystem": "engine"
+      },
+      {
+        "name": "earth right ascension",
+        "value": 89.74411719172365,
+        "unit": "deg",
+        "meaning": "Equatorial right ascension (derived from state vector)",
+        "source": "VSOP87B_FULL",
+        "frame": "TRUE_EQUATOR_OF_DATE",
+        "subsystem": "engine"
+      },
+      {
+        "name": "earth declination",
+        "value": 23.43508291597988,
+        "unit": "deg",
+        "meaning": "Equatorial declination (derived from state vector)",
+        "source": "VSOP87B_FULL",
+        "frame": "TRUE_EQUATOR_OF_DATE",
+        "subsystem": "engine"
+      }
+    ]
+  },
+  "lunar_phase_deg": 233.5419949643569,
+  "phase_audit": {
+    "sun_longitude_deg": 269.76172856510476,
+    "moon_longitude_deg": 143.30372352946165,
+    "phase_angle_deg": 233.5419949643569,
+    "frame": "ECLIPTIC_J2000",
+    "source": "VSOP87"
+  },
+  "lunar_nodes": {
+    "ascending_deg": 207.32431111640278,
+    "descending_deg": 27.324311116402782,
+    "frame": "ECLIPTIC_J2000"
+  },
+  "longitude_frames": {
+    "ayanamsha_deg": 0.422463046682079,
+    "reference": "tropical = ecliptic J2000; sidereal = tropical − precession since J2000",
+    "sun": {
+      "tropical_deg": 269.76172856510476,
+      "sidereal_deg": 269.3392655184227
+    },
+    "moon": {
+      "tropical_deg": 143.30372352946165,
+      "sidereal_deg": 142.88126048277957
+    }
+  },
+  "orientation": {
+    "precession_rad": 0.007373371132608785,
+    "precession_since_j2000_deg": 0.422463046682079,
+    "precession_since_mayan_epoch_rad": 0.004472702777320168,
+    "nutation_longitude_deg": 0.002286755236597412,
+    "nutation_obliquity_deg": 0,
+    "obliquity_mean_deg": 23.43505549922666,
+    "obliquity_true_deg": 23.43505549922666,
+    "models": {
+      "precession": "IAU2006_PRECESSION",
+      "nutation": "IAU2000B_NUTATION"
+    }
+  },
+  "jd_audit": {
+    "epoch_jd": 2456282.966400463,
+    "current_jd": 2463587.966400463,
+    "elapsed_days": 7305,
+    "elapsed_seconds": 631152000,
+    "elapsed_seconds_from_days": 631152000,
+    "delta_seconds": 0
+  },
+  "planets": {
+    "mercury": {
+      "name": "mercury",
+      "ecliptic_longitude_deg": 229.07878128714978,
+      "ecliptic_latitude_deg": -0.09695331070909279,
+      "distance_au": 0.45257371627469173,
+      "ra_deg": 226.59767749027364,
+      "dec_deg": -17.581713884450366,
+      "tropical_longitude_deg": 229.07878128714978,
+      "state_vector": {
+        "x_au": -0.2964447229788005,
+        "y_au": -0.34196916292829227,
+        "z_au": -0.0007658242817437738,
+        "vx_au_per_day": 0.01554838081989196,
+        "vy_au_per_day": -0.017132195866684796,
+        "vz_au_per_day": -0.002826038338015419
+      },
+      "frame": "ECLIPTIC_J2000",
+      "center": "heliocentric",
+      "ephemeris_source": "VSOP87B_FULL",
+      "metadata": [
+        {
+          "name": "mercury ecliptic longitude",
+          "value": 229.07878128714978,
+          "unit": "deg",
+          "meaning": "Apparent ecliptic longitude (λ)",
+          "source": "VSOP87B_FULL",
+          "frame": "ECLIPTIC_J2000",
+          "subsystem": "engine"
+        },
+        {
+          "name": "mercury ecliptic latitude",
+          "value": -0.09695331070909279,
+          "unit": "deg",
+          "meaning": "Apparent ecliptic latitude (β)",
+          "source": "VSOP87B_FULL",
+          "frame": "ECLIPTIC_J2000",
+          "subsystem": "engine"
+        },
+        {
+          "name": "mercury distance",
+          "value": 0.45257371627469173,
+          "unit": "AU",
+          "meaning": "Range from heliocentric center",
+          "source": "VSOP87B_FULL",
+          "frame": null,
+          "subsystem": "engine"
+        },
+        {
+          "name": "mercury right ascension",
+          "value": 226.59767749027364,
+          "unit": "deg",
+          "meaning": "Equatorial right ascension (derived from state vector)",
+          "source": "VSOP87B_FULL",
+          "frame": "TRUE_EQUATOR_OF_DATE",
+          "subsystem": "engine"
+        },
+        {
+          "name": "mercury declination",
+          "value": -17.581713884450366,
+          "unit": "deg",
+          "meaning": "Equatorial declination (derived from state vector)",
+          "source": "VSOP87B_FULL",
+          "frame": "TRUE_EQUATOR_OF_DATE",
+          "subsystem": "engine"
+        }
+      ]
+    },
+    "venus": {
+      "name": "venus",
+      "ecliptic_longitude_deg": 35.66629453499558,
+      "ecliptic_latitude_deg": -2.2249487435030937,
+      "distance_au": 0.7238176215887426,
+      "ra_deg": 34.11764783149449,
+      "dec_deg": 11.308665490726398,
+      "tropical_longitude_deg": 35.66629453499558,
+      "state_vector": {
+        "x_au": 0.5876054114595123,
+        "y_au": 0.42171338554831095,
+        "z_au": -0.028100715209102487,
+        "vx_au_per_day": -0.011854757892857393,
+        "vy_au_per_day": 0.01634568585912266,
+        "vz_au_per_day": 0.000908770966339123
+      },
+      "frame": "ECLIPTIC_J2000",
+      "center": "heliocentric",
+      "ephemeris_source": "VSOP87B_FULL",
+      "metadata": [
+        {
+          "name": "venus ecliptic longitude",
+          "value": 35.66629453499558,
+          "unit": "deg",
+          "meaning": "Apparent ecliptic longitude (λ)",
+          "source": "VSOP87B_FULL",
+          "frame": "ECLIPTIC_J2000",
+          "subsystem": "engine"
+        },
+        {
+          "name": "venus ecliptic latitude",
+          "value": -2.2249487435030937,
+          "unit": "deg",
+          "meaning": "Apparent ecliptic latitude (β)",
+          "source": "VSOP87B_FULL",
+          "frame": "ECLIPTIC_J2000",
+          "subsystem": "engine"
+        },
+        {
+          "name": "venus distance",
+          "value": 0.7238176215887426,
+          "unit": "AU",
+          "meaning": "Range from heliocentric center",
+          "source": "VSOP87B_FULL",
+          "frame": null,
+          "subsystem": "engine"
+        },
+        {
+          "name": "venus right ascension",
+          "value": 34.11764783149449,
+          "unit": "deg",
+          "meaning": "Equatorial right ascension (derived from state vector)",
+          "source": "VSOP87B_FULL",
+          "frame": "TRUE_EQUATOR_OF_DATE",
+          "subsystem": "engine"
+        },
+        {
+          "name": "venus declination",
+          "value": 11.308665490726398,
+          "unit": "deg",
+          "meaning": "Equatorial declination (derived from state vector)",
+          "source": "VSOP87B_FULL",
+          "frame": "TRUE_EQUATOR_OF_DATE",
+          "subsystem": "engine"
+        }
+      ]
+    },
+    "mars": {
+      "name": "mars",
+      "ecliptic_longitude_deg": 181.49726907851408,
+      "ecliptic_latitude_deg": 1.3719863557488752,
+      "distance_au": 1.649726689434179,
+      "ra_deg": 181.91929861553442,
+      "dec_deg": 0.6634683284888273,
+      "tropical_longitude_deg": 181.49726907851408,
+      "state_vector": {
+        "x_au": -1.6486906368747263,
+        "y_au": -0.0430938474388142,
+        "z_au": 0.03950005096182933,
+        "vx_au_per_day": 0.0008855558459330837,
+        "vy_au_per_day": -0.012793047692589155,
+        "vz_au_per_day": -0.00028983903552215473
+      },
+      "frame": "ECLIPTIC_J2000",
+      "center": "heliocentric",
+      "ephemeris_source": "VSOP87B_FULL",
+      "metadata": [
+        {
+          "name": "mars ecliptic longitude",
+          "value": 181.49726907851408,
+          "unit": "deg",
+          "meaning": "Apparent ecliptic longitude (λ)",
+          "source": "VSOP87B_FULL",
+          "frame": "ECLIPTIC_J2000",
+          "subsystem": "engine"
+        },
+        {
+          "name": "mars ecliptic latitude",
+          "value": 1.3719863557488752,
+          "unit": "deg",
+          "meaning": "Apparent ecliptic latitude (β)",
+          "source": "VSOP87B_FULL",
+          "frame": "ECLIPTIC_J2000",
+          "subsystem": "engine"
+        },
+        {
+          "name": "mars distance",
+          "value": 1.649726689434179,
+          "unit": "AU",
+          "meaning": "Range from heliocentric center",
+          "source": "VSOP87B_FULL",
+          "frame": null,
+          "subsystem": "engine"
+        },
+        {
+          "name": "mars right ascension",
+          "value": 181.91929861553442,
+          "unit": "deg",
+          "meaning": "Equatorial right ascension (derived from state vector)",
+          "source": "VSOP87B_FULL",
+          "frame": "TRUE_EQUATOR_OF_DATE",
+          "subsystem": "engine"
+        },
+        {
+          "name": "mars declination",
+          "value": 0.6634683284888273,
+          "unit": "deg",
+          "meaning": "Equatorial declination (derived from state vector)",
+          "source": "VSOP87B_FULL",
+          "frame": "TRUE_EQUATOR_OF_DATE",
+          "subsystem": "engine"
+        }
+      ]
+    },
+    "jupiter": {
+      "name": "jupiter",
+      "ecliptic_longitude_deg": 310.1176514227958,
+      "ecliptic_latitude_deg": -0.6438070200675735,
+      "distance_au": 5.084307653515644,
+      "ra_deg": 312.74553163248197,
+      "dec_deg": -18.326267475472154,
+      "tropical_longitude_deg": 310.1176514227958,
+      "state_vector": {
+        "x_au": 3.2759138605784996,
+        "y_au": -3.887841172682748,
+        "z_au": -0.05712888639084433,
+        "vx_au_per_day": 0.005684689424789724,
+        "vy_au_per_day": 0.005219827944600297,
+        "vz_au_per_day": -0.000148867859369739
+      },
+      "frame": "ECLIPTIC_J2000",
+      "center": "heliocentric",
+      "ephemeris_source": "VSOP87B_FULL",
+      "metadata": [
+        {
+          "name": "jupiter ecliptic longitude",
+          "value": 310.1176514227958,
+          "unit": "deg",
+          "meaning": "Apparent ecliptic longitude (λ)",
+          "source": "VSOP87B_FULL",
+          "frame": "ECLIPTIC_J2000",
+          "subsystem": "engine"
+        },
+        {
+          "name": "jupiter ecliptic latitude",
+          "value": -0.6438070200675735,
+          "unit": "deg",
+          "meaning": "Apparent ecliptic latitude (β)",
+          "source": "VSOP87B_FULL",
+          "frame": "ECLIPTIC_J2000",
+          "subsystem": "engine"
+        },
+        {
+          "name": "jupiter distance",
+          "value": 5.084307653515644,
+          "unit": "AU",
+          "meaning": "Range from heliocentric center",
+          "source": "VSOP87B_FULL",
+          "frame": null,
+          "subsystem": "engine"
+        },
+        {
+          "name": "jupiter right ascension",
+          "value": 312.74553163248197,
+          "unit": "deg",
+          "meaning": "Equatorial right ascension (derived from state vector)",
+          "source": "VSOP87B_FULL",
+          "frame": "TRUE_EQUATOR_OF_DATE",
+          "subsystem": "engine"
+        },
+        {
+          "name": "jupiter declination",
+          "value": -18.326267475472154,
+          "unit": "deg",
+          "meaning": "Equatorial declination (derived from state vector)",
+          "source": "VSOP87B_FULL",
+          "frame": "TRUE_EQUATOR_OF_DATE",
+          "subsystem": "engine"
+        }
+      ]
+    },
+    "saturn": {
+      "name": "saturn",
+      "ecliptic_longitude_deg": 93.09547680915426,
+      "ecliptic_latitude_deg": -0.8712832271746402,
+      "distance_au": 9.015067929039922,
+      "ra_deg": 93.35108623958389,
+      "dec_deg": 22.5277773740423,
+      "tropical_longitude_deg": 93.09547680915426,
+      "state_vector": {
+        "x_au": -0.4867572361582401,
+        "y_au": 9.000873565561964,
+        "z_au": -0.13708470016614463,
+        "vx_au_per_day": -0.0058681651608738505,
+        "vy_au_per_day": -0.00030911678592815406,
+        "vz_au_per_day": 0.00023915872908064628
+      },
+      "frame": "ECLIPTIC_J2000",
+      "center": "heliocentric",
+      "ephemeris_source": "VSOP87B_FULL",
+      "metadata": [
+        {
+          "name": "saturn ecliptic longitude",
+          "value": 93.09547680915426,
+          "unit": "deg",
+          "meaning": "Apparent ecliptic longitude (λ)",
+          "source": "VSOP87B_FULL",
+          "frame": "ECLIPTIC_J2000",
+          "subsystem": "engine"
+        },
+        {
+          "name": "saturn ecliptic latitude",
+          "value": -0.8712832271746402,
+          "unit": "deg",
+          "meaning": "Apparent ecliptic latitude (β)",
+          "source": "VSOP87B_FULL",
+          "frame": "ECLIPTIC_J2000",
+          "subsystem": "engine"
+        },
+        {
+          "name": "saturn distance",
+          "value": 9.015067929039922,
+          "unit": "AU",
+          "meaning": "Range from heliocentric center",
+          "source": "VSOP87B_FULL",
+          "frame": null,
+          "subsystem": "engine"
+        },
+        {
+          "name": "saturn right ascension",
+          "value": 93.35108623958389,
+          "unit": "deg",
+          "meaning": "Equatorial right ascension (derived from state vector)",
+          "source": "VSOP87B_FULL",
+          "frame": "TRUE_EQUATOR_OF_DATE",
+          "subsystem": "engine"
+        },
+        {
+          "name": "saturn declination",
+          "value": 22.5277773740423,
+          "unit": "deg",
+          "meaning": "Equatorial declination (derived from state vector)",
+          "source": "VSOP87B_FULL",
+          "frame": "TRUE_EQUATOR_OF_DATE",
+          "subsystem": "engine"
+        }
+      ]
+    },
+    "uranus": {
+      "name": "uranus",
+      "ecliptic_longitude_deg": 89.16722773009761,
+      "ecliptic_latitude_deg": 0.20165465628308338,
+      "distance_au": 19.01928868824327,
+      "ra_deg": 89.09098293633673,
+      "dec_deg": 23.63408288237116,
+      "tropical_longitude_deg": 89.16722773009761,
+      "state_vector": {
+        "x_au": 0.2764266511336565,
+        "y_au": 19.01716197775542,
+        "z_au": 0.06693896544644456,
+        "vx_au_per_day": -0.003958181570467012,
+        "vy_au_per_day": -0.00012286990880738813,
+        "vz_au_per_day": 0.00005074749054978511
+      },
+      "frame": "ECLIPTIC_J2000",
+      "center": "heliocentric",
+      "ephemeris_source": "VSOP87B_FULL",
+      "metadata": [
+        {
+          "name": "uranus ecliptic longitude",
+          "value": 89.16722773009761,
+          "unit": "deg",
+          "meaning": "Apparent ecliptic longitude (λ)",
+          "source": "VSOP87B_FULL",
+          "frame": "ECLIPTIC_J2000",
+          "subsystem": "engine"
+        },
+        {
+          "name": "uranus ecliptic latitude",
+          "value": 0.20165465628308338,
+          "unit": "deg",
+          "meaning": "Apparent ecliptic latitude (β)",
+          "source": "VSOP87B_FULL",
+          "frame": "ECLIPTIC_J2000",
+          "subsystem": "engine"
+        },
+        {
+          "name": "uranus distance",
+          "value": 19.01928868824327,
+          "unit": "AU",
+          "meaning": "Range from heliocentric center",
+          "source": "VSOP87B_FULL",
+          "frame": null,
+          "subsystem": "engine"
+        },
+        {
+          "name": "uranus right ascension",
+          "value": 89.09098293633673,
+          "unit": "deg",
+          "meaning": "Equatorial right ascension (derived from state vector)",
+          "source": "VSOP87B_FULL",
+          "frame": "TRUE_EQUATOR_OF_DATE",
+          "subsystem": "engine"
+        },
+        {
+          "name": "uranus declination",
+          "value": 23.63408288237116,
+          "unit": "deg",
+          "meaning": "Equatorial declination (derived from state vector)",
+          "source": "VSOP87B_FULL",
+          "frame": "TRUE_EQUATOR_OF_DATE",
+          "subsystem": "engine"
+        }
+      ]
+    },
+    "neptune": {
+      "name": "neptune",
+      "ecliptic_longitude_deg": 16.43143264974499,
+      "ecliptic_latitude_deg": -1.599890482537929,
+      "distance_au": 29.845182611570742,
+      "ra_deg": 15.757294145227663,
+      "dec_deg": 4.9817596664722705,
+      "tropical_longitude_deg": 16.43143264974499,
+      "state_vector": {
+        "x_au": 28.615114195102883,
+        "y_au": 8.438947023007243,
+        "z_au": -0.8332693814747228,
+        "vx_au_per_day": -0.0009047998241840105,
+        "vy_au_per_day": 0.0030347183569290337,
+        "vz_au_per_day": -0.00004153138481122198
+      },
+      "frame": "ECLIPTIC_J2000",
+      "center": "heliocentric",
+      "ephemeris_source": "VSOP87B_FULL",
+      "metadata": [
+        {
+          "name": "neptune ecliptic longitude",
+          "value": 16.43143264974499,
+          "unit": "deg",
+          "meaning": "Apparent ecliptic longitude (λ)",
+          "source": "VSOP87B_FULL",
+          "frame": "ECLIPTIC_J2000",
+          "subsystem": "engine"
+        },
+        {
+          "name": "neptune ecliptic latitude",
+          "value": -1.599890482537929,
+          "unit": "deg",
+          "meaning": "Apparent ecliptic latitude (β)",
+          "source": "VSOP87B_FULL",
+          "frame": "ECLIPTIC_J2000",
+          "subsystem": "engine"
+        },
+        {
+          "name": "neptune distance",
+          "value": 29.845182611570742,
+          "unit": "AU",
+          "meaning": "Range from heliocentric center",
+          "source": "VSOP87B_FULL",
+          "frame": null,
+          "subsystem": "engine"
+        },
+        {
+          "name": "neptune right ascension",
+          "value": 15.757294145227663,
+          "unit": "deg",
+          "meaning": "Equatorial right ascension (derived from state vector)",
+          "source": "VSOP87B_FULL",
+          "frame": "TRUE_EQUATOR_OF_DATE",
+          "subsystem": "engine"
+        },
+        {
+          "name": "neptune declination",
+          "value": 4.9817596664722705,
+          "unit": "deg",
+          "meaning": "Equatorial declination (derived from state vector)",
+          "source": "VSOP87B_FULL",
+          "frame": "TRUE_EQUATOR_OF_DATE",
+          "subsystem": "engine"
+        }
+      ]
+    }
+  },
+  "epoch": "ORAE_AEVARA"
+}

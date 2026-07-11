@@ -143,12 +143,20 @@ def build(*, api_url: str | None, runtime_mode: str, output_dir: Path) -> None:
                 print(f"  x {hit}", file=sys.stderr)
             sys.exit(1)
         print("  release frontend purity: PASS")
-        from buildlib.dist_layout import ARTIFACT_UNIFIED
+        from buildlib.dist_layout import ARTIFACT_COSMOLOGY_BUNDLE, ARTIFACT_UNIFIED
+        from buildlib.pyodide_bundle import build_cosmology_bundle
         from buildlib.uaec import assemble_unified_bundle, mirror_unified_to_frontend_assets
 
+        if not ARTIFACT_COSMOLOGY_BUNDLE.is_file():
+            build_cosmology_bundle()
         if not (ARTIFACT_UNIFIED / "engine.wasm").is_file():
             assemble_unified_bundle()
         mirror_unified_to_frontend_assets(output_dir)
+        # OBS-3G2-B: Expo export wiped frontend runtime_bundle — restage only.
+        # Canonical dist/runtime_bundle/ is immutable after build_project assemble.
+        from buildlib.runtime_bundle import ShellTarget, stage_shell_runtime_bundle
+
+        stage_shell_runtime_bundle(ShellTarget.WEB)
         from buildlib.release_provenance import write_fpr
 
         fpr_out = write_fpr(output_dir, runtime_mode=runtime_mode)

@@ -29,6 +29,8 @@ TREE_EXCLUDE_FILENAMES = frozenset(
         FPR_FILENAME,
         "runtime_identity.json",
         "install_manifest.json",
+        # Product-layer release witness overlaid after FPR/TER (OBS-3G2-B).
+        "release.lock.json",
     }
 )
 

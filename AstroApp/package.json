@@ -67,6 +67,8 @@
     "query:installed-wasm": "tsx tests/windows/query_installed_wasm.ts",
     "test:windows-installer-validation": "cd .. && python scripts/validate_windows_installer_protocol.py --staging-only",
     "test:runtime-abi": "tsx tests/test_runtime_abi_semantics.ts",
+    "verify-runtime-bundle": "tsx scripts/verify_runtime_bundle.ts",
+    "certify-runtime": "tsx tests/certify_runtime.ts",
     "test:runtime-boundaries": "tsx tests/test_runtime_import_boundaries.ts",
     "test:offline-guard": "tsx tests/test_offline_guard_tauri_assets.ts",
     "android": "expo start --android",

@@ -12,8 +12,15 @@ import {
 } from "@/engine/runtime/dispatcher";
 import { transportHealthEnvelope } from "@/engine/runtime/syntheticHealth";
 
+import type { ResolvedRuntimeBundle } from "@/runtime/bootstrap";
+
 import type { RuntimeHealth, RuntimeHealthStatus, RuntimeStatus } from "./RuntimeStatus";
 import type { RuntimeState } from "./RuntimeState";
+
+export type RuntimeInitializeOptions = {
+  wasmPath?: string;
+  runtimeBundle?: ResolvedRuntimeBundle;
+};
 
 export class RuntimeKernel {
   private readonly registry: BackendRegistry;
@@ -21,6 +28,7 @@ export class RuntimeKernel {
   private initializedAt?: number;
   private lastError?: string;
   private initPromise: Promise<void> | null = null;
+  private bootstrapBundle: ResolvedRuntimeBundle | null = null;
 
   constructor(registry: BackendRegistry) {
     this.registry = registry;
@@ -40,7 +48,10 @@ export class RuntimeKernel {
   }
 
   /** Eagerly initialize all backends (explicit lifecycle entry). */
-  async initialize(options?: { wasmPath?: string }): Promise<void> {
+  async initialize(options?: RuntimeInitializeOptions): Promise<void> {
+    if (options?.runtimeBundle) {
+      this.bootstrapBundle = options.runtimeBundle;
+    }
     if (this.state === "shutdown") {
       throw new Error("Runtime kernel is shutdown");
     }
@@ -124,14 +135,21 @@ export class RuntimeKernel {
     this.initializedAt = undefined;
     this.lastError = undefined;
     this.initPromise = null;
+    this.bootstrapBundle = null;
   }
 
-  private async runInitialize(options?: { wasmPath?: string }): Promise<void> {
+  private backendInitializeOptions(wasmPath?: string) {
+    return {
+      wasmPath,
+      runtimeBundle: this.bootstrapBundle ?? undefined,
+    };
+  }
+
+  private async runInitialize(options?: RuntimeInitializeOptions): Promise<void> {
     try {
-      await this.registry.get("calendar").initialize(
-        options?.wasmPath ? { wasmPath: options.wasmPath } : undefined,
-      );
-      await this.registry.get("cosmology").initialize();
+      const initOpts = this.backendInitializeOptions(options?.wasmPath);
+      await this.registry.get("calendar").initialize(initOpts);
+      await this.registry.get("cosmology").initialize(initOpts);
       this.state = "ready";
       this.initializedAt = Date.now();
     } catch (error) {
@@ -156,7 +174,7 @@ export class RuntimeKernel {
         ? params.wasmPath
         : undefined;
 
-    await backend.initialize(wasmPath ? { wasmPath } : undefined);
+    await backend.initialize(this.backendInitializeOptions(wasmPath));
   }
 
   private async shutdownBackends(): Promise<void> {

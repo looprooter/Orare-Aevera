@@ -89,6 +89,10 @@ def main() -> int:
     print("RELEASE_LOCK_VERIFY_OK")
     print(f"  release_id: {record.get('release_id', 'unknown')}")
     print(f"  engine_sha256: {(record.get('wasm') or {}).get('engine_sha256', 'unknown')}")
+    print(
+        f"  cosmology_bundle_sha256: "
+        f"{(record.get('cosmology') or {}).get('bundle_sha256', 'unknown')}"
+    )
     print(f"  entry_bundle: {(record.get('frontend') or {}).get('entry_bundle', 'unknown')}")
     return 0
 

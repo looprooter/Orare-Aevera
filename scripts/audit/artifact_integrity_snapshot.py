@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from buildlib.dist_layout import (
+    ARTIFACT_COSMOLOGY_BUNDLE,
     ARTIFACT_DESKTOP,
     ARTIFACT_FRONTEND,
     ARTIFACT_WASM,
@@ -26,6 +27,7 @@ from buildlib.dist_layout import (
     CI_CURRENT,
 )
 from buildlib.hash_utils import sha256_file, sha256_tree
+from buildlib.pyodide_bundle import provenance_path
 
 SCHEMA = "orae-artifact-snapshot/v1"
 DEFAULT_SNAPSHOT_PATH = CI_CURRENT / "artifact_snapshot.json"
@@ -95,6 +97,19 @@ def build_snapshot() -> dict[str, Any]:
         wasm_block["sha256"] = sha256_file(wasm_path)
         wasm_block["size"] = wasm_path.stat().st_size
 
+    bundle_path = ARTIFACT_COSMOLOGY_BUNDLE
+    pyodide_block: dict[str, Any] = {
+        "path": _rel(bundle_path),
+        "sha256": None,
+        "size": None,
+        "provenance_path": _rel(provenance_path()),
+        "provenance_present": provenance_path().is_file(),
+        "present": bundle_path.is_file(),
+    }
+    if bundle_path.is_file():
+        pyodide_block["sha256"] = sha256_file(bundle_path)
+        pyodide_block["size"] = bundle_path.stat().st_size
+
     frontend_block: dict[str, Any] = {
         "path": _rel(frontend_root),
         "tree_sha256": None,
@@ -135,6 +150,7 @@ def build_snapshot() -> dict[str, Any]:
         "timestamp": _now(),
         "artifacts_root": _rel(ARTIFACTS),
         "wasm": wasm_block,
+        "pyodide": pyodide_block,
         "frontend": frontend_block,
         "desktop": desktop_block,
     }
@@ -150,6 +166,7 @@ def snapshot_comparable(payload: dict[str, Any]) -> dict[str, Any]:
         "schema": payload.get("schema"),
         "artifacts_root": payload.get("artifacts_root"),
         "wasm": _strip(payload.get("wasm", {})),
+        "pyodide": _strip(payload.get("pyodide", {})),
         "frontend": _strip(payload.get("frontend", {})),
         "desktop": _strip(payload.get("desktop", {})),
     }
@@ -182,7 +199,7 @@ def compare_snapshots(left: dict[str, Any], right: dict[str, Any]) -> list[str]:
     if left_cmp == right_cmp:
         return errors
 
-    for domain in ("wasm", "frontend", "desktop"):
+    for domain in ("wasm", "pyodide", "frontend", "desktop"):
         if left_cmp.get(domain) != right_cmp.get(domain):
             errors.append(f"{domain} fingerprint mismatch between snapshots")
             left_domain = left_cmp.get(domain, {})

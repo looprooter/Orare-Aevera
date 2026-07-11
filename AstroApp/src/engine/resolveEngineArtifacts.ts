@@ -5,12 +5,19 @@
  * authority via STRICT artifact policy.
  */
 
-import { Platform } from "react-native";
-
 import aevaraStateBundled from "@/assets/aevara_state.json";
 import wasmManifestBundled from "@/assets/wasmManifest.json";
-import { getRuntimeMode } from "@/config/runtimeMode";
 import type { AevaraState } from "@/engine/aevaraState";
+import type { ResolvedRuntimeBundle, ResolvedShell } from "@/runtime/bootstrap";
+import {
+  allowsArtifactDiscovery,
+  allowsTestFixtureOverride,
+  assertArtifactDiscoveryAllowed,
+  assertCertifiedRuntimeBundle,
+  CERTIFIED_FIXTURE_FORBIDDEN_MESSAGE,
+  getRuntimeExecutionPolicy,
+} from "@/runtime/bootstrap/RuntimeExecutionPolicy";
+import { RuntimeDeterminismError } from "@/runtime/runtimeDeterminismError";
 import {
   errorArtifact,
   markArtifactPolicyChecked,
@@ -74,13 +81,126 @@ export type EngineArtifacts = {
 };
 
 let cachedArtifacts: EngineArtifacts | null = null;
+let cachedBundleId: string | null = null;
 
-function isReleaseArtifactPolicy(): boolean {
+export type ResolveEngineArtifactsOptions = {
+  wasmPath?: string;
+  runtimeBundle?: ResolvedRuntimeBundle;
+  /** OBS-3DD — when false, legacy UAEC discovery is forbidden. */
+  allowArtifactDiscovery?: boolean;
+};
+
+function isResolvedFilesystemPath(location: string): boolean {
+  if (typeof process === "undefined" || !process.versions?.node) {
+    return false;
+  }
+  if (/^https?:\/\//i.test(location)) {
+    return false;
+  }
+  if (location.startsWith("/assets/") || location.startsWith("@/")) {
+    return false;
+  }
+  return true;
+}
+
+async function loadBytesAtResolvedPath(location: string): Promise<ArrayBuffer> {
+  if (isResolvedFilesystemPath(location)) {
+    return loadWasmFromNodePath(location);
+  }
+
+  const url =
+    location.startsWith("/") && typeof window !== "undefined" && window.location?.href
+      ? new URL(location, window.location.href).href
+      : location;
+
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`[Aevara] runtime bundle artifact missing at ${location} (${response.status})`);
+  }
+  return response.arrayBuffer();
+}
+
+async function loadTextAtResolvedPath(location: string): Promise<string> {
+  if (isResolvedFilesystemPath(location)) {
+    const fs = await import("node:fs/promises");
+    return fs.readFile(location, "utf8");
+  }
+
+  const url =
+    location.startsWith("/") && typeof window !== "undefined" && window.location?.href
+      ? new URL(location, window.location.href).href
+      : location;
+
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`[Aevara] runtime bundle artifact missing at ${location} (${response.status})`);
+  }
+  return response.text();
+}
+
+function mapBundleShellToSource(shell: ResolvedShell): EngineArtifactSource {
+  switch (shell) {
+    case "expo":
+      return "expo";
+    case "web":
+      return "web";
+    case "desktop":
+      return "tauri";
+    case "canonical":
+      return "static";
+  }
+}
+
+async function resolveFromRuntimeBundle(bundle: ResolvedRuntimeBundle): Promise<EngineArtifacts> {
+  const { calendar } = bundle.engines;
+  const engineWasm = await loadBytesAtResolvedPath(calendar.wasm);
+  const manifestText = await loadTextAtResolvedPath(calendar.wasm_manifest);
+  const stateText = await loadTextAtResolvedPath(calendar.aevara_state);
+  const wasmManifest = JSON.parse(manifestText) as WasmManifest;
+  const aevaraState = JSON.parse(stateText) as AevaraState;
+  const integrity = await applyArtifactPolicyChecks(
+    engineWasm,
+    wasmManifest,
+    aevaraState,
+    undefined,
+    manifestText,
+    stateText,
+  );
+
+  return {
+    engineWasm,
+    wasmManifest,
+    aevaraState,
+    integrity,
+    source: mapBundleShellToSource(bundle.shell),
+  };
+}
+
+async function isReleaseArtifactPolicy(): Promise<boolean> {
+  if (typeof process !== "undefined" && process.versions?.node && !isWebShell()) {
+    return process.env.EXPO_PUBLIC_RUNTIME_MODE === "release";
+  }
+  const { getRuntimeMode } = await import("@/config/runtimeMode");
   return getRuntimeMode() === "release";
 }
 
 function isWebShell(): boolean {
   return typeof window !== "undefined";
+}
+
+let cachedPlatformOS: string | null = null;
+
+async function resolvePlatformOS(): Promise<string> {
+  if (cachedPlatformOS !== null) {
+    return cachedPlatformOS;
+  }
+  if (typeof process !== "undefined" && process.versions?.node && !isWebShell()) {
+    cachedPlatformOS = "web";
+    return cachedPlatformOS;
+  }
+  const { Platform } = (await import("react-native")) as { Platform: { OS: string } };
+  cachedPlatformOS = Platform.OS;
+  return cachedPlatformOS;
 }
 
 function resolveAssetUrl(relativePath: string): string {
@@ -90,9 +210,12 @@ function resolveAssetUrl(relativePath: string): string {
   return relativePath;
 }
 
-function labelSource(): EngineArtifactSource {
-  if (Platform.OS !== "web") {
+async function labelSource(): Promise<EngineArtifactSource> {
+  if ((await resolvePlatformOS()) !== "web") {
     return "expo";
+  }
+  if (!isWebShell()) {
+    return "static";
   }
   const host = window.location?.hostname ?? "";
   if (host === "tauri.localhost" || host === "ipc.localhost") {
@@ -146,7 +269,7 @@ async function fetchRequiredText(relativePath: string): Promise<string> {
 }
 
 async function loadWasmFromUaecBundle(): Promise<ArrayBuffer> {
-  if (Platform.OS === "web") {
+  if ((await resolvePlatformOS()) === "web") {
     return fetchRequiredArrayBuffer(UAEC_PATHS.wasm);
   }
 
@@ -178,7 +301,7 @@ async function loadWasmFromNodePath(path: string): Promise<ArrayBuffer> {
 }
 
 async function loadManifestFromUaecBundle(): Promise<WasmManifest> {
-  if (isReleaseArtifactPolicy() && Platform.OS === "web") {
+  if ((await isReleaseArtifactPolicy()) && (await resolvePlatformOS()) === "web") {
     const text = await fetchRequiredText(UAEC_PATHS.manifest);
     return JSON.parse(text) as WasmManifest;
   }
@@ -186,7 +309,7 @@ async function loadManifestFromUaecBundle(): Promise<WasmManifest> {
 }
 
 async function loadStateFromUaecBundle(): Promise<AevaraState> {
-  if (isReleaseArtifactPolicy() && Platform.OS === "web") {
+  if ((await isReleaseArtifactPolicy()) && (await resolvePlatformOS()) === "web") {
     const text = await fetchRequiredText(UAEC_PATHS.state);
     return JSON.parse(text) as AevaraState;
   }
@@ -318,16 +441,42 @@ async function applyArtifactPolicyChecks(
   return integrity;
 }
 
-/** Load UAEC contract artifacts (cached). Node tests may pass wasmPath override. */
-export async function resolveEngineArtifacts(options?: {
-  wasmPath?: string;
-}): Promise<EngineArtifacts> {
-  if (cachedArtifacts && !options?.wasmPath) {
-    return cachedArtifacts;
+/** Load UAEC contract artifacts (cached). Node tests may pass wasmPath or runtimeBundle override. */
+export async function resolveEngineArtifacts(
+  options?: ResolveEngineArtifactsOptions,
+): Promise<EngineArtifacts> {
+  const hasWasmPathOverride = Boolean(options?.wasmPath);
+  const bundle = options?.runtimeBundle;
+  const policy = getRuntimeExecutionPolicy();
+  const allowDiscovery = options?.allowArtifactDiscovery ?? allowsArtifactDiscovery(policy);
+
+  assertCertifiedRuntimeBundle(bundle, { wasmPath: options?.wasmPath });
+
+  if (hasWasmPathOverride && !allowsTestFixtureOverride(policy)) {
+    throw new RuntimeDeterminismError(CERTIFIED_FIXTURE_FORBIDDEN_MESSAGE);
   }
 
-  const source = labelSource();
-  const releasePolicy = isReleaseArtifactPolicy() && Platform.OS === "web";
+  if (cachedArtifacts && !hasWasmPathOverride) {
+    if (bundle) {
+      if (cachedBundleId === bundle.manifest.bundle_id) {
+        return cachedArtifacts;
+      }
+    } else if (!cachedBundleId) {
+      return cachedArtifacts;
+    }
+  }
+
+  if (bundle && !hasWasmPathOverride) {
+    const artifacts = await resolveFromRuntimeBundle(bundle);
+    cachedArtifacts = artifacts;
+    cachedBundleId = bundle.manifest.bundle_id;
+    return artifacts;
+  }
+
+  assertArtifactDiscoveryAllowed(allowDiscovery);
+
+  const source = await labelSource();
+  const releasePolicy = (await isReleaseArtifactPolicy()) && (await resolvePlatformOS()) === "web";
   const manifestBytes = releasePolicy ? await fetchRequiredText(UAEC_PATHS.manifest) : null;
   const stateBytes = releasePolicy ? await fetchRequiredText(UAEC_PATHS.state) : null;
   const releaseLock = releasePolicy ? await loadReleaseLock() : undefined;
@@ -359,8 +508,9 @@ export async function resolveEngineArtifacts(options?: {
     source,
   };
 
-  if (!options?.wasmPath) {
+  if (!hasWasmPathOverride) {
     cachedArtifacts = artifacts;
+    cachedBundleId = null;
   }
   return artifacts;
 }
@@ -371,5 +521,7 @@ export function getCachedEngineArtifacts(): EngineArtifacts | null {
 
 export function resetEngineArtifactsCacheForTests(): void {
   cachedArtifacts = null;
+  cachedBundleId = null;
+  cachedPlatformOS = null;
   resetArtifactPolicyForTests();
 }

@@ -23,11 +23,12 @@ class ReleaseLockTests(unittest.TestCase):
             "tauri": {"cargo_binary_sha256": "c" * 64},
             "freeze_lock_sha256": "d" * 64,
             "wasm": {"engine_sha256": "e" * 64},
+            "cosmology": {"bundle_sha256": "g" * 64},
         }
         first = compute_release_id(base)
 
         changed = json.loads(json.dumps(base))
-        changed["wasm"]["engine_sha256"] = "f" * 64
+        changed["cosmology"]["bundle_sha256"] = "h" * 64
         second = compute_release_id(changed)
 
         self.assertNotEqual(first, second)
@@ -41,6 +42,7 @@ class ReleaseLockTests(unittest.TestCase):
             "source": {"git_commit": "abc123", "build_timestamp": "ignored"},
             "freeze_lock_sha256": "d" * 64,
             "wasm": {"engine_sha256": "e" * 64},
+            "cosmology": {"bundle_sha256": "g" * 64},
             "frontend": {
                 "dist_tree_sha256": "a" * 64,
                 "entry_bundle_sha256": "b" * 64,
@@ -49,6 +51,7 @@ class ReleaseLockTests(unittest.TestCase):
             "parity": {
                 "exe_embed_matches_frontend_export": True,
                 "frontend_wasm_matches_canonical": True,
+                "frontend_cosmology_bundle_matches_canonical": True,
                 "manifests_aligned": True,
             },
         }
@@ -102,6 +105,7 @@ class ReleaseLockTests(unittest.TestCase):
                 "source": {"git_commit": "abc"},
                 "freeze_lock_sha256": "f" * 64,
                 "wasm": {"engine_sha256": "e" * 64},
+                "cosmology": {"bundle_sha256": "g" * 64},
                 "frontend": {
                     "dist_tree_sha256": fpr["dist_tree_sha256"],
                     "entry_bundle_sha256": fpr["entry_bundle_sha256"],
@@ -114,6 +118,7 @@ class ReleaseLockTests(unittest.TestCase):
                 "parity": {
                     "exe_embed_matches_frontend_export": True,
                     "frontend_wasm_matches_canonical": True,
+                    "frontend_cosmology_bundle_matches_canonical": True,
                     "manifests_aligned": True,
                 },
             }

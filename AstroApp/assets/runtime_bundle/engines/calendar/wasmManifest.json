@@ -1,0 +1,18 @@
+{
+  "contract_version": "v1",
+  "wasm_engine_version": "1.0.0",
+  "wasm_engine_sha256": "436328d6c0ac543f2e60ec5338e1ff33ab2cb738718d9ce48e402b06874ba083",
+  "artifact": "assets/wasm/engine.wasm",
+  "entry_export": "engine_query",
+  "golden_lookup_keys": [
+    "{\"op\":\"cosmology.live\",\"params\":{\"t\":427646265.317295}}",
+    "{\"op\":\"cosmology.live\",\"params\":{\"t\":631152000.0}}",
+    "{\"op\":\"cosmology.live\",\"params\":{\"t\":631152000}}",
+    "{\"op\":\"cosmology.live\",\"params\":{}}",
+    "{\"op\":\"cosmology.metadata.fields\",\"params\":{}}",
+    "{\"op\":\"cosmology.state\",\"params\":{\"t\":631152000.0}}",
+    "{\"op\":\"cosmology.state\",\"params\":{\"t\":631152000}}",
+    "{\"op\":\"cosmology.state\",\"params\":{}}",
+    "{\"op\":\"health\",\"params\":{}}"
+  ]
+}

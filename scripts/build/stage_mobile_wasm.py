@@ -7,13 +7,13 @@ import argparse
 import hashlib
 import json
 import re
-import shutil
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from buildlib.dist_layout import ARTIFACT_WASM_ENGINE
+from buildlib.file_copy import safe_copy2
 
 SRC_WASM = ARTIFACT_WASM_ENGINE
 GOLDEN_PATH = ROOT / "wasm" / "golden" / "canonical_outputs.json"
@@ -60,7 +60,7 @@ def stage(*, require_built: bool = True) -> Path:
         return DEST_WASM
 
     DEST_DIR.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(SRC_WASM, DEST_WASM)
+    safe_copy2(SRC_WASM, DEST_WASM, skip_identical=False)
     digest = _sha256(DEST_WASM)
 
     constants = _read_engine_constants()

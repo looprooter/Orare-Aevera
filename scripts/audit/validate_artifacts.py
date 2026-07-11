@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from buildlib.dist_layout import (
+    ARTIFACT_COSMOLOGY_BUNDLE,
     ARTIFACT_DESKTOP,
     ARTIFACT_FRONTEND,
     ARTIFACT_WASM,
@@ -26,6 +27,7 @@ from buildlib.dist_layout import (
     CI_CURRENT,
 )
 from buildlib.hash_utils import sha256_file, sha256_tree
+from buildlib.pyodide_bundle import COSMOLOGY_BUNDLE_FILENAME
 
 from artifact_integrity_snapshot import (
     DEFAULT_SNAPSHOT_PATH,
@@ -38,7 +40,7 @@ from artifact_integrity_snapshot import (
 
 SCHEMA = "orae-artifact-validation/v1"
 DEFAULT_REPORT_PATH = CI_CURRENT / "artifact_validation_report.json"
-ALLOWED_ARTIFACT_DIRS = frozenset({"wasm", "frontend", "desktop", "unified"})
+ALLOWED_ARTIFACT_DIRS = frozenset({"wasm", "pyodide", "frontend", "desktop", "unified"})
 
 
 def _now() -> str:
@@ -112,6 +114,21 @@ def validate_artifacts(
                 f"snapshot={ref['wasm']['sha256']}"
             )
 
+    # --- Pyodide cosmology bundle ---
+    bundle_path = ARTIFACT_COSMOLOGY_BUNDLE
+    checks["pyodide"] = {"path": _rel(bundle_path), "present": bundle_path.is_file()}
+    if not bundle_path.is_file():
+        errors.append(f"missing canonical cosmology bundle: {_rel(bundle_path)}")
+    else:
+        live_bundle_hash = sha256_file(bundle_path)
+        checks["pyodide"]["sha256"] = live_bundle_hash
+        checks["pyodide"]["size"] = bundle_path.stat().st_size
+        if ref and ref.get("pyodide", {}).get("sha256") and live_bundle_hash != ref["pyodide"]["sha256"]:
+            errors.append(
+                f"cosmology bundle SHA256 mismatch vs snapshot: live={live_bundle_hash} "
+                f"snapshot={ref['pyodide']['sha256']}"
+            )
+
     # --- Frontend ---
     frontend_root = ARTIFACT_FRONTEND
     checks["frontend"] = {"path": _rel(frontend_root)}
@@ -157,6 +174,13 @@ def validate_artifacts(
         checks["frontend"]["wasm_asset"] = _rel(wasm_asset)
         if not wasm_asset.is_file():
             errors.append(f"missing frontend WASM asset: {_rel(wasm_asset)}")
+
+        bundle_asset = frontend_root / "artifacts" / "pyodide" / COSMOLOGY_BUNDLE_FILENAME
+        checks["frontend"]["cosmology_bundle_asset"] = _rel(bundle_asset)
+        if not bundle_asset.is_file():
+            errors.append(f"missing frontend cosmology bundle: {_rel(bundle_asset)}")
+        elif bundle_path.is_file() and sha256_file(bundle_asset) != sha256_file(bundle_path):
+            errors.append("frontend cosmology bundle SHA does not match canonical pyodide artifact")
 
         if ref:
             ref_front = ref.get("frontend", {})

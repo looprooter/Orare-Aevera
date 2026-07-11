@@ -12,11 +12,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from buildlib.dist_layout import ARTIFACT_UNIFIED, ARTIFACT_WASM_ENGINE
+from buildlib.dist_layout import ARTIFACT_COSMOLOGY_BUNDLE, ARTIFACT_UNIFIED, ARTIFACT_WASM_ENGINE
 from buildlib.hash_utils import sha256_file
+from buildlib.pyodide_bundle import build_cosmology_bundle
 from buildlib.uaec import (
     AEAVARA_STATE,
     ARTIFACT_PACK,
+    COSMOLOGY_BUNDLE,
     ENGINE_WASM,
     UAEC_MANIFEST,
     WASM_MANIFEST,
@@ -29,8 +31,10 @@ from buildlib.validate_uaec_export import validate_uaec_export
 
 @pytest.fixture
 def uaec_sources_present() -> None:
+    build_cosmology_bundle()
     required = [
         ARTIFACT_WASM_ENGINE,
+        ARTIFACT_COSMOLOGY_BUNDLE,
         ROOT / "AstroApp" / "assets" / WASM_MANIFEST,
         ROOT / "AstroApp" / "assets" / AEAVARA_STATE,
         ROOT / "wasm" / "calendar" / ARTIFACT_PACK,
@@ -43,7 +47,7 @@ def uaec_sources_present() -> None:
 def test_assemble_unified_bundle_creates_manifest(uaec_sources_present: None) -> None:
     unified = assemble_unified_bundle()
     assert unified.is_dir()
-    for name in (ENGINE_WASM, WASM_MANIFEST, AEAVARA_STATE, ARTIFACT_PACK, UAEC_MANIFEST):
+    for name in (ENGINE_WASM, WASM_MANIFEST, AEAVARA_STATE, ARTIFACT_PACK, COSMOLOGY_BUNDLE, UAEC_MANIFEST):
         assert (unified / name).is_file(), name
     manifest = json.loads((unified / UAEC_MANIFEST).read_text(encoding="utf-8"))
     assert manifest["schema"] == "orae-uaec/v1"
@@ -53,6 +57,7 @@ def test_assemble_unified_bundle_creates_manifest(uaec_sources_present: None) ->
         WASM_MANIFEST,
         AEAVARA_STATE,
         ARTIFACT_PACK,
+        COSMOLOGY_BUNDLE,
     }
 
 
@@ -76,4 +81,4 @@ def test_expected_mirror_paths_include_unified() -> None:
     paths = expected_mirror_paths()
     assert "unified" in paths
     assert "expo" in paths
-    assert len(paths["unified"]) == 5
+    assert len(paths["unified"]) == 6

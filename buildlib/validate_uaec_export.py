@@ -9,11 +9,13 @@ from pathlib import Path
 from typing import Any
 
 from buildlib.constants import ROOT
-from buildlib.dist_layout import ARTIFACT_UNIFIED, CI_CURRENT
+from buildlib.dist_layout import ARTIFACT_UNIFIED, ARTIFACT_PYODIDE, CI_CURRENT
 from buildlib.hash_utils import sha256_file
+from buildlib.pyodide_bundle import PyodideBundleError, assert_cosmology_bundle_provenance
 from buildlib.uaec import (
     AEAVARA_STATE,
     ARTIFACT_PACK,
+    COSMOLOGY_BUNDLE,
     ENGINE_WASM,
     REQUIRED_ARTIFACTS,
     UAEC_MANIFEST,
@@ -112,6 +114,11 @@ def validate_uaec_export(*, strict_mirrors: bool = True) -> dict[str, Any]:
                             f"uaec_manifest SHA mismatch for {name}: "
                             f"manifest={locked.get(name)!r} live={sha!r}"
                         )
+        if COSMOLOGY_BUNDLE in canonical_shas:
+            try:
+                assert_cosmology_bundle_provenance(bundle_dir=ARTIFACT_PYODIDE)
+            except PyodideBundleError as exc:
+                errors.append(str(exc))
 
     checks["unified_files"] = {
         name: _rel(unified / name) if (unified / name).is_file() else None
@@ -133,7 +140,9 @@ def validate_uaec_export(*, strict_mirrors: bool = True) -> dict[str, Any]:
                 mirror_report[env] = {"skipped": True}
                 continue
             for path in paths:
-                key = ENGINE_WASM if path.name == ENGINE_WASM else path.name
+                key = path.name
+                if path.name == ENGINE_WASM:
+                    key = ENGINE_WASM
                 expected_sha = canonical_shas.get(key)
                 if not path.is_file():
                     errors.append(f"{env} mirror missing: {_rel(path)}")

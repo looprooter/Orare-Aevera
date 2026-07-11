@@ -16,8 +16,19 @@ from typing import Any
 
 from buildlib.aevara_state import FREEZE_LOCK_PATH, UTC_POLICY_SIGNATURE, load_aevara_state_lock
 from buildlib.constants import ROOT, read_engine_version_constants
-from buildlib.dist_layout import ARTIFACT_DESKTOP, ARTIFACT_FRONTEND, ARTIFACT_UNIFIED, ARTIFACT_WASM_ENGINE
+from buildlib.dist_layout import (
+    ARTIFACT_DESKTOP,
+    ARTIFACT_FRONTEND,
+    ARTIFACT_PYODIDE,
+    ARTIFACT_UNIFIED,
+    ARTIFACT_WASM_ENGINE,
+)
 from buildlib.hash_utils import sha256_bytes, sha256_file
+from buildlib.pyodide_bundle import (
+    COSMOLOGY_BUNDLE_FILENAME,
+    assert_cosmology_bundle_provenance,
+    read_cosmology_bundle_provenance,
+)
 from buildlib.release_provenance import (
     ProvenanceError,
     assert_embed_parity,
@@ -112,6 +123,27 @@ def _collect_wasm_section() -> dict[str, Any]:
     }
 
 
+def _collect_cosmology_section() -> dict[str, Any]:
+    bundle_path = ARTIFACT_UNIFIED / COSMOLOGY_BUNDLE_FILENAME
+    if not bundle_path.is_file():
+        raise ReleaseLockError("UAEC unified bundle missing cosmology_bundle.zip")
+
+    assert_cosmology_bundle_provenance(bundle_dir=ARTIFACT_PYODIDE)
+    provenance = read_cosmology_bundle_provenance(bundle_dir=ARTIFACT_PYODIDE)
+    bundle_sha256 = sha256_file(bundle_path)
+    if provenance.get("bundle_sha256") != bundle_sha256:
+        raise ReleaseLockError(
+            "cosmology bundle SHA mismatch between unified bundle and provenance witness"
+        )
+
+    return {
+        "bundle_sha256": bundle_sha256,
+        "bundle_file": COSMOLOGY_BUNDLE_FILENAME,
+        "provenance_schema": provenance.get("schema"),
+        "module_count": provenance.get("module_count"),
+    }
+
+
 def _collect_frontend_section(*, dist_dir: Path) -> dict[str, Any]:
     fpr = read_fpr(dist_dir=dist_dir)
     return {
@@ -137,6 +169,7 @@ def _compute_parity(
     exe_path: Path,
     ter_file: Path,
     wasm: dict[str, Any],
+    cosmology: dict[str, Any],
 ) -> dict[str, bool]:
     embed_errors = verify_embed_parity(dist_dir=dist_dir, exe_path=exe_path, ter_file=ter_file)
     exe_embed_matches_frontend_export = len(embed_errors) == 0
@@ -158,9 +191,16 @@ def _compute_parity(
         manifest_doc.get("wasm_engine_sha256") == state_doc.get("wasm_sha256") == canonical_wasm
     )
 
+    frontend_bundle = dist_dir / "artifacts" / "pyodide" / COSMOLOGY_BUNDLE_FILENAME
+    frontend_bundle_sha = sha256_file(frontend_bundle) if frontend_bundle.is_file() else None
+    frontend_cosmology_bundle_matches_canonical = (
+        frontend_bundle_sha == cosmology["bundle_sha256"]
+    )
+
     return {
         "exe_embed_matches_frontend_export": exe_embed_matches_frontend_export,
         "frontend_wasm_matches_canonical": frontend_wasm_matches_canonical,
+        "frontend_cosmology_bundle_matches_canonical": frontend_cosmology_bundle_matches_canonical,
         "manifests_aligned": manifests_aligned,
     }
 
@@ -178,6 +218,7 @@ def release_id_payload(record: dict[str, Any]) -> dict[str, Any]:
         "cargo_binary_sha256": record["tauri"]["cargo_binary_sha256"],
         "freeze_lock_sha256": record["freeze_lock_sha256"],
         "engine_sha256": record["wasm"]["engine_sha256"],
+        "cosmology_bundle_sha256": record["cosmology"]["bundle_sha256"],
     }
 
 
@@ -244,9 +285,16 @@ def assemble_release_lock(
 
     transport_manifest = _load_transport_manifest()
     wasm = _collect_wasm_section()
+    cosmology = _collect_cosmology_section()
     frontend = _collect_frontend_section(dist_dir=dist)
     tauri = _collect_tauri_section(exe_path=exe_path, cargo_release_dir=cargo_release)
-    parity = _compute_parity(dist_dir=dist, exe_path=exe_path, ter_file=ter_file, wasm=wasm)
+    parity = _compute_parity(
+        dist_dir=dist,
+        exe_path=exe_path,
+        ter_file=ter_file,
+        wasm=wasm,
+        cosmology=cosmology,
+    )
 
     if not all(parity.values()):
         failed = [name for name, ok in parity.items() if not ok]
@@ -262,6 +310,7 @@ def assemble_release_lock(
         "cosmology_constants_sha256": str(transport_manifest.get("source_sha256") or ""),
         "freeze_lock_sha256": sha256_file(FREEZE_LOCK_PATH),
         "wasm": _strip_internal_fields(wasm),
+        "cosmology": cosmology,
         "frontend": frontend,
         "tauri": tauri,
         "parity": parity,
@@ -277,6 +326,12 @@ def assemble_release_lock(
     frontend_lock = ARTIFACT_FRONTEND / "assets" / RELEASE_LOCK_FILENAME
     frontend_lock.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(out, frontend_lock)
+
+    # Keep embedded desktop frontend in sync with canonical export (validate_artifacts).
+    desktop_frontend_lock = desktop / "frontend" / "dist" / "assets" / RELEASE_LOCK_FILENAME
+    if (desktop / "frontend" / "dist").is_dir():
+        desktop_frontend_lock.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(out, desktop_frontend_lock)
 
     return out
 
@@ -316,6 +371,7 @@ def validate_release_lock_for_launch(
     for flag in (
         "exe_embed_matches_frontend_export",
         "frontend_wasm_matches_canonical",
+        "frontend_cosmology_bundle_matches_canonical",
         "manifests_aligned",
     ):
         if parity.get(flag) is not True:
@@ -371,6 +427,7 @@ def validate_release_lock(
     for flag in (
         "exe_embed_matches_frontend_export",
         "frontend_wasm_matches_canonical",
+        "frontend_cosmology_bundle_matches_canonical",
         "manifests_aligned",
     ):
         if parity.get(flag) is not True:
@@ -387,6 +444,7 @@ def validate_release_lock(
 
     try:
         live_wasm = _collect_wasm_section()
+        live_cosmology = _collect_cosmology_section()
         live_frontend = _collect_frontend_section(dist_dir=dist)
         live_tauri = _collect_tauri_section(exe_path=exe, cargo_release_dir=exe.parent)
     except (ReleaseLockError, ProvenanceError) as exc:
@@ -395,6 +453,7 @@ def validate_release_lock(
 
     for section_name, live in (
         ("wasm", _strip_internal_fields(live_wasm)),
+        ("cosmology", live_cosmology),
         ("frontend", live_frontend),
         ("tauri", live_tauri),
     ):

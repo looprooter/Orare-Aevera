@@ -40,16 +40,30 @@ def build_project(
     if not skip_mobile:
         _run([sys.executable, str(ROOT / "scripts" / "build" / "stage_mobile_wasm.py")])
 
+    from buildlib.pyodide_bundle import build_cosmology_bundle
+
+    build_cosmology_bundle()
+
     from buildlib.uaec import (
         assemble_unified_bundle,
         mirror_unified_to_desktop,
         mirror_unified_to_expo,
-        mirror_unified_to_frontend_assets,
     )
     from buildlib.dist_layout import ARTIFACT_DESKTOP, ARTIFACT_FRONTEND
 
     assemble_unified_bundle()
     mirror_unified_to_expo()
+
+    from buildlib.runtime_bundle import (
+        ShellTarget,
+        assemble_runtime_bundle,
+        stage_all_shell_bundles,
+        stage_shell_runtime_bundle,
+    )
+
+    # OBS-3G2-B: exactly one canonical assemble; shells are copies only.
+    assemble_runtime_bundle(rebuild=True)
+    stage_all_shell_bundles()
 
     if not skip_frontend:
         _run(
@@ -60,11 +74,14 @@ def build_project(
                 "release",
             ]
         )
-        mirror_unified_to_frontend_assets(ARTIFACT_FRONTEND)
+        # UAEC mirror + WEB runtime_bundle stage + FPR already completed inside
+        # build_static_frontend. Do not mutate ARTIFACT_FRONTEND after FPR.
 
     if not skip_tauri:
         _run([sys.executable, str(ROOT / "scripts" / "build" / "build_tauri_release.py")])
         mirror_unified_to_desktop(ARTIFACT_DESKTOP)
+        # Tauri staging rmtree's desktop/ — restore Runtime Bundle mirror only.
+        stage_shell_runtime_bundle(ShellTarget.DESKTOP)
 
         from buildlib.release_lock import assemble_release_lock, assert_release_lock
         from buildlib.release_provenance import fpr_path, ter_path
@@ -95,6 +112,31 @@ def build_project(
         assert_release_lock(lock_path, exe_path=exe, dist_dir=ARTIFACT_FRONTEND)
         print(f"  release.lock -> {lock_path.relative_to(ROOT)}")
 
+    certify_enabled = os.environ.get("ORAE_SKIP_CERTIFY", "").strip() not in {
+        "1",
+        "true",
+        "TRUE",
+        "yes",
+        "YES",
+    }
+    if not certify_enabled:
+        print("Runtime certification skipped (ORAE_SKIP_CERTIFY=1)")
+    else:
+        from buildlib.runtime_bundle import assert_shell_bundle_parity
+
+        print("\n=== Runtime Certification (OBS-3G2-C) ===")
+        try:
+            assert_shell_bundle_parity()
+            print("  shell Runtime Bundle parity: OK")
+        except Exception:
+            print("  restaging shell Runtime Bundles for certification freshness...")
+            stage_all_shell_bundles()
+            assert_shell_bundle_parity()
+            print("  shell Runtime Bundle parity: OK (after restage)")
+
+        _run([sys.executable, str(ROOT / "AstroApp" / "scripts" / "certify_runtime.py")])
+        print("  Runtime Certification PASS")
+
     if not os.environ.get("ORAE_SKIP_ARTIFACT_VERIFY"):
         sys.path.insert(0, str(ROOT / "scripts" / "audit"))
         from artifact_integrity_snapshot import run_artifact_snapshot
@@ -109,11 +151,14 @@ def build_project(
     print("\nProject build complete.")
     print("  dist/artifacts/unified/  (UAEC source of truth)")
     print("  dist/artifacts/wasm/engine.wasm")
+    print("  dist/artifacts/pyodide/cosmology_bundle.zip")
     print("  AstroApp/assets/")
     print("  dist/artifacts/frontend/")
     print("  dist/artifacts/desktop/")
     if not skip_tauri:
         print("  dist/artifacts/desktop/release.lock.json")
+    if certify_enabled:
+        print("  dist/runtime_certification/runtime_certification.json")
     print("\nBUILD_PROJECT_OK")
 
 

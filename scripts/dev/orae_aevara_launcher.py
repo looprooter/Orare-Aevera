@@ -19,7 +19,7 @@ import time
 import urllib.error
 import urllib.request
 import webbrowser
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -69,6 +69,7 @@ class ValidationResult:
     ok: bool
     errors: list[str]
     warnings: list[str]
+    info: list[str] = field(default_factory=list)
 
 
 def _run_checked(cmd: list[str], *, cwd: Path | None = None, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
@@ -257,7 +258,70 @@ def validate_environment(*, for_start: bool = True) -> ValidationResult:
             "Run stop script first if needed."
         )
 
-    return ValidationResult(ok=not errors, errors=errors, warnings=warnings)
+    info: list[str] = []
+
+    if not release_runtime or not _is_sealed_desktop_package():
+        bundle_check = _verify_runtime_bundles()
+        combined = ((bundle_check.stdout or "") + (bundle_check.stderr or "")).strip()
+        if bundle_check.returncode != 0:
+            # Surface canonical verifier output (no launcher-specific wording).
+            if combined:
+                errors.append(combined)
+            else:
+                errors.append("Runtime integrity verification failed.")
+        elif bundle_check.stdout:
+            for line in bundle_check.stdout.splitlines():
+                if line.strip():
+                    info.append(line.strip())
+
+    return ValidationResult(ok=not errors, errors=errors, warnings=warnings, info=info)
+
+
+def _verify_runtime_bundles() -> subprocess.CompletedProcess[str]:
+    """OBS-3G2-B.6.6 — canonical Runtime Bundle certification (same as RuntimeBootstrap)."""
+    astro = PACKAGE_ROOT / "AstroApp"
+    script = astro / "scripts" / "verify_runtime_bundle.ts"
+    if not script.is_file():
+        return subprocess.CompletedProcess(
+            args=[],
+            returncode=1,
+            stdout="",
+            stderr="Runtime integrity verification failed. verifier script missing: "
+            + str(script),
+        )
+    npx = shutil.which("npx")
+    if not npx:
+        return subprocess.CompletedProcess(
+            args=[],
+            returncode=1,
+            stdout="",
+            stderr="Runtime integrity verification failed. npx not found on PATH.",
+        )
+
+    # Bootstrap-relevant roots only (same trees RuntimeBootstrap / packaged shells use).
+    candidates = [
+        PACKAGE_ROOT / "AstroApp" / "assets" / "runtime_bundle",
+        PACKAGE_ROOT / "dist" / "runtime_bundle",
+        PACKAGE_ROOT / "dist" / "artifacts" / "frontend" / "assets" / "runtime_bundle",
+        PACKAGE_ROOT / "dist" / "artifacts" / "desktop" / "assets" / "runtime_bundle",
+    ]
+    roots = [str(p) for p in candidates if (p / "manifest.json").is_file()]
+    if not roots:
+        return subprocess.CompletedProcess(
+            args=[],
+            returncode=1,
+            stdout="",
+            stderr="Runtime integrity verification failed. Runtime Bundle root missing.",
+        )
+
+    return subprocess.run(
+        [npx, "tsx", str(script), "--mode=enforce", *roots],
+        cwd=str(astro),
+        capture_output=True,
+        text=True,
+        check=False,
+        shell=(sys.platform == "win32"),
+    )
 
 
 def _is_runtime_active() -> bool:
@@ -585,6 +649,10 @@ def _print_summary(*, api_ready: bool, frontend_ready: bool) -> None:
 
 def cmd_validate() -> int:
     result = validate_environment(for_start=False)
+    if result.info:
+        for line in result.info:
+            print(line)
+        print()
     if result.warnings:
         for warn in result.warnings:
             print(f"warning: {warn}")

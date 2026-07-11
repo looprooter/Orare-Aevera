@@ -1,0 +1,30 @@
+{
+  "artifacts": {
+    "aevara_state": "required",
+    "artifact_pack": "required",
+    "cosmology_bundle": "required",
+    "engine_wasm": "required",
+    "wasm_manifest": "required"
+  },
+  "environments": {
+    "expo": true,
+    "static": true,
+    "tauri": true,
+    "web": true
+  },
+  "files": {
+    "aevara_state.json": "60f8be071c9ebba26c31dc5e82677481ea9ab2df00d7d56ea26b2a1e6b50a54f",
+    "artifact_pack.json": "aec7d8facfee64a5767faa21b795f8e0918452a83d9642098e3ab639454a7bd9",
+    "cosmology_bundle.zip": "4272290d4d3498a819f447b97c140538212dfe7f3439dab87b7fd04fcc5742ed",
+    "engine.wasm": "436328d6c0ac543f2e60ec5338e1ff33ab2cb738718d9ce48e402b06874ba083",
+    "wasmManifest.json": "54c02f5e6b0e79e344236c18cbf0a69ae0bace38b4e46a1e32eedf828c7a392b"
+  },
+  "integrity": {
+    "cross_env_enforcement": false,
+    "sha_policy": "warn_only"
+  },
+  "mode": "RELAXED",
+  "schema": "orae-uaec/v1",
+  "timestamp": "2026-07-11T01:49:29+00:00",
+  "version": "3.0-crystallized"
+}

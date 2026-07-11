@@ -1,0 +1,94 @@
+{
+  "bundle_id": "88822e0b57a58acfba5d48f8003b45663510647f0e866616c0992f136984ee11",
+  "bundle_version": "1.0",
+  "capabilities": {
+    "calendar": [
+      "calendar.*"
+    ],
+    "cosmology": [
+      "cosmology.*",
+      "state.query"
+    ]
+  },
+  "engines": {
+    "calendar": {
+      "engine_type": "wasm",
+      "file_shas": {
+        "aevara_state.json": "60f8be071c9ebba26c31dc5e82677481ea9ab2df00d7d56ea26b2a1e6b50a54f",
+        "artifact_pack.json": "aec7d8facfee64a5767faa21b795f8e0918452a83d9642098e3ab639454a7bd9",
+        "engine.wasm": "436328d6c0ac543f2e60ec5338e1ff33ab2cb738718d9ce48e402b06874ba083",
+        "wasmManifest.json": "54c02f5e6b0e79e344236c18cbf0a69ae0bace38b4e46a1e32eedf828c7a392b"
+      },
+      "members": [
+        "engine.wasm",
+        "wasmManifest.json",
+        "aevara_state.json",
+        "artifact_pack.json"
+      ],
+      "scientific_embedded": [
+        "artifact_pack.json"
+      ],
+      "versions": {
+        "engine_contract_version": "v1",
+        "wasm_engine_version": "1.0.0"
+      },
+      "witness_refs": {
+        "freeze_lock": "engines/calendar/witnesses/contract.freeze.lock.json",
+        "uaec_manifest": "witnesses/uaec_manifest.json"
+      }
+    },
+    "cosmology": {
+      "engine_type": "pyodide",
+      "interpreter": {
+        "core_files": [
+          "pyodide.js",
+          "pyodide.asm.js",
+          "pyodide.asm.wasm",
+          "python_stdlib.zip",
+          "pyodide-lock.json",
+          "pyodide.wasm"
+        ],
+        "pyodide_version": "0.27.7",
+        "root": "engines/cosmology/pyodide",
+        "witness_ref": "engines/cosmology/pyodide/pyodide_runtime_provenance.json"
+      },
+      "scientific_package": {
+        "name": "cosmology_bundle.zip",
+        "sha256": "4272290d4d3498a819f447b97c140538212dfe7f3439dab87b7fd04fcc5742ed",
+        "witness_ref": "witnesses/.orae-cosmology-bundle-provenance.json"
+      }
+    }
+  },
+  "integrity": {
+    "sha_policy": "enforce",
+    "uaec_member": true
+  },
+  "runtime_version": "1.0",
+  "schema": "orae-runtime-bundle/v1",
+  "scientific_packages": {
+    "calendar": {
+      "embedded_in": "engine.wasm",
+      "version": "calendar_v1-1-1"
+    },
+    "cosmology": {
+      "bundle_sha256": "4272290d4d3498a819f447b97c140538212dfe7f3439dab87b7fd04fcc5742ed",
+      "package": "cosmology_bundle.zip",
+      "version": "3.0.0"
+    }
+  },
+  "substrates": {
+    "pyodide": {
+      "engine": "cosmology"
+    },
+    "wasm": {
+      "engine": "calendar"
+    }
+  },
+  "timestamp": "2026-07-11T01:49:36+00:00",
+  "witnesses": {
+    "cosmology_provenance_schema": "orae-cosmology-bundle-provenance/v1",
+    "pyodide_runtime_schema": "orae-pyodide-runtime/v1",
+    "uaec_schema": "orae-uaec/v1",
+    "uaec_version": "3.0-crystallized"
+  }
+}

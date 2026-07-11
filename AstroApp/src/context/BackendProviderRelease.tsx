@@ -7,6 +7,7 @@ import {
 
 import { RuntimeTruthBanner } from "@/components/diagnostics/RuntimeTruthBanner";
 import { RuntimeTruthProvider, useRuntimeTruth } from "@/context/RuntimeTruthProvider";
+import { RuntimeBootstrapProvider } from "@/runtime/bootstrap/RuntimeBootstrapProvider";
 
 type BackendContextValue = {
   runtimeMode: "release";
@@ -51,8 +52,10 @@ function BackendReleaseInner({ children }: { children: ReactNode }) {
 
 export function BackendProviderRelease({ children }: { children: ReactNode }) {
   return (
-    <RuntimeTruthProvider>
-      <BackendReleaseInner>{children}</BackendReleaseInner>
-    </RuntimeTruthProvider>
+    <RuntimeBootstrapProvider>
+      <RuntimeTruthProvider>
+        <BackendReleaseInner>{children}</BackendReleaseInner>
+      </RuntimeTruthProvider>
+    </RuntimeBootstrapProvider>
   );
 }
