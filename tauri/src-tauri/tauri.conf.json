@@ -22,6 +22,8 @@
         "resizable": true,
         "fullscreen": false,
         "decorations": true,
+        "theme": "Dark",
+        "backgroundColor": "#000000",
         "url": "index.html"
       }
     ],

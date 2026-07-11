@@ -12,6 +12,7 @@ import {
   zodiacLabelForSign,
 } from "@/lib/calendarPresentation";
 import type {
+  AstCalendarDate,
   CalendarDayCell,
   CalendarMonthPanel,
   CalendarRegistrySummary,
@@ -20,8 +21,8 @@ import type {
 type Props = {
   panel: CalendarMonthPanel;
   registry: CalendarRegistrySummary | null;
-  /** Canonical AST day ordinal — highlights today only. */
-  highlightDayOrdinal?: number | null;
+  /** Current AST date from Now — owns the single today highlight. */
+  astNow?: AstCalendarDate | null;
   loading?: boolean;
   onDayPress?: (day: CalendarDayCell) => void;
   onSelectYear?: (calendarSolarYearIndex: number) => void;
@@ -34,7 +35,7 @@ type Props = {
 export function CalendarMonthPanelView({
   panel,
   registry,
-  highlightDayOrdinal = null,
+  astNow = null,
   loading,
   onDayPress,
   onSelectYear,
@@ -134,7 +135,7 @@ export function CalendarMonthPanelView({
                 key={`cell-${week.week_index}-${day.lunar_week_day_index}`}
                 day={day}
                 weekIndex={week.week_index}
-                isToday={isTodayCellByOrdinal(day, highlightDayOrdinal)}
+                isToday={isTodayCellByOrdinal(day, panel, astNow)}
                 isPhaseAnchor={isLunarWeekAnchorPhase(day.lunar_phase_label)}
                 onPress={onDayPress}
               />

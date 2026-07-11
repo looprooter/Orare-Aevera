@@ -42,14 +42,38 @@ export function isLunarWeekAnchorPhase(label: string | null | undefined): boolea
   return LUNAR_WEEK_ANCHOR_PHASE_LABELS.has(display);
 }
 
-/** Highlight today by canonical AST ordinal — no interval scanning. */
+/**
+ * Ownership of the single "current day" highlight.
+ *
+ * `AstCalendarDate.ordinal` is day-of-month (alias of `day`), not a global
+ * identity — comparing it alone highlights the same day number in every month.
+ * Require year + month + day from the already-resolved AST date (Now path).
+ */
 export function isTodayCellByOrdinal(
   day: CalendarDayCell,
-  astOrdinal: number | null | undefined,
+  panel: CalendarMonthPanel,
+  ast: AstCalendarDate | null | undefined,
 ): boolean {
-  if (astOrdinal == null || day.is_padding) return false;
-  const ordinal = day.day_ordinal ?? day.day_index;
-  return ordinal != null && ordinal === astOrdinal;
+  if (ast == null || day.is_padding) return false;
+
+  const dayNum = day.day_ordinal ?? day.day_index;
+  if (dayNum == null || dayNum !== ast.day) return false;
+
+  // Month: viewing panel must be the current AST month; cell must belong to it
+  // (exclude overflow cells from adjacent months that share the same day number).
+  if (ast.panel_index != null) {
+    if (panel.zodiac_window_index !== ast.panel_index) return false;
+    if (day.zodiac_window_index != null && day.zodiac_window_index !== ast.panel_index) {
+      return false;
+    }
+  } else if (panel.header.month_number !== ast.month) {
+    return false;
+  }
+
+  const yearIndex = day.calendar_solar_year_index ?? panel.header.calendar_solar_year_index;
+  if (yearIndex != null && yearIndex !== ast.year) return false;
+
+  return true;
 }
 
 /** UTC civil date from SI-day start (mayan_atomic_s on cell). */

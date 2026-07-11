@@ -3,6 +3,7 @@ import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { BackendProvider } from "@/context/BackendProvider";
+import { OBS_ACCENT_BG, OBS_ACCENT_BORDER } from "@/lib/observatoryTheme";
 
 export default function RootLayout() {
   return (
@@ -18,6 +19,16 @@ export default function RootLayout() {
             },
             tabBarActiveTintColor: "#6cf",
             tabBarInactiveTintColor: "#666666",
+            // View selectors — not menus: no icon/chevron affordance.
+            tabBarIcon: () => null,
+            tabBarIconStyle: { width: 0, height: 0 },
+            // Match existing switch-view blue border language (observatoryTheme).
+            tabBarItemStyle: {
+              borderWidth: 1,
+              borderColor: OBS_ACCENT_BORDER,
+              borderRadius: 8,
+              backgroundColor: OBS_ACCENT_BG,
+            },
             sceneStyle: { backgroundColor: "#000000" },
           }}
         >

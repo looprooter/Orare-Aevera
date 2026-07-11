@@ -173,7 +173,7 @@ export default function CalendarScreen() {
             <CalendarMonthPanelView
               panel={panel}
               registry={registry}
-              highlightDayOrdinal={astNow?.ordinal ?? null}
+              astNow={astNow}
               loading={loading}
               onDayPress={setSelectedDay}
               onSelectYear={onSelectYear}
