@@ -1,0 +1,70 @@
+# OBS-3G2 Phase 4 — Runtime Invariants Suite (CI)
+
+# Architectural regression wall for Runtime 1.0.
+# Not part of normal build_project — release / PR validation only.
+
+name: Runtime Invariants
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "AstroApp/src/runtime/bootstrap/**"
+      - "AstroApp/assets/runtime_bundle/**"
+      - "AstroApp/tests/runtime_invariants/**"
+      - "buildlib/runtime_bundle*.py"
+      - "buildlib/pyodide_runtime.py"
+      - "scripts/build/build_project.py"
+      - "scripts/runtime_invariants.py"
+      - "scripts/certify_pyodide_browser_boot.py"
+      - "AstroApp/scripts/certify_*.ts"
+      - "AstroApp/scripts/certify_*.py"
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - "AstroApp/src/runtime/bootstrap/**"
+      - "AstroApp/assets/runtime_bundle/**"
+      - "AstroApp/tests/runtime_invariants/**"
+      - "buildlib/runtime_bundle*.py"
+      - "buildlib/pyodide_runtime.py"
+      - "scripts/build/build_project.py"
+      - "scripts/runtime_invariants.py"
+
+jobs:
+  runtime-invariants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: AstroApp/package-lock.json
+
+      - name: Install AstroApp dependencies
+        working-directory: AstroApp
+        run: npm ci
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Poetry
+        run: pip install poetry
+
+      - name: Install Python dependencies
+        run: poetry install --no-interaction --no-root
+
+      - name: Run Runtime Invariants
+        env:
+          # Browser cold-boot needs a Chromium channel; CI may skip if unavailable.
+          # Prefer running when Edge/Chrome exist; suite marks SKIP otherwise.
+          ORAE_SKIP_BROWSER_BOOT: "0"
+        run: poetry run python scripts/runtime_invariants.py

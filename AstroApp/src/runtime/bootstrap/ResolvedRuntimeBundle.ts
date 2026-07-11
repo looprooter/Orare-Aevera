@@ -35,9 +35,8 @@ const LAYOUT = {
   },
   pyodide: {
     js: "pyodide.js",
-    wasm: "pyodide.wasm",
-    stdlibDir: "stdlib",
-    wheelsDir: "wheels",
+    wasm: "pyodide.asm.wasm",
+    pythonStdlibZip: "python_stdlib.zip",
     provenance: "pyodide_runtime_provenance.json",
   },
 } as const;
@@ -55,8 +54,7 @@ export type CosmologyEngineHandles = {
   pyodide_index_dir: string;
   pyodide_js: string;
   pyodide_wasm: string;
-  stdlib_dir: string;
-  wheels_dir: string;
+  python_stdlib_zip: string;
   cosmology_bundle: string;
 };
 
@@ -291,8 +289,7 @@ export function validateResolvedRuntimeBundle(bundle: unknown): asserts bundle i
     "pyodide_index_dir",
     "pyodide_js",
     "pyodide_wasm",
-    "stdlib_dir",
-    "wheels_dir",
+    "python_stdlib_zip",
     "cosmology_bundle",
   ] as const) {
     requireString(cosmology, key, "ResolvedRuntimeBundle.engines.cosmology");
@@ -375,8 +372,7 @@ export function buildResolvedRuntimeBundle(input: {
         pyodide_index_dir: pyodideBase,
         pyodide_js: joinBundlePath(pyodideBase, LAYOUT.pyodide.js),
         pyodide_wasm: joinBundlePath(pyodideBase, LAYOUT.pyodide.wasm),
-        stdlib_dir: joinBundlePath(pyodideBase, LAYOUT.pyodide.stdlibDir),
-        wheels_dir: joinBundlePath(pyodideBase, LAYOUT.pyodide.wheelsDir),
+        python_stdlib_zip: joinBundlePath(pyodideBase, LAYOUT.pyodide.pythonStdlibZip),
         cosmology_bundle: joinBundlePath(cosmologyBase, LAYOUT.cosmology.cosmologyBundle),
       },
     },

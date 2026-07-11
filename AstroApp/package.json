@@ -34,6 +34,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
+    "playwright-core": "^1.49.0",
     "tsx": "^4.20.5",
     "typescript": "~6.0.3"
   },
@@ -69,6 +70,8 @@
     "test:runtime-abi": "tsx tests/test_runtime_abi_semantics.ts",
     "verify-runtime-bundle": "tsx scripts/verify_runtime_bundle.ts",
     "certify-runtime": "tsx tests/certify_runtime.ts",
+    "certify-pyodide-browser-boot": "tsx scripts/certify_pyodide_browser_boot.ts",
+    "runtime-invariants": "tsx tests/runtime_invariants/run_all.ts",
     "test:runtime-boundaries": "tsx tests/test_runtime_import_boundaries.ts",
     "test:offline-guard": "tsx tests/test_offline_guard_tauri_assets.ts",
     "android": "expo start --android",

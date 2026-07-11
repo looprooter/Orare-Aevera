@@ -1,10 +1,23 @@
 /**
- * Node Pyodide loader — local node_modules package (OBS-2).
+ * Node Pyodide loader — local node_modules package (OBS-2 / OBS-3G2 Phase 5).
+ *
+ * Certified Runtime Bundle roots must already contain the official indexURL layout.
+ * No repair / copy / alias synthesis at load time.
  */
 
-import { type LoadPyodideOptions } from "../runtimePackage";
+import { type LoadPyodideOptions, normalizePyodideIndexURL } from "../runtimePackage";
 import { assertArtifactDiscoveryAllowed } from "../artifactDiscovery";
 import type { PyodideInterface } from "../types";
+
+const INDEX_REQUIRED = [
+  "pyodide.js",
+  "pyodide.asm.js",
+  "pyodide.asm.wasm",
+  "python_stdlib.zip",
+  "pyodide-lock.json",
+] as const;
+
+const FORBIDDEN = ["pyodide.wasm", "stdlib", "wheels"] as const;
 
 async function loadFromNpmPackageDir(packageDir: string): Promise<PyodideInterface> {
   const path = await import("node:path");
@@ -26,41 +39,44 @@ async function loadFromIndexURL(indexURL: string): Promise<PyodideInterface> {
   return loadPyodide({ indexURL });
 }
 
-async function ensureNodeBundleIndexLayout(indexDir: string): Promise<string> {
+/** Assert staged Runtime Bundle pyodide/ matches the official index — no self-repair. */
+async function assertCanonicalNodeBundleIndex(indexDir: string): Promise<string> {
   const path = await import("node:path");
   const fs = await import("node:fs/promises");
   const resolved = path.resolve(indexDir);
-  const npmRoot = path.join(process.cwd(), "node_modules", "pyodide");
 
-  for (const file of ["pyodide.asm.js", "pyodide-lock.json", "python_stdlib.zip"]) {
-    const dest = path.join(resolved, file);
+  for (const file of INDEX_REQUIRED) {
     try {
-      await fs.access(dest);
+      await fs.access(path.join(resolved, file));
     } catch {
-      await fs.copyFile(path.join(npmRoot, file), dest);
+      throw new Error(
+        `Runtime Bundle Pyodide index incomplete at ${resolved}: missing ${file} ` +
+          `(OBS-3G2 Phase 5 — no Node repair helpers)`,
+      );
     }
   }
 
-  const bundledWasm = path.join(resolved, "pyodide.wasm");
-  const asmWasm = path.join(resolved, "pyodide.asm.wasm");
-  try {
-    await fs.access(bundledWasm);
-    await fs.copyFile(bundledWasm, asmWasm);
-  } catch {
+  for (const name of FORBIDDEN) {
     try {
-      await fs.access(asmWasm);
-    } catch {
-      await fs.copyFile(path.join(npmRoot, "pyodide.asm.wasm"), asmWasm);
+      await fs.access(path.join(resolved, name));
+      throw new Error(
+        `Runtime Bundle contains retired compatibility artifact: ${name} under ${resolved}`,
+      );
+    } catch (error) {
+      if (error instanceof Error && error.message.includes("retired compatibility")) {
+        throw error;
+      }
+      // access failed → absent → good
     }
   }
 
-  return resolved.endsWith(path.sep) ? resolved : `${resolved}${path.sep}`;
+  return normalizePyodideIndexURL(resolved);
 }
 
 /** Acquire a Pyodide interpreter for Node test / CI environments. */
 export async function loadPyodideInstance(options?: LoadPyodideOptions): Promise<PyodideInterface> {
   if (options?.runtimePackage) {
-    const indexURL = await ensureNodeBundleIndexLayout(options.runtimePackage.indexDir);
+    const indexURL = await assertCanonicalNodeBundleIndex(options.runtimePackage.indexDir);
     return loadFromIndexURL(indexURL);
   }
   assertArtifactDiscoveryAllowed(options?.allowArtifactDiscovery);

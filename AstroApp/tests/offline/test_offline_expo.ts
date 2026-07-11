@@ -72,11 +72,18 @@ async function test_expo_bundle_layout(): Promise<void> {
     "engines/cosmology/pyodide/pyodide.asm.wasm",
     "engines/cosmology/pyodide/python_stdlib.zip",
     "engines/cosmology/pyodide/pyodide-lock.json",
-    "engines/cosmology/pyodide/pyodide.wasm",
     "engines/cosmology/pyodide/pyodide_runtime_provenance.json",
   ];
   for (const rel of required) {
     assert(fs.existsSync(path.join(root, rel)), `missing ${rel}`);
+  }
+  const forbidden = [
+    "engines/cosmology/pyodide/pyodide.wasm",
+    "engines/cosmology/pyodide/stdlib",
+    "engines/cosmology/pyodide/wheels",
+  ];
+  for (const rel of forbidden) {
+    assert(!fs.existsSync(path.join(root, rel)), `retired compat present: ${rel}`);
   }
 }
 

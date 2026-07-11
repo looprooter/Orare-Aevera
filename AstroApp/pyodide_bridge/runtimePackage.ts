@@ -1,7 +1,8 @@
 /**
  * OBS-3DC2 — Resolved Pyodide runtime package (distribution handles, not discovery).
  *
- * Conceptually one immutable runtime package: interpreter + stdlib + wheels + cosmology zip.
+ * Conceptually one immutable runtime package: interpreter + stdlib zip + cosmology zip.
+ * OBS-3G2 Phase 5: canonical indexURL layout only (no stdlib/ or wheels/ mirrors).
  */
 
 /** Snake_case bundle handles — mirrors ResolvedRuntimeBundle.engines.cosmology. */
@@ -9,8 +10,7 @@ export type PyodideRuntimePackageHandles = {
   pyodide_index_dir: string;
   pyodide_js: string;
   pyodide_wasm: string;
-  stdlib_dir: string;
-  wheels_dir: string;
+  python_stdlib_zip: string;
   cosmology_bundle: string;
 };
 
@@ -19,8 +19,7 @@ export type PyodideRuntimePackage = {
   indexDir: string;
   js: string;
   wasm: string;
-  stdlibDir: string;
-  wheelsDir: string;
+  pythonStdlibZip: string;
   cosmologyBundle: string;
 };
 
@@ -35,8 +34,7 @@ export function buildPyodideRuntimePackage(handles: PyodideRuntimePackageHandles
     indexDir: handles.pyodide_index_dir,
     js: handles.pyodide_js,
     wasm: handles.pyodide_wasm,
-    stdlibDir: handles.stdlib_dir,
-    wheelsDir: handles.wheels_dir,
+    pythonStdlibZip: handles.python_stdlib_zip,
     cosmologyBundle: handles.cosmology_bundle,
   };
 }

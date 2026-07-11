@@ -38,6 +38,18 @@ from buildlib.pyodide_runtime import (
     assert_pyodide_runtime_provenance,
     stage_pyodide_runtime,
 )
+from buildlib.runtime_bundle_contract import (
+    BUNDLE_MANIFEST_NAME,
+    BUNDLE_WITNESS_NAME,
+    BUNDLE_WITNESS_REL,
+    CALENDAR_ENGINE,
+    COSMOLOGY_ENGINE,
+    pyodide_manifest_core_files,
+)
+from buildlib.runtime_bundle_validator import (
+    RuntimeBundleContractError,
+    validate_runtime_bundle_contract,
+)
 from buildlib.uaec import (
     AEAVARA_STATE,
     ARTIFACT_PACK,
@@ -52,12 +64,6 @@ RUNTIME_BUNDLE_SCHEMA = "orae-runtime-bundle/v1"
 RESOLVED_BUNDLE_SCHEMA = "orae-resolved-runtime-bundle/v1"
 BUNDLE_VERSION = "1.0"
 RUNTIME_VERSION = "1.0"
-BUNDLE_MANIFEST_NAME = "manifest.json"
-BUNDLE_WITNESS_NAME = "bundle_manifest.sha256"
-BUNDLE_WITNESS_REL = f"witnesses/{BUNDLE_WITNESS_NAME}"
-
-CALENDAR_ENGINE = "calendar"
-COSMOLOGY_ENGINE = "cosmology"
 
 
 def _rel(path: Path) -> str:
@@ -147,7 +153,14 @@ class RuntimeBundleBuilder:
         # Pyodide Engine Package (build-time staging)
         stage_pyodide_runtime(self._pyodide_dir())
 
+        # OBS-3G2 Phase 3E order:
+        #   assemble members → generate manifest → contract validate → bind → completeness
         manifest = self.generate_manifest()
+        try:
+            validate_runtime_bundle_contract(self.bundle_root, require_witness=False)
+        except RuntimeBundleContractError as exc:
+            raise RuntimeBundleError(f"Runtime Contract Validation FAIL: {exc}") from exc
+        print("  Runtime Contract Validation PASS (pre-bind)")
         self.bind_witnesses()
         self.verify_completeness()
         print(f"Runtime bundle -> {_rel(self.bundle_root)}")
@@ -207,14 +220,7 @@ class RuntimeBundleBuilder:
                         "witness_ref": (
                             f"engines/{COSMOLOGY_ENGINE}/pyodide/{PYODIDE_PROVENANCE_FILENAME}"
                         ),
-                        "core_files": [
-                            "pyodide.js",
-                            "pyodide.asm.js",
-                            "pyodide.asm.wasm",
-                            "python_stdlib.zip",
-                            "pyodide-lock.json",
-                            "pyodide.wasm",
-                        ],
+                        "core_files": pyodide_manifest_core_files(),
                     },
                     "scientific_package": {
                         "name": COSMOLOGY_BUNDLE_FILENAME,
@@ -267,10 +273,19 @@ class RuntimeBundleBuilder:
         OBS-3G2-B: release.lock.json is product-layer identity (desktop/frontend assets).
         It is intentionally NOT copied into the Runtime Bundle after bind — post-bind
         tree mutation broke bundle identity (OBS-3G2-A.5/A.6).
+
+        OBS-3G2 Phase 3C: contract validation must pass before binding.
         """
         manifest_path = self.bundle_root / BUNDLE_MANIFEST_NAME
         if not manifest_path.is_file():
             raise RuntimeBundleError("manifest missing — call generate_manifest() first")
+
+        try:
+            validate_runtime_bundle_contract(self.bundle_root, require_witness=False)
+        except RuntimeBundleContractError as exc:
+            raise RuntimeBundleError(
+                f"Runtime Contract Validation FAIL (refusing bind): {exc}"
+            ) from exc
 
         digest_input: list[tuple[str, bytes]] = []
         digest_input.append((BUNDLE_MANIFEST_NAME, manifest_path.read_bytes()))
@@ -306,32 +321,11 @@ class RuntimeBundleBuilder:
         return files
 
     def verify_completeness(self) -> None:
-        """Enforce S17, S19 - every executable member present with witness."""
-        required = [
-            self.bundle_root / BUNDLE_MANIFEST_NAME,
-            self._calendar_dir() / ENGINE_WASM,
-            self._calendar_dir() / WASM_MANIFEST,
-            self._calendar_dir() / AEAVARA_STATE,
-            self._calendar_dir() / ARTIFACT_PACK,
-            self._cosmology_dir() / COSMOLOGY_BUNDLE_FILENAME,
-            self._pyodide_dir() / "pyodide.js",
-            self._pyodide_dir() / "pyodide.asm.js",
-            self._pyodide_dir() / "pyodide.asm.wasm",
-            self._pyodide_dir() / "python_stdlib.zip",
-            self._pyodide_dir() / "pyodide-lock.json",
-            self._pyodide_dir() / "pyodide.wasm",
-            self._pyodide_dir() / PYODIDE_PROVENANCE_FILENAME,
-            self._witnesses_dir() / UAEC_MANIFEST,
-            self._witnesses_dir() / BUNDLE_WITNESS_NAME,
-        ]
-        missing = [p for p in required if not p.is_file()]
-        if missing:
-            rel = [_rel(p) for p in missing]
-            raise RuntimeBundleError(f"incomplete runtime bundle — missing: {rel}")
-
-        stdlib_dir = self._pyodide_dir() / "stdlib"
-        if not stdlib_dir.is_dir() or not any(stdlib_dir.iterdir()):
-            raise RuntimeBundleError("incomplete runtime bundle — pyodide stdlib missing")
+        """Enforce S17, S19 via canonical Runtime Bundle Contract (post-bind)."""
+        try:
+            validate_runtime_bundle_contract(self.bundle_root, require_witness=True)
+        except RuntimeBundleContractError as exc:
+            raise RuntimeBundleError(str(exc)) from exc
 
         assert_cosmology_bundle_provenance()
         assert_pyodide_runtime_provenance(self._pyodide_dir())
@@ -403,9 +397,8 @@ class RuntimeBundleBuilder:
                 COSMOLOGY_ENGINE: {
                     "pyodide_index_dir": str(pyodide.resolve()),
                     "pyodide_js": str((pyodide / "pyodide.js").resolve()),
-                    "pyodide_wasm": str((pyodide / "pyodide.wasm").resolve()),
-                    "stdlib_dir": str((pyodide / "stdlib").resolve()),
-                    "wheels_dir": str((pyodide / "wheels").resolve()),
+                    "pyodide_wasm": str((pyodide / "pyodide.asm.wasm").resolve()),
+                    "python_stdlib_zip": str((pyodide / "python_stdlib.zip").resolve()),
                     "cosmology_bundle": str((cosmology / COSMOLOGY_BUNDLE_FILENAME).resolve()),
                 },
             },

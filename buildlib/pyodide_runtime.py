@@ -1,32 +1,31 @@
-"""Pyodide interpreter staging + provenance (OBS-3C / OBS-3G2 Phase 2)."""
+"""Pyodide interpreter staging + provenance (OBS-3C / OBS-3G2 Phase 5)."""
 
 from __future__ import annotations
 
 import json
 import shutil
 import urllib.request
-import zipfile
 from pathlib import Path
 from typing import Any
 
 from buildlib.constants import ROOT
 from buildlib.hash_utils import sha256_file
+from buildlib.runtime_bundle_contract import (
+    PYODIDE_FORBIDDEN_DIRS,
+    PYODIDE_FORBIDDEN_FILES,
+    PYODIDE_INDEX_REQUIRED,
+    PYODIDE_PROVENANCE_FILENAME,
+)
 
 PYODIDE_VERSION = "0.27.7"
 PYODIDE_INDEX_URL = f"https://cdn.jsdelivr.net/pyodide/v{PYODIDE_VERSION}/full/"
 PYODIDE_NPM_ROOT = ROOT / "AstroApp" / "node_modules" / "pyodide"
 
 PROVENANCE_SCHEMA = "orae-pyodide-runtime/v1"
-PROVENANCE_FILENAME = "pyodide_runtime_provenance.json"
+PROVENANCE_FILENAME = PYODIDE_PROVENANCE_FILENAME
 
-# Official browser indexURL contract expected by upstream pyodide.js (do not rename).
-INDEX_CORE_FILES = (
-    "pyodide.js",
-    "pyodide.asm.js",
-    "pyodide.asm.wasm",
-    "python_stdlib.zip",
-    "pyodide-lock.json",
-)
+# Re-export — single source of truth is runtime_bundle_contract.
+INDEX_CORE_FILES = PYODIDE_INDEX_REQUIRED
 
 
 class PyodideRuntimeError(RuntimeError):
@@ -82,38 +81,6 @@ def _stage_index_from_cdn(dest_root: Path) -> list[dict[str, str]]:
     return records
 
 
-def _stage_compat_aliases(dest_root: Path) -> list[dict[str, str]]:
-    """
-    Temporary compatibility members still referenced by ResolvedRuntimeBundle /
-    completeness checks. Byte-identical to official index members where applicable.
-    """
-    records: list[dict[str, str]] = []
-
-    asm_wasm = dest_root / "pyodide.asm.wasm"
-    compat_wasm = dest_root / "pyodide.wasm"
-    shutil.copy2(asm_wasm, compat_wasm)
-    records.append(_record(dest_root, "pyodide.wasm"))
-
-    wheels_dir = dest_root / "wheels"
-    wheels_dir.mkdir(parents=True, exist_ok=True)
-    wheels_lock = wheels_dir / "pyodide-lock.json"
-    shutil.copy2(dest_root / "pyodide-lock.json", wheels_lock)
-    records.append(_record(dest_root, "wheels/pyodide-lock.json"))
-
-    stdlib_dir = dest_root / "stdlib"
-    if stdlib_dir.exists():
-        shutil.rmtree(stdlib_dir)
-    stdlib_dir.mkdir(parents=True)
-    with zipfile.ZipFile(dest_root / "python_stdlib.zip", "r") as zf:
-        zf.extractall(stdlib_dir)
-    for path in sorted(stdlib_dir.rglob("*")):
-        if path.is_file():
-            rel = path.relative_to(dest_root).as_posix()
-            records.append({"name": rel, "sha256": sha256_file(path)})
-
-    return records
-
-
 def stage_pyodide_runtime(
     dest_root: Path,
     *,
@@ -122,8 +89,8 @@ def stage_pyodide_runtime(
     """
     Stage pinned Pyodide runtime into dest_root and emit provenance witness.
 
-    OBS-3G2 Phase 2: official browser indexURL layout is required so packaged
-    loadPyodide({ indexURL }) boots without Node repair shims.
+    OBS-3G2 Phase 5: official browser indexURL layout only — no compatibility
+    aliases, no extracted stdlib/, no wheels/ lock mirror.
 
     Build-time only — certified shells consume staged files, not CDN.
     """
@@ -143,8 +110,6 @@ def stage_pyodide_runtime(
         else:
             raise
 
-    file_records.extend(_stage_compat_aliases(dest_root))
-
     record = {
         "schema": PROVENANCE_SCHEMA,
         "version": PYODIDE_VERSION,
@@ -154,6 +119,12 @@ def stage_pyodide_runtime(
     provenance_path = dest_root / PROVENANCE_FILENAME
     provenance_path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     assert_pyodide_tree_matches_provenance(dest_root, record)
+    for name in PYODIDE_FORBIDDEN_FILES:
+        if (dest_root / name).exists():
+            raise PyodideRuntimeError(f"retired compatibility artifact staged: {name}")
+    for name in PYODIDE_FORBIDDEN_DIRS:
+        if (dest_root / name).exists():
+            raise PyodideRuntimeError(f"retired compatibility directory staged: {name}")
     return record
 
 
@@ -207,9 +178,14 @@ def assert_pyodide_runtime_provenance(pyodide_root: Path) -> dict[str, Any]:
             raise PyodideRuntimeError(
                 f"pyodide SHA mismatch for {name}: provenance={expected} live={live}"
             )
-    # Official index contract must always be present.
     for name in INDEX_CORE_FILES:
         if not (pyodide_root / name).is_file():
             raise PyodideRuntimeError(f"pyodide index contract missing: {name}")
+    for name in PYODIDE_FORBIDDEN_FILES:
+        if (pyodide_root / name).exists():
+            raise PyodideRuntimeError(f"retired compatibility artifact present: {name}")
+    for name in PYODIDE_FORBIDDEN_DIRS:
+        if (pyodide_root / name).exists():
+            raise PyodideRuntimeError(f"retired compatibility directory present: {name}")
     assert_pyodide_tree_matches_provenance(pyodide_root, record)
     return record

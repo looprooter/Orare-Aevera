@@ -33,11 +33,13 @@ async function test_bundle_paths_exist(): Promise<void> {
   const cosmology = bundle.engines.cosmology;
 
   assert(fs.existsSync(cosmology.pyodide_js), "pyodide.js");
-  assert(fs.existsSync(cosmology.pyodide_wasm), "pyodide.wasm");
-  assert(fs.existsSync(cosmology.stdlib_dir), "stdlib_dir");
-  assert(fs.existsSync(cosmology.wheels_dir), "wheels_dir");
+  assert(fs.existsSync(cosmology.pyodide_wasm), "pyodide.asm.wasm");
+  assert(fs.existsSync(cosmology.python_stdlib_zip), "python_stdlib.zip");
   assert(fs.existsSync(cosmology.cosmology_bundle), "cosmology_bundle.zip");
   assert(fs.existsSync(cosmology.pyodide_index_dir), "pyodide_index_dir");
+  assert(cosmology.pyodide_wasm.endsWith("pyodide.asm.wasm"), "wasm handle is canonical asm");
+  assert(!("stdlib_dir" in cosmology), "stdlib_dir handle retired");
+  assert(!("wheels_dir" in cosmology), "wheels_dir handle retired");
 }
 
 async function test_bundle_priority_skips_discovery(): Promise<void> {

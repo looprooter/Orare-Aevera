@@ -53,7 +53,9 @@ def test_bundle_completeness(uaec_ready: None, tmp_path: Path) -> None:
     assert (builder._pyodide_dir() / "pyodide.asm.wasm").is_file()
     assert (builder._pyodide_dir() / "python_stdlib.zip").is_file()
     assert (builder._pyodide_dir() / "pyodide-lock.json").is_file()
-    assert (builder._pyodide_dir() / "pyodide.wasm").is_file()
+    assert not (builder._pyodide_dir() / "pyodide.wasm").exists()
+    assert not (builder._pyodide_dir() / "stdlib").exists()
+    assert not (builder._pyodide_dir() / "wheels").exists()
     assert (builder._cosmology_dir() / "cosmology_bundle.zip").is_file()
     assert (builder._witnesses_dir() / "bundle_manifest.sha256").is_file()
 
@@ -135,7 +137,7 @@ def test_completeness_fails_without_pyodide(uaec_ready: None, tmp_path: Path) ->
     builder = RuntimeBundleBuilder(bundle_root=tmp_path / "runtime_bundle")
     builder.assemble_bundle()
     (builder._pyodide_dir() / "pyodide.js").unlink()
-    with pytest.raises(RuntimeBundleError, match="incomplete"):
+    with pytest.raises(RuntimeBundleError, match="pyodide.js"):
         builder.verify_completeness()
 
 

@@ -1,0 +1,97 @@
+{
+  "schema": "orae-runtime-release-certificate/v1",
+  "certificate_kind": "runtime_release_certificate",
+  "runtime_version": "1.0",
+  "runtime_architecture_version": "1.0",
+  "runtime_authority": "Runtime 1.0 Certified (R-5F)",
+  "certification_level": "Runtime 1.0 Release",
+  "certification_status": "PASS",
+  "release_date": "2026-07-11",
+  "runtime_certification_timestamp": "2026-07-11T15:12:06.422Z",
+  "certificate_issued": "2026-07-11",
+  "repository": "OraeAevara",
+  "repository_path": "C:/Users/Omar/Code/OraeAevara",
+  "runtime_generation": "OBS-3G2",
+  "certification_pipeline_version": "orae-runtime-certification-pipeline/v1",
+  "runtime_policy": "certified",
+  "verification_mode": "enforce",
+  "sha_policy": "enforce",
+  "bundle": {
+    "schema": "orae-runtime-bundle/v1",
+    "bundle_version": "1.0",
+    "bundle_id": "33450a6cfdf6465bb30c9b67b575231a771c7ec27359511d1e959f6556a15452",
+    "witness_digest": "d57924aac8028b74de823532fb9ffaf084a26ba6407e48b91a18843ab5490289",
+    "witness_path": "witnesses/bundle_manifest.sha256",
+    "canonical_root": "dist/runtime_bundle",
+    "staged_roots": [
+      "AstroApp/assets/runtime_bundle",
+      "dist/artifacts/frontend/assets/runtime_bundle",
+      "dist/artifacts/desktop/assets/runtime_bundle"
+    ]
+  },
+  "identity_hashes": {
+    "calendar_engine_wasm_sha256": "436328d6c0ac543f2e60ec5338e1ff33ab2cb738718d9ce48e402b06874ba083",
+    "cosmology_package_sha256": "2911419332eae8d782054ae9b641ff4772a82e8f36b00705123795b90d580c45",
+    "pyodide_version": "0.27.7"
+  },
+  "gates": {
+    "runtime_contract": "PASS",
+    "runtime_certification": "PASS",
+    "browser_boot": "PASS",
+    "browser_boot_signal": "PYODIDE_BROWSER_BOOT_OK",
+    "launcher_parity": "PASS",
+    "runtime_invariants": "PASS",
+    "runtime_invariants_count": "31/31",
+    "architecture_freeze": "ACTIVE",
+    "bundle_transport_equivalence": "PASS"
+  },
+  "architecture_freeze": {
+    "status": "FROZEN",
+    "declaration": "Runtime 1.0 Architecture Frozen",
+    "document": "docs/runtime/RUNTIME_1_0_FREEZE.md",
+    "architecture_document": "docs/runtime/RUNTIME_1_0_ARCHITECTURE.md",
+    "governance_document": "docs/runtime/RUNTIME_1_0_VERSIONING_AND_GOVERNANCE.md",
+    "freeze_phase": "OBS-3G2 Phase 6"
+  },
+  "capabilities_certified": [
+    "Runtime Bundle",
+    "BundleTransport",
+    "RuntimeBootstrap",
+    "Runtime Contract",
+    "Runtime Certification",
+    "Browser Boot",
+    "Launcher Validation",
+    "Runtime Invariants"
+  ],
+  "validation_history": {
+    "OBS-3G2 Phase 2": "Pyodide official indexURL layout — bootable packaged Runtime",
+    "OBS-3G2 Phase 3": "Runtime Contract + browser cold-boot as certification gates",
+    "OBS-3G2 Phase 4": "Permanent Runtime Invariants architectural regression wall",
+    "OBS-3G2 Phase 5": "Compatibility retirement — single canonical layout",
+    "OBS-3G2 Phase 6": "Architecture lock — Runtime 1.0 frozen",
+    "OBS-3G2 Phase 7": "Runtime Release Certificate — historical birth record"
+  },
+  "scientific_compatibility": {
+    "runtime_contains_scientific_computation": false,
+    "statement": "Runtime 1.0 contains no scientific computation. Scientific correctness is provided by the frozen COSMOLOGY layer (and Calendar scientific packages under their own certification). Runtime guarantees deterministic execution substrate, Bundle identity, transport-independent verification, certification, and loading of scientific assets.",
+    "cosmology_layer": "scientifically frozen / certified (separate authority)",
+    "calendar_packages": "embedded under Calendar engine contract; not redefined by Runtime"
+  },
+  "verification_hints": {
+    "claim_runtime_1_0": [
+      "manifest.runtime_version == \"1.0\"",
+      "manifest.schema == \"orae-runtime-bundle/v1\"",
+      "witnesses/bundle_manifest.sha256 equals live computeBundleManifestWitnessDigest",
+      "manifest.bundle_id matches certified tree identity for this release instance",
+      "Pyodide index contains only official members; forbidden compat artifacts absent",
+      "certifyRuntimeBundleRoot status PASS under policy certified / enforce",
+      "browser cold-boot emits PYODIDE_BROWSER_BOOT_OK",
+      "Runtime Invariants PASS"
+    ],
+    "architecture_documents": [
+      "docs/runtime/RUNTIME_1_0_FREEZE.md",
+      "docs/runtime/RUNTIME_1_0_ARCHITECTURE.md",
+      "docs/runtime/RUNTIME_1_0_VERSIONING_AND_GOVERNANCE.md"
+    ]
+  }
+}

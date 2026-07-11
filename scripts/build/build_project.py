@@ -137,6 +137,9 @@ def build_project(
         _run([sys.executable, str(ROOT / "AstroApp" / "scripts" / "certify_runtime.py")])
         print("  Runtime Certification PASS")
 
+        # OBS-3G2 Phase 3B — browser cold-boot after identity certification.
+        _run([sys.executable, str(ROOT / "scripts" / "certify_pyodide_browser_boot.py")])
+
     if not os.environ.get("ORAE_SKIP_ARTIFACT_VERIFY"):
         sys.path.insert(0, str(ROOT / "scripts" / "audit"))
         from artifact_integrity_snapshot import run_artifact_snapshot
