@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -37,36 +37,54 @@ export default function ObservatoryScreen() {
     FieldMetadata
   > | null>(null);
   const fieldMetadataApi = useFieldMetadata(fieldMetadataRegistry);
+  const metadataLoadedRef = useRef(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(async (isRefresh = false) => {
-    if (!isRefresh) setLoading(true);
-    if (!isRefresh) setError(null);
+  /**
+   * Field info icons require cosmology.metadata.fields.
+   * Do not permanently empty the registry on first failure — Pyodide/Runtime
+   * may still be warming while cosmology.live later succeeds.
+   */
+  const ensureFieldMetadata = useCallback(async () => {
+    if (metadataLoadedRef.current) return;
     try {
-      const data = await getCosmologyLive();
-      const observatory = guardEnginePresentation(data.view_model.observatory, null);
-      if (!observatory) {
-        throw new Error("Engine state unavailable");
+      const res = await fetchFieldMetadataRegistry();
+      const fields = res?.fields;
+      if (fields && typeof fields === "object" && Object.keys(fields).length > 0) {
+        setFieldMetadataRegistry(fields);
+        metadataLoadedRef.current = true;
       }
-      setPlatforms(observatory);
-      setError(null);
-    } catch (e) {
-      if (!isRefresh) setPlatforms(null);
-      if (isUnresolvedContractError(e)) {
-        logUnresolvedDetails(e.details);
-      }
-      setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setLoading(false);
+    } catch {
+      // Retry on the next live refresh cycle.
     }
   }, []);
 
-  useEffect(() => {
-    fetchFieldMetadataRegistry()
-      .then((res) => setFieldMetadataRegistry(res.fields))
-      .catch(() => setFieldMetadataRegistry({}));
-  }, []);
+  const load = useCallback(
+    async (isRefresh = false) => {
+      if (!isRefresh) setLoading(true);
+      if (!isRefresh) setError(null);
+      try {
+        const data = await getCosmologyLive();
+        const observatory = guardEnginePresentation(data.view_model.observatory, null);
+        if (!observatory) {
+          throw new Error("Engine state unavailable");
+        }
+        setPlatforms(observatory);
+        setError(null);
+        await ensureFieldMetadata();
+      } catch (e) {
+        if (!isRefresh) setPlatforms(null);
+        if (isUnresolvedContractError(e)) {
+          logUnresolvedDetails(e.details);
+        }
+        setError(e instanceof Error ? e.message : String(e));
+      } finally {
+        setLoading(false);
+      }
+    },
+    [ensureFieldMetadata],
+  );
 
   useEffect(() => {
     load(false);

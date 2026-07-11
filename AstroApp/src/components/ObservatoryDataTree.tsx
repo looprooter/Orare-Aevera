@@ -3,12 +3,12 @@ import { StyleSheet, Text, View } from "react-native";
 import { FieldTooltip } from "@/components/metadata/FieldTooltip";
 import { MetadataCollapsible } from "@/components/metadata/MetadataCollapsible";
 import { getAstronomyGroupDisplayName } from "@/lib/astronomyDisplayNames";
-import { buildFieldTooltip } from "@/lib/fieldMetadata";
 import {
   formatObservatoryValue,
   formatObservatoryValueWithUnit,
 } from "@/lib/observatoryFormat";
 import { OBS_ACCENT, OBS_LABEL, OBS_TYPO, OBS_VALUE } from "@/lib/observatoryTheme";
+import { resolveAevaraTooltip } from "@/lib/presentation/aevaraPresentationContract";
 import type { FieldMetadata } from "@/types/fieldMetadata";
 
 function isPlainObject(v: unknown): v is Record<string, unknown> {
@@ -94,7 +94,7 @@ export function ObservatoryDataTree({
               <FieldTooltip
                 fieldId={k}
                 value={v}
-                tooltip={buildFieldTooltip(k, fieldMetadata?.[k])}
+                tooltip={resolveAevaraTooltip(k, fieldMetadata)}
               >
                 <View style={styles.row}>
                   <Text style={styles.key}>{k}:</Text>
