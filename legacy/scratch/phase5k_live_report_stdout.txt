@@ -1,0 +1,31 @@
+﻿{
+  "audit": "phase5k_live_runtime_identity",
+  "timestamp_utc": "2026-07-06T18:04:14.506553+00:00",
+  "process": {
+    "Id": 12892,
+    "ProcessName": "OraeAevara",
+    "Path": "C:\\Users\\Omar\\Code\\OraeAevara\\dist\\desktop-tauri\\tauri\\OraeAevara.exe",
+    "StartTime": "/Date(1783360980140)/"
+  },
+  "executable": {
+    "path": "C:\\Users\\Omar\\Code\\OraeAevara\\dist\\desktop-tauri\\tauri\\OraeAevara.exe",
+    "sha256": "899671bbf2f9f21c7dac680b3d8a93ed13b9875647eb4173d8a9ac3710ba6336",
+    "size": 4334592,
+    "mtime": "2026-07-04T14:53:23.644273"
+  },
+  "tauri_frontendDist_config": "../../dist/artifacts/frontend",
+  "cdp_ws_url": "ws://127.0.0.1:9222/devtools/page/9CBF28EC7DA279EA2FC60BEC29A5EDD5",
+  "live_webview": {},
+  "bundle_file_match": {
+    "path": null,
+    "sha256": null,
+    "size": null,
+    "mtime": null,
+    "markers": {}
+  },
+  "cosmology_reference": {
+    "utc_iso": "2026-07-06T18:04:14.506553+00:00",
+    "utc_ms": 1783361054506.553,
+    "t_cosmology": 427272757.506553
+  }
+}

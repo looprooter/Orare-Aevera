@@ -1,0 +1,22 @@
+{
+  "live_t": 428028921.736,
+  "live_utc_ms": 1783361218736,
+  "live_utc": "2026-07-06T18:06:58.736000+00:00",
+  "python_ast": {
+    "day": 25,
+    "month": 4,
+    "year": 14
+  },
+  "python_panel_index": 162,
+  "live_ast": {
+    "day": 25,
+    "month": 4,
+    "year": 14,
+    "ordinal": 25,
+    "panel_index": 162
+  },
+  "ast_match": true,
+  "panel_match": true,
+  "cosmology_t": 427272921.736,
+  "delta_t": 756000.0
+}
