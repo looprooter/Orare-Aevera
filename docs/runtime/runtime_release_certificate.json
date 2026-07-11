@@ -22,12 +22,26 @@
     "bundle_id": "33450a6cfdf6465bb30c9b67b575231a771c7ec27359511d1e959f6556a15452",
     "witness_digest": "d57924aac8028b74de823532fb9ffaf084a26ba6407e48b91a18843ab5490289",
     "witness_path": "witnesses/bundle_manifest.sha256",
+    "identity_kind": "first_certified_instance",
+    "identity_note": "Bundle ID and witness digest identify the first certified Runtime 1.0 instance at Phase 7 issuance. Later Runtime 1.0 architecture rebuilds may have different instance digests.",
     "canonical_root": "dist/runtime_bundle",
     "staged_roots": [
       "AstroApp/assets/runtime_bundle",
       "dist/artifacts/frontend/assets/runtime_bundle",
       "dist/artifacts/desktop/assets/runtime_bundle"
     ]
+  },
+  "architecture_vs_instance": {
+    "architecture_identity": {
+      "runtime_version": "1.0",
+      "runtime_architecture_version": "1.0",
+      "freeze_status": "FROZEN"
+    },
+    "instance_identity": {
+      "varies_with_rebuild": true,
+      "fields": ["bundle_id", "witness_digest", "package_byte_hashes"],
+      "matching_certificate_digests_not_required_for_architecture_affiliation": true
+    }
   },
   "identity_hashes": {
     "calendar_engine_wasm_sha256": "436328d6c0ac543f2e60ec5338e1ff33ab2cb738718d9ce48e402b06874ba083",
@@ -81,12 +95,12 @@
     "claim_runtime_1_0": [
       "manifest.runtime_version == \"1.0\"",
       "manifest.schema == \"orae-runtime-bundle/v1\"",
-      "witnesses/bundle_manifest.sha256 equals live computeBundleManifestWitnessDigest",
-      "manifest.bundle_id matches certified tree identity for this release instance",
+      "live witness digest equals that tree's witnesses/bundle_manifest.sha256",
       "Pyodide index contains only official members; forbidden compat artifacts absent",
       "certifyRuntimeBundleRoot status PASS under policy certified / enforce",
       "browser cold-boot emits PYODIDE_BROWSER_BOOT_OK",
-      "Runtime Invariants PASS"
+      "Runtime Invariants PASS",
+      "matching this certificate's Bundle ID / witness is NOT required for architecture affiliation"
     ],
     "architecture_documents": [
       "docs/runtime/RUNTIME_1_0_FREEZE.md",

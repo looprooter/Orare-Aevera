@@ -1,7 +1,8 @@
 # Runtime Evolution Policy
 
 **Runtime 1.0** · Governance  
-**Status:** Canonical  
+**Status:** Tier 1 — Kernel evolution notes (R-series)  
+**Scope:** Kernel layer. Bundle / transport / witness / boot changes remain governed by [RUNTIME_1_0_VERSIONING_AND_GOVERNANCE.md](./RUNTIME_1_0_VERSIONING_AND_GOVERNANCE.md) and require Runtime 2.0 when architectural.  
 **Certification date:** 2026-07-08  
 **Authority:** [RUNTIME_1_0_CERTIFICATION.md](./RUNTIME_1_0_CERTIFICATION.md)
 

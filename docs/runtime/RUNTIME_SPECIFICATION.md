@@ -1,13 +1,17 @@
-# Runtime 1.0 Specification
+# Kernel Runtime Specification (R-series)
 
-**Status:** Canonical · **Runtime 1.0 Certified** (R-5E)  
-**Version:** Runtime 1.0  
+**Status:** Tier 1 — Kernel Runtime (R-5E)  
+**Version:** Runtime 1.0 (kernel layer)  
 **Date:** 2026-07-08  
-**Authority:** [RUNTIME_1_0_CERTIFICATION.md](./RUNTIME_1_0_CERTIFICATION.md)
+**Authority (kernel certification):** [RUNTIME_1_0_CERTIFICATION.md](./RUNTIME_1_0_CERTIFICATION.md)
 
-> **Canonical document.** This is the authoritative Runtime reference. Migration-phase documents in `docs/development/RUNTIME_*.md` are historical records only.
+> **Kernel Runtime specification (R-series).**  
+> This document describes kernel-level Runtime concepts (ABI, backends, observation ownership).  
+> It is **not** the Runtime Bundle architecture authority.  
+>  
+> **Runtime 1.0 Bundle law:** [README.md](./README.md) · [RUNTIME_1_0_ARCHITECTURE.md](./RUNTIME_1_0_ARCHITECTURE.md)
 
-This document defines **what Runtime is** — not how it was migrated. For constitutional principles, see [RUNTIME_CONSTITUTION.md](./RUNTIME_CONSTITUTION.md). For design rationale, see [RUNTIME_PHILOSOPHY.md](./RUNTIME_PHILOSOPHY.md). For terminology, see [RUNTIME_GLOSSARY.md](./RUNTIME_GLOSSARY.md).
+This document defines **kernel Runtime behavior** — not Bundle layout, witness algorithm, or browser boot. For Bundle architecture see Tier 0. For constitutional principles, see [RUNTIME_CONSTITUTION.md](./RUNTIME_CONSTITUTION.md).
 
 ---
 
@@ -199,7 +203,7 @@ flowchart TB
   KERNEL[RuntimeKernel]
   TRUTH[collectRuntimeTruth]
   PROJ[project* helpers]
-  PROV[Providers / attestation / UAEC]
+  PROV[Providers / attestation / UAEC health projection]
   UI[UI]
 
   KERNEL -->|status + health| TRUTH
@@ -222,7 +226,7 @@ Pure functions translate truth into domain vocabulary:
 | `projectOracleExecuting` | Oracle readiness boolean |
 | `projectCapabilities` | Capability map |
 | `projectRuntimeAttestation` | L0–L3 attestation record |
-| `projectUaecHealth` | UAEC `HealthResponse` shape |
+| `projectUaecHealth` | Projection into UAEC-shaped `HealthResponse` (legacy UI shape / format only) |
 | `projectContractHealthEnvelope` | Contract health JSON |
 
 Projections **never** initialize, execute, or probe.
@@ -646,11 +650,11 @@ Explicitly unstable:
 
 | Phase | Document | Verdict | Scope |
 |-------|----------|---------|-------|
-| R-3F | `docs/development/RUNTIME_FREEZE_CERTIFICATION.md` | B — Certified with accepted technical debt | Execution ownership |
-| R-4D | `docs/development/RUNTIME_OBSERVATION_FREEZE_CERTIFICATION.md` | B — Certified with accepted adjacent observations | Observation ownership |
-| R-5B | `docs/development/RUNTIME_PUBLIC_API_DESIGN.md` | Frozen design | Public API surface |
-| R-5C | `docs/development/RUNTIME_ABI_CONTRACT.md` | Complete | ABI hardening + wrapper retirement |
-| R-5D | `docs/runtime/RUNTIME_FREEZE_READINESS_AUDIT.md` | **PASS** | Specification readiness |
+| R-3F | `docs/development/archive/runtime/R-series/RUNTIME_FREEZE_CERTIFICATION.md` | B — Certified with accepted technical debt | Execution ownership |
+| R-4D | `docs/development/archive/runtime/R-series/RUNTIME_OBSERVATION_FREEZE_CERTIFICATION.md` | B — Certified with accepted adjacent observations | Observation ownership |
+| R-5B | `docs/development/archive/runtime/R-series/RUNTIME_PUBLIC_API_DESIGN.md` | Frozen design | Public API surface |
+| R-5C | `docs/development/archive/runtime/R-series/RUNTIME_ABI_CONTRACT.md` | Complete | ABI hardening + wrapper retirement |
+| R-5D | `docs/development/archive/runtime/pre-freeze/RUNTIME_FREEZE_READINESS_AUDIT.md` | **PASS** | Specification readiness |
 | **R-5E** | `docs/runtime/RUNTIME_1_0_CERTIFICATION.md` | **CERTIFIED** | **Runtime 1.0 complete** |
 
 ### Automated certification suites
@@ -669,7 +673,7 @@ npx tsx tests/test_runtime_import_boundaries.ts
 
 ### Migration record (historical — not current architecture)
 
-Phases R-3A through R-5C migrated from inline transport routing to kernel ownership. That history lives in `docs/development/` migration documents. **This specification supersedes those documents for day-to-day development.**
+Phases R-3A through R-5C migrated from inline transport routing to kernel ownership. That history lives in archived R-series records under `docs/development/archive/runtime/R-series/`. **This Kernel Runtime specification supersedes those migration drafts for kernel-layer day-to-day development.** Bundle / boot / witness law is Tier 0 ([README.md](./README.md)).
 
 ---
 
@@ -677,17 +681,17 @@ Phases R-3A through R-5C migrated from inline transport routing to kernel owners
 
 | Document | Purpose |
 |----------|---------|
-| [README.md](./README.md) | Canonical documentation index |
-| [RUNTIME_CONSTITUTION.md](./RUNTIME_CONSTITUTION.md) | 15 immutable principles (5-minute read) |
-| [RUNTIME_PHILOSOPHY.md](./RUNTIME_PHILOSOPHY.md) | Design rationale and lessons learned |
-| [RUNTIME_GLOSSARY.md](./RUNTIME_GLOSSARY.md) | Canonical terminology |
-| [RUNTIME_1_0_CERTIFICATION.md](./RUNTIME_1_0_CERTIFICATION.md) | Formal certification declaration |
-| [RUNTIME_1_0_SNAPSHOT.md](./RUNTIME_1_0_SNAPSHOT.md) | Gold master time capsule |
-| [RUNTIME_EVOLUTION_POLICY.md](./RUNTIME_EVOLUTION_POLICY.md) | Runtime 1.x governance |
-| [RUNTIME_FREEZE_READINESS_AUDIT.md](./RUNTIME_FREEZE_READINESS_AUDIT.md) | R-5D verification audit |
+| [README.md](./README.md) | Runtime documentation entry / authority order |
+| [RUNTIME_1_0_ARCHITECTURE.md](./RUNTIME_1_0_ARCHITECTURE.md) | Tier 0 Bundle Runtime architecture (OBS-3G2) |
+| [RUNTIME_CONSTITUTION.md](./RUNTIME_CONSTITUTION.md) | Kernel principles (5-minute read) |
+| [RUNTIME_PHILOSOPHY.md](./RUNTIME_PHILOSOPHY.md) | Kernel design rationale and lessons learned |
+| [RUNTIME_GLOSSARY.md](./RUNTIME_GLOSSARY.md) | Kernel terminology |
+| [RUNTIME_1_0_CERTIFICATION.md](./RUNTIME_1_0_CERTIFICATION.md) | R-5E kernel certification record |
+| [RUNTIME_1_0_SNAPSHOT.md](./RUNTIME_1_0_SNAPSHOT.md) | R-5E kernel gold master time capsule |
+| [RUNTIME_EVOLUTION_POLICY.md](./RUNTIME_EVOLUTION_POLICY.md) | Kernel evolution notes |
 | [ARCHITECTURE_FREEZE_CYCLE.md](../development/ARCHITECTURE_FREEZE_CYCLE.md) | Orae maturation methodology |
-| `docs/development/RUNTIME_*.md` | Historical migration records (non-normative) |
+| Archive: R-series | Historical migration records (non-normative) |
 
 ---
 
-*Runtime 1.0 — specified, not merely implemented.*
+*Kernel Runtime 1.0 — specified at the ABI/observation layer. Bundle Runtime law is Tier 0.*

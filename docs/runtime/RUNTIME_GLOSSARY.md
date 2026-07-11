@@ -1,9 +1,10 @@
 # Runtime Glossary
 
-**Runtime 1.0** · Canonical vocabulary  
-**Status:** Canonical · **Certified** (R-5E, 2026-07-08)
+**Runtime 1.0** · Kernel vocabulary (R-series)  
+**Status:** Tier 1 — Kernel Runtime glossary (R-5E)  
+**Scope:** Kernel layer only — not Runtime Bundle law. Bundle authority: [README.md](./README.md).
 
-Terms defined here are authoritative for all Runtime documentation. When a word appears capitalized in Runtime docs, it carries the meaning below.
+Terms defined here are authoritative for **Kernel Runtime** documentation. Bundle / boot terminology is governed by Tier 0 ([README.md](./README.md)). When a word appears capitalized in Kernel Runtime docs, it carries the meaning below.
 
 ---
 
@@ -80,7 +81,7 @@ Canonical runtime state as produced by the kernel:
 
 ### Projection
 
-A **pure function** that translates kernel truth into another vocabulary (attestation levels, UI readiness booleans, UAEC health shape, capability maps). Projections never initialize, execute, or probe.
+A **pure function** that translates kernel truth into another vocabulary (attestation levels, UI readiness booleans, UAEC-shaped health responses for legacy consumers, capability maps). Projections never initialize, execute, or probe. “UAEC-shaped” here means a response *format* only — not Runtime architecture and not an assembly-layer claim.
 
 **Examples:** `projectEngineReady()`, `projectRuntimeAttestation()`, `projectUaecHealth()`
 
@@ -188,7 +189,7 @@ Application-facing convenience layer above Runtime:
 | Module | Role |
 |--------|------|
 | `facade.ts` | Typed shortcuts (`getCalendar`, `apiGet`) |
-| `runtimeContractClient.ts` | Envelope parse/validate, offline guards, UAEC adaptation |
+| `runtimeContractClient.ts` | Envelope parse/validate, offline guards, UAEC-shaped health adaptation (format only) |
 | `devTransport.ts` | Dev-only HTTP reference transport (outside Runtime 1.0) |
 
 The SDK calls Runtime; it does not own execution or truth.

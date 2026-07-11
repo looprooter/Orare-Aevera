@@ -80,11 +80,13 @@ Architectural membership of the Runtime Bundle (which files constitute Runtime 1
 
 | Document | Role |
 |----------|------|
-| [`RUNTIME_1_0_ARCHITECTURE.md`](./RUNTIME_1_0_ARCHITECTURE.md) | Canonical architecture reference |
+| [`README.md`](./README.md) | Sole documentation entry / authority order |
+| [`RUNTIME_1_0_ARCHITECTURE.md`](./RUNTIME_1_0_ARCHITECTURE.md) | Canonical Bundle architecture |
 | [`RUNTIME_1_0_VERSIONING_AND_GOVERNANCE.md`](./RUNTIME_1_0_VERSIONING_AND_GOVERNANCE.md) | Version policy + frozen directories |
+| [`RUNTIME_1_0_HISTORY.md`](./RUNTIME_1_0_HISTORY.md) | Official lineage |
 | [`runtime_release_certificate.md`](./runtime_release_certificate.md) | Runtime 1.0 Release Certificate (human) |
 | [`runtime_release_certificate.json`](./runtime_release_certificate.json) | Runtime 1.0 Release Certificate (machine) |
-| Phase history under `docs/development/OBS_3G2_*.md` | Historical implementation trail (not mutable law) |
+| [`docs/development/archive/runtime/`](../development/archive/runtime/README.md) | Historical construction archives (not law) |
 
 ---
 

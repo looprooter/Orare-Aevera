@@ -1,6 +1,6 @@
 # Orae Architecture Freeze Cycle
 
-**Status:** Canonical methodology  
+**Status:** Governing methodology  
 **Established by:** Runtime 1.0 (R-5E, 2026-07-08)  
 **Reference implementation:** Runtime subsystem
 

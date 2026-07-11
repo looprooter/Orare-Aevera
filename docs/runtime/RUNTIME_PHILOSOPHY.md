@@ -1,7 +1,8 @@
 # Runtime Philosophy
 
 **Runtime 1.0** · Design rationale  
-**Status:** Canonical  
+**Status:** Tier 1 — Kernel Runtime design rationale (R-series)  
+**Scope:** Kernel layer only — not Runtime Bundle law. Bundle authority: [README.md](./README.md).  
 **Date:** 2026-07-08
 
 This document explains *why* Runtime exists and *why* it is shaped the way it is. It is explanatory, not normative — the [Constitution](./RUNTIME_CONSTITUTION.md) and [Specification](./RUNTIME_SPECIFICATION.md) define what must be true. This document helps future contributors understand the reasoning behind those truths.
@@ -119,7 +120,7 @@ Runtime 1.x exists to let internals improve while externals remain still.
 
 UI should never know about backends.
 
-Screens render. They react to readiness. They dispatch user intent. They do not know whether calendar runs on WASM, whether cosmology runs on Pyodide, or whether artifacts were resolved from UAEC or bundled assets. That knowledge is infrastructure concern — and infrastructure concern leaks into UI become features that cannot be tested, certified, or migrated.
+Screens render. They react to readiness. They dispatch user intent. They do not know whether calendar runs on WASM, whether cosmology runs on Pyodide, or whether calendar package members were assembled via the UAEC artifact format before Bundle packaging. That knowledge is infrastructure concern — and infrastructure concern leaks into UI become features that cannot be tested, certified, or migrated.
 
 The dependency hierarchy exists to enforce a simple rule: **each layer speaks only to the layer below it**.
 

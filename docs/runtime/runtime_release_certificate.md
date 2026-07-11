@@ -188,18 +188,34 @@ Runtime must not redefine Cosmology or Calendar science to “make Runtime pass.
 
 ---
 
-## 9. How future tooling may claim Runtime 1.0
+## 9. Certificate semantics — architecture vs instance
 
-A Runtime Bundle may claim affiliation with Runtime 1.0 when it satisfies the verification hints in `runtime_release_certificate.json`, including:
+This Release Certificate is the **birth record** of Runtime 1.0 (OBS-3G2 Phase 7).
+
+| Field | Meaning |
+|-------|---------|
+| Runtime Version `1.0` | Product lineage |
+| Architecture Version `1.0` | Frozen structure / algorithms / contracts |
+| Bundle ID / Witness in this certificate | Digests of the **first certified instance** at issuance |
+
+**Do not require** every future Runtime 1.0 tree to match this certificate’s Bundle ID or Witness digest.
+
+Later certified rebuilds may produce different instance digests while remaining Runtime 1.0 **architecture**, provided the frozen architecture is preserved ([`RUNTIME_1_0_FREEZE.md`](./RUNTIME_1_0_FREEZE.md)). Architectural drift requires Runtime 2.0.
+
+Lineage: [`RUNTIME_1_0_HISTORY.md`](./RUNTIME_1_0_HISTORY.md)
+
+## 10. How future tooling may claim Runtime 1.0
+
+A Runtime Bundle may claim affiliation with Runtime 1.0 **architecture** when it satisfies the verification hints in `runtime_release_certificate.json`, including:
 
 1. `manifest.runtime_version == "1.0"` and schema `orae-runtime-bundle/v1`
-2. Live witness digest equals `witnesses/bundle_manifest.sha256`
+2. Live witness digest equals that tree’s `witnesses/bundle_manifest.sha256`
 3. Official Pyodide index only; retired compatibility artifacts absent
 4. `certifyRuntimeBundleRoot` PASS under `certified` / `enforce`
 5. Browser cold-boot emits `PYODIDE_BROWSER_BOOT_OK`
 6. Runtime Invariants PASS
 
-This certificate records the **architecture-complete** Runtime 1.0 generation and the Bundle identity of the certified instance at issuance. Later rebuilds that change scientific package bytes may produce new Bundle IDs while remaining Runtime 1.0 **architecture**, provided the frozen architecture is preserved. Architectural drift requires Runtime 2.0.
+Matching this certificate’s specific Bundle ID is **not** required for architecture affiliation.
 
 ---
 

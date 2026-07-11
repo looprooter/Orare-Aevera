@@ -74,6 +74,16 @@ Runtime 2.0 must:
 5. **Invariants are law enforcement.** Weakening or skipping them for convenience is a governance violation.
 6. **Science is separate.** Runtime must not mutate Calendar / Cosmology scientific bytes to “make Runtime pass.”
 7. **Shells are copies.** Staging must not reassemble or rebind canonical.
+8. **One documentation authority path.** [`docs/runtime/README.md`](./README.md) is the sole entry point for Runtime Bundle law. Archives explain provenance; they are not law.
+9. **No silent resurrection.** Historical compatibility artifacts are archived, not maintained. The following names are **retired Runtime concepts** (forbidden in active architecture; explanations belong in Tier 0 / History / archives only):
+   - `pyodide.wasm` (alias)
+   - extracted `stdlib/`
+   - `wheels/` lock mirrors
+   - compatibility aliases / repair staging
+   - dual topology (legacy UAEC `/assets` + Bundle) as Runtime architecture
+   - CDN Runtime loading as certified boot path  
+   The **forbidden list remains in code** (`runtime_bundle_contract` / invariants). Do not reintroduce these as required members or repair helpers.
+10. **UAEC placement.** UAEC is a **calendar artifact assembly format** consumed by Runtime Bundle generation. It is not Runtime architecture.
 
 ---
 
@@ -115,12 +125,15 @@ Examples (non-exhaustive):
 | Oracle / Interpretation Engine | Above Runtime |
 | Calendar science / Cosmology science | Own certification regimes; package into Bundle without changing Runtime architecture |
 | Tauri / installer / store packaging | Shell distribution; must stage Runtime copies, not redefine layout |
-| UAEC export tooling | Historical / export; retirement tracked in OBS-3G2-D |
+| UAEC calendar package assembly | Active **member format** feeding Bundle generation — not Runtime architecture |
+| UAEC migration / dual-topology docs | Historical — see `docs/development/archive/runtime/` |
 | General tests unrelated to Runtime architecture | Active |
 
 ### Historical (not governing law)
 
-`docs/development/OBS_3G2_*.md` phase reports document how Runtime 1.0 was built. They do not authorize architectural drift.
+OBS-3G2 construction reports live under `docs/development/archive/runtime/OBS-3G2/`.  
+Live `docs/development/OBS_3G2_D_*.md` files are documentation-governance records only.  
+None of these authorize architectural drift.
 
 ---
 
@@ -147,9 +160,9 @@ Release posture: all of the above PASS before shipping a Runtime-bearing build.
 
 ---
 
-## 5. Next governance milestones
+## 5. Governance milestones
 
 | Milestone | Purpose |
 |-----------|---------|
-| **OBS-3G2 Phase 7** | Runtime Release Certificate — **complete** (`docs/runtime/runtime_release_certificate.*`) |
-| **OBS-3G2-D** | Documentation / UAEC retirement — align historical docs to Runtime 1.0 law |
+| **OBS-3G2 Phase 7** | Runtime Release Certificate — **complete** |
+| **OBS-3G2-D** | Documentation consolidation / historical preservation — in progress |

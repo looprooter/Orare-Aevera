@@ -1,10 +1,12 @@
-# Runtime 1.0 Certification
+# Kernel Runtime Certification Record (R-5E)
 
-**Status:** **CERTIFIED**  
-**Version:** Runtime 1.0  
+**Status:** Tier 1 — Historical kernel certification record (R-5E)  
+**Version:** Runtime 1.0 (kernel layer)  
 **Certification date:** 2026-07-08  
-**Phase:** R-5E — Runtime 1.0 Certification & Publication  
+**Phase:** R-5E — Kernel Runtime Certification & Publication  
 **Repository commit (certification baseline):** `90afd4b36c322662eaf44cf834599616c8dea65a`
+
+> **Not Runtime Bundle law.** For frozen Bundle architecture and the OBS-3G2 Release Certificate, see [README.md](./README.md) and [runtime_release_certificate.md](./runtime_release_certificate.md).
 
 ---
 
@@ -116,32 +118,36 @@ No compatibility layer owns Runtime behavior. Retired modules (`core.ts`, `wasmL
 
 ---
 
-## Part 3 — Canonical Publication
+## Part 3 — Kernel Publication Set (R-5E)
 
-The following documents are **authoritative** as of this certification:
+The following documents are **authoritative for Kernel Runtime (R-series)** as of this certification.
+
+They are **Tier 1**. They do **not** define Runtime Bundle layout, witness algorithm, BundleTransport, browser boot, or packaging law.
+
+**Runtime Bundle / boot law (Tier 0):** [README.md](./README.md)
 
 | Document | Role |
 |----------|------|
-| [RUNTIME_SPECIFICATION.md](./RUNTIME_SPECIFICATION.md) | Architecture reference |
-| [RUNTIME_CONSTITUTION.md](./RUNTIME_CONSTITUTION.md) | Immutable principles |
-| [RUNTIME_PHILOSOPHY.md](./RUNTIME_PHILOSOPHY.md) | Design rationale |
-| [RUNTIME_GLOSSARY.md](./RUNTIME_GLOSSARY.md) | Terminology |
-| [RUNTIME_EVOLUTION_POLICY.md](./RUNTIME_EVOLUTION_POLICY.md) | Governance |
-| [RUNTIME_1_0_SNAPSHOT.md](./RUNTIME_1_0_SNAPSHOT.md) | Gold master record |
-| [RUNTIME_FREEZE_READINESS_AUDIT.md](./RUNTIME_FREEZE_READINESS_AUDIT.md) | R-5D verification record |
+| [RUNTIME_SPECIFICATION.md](./RUNTIME_SPECIFICATION.md) | Kernel architecture reference |
+| [RUNTIME_CONSTITUTION.md](./RUNTIME_CONSTITUTION.md) | Kernel immutable principles |
+| [RUNTIME_PHILOSOPHY.md](./RUNTIME_PHILOSOPHY.md) | Kernel design rationale |
+| [RUNTIME_GLOSSARY.md](./RUNTIME_GLOSSARY.md) | Kernel terminology |
+| [RUNTIME_EVOLUTION_POLICY.md](./RUNTIME_EVOLUTION_POLICY.md) | Kernel evolution notes |
+| [RUNTIME_1_0_SNAPSHOT.md](./RUNTIME_1_0_SNAPSHOT.md) | Kernel gold master record |
 
-Documents under `docs/development/RUNTIME_*.md` are **historical migration records** — not normative architecture references.
+R-5D freeze-readiness audit and migration drafts are archived under `docs/development/archive/runtime/`.
 
 ---
 
 ## Part 4 — Governance Statement
 
-Runtime is **infrastructure**. It is intentionally conservative.
+Kernel Runtime is **infrastructure**. It is intentionally conservative.
 
 - Architectural stability takes precedence over implementation convenience.
-- Internal implementation may evolve while preserving Tier 1 behavior.
-- Behavioral changes require architecture review, formal RFC, and Runtime 2.0.
-- Runtime is the **reference model** for the [Orae Architecture Freeze Cycle](../development/ARCHITECTURE_FREEZE_CYCLE.md).
+- Internal implementation may evolve while preserving Tier 1 kernel behavior.
+- Bundle / transport / witness / boot architectural changes require Runtime 2.0 per Tier 0 governance.
+- Behavioral kernel changes require architecture review, formal RFC, and Runtime 2.0 when they alter Tier 1 contracts.
+- Kernel Runtime is a **reference model** for ownership discipline within the [Orae Architecture Freeze Cycle](../development/ARCHITECTURE_FREEZE_CYCLE.md).
 
 ---
 

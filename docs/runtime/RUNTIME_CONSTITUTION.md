@@ -1,7 +1,8 @@
 # Runtime Constitution
 
 **Runtime 1.0** · Immutable architectural principles  
-**Status:** Canonical · **Certified** (R-5E, 2026-07-08)
+**Status:** Tier 1 — Kernel Runtime principles (R-5E)  
+**Scope:** Kernel layer only — not Runtime Bundle law. Bundle authority: [README.md](./README.md).
 
 Read this document before changing anything under `AstroApp/src/engine/runtime/`.
 

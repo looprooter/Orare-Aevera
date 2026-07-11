@@ -1,11 +1,12 @@
-# Runtime 1.0 Snapshot
+# Kernel Runtime Snapshot (R-5E)
 
-**IMMUTABLE GOLD MASTER** — Do not modify except § Errata  
-**Version:** Runtime 1.0  
+**IMMUTABLE GOLD MASTER (kernel layer)** — Do not modify except § Errata  
+**Version:** Runtime 1.0 (kernel)  
 **Certification date:** 2026-07-08  
-**Certified by:** R-5E — Runtime 1.0 Certification & Publication
+**Certified by:** R-5E — Kernel Runtime Certification & Publication  
+**Scope:** Tier 1 kernel snapshot — **not** Runtime Bundle law. Bundle authority: [README.md](./README.md). OBS-3G2 birth certificate: [runtime_release_certificate.md](./runtime_release_certificate.md).
 
-This document is the permanent architectural time capsule for Runtime 1.0. If Runtime 2.0 ever exists, this record defines exactly what 1.0 meant.
+This document is the permanent architectural time capsule for the **R-5E kernel** Runtime 1.0 surface. Bundle / boot / witness law is defined by Tier 0 documents, not this snapshot.
 
 ---
 
@@ -99,7 +100,7 @@ UI → facade → RuntimeContractClient → RuntimeKernel.executeQuery()
 RuntimeKernel.status() + health()
   → collectRuntimeTruth()
   → project*()
-  → Providers (RuntimeTruthProvider, attestation, UAEC)
+  → Providers (RuntimeTruthProvider, attestation, UAEC-shaped health projections)
   → UI
 ```
 
@@ -247,18 +248,19 @@ Checksum reference (principle count): **15**
 
 ---
 
-## Canonical Document Set
+## Kernel Document Set (R-5E)
 
 | Document | Role |
 |----------|------|
-| `RUNTIME_SPECIFICATION.md` | Architecture |
-| `RUNTIME_CONSTITUTION.md` | Principles |
-| `RUNTIME_PHILOSOPHY.md` | Rationale |
-| `RUNTIME_GLOSSARY.md` | Vocabulary |
-| `RUNTIME_EVOLUTION_POLICY.md` | Governance |
-| `RUNTIME_1_0_CERTIFICATION.md` | Certification |
-| `RUNTIME_FREEZE_READINESS_AUDIT.md` | R-5D record |
+| `RUNTIME_SPECIFICATION.md` | Kernel architecture |
+| `RUNTIME_CONSTITUTION.md` | Kernel principles |
+| `RUNTIME_PHILOSOPHY.md` | Kernel rationale |
+| `RUNTIME_GLOSSARY.md` | Kernel vocabulary |
+| `RUNTIME_EVOLUTION_POLICY.md` | Kernel evolution notes |
+| `RUNTIME_1_0_CERTIFICATION.md` | Kernel certification record |
 | `RUNTIME_1_0_SNAPSHOT.md` | This document |
+
+**Bundle Runtime Tier 0** (layout, witness, boot, freeze): see [README.md](./README.md).
 
 ---
 
@@ -274,7 +276,7 @@ Checksum reference (principle count): **15**
 | R-5D | Specification + constitution + glossary |
 | R-5E | Certification + publication + preservation |
 
-Historical detail: `docs/development/RUNTIME_*.md` (non-normative)
+Historical detail: `docs/development/archive/runtime/R-series/` (non-normative)
 
 ---
 
