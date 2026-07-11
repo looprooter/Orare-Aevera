@@ -1,9 +1,14 @@
+import { useEffect, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+
 import { FieldInfoIcon } from "@/components/metadata/FieldInfoIcon";
 import { AstronomyFieldRow } from "@/components/observatory/AstronomyFieldRow";
+import { fetchAstCalendarAt } from "@/lib/calendarApi";
 import {
   formatAstDisplay,
   formatUtcIsoForAstronomy,
   parseAstOracleCalendar,
+  type AstOracleCalendar,
 } from "@/lib/observatoryAstTime";
 import { OBSERVATORY_TEMPORAL_FIELD_IDS } from "@/lib/observatoryTemporalMetadata";
 import {
@@ -13,7 +18,6 @@ import {
   resolveAevaraTooltip,
 } from "@/lib/presentation/aevaraPresentationContract";
 import type { FieldMetadata } from "@/types/fieldMetadata";
-import { StyleSheet, Text, View } from "react-native";
 
 type Props = {
   data: Record<string, unknown>;
@@ -47,11 +51,44 @@ function TemporalRow({
   );
 }
 
+/**
+ * Mayan Atomic / AST presentation.
+ *
+ * Time: cosmology live `ast_mayan_atomic_s` (full precision).
+ * Date: prefer bundled `ast_oracle_calendar`; when absent (Pyodide/Runtime),
+ * resolve via the same `calendar.ast` authority Calendar uses — no second formula.
+ */
 export function MayanAtomicPanel({ data, fieldMetadata }: Props) {
   const mayanAtomicS =
     typeof data.ast_mayan_atomic_s === "number" ? data.ast_mayan_atomic_s : null;
   const utcIso = typeof data.utc_iso === "string" ? data.utc_iso : null;
-  const astCalendar = parseAstOracleCalendar(data.ast_oracle_calendar);
+  const bundledCalendar = parseAstOracleCalendar(data.ast_oracle_calendar);
+  const [astCalendar, setAstCalendar] = useState<AstOracleCalendar | null>(bundledCalendar);
+
+  useEffect(() => {
+    if (bundledCalendar != null) {
+      setAstCalendar(bundledCalendar);
+      return;
+    }
+    if (mayanAtomicS == null) {
+      setAstCalendar(null);
+      return;
+    }
+
+    let cancelled = false;
+    fetchAstCalendarAt(mayanAtomicS)
+      .then((ast) => {
+        if (cancelled) return;
+        setAstCalendar({ day: ast.day, month: ast.month, year: ast.year });
+      })
+      .catch(() => {
+        if (!cancelled) setAstCalendar(null);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [mayanAtomicS, bundledCalendar?.day, bundledCalendar?.month, bundledCalendar?.year]);
 
   const astDisplay =
     mayanAtomicS != null ? formatAstDisplay(astCalendar, mayanAtomicS) : null;

@@ -1,8 +1,10 @@
 /**
- * Observatory temporal presentation — independent of Calendar UI (Phase 17H.D.4).
+ * Observatory temporal presentation (Phase 17H.D.4).
  *
- * AST date: ast_oracle_calendar from each /cosmology/live snapshot (~5s refresh).
- * AST clock: formatAstClock(ast_mayan_atomic_s) — same snapshot cadence, ms precision.
+ * AST clock: formatAstClock(ast_mayan_atomic_s) — full fractional-second precision.
+ * AST date: prefer cosmology `ast_oracle_calendar`; when null (Pyodide omits CALENDAR),
+ * UI resolves day/month/year via calendar.ast at the same Mayan Atomic instant
+ * (same authority Calendar uses). No Observatory-local AST formula.
  */
 
 import {
