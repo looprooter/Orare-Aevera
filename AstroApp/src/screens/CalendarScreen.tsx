@@ -12,24 +12,32 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { CalendarAstHeader } from "@/components/CalendarAstHeader";
 import { CalendarDayInspector } from "@/components/CalendarDayInspector";
 import { CalendarMonthPanelView } from "@/components/CalendarMonthPanel";
+import { useAstNow } from "@/context/AstNowProvider";
 import {
-  fetchAstCalendarAt,
   fetchCalendarMonth,
   fetchCalendarRegistry,
   navigateCalendarMonth,
 } from "@/lib/calendarApi";
 import { firstWindowInYear } from "@/lib/calendarPresentation";
 import { aevaraFontSize } from "@/lib/presentation/aevaraPresentationContract";
-import { getCalendar } from "@/engine/facade";
-import type { AstCalendarDate, CalendarDayCell, CalendarMonthPanel, CalendarRegistrySummary } from "@/types/calendar";
+import type { CalendarDayCell, CalendarMonthPanel, CalendarRegistrySummary } from "@/types/calendar";
 
 export default function CalendarScreen() {
+  const {
+    astNow,
+    monthPanel: nowMonthPanel,
+    zodiacWindowIndex,
+    loading: astLoading,
+    error: astError,
+    generation,
+    refresh: refreshAstNow,
+  } = useAstNow();
+
   const [panel, setPanel] = useState<CalendarMonthPanel | null>(null);
   const [registry, setRegistry] = useState<CalendarRegistrySummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedDay, setSelectedDay] = useState<CalendarDayCell | null>(null);
-  const [astNow, setAstNow] = useState<AstCalendarDate | null>(null);
 
   const applyPanel = useCallback((next: CalendarMonthPanel) => {
     setPanel(next);
@@ -51,24 +59,40 @@ export default function CalendarScreen() {
     [applyPanel],
   );
 
+  /** Manual NOW — shared AST resolve + jump view to the current month. */
   const loadNow = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const data = await getCalendar();
-      const ast = await fetchAstCalendarAt(data.mayan_atomic_s);
-      setAstNow(ast);
-      if (data.month_panel) {
-        applyPanel(data.month_panel);
-      } else if (data.zodiac_window_index != null) {
-        await loadMonth(data.zodiac_window_index);
-      }
+      await refreshAstNow();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setLoading(false);
     }
-  }, [applyPanel, loadMonth]);
+  }, [refreshAstNow]);
+
+  // Apply authoritative current-month panel whenever shared AST now advances
+  // (startup, day rollover, manual NOW, or resume catch-up).
+  useEffect(() => {
+    if (generation === 0) return;
+    if (nowMonthPanel) {
+      applyPanel(nowMonthPanel);
+      setError(null);
+      setLoading(false);
+      return;
+    }
+    if (zodiacWindowIndex != null) {
+      void loadMonth(zodiacWindowIndex);
+    }
+  }, [generation, nowMonthPanel, zodiacWindowIndex, applyPanel, loadMonth]);
+
+  useEffect(() => {
+    if (astError) {
+      setError(astError);
+      setLoading(false);
+    }
+  }, [astError]);
 
   useEffect(() => {
     fetchCalendarRegistry()
@@ -122,14 +146,12 @@ export default function CalendarScreen() {
   );
 
   useEffect(() => {
-    loadNow();
-  }, [loadNow]);
-
-  useEffect(() => {
     setSelectedDay(null);
   }, [panel?.zodiac_window_index]);
 
-  if (!panel && loading) {
+  const busy = loading || (astLoading && !panel);
+
+  if (!panel && busy) {
     return (
       <SafeAreaView style={styles.safe}>
         <View style={styles.center}>
@@ -166,7 +188,7 @@ export default function CalendarScreen() {
           <>
             <CalendarAstHeader
               onNow={loadNow}
-              loading={loading}
+              loading={busy}
               astNow={astNow}
             />
 
@@ -174,7 +196,7 @@ export default function CalendarScreen() {
               panel={panel}
               registry={registry}
               astNow={astNow}
-              loading={loading}
+              loading={busy}
               onDayPress={setSelectedDay}
               onSelectYear={onSelectYear}
               onSelectMonth={onSelectMonth}

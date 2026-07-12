@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 
 import { FieldInfoIcon } from "@/components/metadata/FieldInfoIcon";
 import { AstronomyFieldRow } from "@/components/observatory/AstronomyFieldRow";
+import { useAstNowOptional } from "@/context/AstNowProvider";
 import { fetchAstCalendarAt } from "@/lib/calendarApi";
 import {
   formatAstDisplay,
@@ -60,23 +61,27 @@ function TemporalRow({
  * Mayan Atomic / AST presentation.
  *
  * Time: cosmology live `ast_mayan_atomic_s` (full precision).
- * Date: prefer bundled `ast_oracle_calendar`; when absent (Pyodide/Runtime),
- * resolve via the same `calendar.ast` authority Calendar uses — no second formula.
+ * Date: shared AstNowProvider (same calendar.ast authority as Calendar),
+ * with cosmology/bundle fallbacks when shared state is not yet ready.
  */
 export function MayanAtomicPanel({ data, fieldMetadata }: Props) {
+  const sharedAst = useAstNowOptional()?.astNow ?? null;
   const mayanAtomicS =
     typeof data.ast_mayan_atomic_s === "number" ? data.ast_mayan_atomic_s : null;
   const utcIso = typeof data.utc_iso === "string" ? data.utc_iso : null;
   const bundledCalendar = parseAstOracleCalendar(data.ast_oracle_calendar);
-  const [astCalendar, setAstCalendar] = useState<AstOracleCalendar | null>(bundledCalendar);
+  const [fallbackCalendar, setFallbackCalendar] = useState<AstOracleCalendar | null>(
+    bundledCalendar,
+  );
 
   useEffect(() => {
+    if (sharedAst != null) return;
     if (bundledCalendar != null) {
-      setAstCalendar(bundledCalendar);
+      setFallbackCalendar(bundledCalendar);
       return;
     }
     if (mayanAtomicS == null) {
-      setAstCalendar(null);
+      setFallbackCalendar(null);
       return;
     }
 
@@ -84,16 +89,27 @@ export function MayanAtomicPanel({ data, fieldMetadata }: Props) {
     fetchAstCalendarAt(mayanAtomicS)
       .then((ast) => {
         if (cancelled) return;
-        setAstCalendar({ day: ast.day, month: ast.month, year: ast.year });
+        setFallbackCalendar({ day: ast.day, month: ast.month, year: ast.year });
       })
       .catch(() => {
-        if (!cancelled) setAstCalendar(null);
+        if (!cancelled) setFallbackCalendar(null);
       });
 
     return () => {
       cancelled = true;
     };
-  }, [mayanAtomicS, bundledCalendar?.day, bundledCalendar?.month, bundledCalendar?.year]);
+  }, [
+    sharedAst,
+    mayanAtomicS,
+    bundledCalendar?.day,
+    bundledCalendar?.month,
+    bundledCalendar?.year,
+  ]);
+
+  const astCalendar: AstOracleCalendar | null =
+    sharedAst != null
+      ? { day: sharedAst.day, month: sharedAst.month, year: sharedAst.year }
+      : fallbackCalendar;
 
   const astDisplay =
     mayanAtomicS != null ? formatAstDisplay(astCalendar, mayanAtomicS) : null;

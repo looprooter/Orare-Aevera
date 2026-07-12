@@ -16,6 +16,7 @@ import {
   PlatformSelector,
   type ObservatoryPlatformId,
 } from "@/components/observatory/PlatformSelector";
+import { useAstNow } from "@/context/AstNowProvider";
 import { useFieldMetadata } from "@/hooks/useFieldMetadata";
 import { fetchFieldMetadataRegistry } from "@/lib/cosmicApi";
 import { aevaraFontSize } from "@/lib/presentation/aevaraPresentationContract";
@@ -30,6 +31,7 @@ import type { FieldMetadata } from "@/types/fieldMetadata";
 import type { ObservatoryPlatforms } from "@/types/cosmologyLive";
 
 export default function ObservatoryScreen() {
+  const { dayEpoch, mayanAtomicS } = useAstNow();
   const [platforms, setPlatforms] = useState<ObservatoryPlatforms | null>(null);
   const [platform, setPlatform] = useState<ObservatoryPlatformId>("astrology");
   const [fieldMetadataRegistry, setFieldMetadataRegistry] = useState<Record<
@@ -61,11 +63,11 @@ export default function ObservatoryScreen() {
   }, []);
 
   const load = useCallback(
-    async (isRefresh = false) => {
+    async (isRefresh = false, t?: number | null) => {
       if (!isRefresh) setLoading(true);
       if (!isRefresh) setError(null);
       try {
-        const data = await getCosmologyLive();
+        const data = await getCosmologyLive(t ?? undefined);
         const observatory = guardEnginePresentation(data.view_model.observatory, null);
         if (!observatory) {
           throw new Error("Engine state unavailable");
@@ -88,9 +90,16 @@ export default function ObservatoryScreen() {
 
   useEffect(() => {
     load(false);
+    // Live planetary refresh — independent of AST date boundary scheduling.
     const id = setInterval(() => load(true), 5000);
     return () => clearInterval(id);
   }, [load]);
+
+  // Shared AST day rollover: one cosmology refresh aligned to calendar.now.
+  useEffect(() => {
+    if (dayEpoch === 0) return;
+    void load(true, mayanAtomicS);
+  }, [dayEpoch, mayanAtomicS, load]);
 
   return (
     <SafeAreaView style={styles.safe}>
