@@ -2,20 +2,25 @@ import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { FieldTooltipPanel } from "@/components/metadata/FieldTooltipPanel";
+import { resolveAevaraLabel } from "@/lib/presentation/aevaraPresentationContract";
 import type { FieldTooltipPayload } from "@/types/fieldMetadata";
 
 type Props = {
   fieldId: string;
   value: unknown;
   tooltip: FieldTooltipPayload | null;
+  /** Same UI label shown next to the icon (preferred). */
+  displayLabel?: string;
 };
 
-export function FieldInfoIcon({ fieldId, value, tooltip }: Props) {
+export function FieldInfoIcon({ fieldId, value, tooltip, displayLabel }: Props) {
   const [open, setOpen] = useState(false);
 
   if (!tooltip) {
     return null;
   }
+
+  const label = displayLabel ?? resolveAevaraLabel(fieldId);
 
   return (
     <View>
@@ -23,7 +28,7 @@ export function FieldInfoIcon({ fieldId, value, tooltip }: Props) {
         style={styles.iconBtn}
         onPress={() => setOpen((v) => !v)}
         accessibilityRole="button"
-        accessibilityLabel={`${fieldId} field information`}
+        accessibilityLabel={`${label} field information`}
       >
         <Text style={styles.icon}>ℹ</Text>
       </Pressable>
@@ -32,6 +37,7 @@ export function FieldInfoIcon({ fieldId, value, tooltip }: Props) {
           fieldId={fieldId}
           value={value}
           tooltip={tooltip}
+          displayLabel={label}
           variant="astronomy"
         />
       ) : null}

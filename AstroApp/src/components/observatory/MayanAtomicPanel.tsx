@@ -44,7 +44,12 @@ function TemporalRow({
     <View style={styles.row}>
       <View style={styles.labelWrap}>
         <Text style={styles.label}>{label}:</Text>
-        <FieldInfoIcon fieldId={fieldId} value={rawValue} tooltip={tooltip} />
+        <FieldInfoIcon
+          fieldId={fieldId}
+          value={rawValue}
+          tooltip={tooltip}
+          displayLabel={label}
+        />
       </View>
       <Text style={styles.value}>{value}</Text>
     </View>
@@ -116,6 +121,7 @@ export function MayanAtomicPanel({ data, fieldMetadata }: Props) {
             fieldId={astFieldId}
             value={astDisplay}
             tooltip={resolveAevaraTooltip(astFieldId, fieldMetadata)}
+            displayLabel={astLabel}
           />
         </View>
         <Text style={styles.value}>{astDisplay ?? "—"}</Text>

@@ -1,7 +1,8 @@
 import { StyleSheet, Text, View } from "react-native";
 
-import type { FieldTooltipPayload } from "@/types/fieldMetadata";
+import { resolveAevaraLabel } from "@/lib/presentation/aevaraPresentationContract";
 import { formatObservatoryValue } from "@/lib/observatoryFormat";
+import type { FieldTooltipPayload } from "@/types/fieldMetadata";
 
 function fmtValue(value: unknown): string {
   return formatObservatoryValue(value);
@@ -12,6 +13,8 @@ type PanelProps = {
   value: unknown;
   tooltip: FieldTooltipPayload;
   variant?: "developer" | "astronomy";
+  /** Existing UI row label — preferred over resolving from fieldId alone. */
+  displayLabel?: string;
 };
 
 export function FieldTooltipPanel({
@@ -19,14 +22,17 @@ export function FieldTooltipPanel({
   value,
   tooltip,
   variant = "developer",
+  displayLabel,
 }: PanelProps) {
   const unitSuffix = tooltip.unit ? ` ${tooltip.unit}` : "";
   const summary = `${fmtValue(value)}${unitSuffix}`;
+  const title = displayLabel ?? resolveAevaraLabel(fieldId);
+  const relatedLabels = tooltip.relatedFields.map((id) => resolveAevaraLabel(id));
 
   return (
     <View style={styles.panel}>
       <Text style={styles.title}>
-        {fieldId}
+        {title}
         {"\n"}
         {summary}
       </Text>
@@ -51,10 +57,10 @@ export function FieldTooltipPanel({
           ))}
         </>
       ) : null}
-      {tooltip.relatedFields.length > 0 ? (
+      {relatedLabels.length > 0 ? (
         <>
           <Text style={styles.section}>Related:</Text>
-          <Text style={styles.related}>{tooltip.relatedFields.join("\n")}</Text>
+          <Text style={styles.related}>{relatedLabels.join("\n")}</Text>
         </>
       ) : null}
     </View>

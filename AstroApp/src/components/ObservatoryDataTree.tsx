@@ -8,7 +8,10 @@ import {
   formatObservatoryValueWithUnit,
 } from "@/lib/observatoryFormat";
 import { OBS_ACCENT, OBS_LABEL, OBS_TYPO, OBS_VALUE } from "@/lib/observatoryTheme";
-import { resolveAevaraTooltip } from "@/lib/presentation/aevaraPresentationContract";
+import {
+  resolveAevaraLabel,
+  resolveAevaraTooltip,
+} from "@/lib/presentation/aevaraPresentationContract";
 import type { FieldMetadata } from "@/types/fieldMetadata";
 
 function isPlainObject(v: unknown): v is Record<string, unknown> {
@@ -95,6 +98,7 @@ export function ObservatoryDataTree({
                 fieldId={k}
                 value={v}
                 tooltip={resolveAevaraTooltip(k, fieldMetadata)}
+                displayLabel={resolveAevaraLabel(k, { registry: fieldMetadata })}
               >
                 <View style={styles.row}>
                   <Text style={styles.key}>{k}:</Text>

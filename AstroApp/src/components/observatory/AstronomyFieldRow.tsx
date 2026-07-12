@@ -63,14 +63,11 @@ export function AstronomyFieldRow({
 }: Props) {
   const registryId = registryFieldId ?? resolveAstronomyRegistryFieldId(groupKey, fieldId);
   const tooltip = tooltipOverride ?? resolveAevaraTooltip(registryId, fieldMetadata);
-  const label =
-    displayLabel ??
-    (useFriendlyLabels
-      ? resolveAevaraLabel(fieldId, {
-          registry: fieldMetadata,
-          context: { sectionKey, groupKey },
-        })
-      : registryId);
+  const uiLabel = resolveAevaraLabel(fieldId, {
+    registry: fieldMetadata,
+    context: { sectionKey, groupKey },
+  });
+  const label = displayLabel ?? (useFriendlyLabels ? uiLabel : registryId);
   const nestedUnit = getAstronomyNestedUnit(groupKey, fieldId);
   const displayUnit = unit ?? nestedUnit ?? fieldMetadata?.[registryId]?.unit ?? null;
   const displayValue = formatDisplayValue(registryId, value, displayUnit);
@@ -79,7 +76,12 @@ export function AstronomyFieldRow({
     <View style={styles.row}>
       <View style={styles.labelWrap}>
         <Text style={styles.label}>{label}:</Text>
-        <FieldInfoIcon fieldId={registryId} value={value} tooltip={tooltip} />
+        <FieldInfoIcon
+          fieldId={registryId}
+          value={value}
+          tooltip={tooltip}
+          displayLabel={displayLabel ?? uiLabel}
+        />
       </View>
       <Text style={styles.value}>{displayValue}</Text>
     </View>
