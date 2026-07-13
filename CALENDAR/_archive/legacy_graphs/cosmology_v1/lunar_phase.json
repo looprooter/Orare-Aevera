@@ -3,7 +3,7 @@
   "calendar_model_id": "calendar_v1.0",
   "resolver_version": "1.0.0",
   "cycle_id": "lunar_phase",
-  "generated_at_utc_audit": "2026-06-26T03:50:56.178844+00:00",
+  "generated_at_utc_audit": "2026-07-12T02:36:19.352840+00:00",
   "horizon": {
     "t_start_mayan_atomic_s": -408905926.1183593,
     "t_end_mayan_atomic_s": -406332543.02129495

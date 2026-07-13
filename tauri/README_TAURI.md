@@ -95,7 +95,8 @@ dist/desktop-tauri/
 └── OFFLINE_ONLY.flag
 ```
 
-Windows/Linux installers copy this tree via `build_release_all.py`.
+Windows/Linux **artifact** builds copy this tree via `scripts/build/build_project.py`
+(`docs/development/BUILD_GRAPH.md`). Installer Pipeline V1 is retired; V2 has not begun.
 
 ---
 

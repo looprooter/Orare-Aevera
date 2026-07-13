@@ -1,10 +1,22 @@
 #!/usr/bin/env python3
-"""Wrapper → scripts/build/build_release_all.py (CLEAN-17)."""
+"""Retired root wrapper — use scripts/build/build_project.py (REL-0B)."""
 
-import runpy
+from __future__ import annotations
+
 import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-target = ROOT / "scripts" / "build" / "build_release_all.py"
-sys.exit(runpy.run_path(str(target), run_name='__main__') or 0)
+
+def main() -> int:
+    sys.stderr.write(
+        "scripts/build_release_all.py is retired (REL-0B).\n"
+        "\n"
+        "Use:\n"
+        "  poetry run python scripts/build/build_project.py\n"
+        "\n"
+        "Authority: docs/development/BUILD_GRAPH.md\n"
+    )
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,5 +1,5 @@
 {
-  "bundle_id": "42d2c6ba1cb06f75a91f7b9cf781331219f16fb0595a6fc8aadef2abda89f6f7",
+  "bundle_id": "786c11565c6fe19b20aa4eb8cd9423d68e36027ed7bb5a910e22bbf420b0a830",
   "bundle_version": "1.0",
   "capabilities": {
     "calendar": [
@@ -14,10 +14,10 @@
     "calendar": {
       "engine_type": "wasm",
       "file_shas": {
-        "aevara_state.json": "6a15cb1e09f997c53befaaf5f52ffb5212a402931c94a7624d759ebceb315804",
-        "artifact_pack.json": "dcb799fe9b7b00dfddab762f09448e2839392efe47b00a3af792ef2a42f3b677",
-        "engine.wasm": "f916b984172e852bace2b074c829a2f44b32ef362020459ecfc06170b4c24bbc",
-        "wasmManifest.json": "b80e67dc81568cef1dd8264eacf8a74824a0086c45ca15f879ff0c14dd761175"
+        "aevara_state.json": "e90e0948598572f089bbc40581da8a0ab29754d5e3667656e8e9acb2a14023e3",
+        "artifact_pack.json": "ff74f3e854db178076dfbec426667d3cf0fe51fb0d8ee37362b9d705c169455b",
+        "engine.wasm": "0c2a176766235fe2b620d2defff4ff02f4beb7b11597b8f43c56c65f989eac81",
+        "wasmManifest.json": "0fbef7d5ff9c9fb26422ba82fe87c543d177baedce566e85d91b257a5b905339"
       },
       "members": [
         "engine.wasm",
@@ -53,7 +53,7 @@
       },
       "scientific_package": {
         "name": "cosmology_bundle.zip",
-        "sha256": "bf2947a73b1ecdaa95859138c394927bbd5c0464fc1551c8693cac0b3bafc0ad",
+        "sha256": "dfed3a24702fb26e6b9ba3b3f6affd6d4f497e359e6ea759ff63f59e5cc0d61b",
         "witness_ref": "witnesses/.orae-cosmology-bundle-provenance.json"
       }
     }
@@ -70,7 +70,7 @@
       "version": "calendar_v1-1-1"
     },
     "cosmology": {
-      "bundle_sha256": "bf2947a73b1ecdaa95859138c394927bbd5c0464fc1551c8693cac0b3bafc0ad",
+      "bundle_sha256": "dfed3a24702fb26e6b9ba3b3f6affd6d4f497e359e6ea759ff63f59e5cc0d61b",
       "package": "cosmology_bundle.zip",
       "version": "3.0.0"
     }
@@ -83,7 +83,7 @@
       "engine": "calendar"
     }
   },
-  "timestamp": "2026-07-11T15:42:29+00:00",
+  "timestamp": "2026-07-12T01:51:15+00:00",
   "witnesses": {
     "cosmology_provenance_schema": "orae-cosmology-bundle-provenance/v1",
     "pyodide_runtime_schema": "orae-pyodide-runtime/v1",

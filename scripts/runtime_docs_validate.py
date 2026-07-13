@@ -34,6 +34,7 @@ TIER0 = [
 ARCHIVE_MARKERS = [
     ARCHIVE_ROOT / "README.md",
     ARCHIVE_ROOT / "OBS-3G2" / "README.md",
+    ARCHIVE_ROOT / "OBS-3G2-D" / "README.md",
     ARCHIVE_ROOT / "OBS-3" / "README.md",
     ARCHIVE_ROOT / "R-series" / "README.md",
     ARCHIVE_ROOT / "pre-freeze" / "README.md",
@@ -131,12 +132,10 @@ def main() -> int:
         if path.name not in RETIRED_MENTION_ALLOWLIST:
             scan_text(text, RETIRED_AS_CURRENT, rel, errors, "retired-as-current")
 
-    # Construction reports must be archived (D-phase reports stay live).
+    # Construction and D-phase closure reports must be archived.
     for path in sorted(DEV_DOCS.glob("OBS_3G2_*.md")):
-        if path.name.startswith("OBS_3G2_D_"):
-            continue
         fail(
-            f"OBS-3G2 construction report still live under docs/development/: {path.name}",
+            f"OBS-3G2 report still live under docs/development/: {path.name}",
             errors,
         )
 
@@ -144,7 +143,7 @@ def main() -> int:
     for path in sorted(DEV_DOCS.glob("*.md")):
         if "archive" in path.parts:
             continue
-        if path.name in RETIRED_MENTION_ALLOWLIST or path.name.startswith("OBS_3G2_D_"):
+        if path.name in RETIRED_MENTION_ALLOWLIST:
             continue
         rel = path.relative_to(ROOT).as_posix()
         text = path.read_text(encoding="utf-8")

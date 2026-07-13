@@ -75,7 +75,7 @@ Detailed construction reports (non-law):
 `docs/development/archive/runtime/OBS-3G2/`
 
 Permanent closure record:  
-[`docs/development/OBS_3G2_D_PHASE5_RUNTIME_CLOSURE_REPORT.md`](../development/OBS_3G2_D_PHASE5_RUNTIME_CLOSURE_REPORT.md)
+[`docs/development/archive/runtime/OBS-3G2-D/OBS_3G2_D_PHASE5_RUNTIME_CLOSURE_REPORT.md`](../development/archive/runtime/OBS-3G2-D/OBS_3G2_D_PHASE5_RUNTIME_CLOSURE_REPORT.md)
 
 ---
 
@@ -123,7 +123,7 @@ Application
 Runtime is no longer a construction project.  
 Runtime is foundation.
 
-Program closure: [`docs/development/OBS_3G2_D_PHASE5_RUNTIME_CLOSURE_REPORT.md`](../development/OBS_3G2_D_PHASE5_RUNTIME_CLOSURE_REPORT.md)
+Program closure: [`docs/development/archive/runtime/OBS-3G2-D/OBS_3G2_D_PHASE5_RUNTIME_CLOSURE_REPORT.md`](../development/archive/runtime/OBS-3G2-D/OBS_3G2_D_PHASE5_RUNTIME_CLOSURE_REPORT.md)
 
 ---
 
@@ -135,6 +135,6 @@ Program closure: [`docs/development/OBS_3G2_D_PHASE5_RUNTIME_CLOSURE_REPORT.md`]
 | What is frozen | [`RUNTIME_1_0_FREEZE.md`](./RUNTIME_1_0_FREEZE.md) |
 | Bundle / boot / certification architecture | [`RUNTIME_1_0_ARCHITECTURE.md`](./RUNTIME_1_0_ARCHITECTURE.md) |
 | Birth certificate | [`runtime_release_certificate.md`](./runtime_release_certificate.md) |
-| Program closure (historical endpoint) | [`OBS_3G2_D_PHASE5_RUNTIME_CLOSURE_REPORT.md`](../development/OBS_3G2_D_PHASE5_RUNTIME_CLOSURE_REPORT.md) |
+| Program closure (historical endpoint) | [`OBS_3G2_D_PHASE5_RUNTIME_CLOSURE_REPORT.md`](../development/archive/runtime/OBS-3G2-D/OBS_3G2_D_PHASE5_RUNTIME_CLOSURE_REPORT.md) |
 | Kernel ABI (R-series) | [`RUNTIME_SPECIFICATION.md`](./RUNTIME_SPECIFICATION.md) (Tier 1 — kernel scope) |
 | Construction archaeology | `docs/development/archive/runtime/` |

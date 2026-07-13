@@ -159,12 +159,15 @@ Release-mode export bakes WASM paths for production/Tauri — use this before pa
 ### Release build (maintainers)
 
 ```bash
-poetry run python scripts/build_release_all.py
-poetry run python scripts/verify_release_offline_seal.py --write-report --strict
-poetry run python scripts/ci_release_gate.py --skip-build
+poetry run python scripts/build/build_project.py
 ```
 
-Outputs certification artifacts under `dist/release/`. See [docs/ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md](docs/ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md).
+Produces desktop artifacts under `dist/artifacts/desktop/` (including `tauri/OraeAevara.exe`).
+
+**Authority:** [BUILD_GRAPH.md](./BUILD_GRAPH.md)
+
+Installer Pipeline V1 is retired. Installer Pipeline V2 has not begun.
+Historical V1 release docs: [docs/archive/rel0b_retired_release_docs/](../archive/rel0b_retired_release_docs/)
 
 ### Troubleshooting (developer)
 
@@ -181,8 +184,9 @@ Outputs certification artifacts under `dist/release/`. See [docs/ORAE_AEVARA_PUB
 
 ## More documentation
 
-- [README.md](README.md) — project overview and architecture
-- [docs/ARCHITECTURE_HISTORY.md](docs/ARCHITECTURE_HISTORY.md) — legacy FastAPI-first evolution
-- [tauri/README_TAURI.md](tauri/README_TAURI.md) — Tauri native shell
-- [mobile/README.md](mobile/README.md) — Android / iOS WASM runtime
-- [docs/ORAE_AEVARA_BUILD_PIPELINE.md](docs/ORAE_AEVARA_BUILD_PIPELINE.md) — build pipeline
+- [README.md](../../README.md) — project overview and architecture
+- [docs/archive/ARCHITECTURE_HISTORY.md](../archive/ARCHITECTURE_HISTORY.md) — legacy FastAPI-first evolution
+- [tauri/README_TAURI.md](../../tauri/README_TAURI.md) — Tauri native shell
+- [mobile/README.md](../../mobile/README.md) — Android / iOS WASM runtime
+- [BUILD_GRAPH.md](./BUILD_GRAPH.md) — production build authority
+- [docs/archive/rel0b_retired_release_docs/](../archive/rel0b_retired_release_docs/) — retired V1 release docs

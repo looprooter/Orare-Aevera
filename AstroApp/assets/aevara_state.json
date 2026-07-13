@@ -1,14 +1,14 @@
 {
   "artifact_pack_version": "calendar_v1-1-1",
   "calendar_model_id": "calendar_v1-1-1",
-  "certified_at": "2026-07-11T01:49:27+00:00",
+  "certified_at": "2026-07-12T01:51:12+00:00",
   "contract_hash": "62f3c497eee423acb8d1350d10f480b0c79bbca73db06067287e30837a60f25e",
-  "contract_verification_signature": "ORAE-AEVARA-STATE-SIGNATURE-V1:37f10a03d2d123d57c2fbd2dea59df33ef3715cca92351fd4e26795959cb1441",
+  "contract_verification_signature": "ORAE-AEVARA-STATE-SIGNATURE-V1:c9cb8083ab386920c8426e10c806393d8beafa64878a5311f93729dcdbe58db0",
   "cosmology_version": "3.0.0",
   "e2e_test_vector_hash": "f028eed948d213e285c8fd5382403dda2fa672a7bec468a80490c2795e2127c0",
   "engine_contract_version": "v1",
   "schema": "orae-aevara-state/v1",
-  "temporal_fingerprint_sha256": "37f10a03d2d123d57c2fbd2dea59df33ef3715cca92351fd4e26795959cb1441",
+  "temporal_fingerprint_sha256": "c9cb8083ab386920c8426e10c806393d8beafa64878a5311f93729dcdbe58db0",
   "utc_policy_signature": "orae_host_utc_unix_ms+cosmology_transport_constants:v1",
-  "wasm_sha256": "436328d6c0ac543f2e60ec5338e1ff33ab2cb738718d9ce48e402b06874ba083"
+  "wasm_sha256": "0c2a176766235fe2b620d2defff4ff02f4beb7b11597b8f43c56c65f989eac81"
 }

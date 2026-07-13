@@ -19,7 +19,7 @@ packages = [
 ]
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
+pythonpath = [".", "scripts"]
 testpaths = ["tests"]
 
 [project.optional-dependencies]

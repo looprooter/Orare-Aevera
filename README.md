@@ -173,7 +173,9 @@ poetry run python scripts/build_project.py
 Installer Pipeline V1 (certification, Windows installer, staging trees) is retired.
 Archived under `_archive/installer_pipeline_v1/`.
 
-See [docs/development/ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md](docs/development/ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md) and [docs/development/ORAE_AEVARA_BUILD_PIPELINE.md](docs/development/ORAE_AEVARA_BUILD_PIPELINE.md).
+**Production build authority:** [docs/development/BUILD_GRAPH.md](docs/development/BUILD_GRAPH.md)
+
+Retired V1 release docs (historical only): [docs/archive/rel0b_retired_release_docs/](docs/archive/rel0b_retired_release_docs/)
 
 ---
 
@@ -205,11 +207,11 @@ Authoritative constants: `engine/engine_version.py`.
 
 | Topic | Document |
 |-------|----------|
-| **Repository constitution** | [REPOSITORY_CONSTITUTION.md](docs/REPOSITORY_CONSTITUTION.md) |
-| First run (dev + end user) | [README_FIRST_RUN.md](README_FIRST_RUN.md) |
-| Architecture history | [ARCHITECTURE_HISTORY.md](docs/ARCHITECTURE_HISTORY.md) |
-| Public release checklist | [ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md](docs/ORAE_AEVARA_PUBLIC_RELEASE_CHECKLIST.md) |
-| Build pipeline | [ORAE_AEVARA_BUILD_PIPELINE.md](docs/ORAE_AEVARA_BUILD_PIPELINE.md) |
+| **Repository constitution** | [REPOSITORY_CONSTITUTION.md](docs/architecture/REPOSITORY_CONSTITUTION.md) |
+| First run (dev + end user) | [README_FIRST_RUN.md](docs/development/README_FIRST_RUN.md) |
+| Architecture history | [ARCHITECTURE_HISTORY.md](docs/archive/ARCHITECTURE_HISTORY.md) |
+| **Production build graph** | [BUILD_GRAPH.md](docs/development/BUILD_GRAPH.md) |
+| Retired V1 release docs | [rel0b_retired_release_docs/](docs/archive/rel0b_retired_release_docs/) |
 | Tauri desktop shell | [tauri/README_TAURI.md](tauri/README_TAURI.md) |
 | Mobile (Android/iOS) | [mobile/README.md](mobile/README.md) |
 | Release notes v1.0.1 | [ORAE_AEVARA_v1_0_1_RELEASE.md](docs/archive/ORAE_AEVARA_v1_0_1_RELEASE.md) |

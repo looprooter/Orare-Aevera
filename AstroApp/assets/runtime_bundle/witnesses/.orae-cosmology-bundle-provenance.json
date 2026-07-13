@@ -1,6 +1,6 @@
 {
   "bundle_file": "cosmology_bundle.zip",
-  "bundle_sha256": "bf2947a73b1ecdaa95859138c394927bbd5c0464fc1551c8693cac0b3bafc0ad",
+  "bundle_sha256": "dfed3a24702fb26e6b9ba3b3f6affd6d4f497e359e6ea759ff63f59e5cc0d61b",
   "module_count": 91,
   "pyodide_manifest_schema": "orae-pyodide-cosmology/v1",
   "schema": "orae-cosmology-bundle-provenance/v1"
