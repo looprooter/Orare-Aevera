@@ -281,6 +281,38 @@ Wrap what the snapshot declares.
 Never manufacture missing science or pretend a Windows exe is a Linux binary.
 ```
 
+### Platform Capability Gate
+
+Builders must distinguish two independent failure modes:
+
+```text
+Snapshot invalid
+        ↓
+FAIL  (Packaging Gate / Snapshot Reader)
+```
+
+versus
+
+```text
+Snapshot valid
+        ↓
+Platform artifact absent / not Linux-runnable
+        ↓
+NOT BUILDABLE ON THIS PLATFORM  (Platform Capability Gate)
+```
+
+Example: a snapshot with Runtime, Calendar, COSMOLOGY, UAEC, and Frontend, but only a Windows `desktop_shell`, is **not** an invalid snapshot. It means:
+
+> This certified snapshot cannot currently produce a Linux GUI package.
+
+That is **not** BUILD_GRAPH failure and **not** snapshot corruption. When BUILD_GRAPH later emits a Linux desktop shell, the same authority chain applies without redesign.
+
+REL-2C.2 must:
+
+- Fail closed on Platform Capability Gate (non-zero exit, clear message)
+- Never wrap `OraeAevara.exe` / PE binaries as a Linux AppImage payload
+- Never fabricate a Linux launcher
+
 Optional REL-2C.2 product policy (implementation detail, not redesign):
 
 - Require a Linux desktop artifact role when shipping “full app” AppImages, **or**  
