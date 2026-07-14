@@ -233,7 +233,7 @@ class LinuxAppImageBuilderTests(unittest.TestCase):
                         output_dir=packages,
                         build_fn=_fake_appimage_build,
                     )
-            self.assertIn("Missing core_artifacts.desktop_shell", str(ctx.exception))
+            self.assertIn("Missing platform_artifacts.linux.desktop_shell", str(ctx.exception))
 
     def test_tampered_artifact_fails_packaging_gate(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -168,7 +168,10 @@ export async function resolveExpoRuntimeBundle(options?: {
   }
 
   // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const manifest = require("@/assets/runtime_bundle/manifest.json");
+  const {
+    readExpoRuntimeBundleText,
+  } = require("./ExpoAssetBundleTransport") as typeof import("./ExpoAssetBundleTransport");
+  const manifest = JSON.parse(await readExpoRuntimeBundleText("manifest.json"));
   const bundle = buildResolvedRuntimeBundle({
     bundleRoot: resolveExpoBundleRoot(),
     shell: "expo",

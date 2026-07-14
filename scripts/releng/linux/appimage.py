@@ -28,10 +28,15 @@ from typing import Callable, Sequence
 
 from buildlib.constants import ROOT
 from releng.common.lifecycle import PackagingResult, run_packaging
-from releng.common.paths import packages_dir, resolve_repo_path
-from releng.common.snapshot import ArtifactRef, SnapshotView
+from releng.common.paths import packages_dir
+from releng.common.snapshot import SnapshotView
 from releng.common.validation import PackagingGateError
-from releng.windows.portable import stage_portable_tree, tree_fingerprint
+from releng.desktop.staging import stage_portable_tree, tree_fingerprint
+from releng.linux.capability import (
+    PlatformCapabilityError,
+    is_linux_runnable_binary,
+    require_linux_desktop_shell,
+)
 
 BUILDER_IDENTITY: dict[str, str] = {
     "name": "build_linux_release.py",
@@ -41,19 +46,10 @@ BUILDER_IDENTITY: dict[str, str] = {
 }
 
 PLATFORM = "linux"
-_WINDOWS_SUFFIXES = frozenset({".exe", ".dll", ".msi", ".bat", ".cmd", ".ps1", ".com"})
 
 
 class LinuxAppImageError(PackagingGateError):
     """Linux AppImage packaging failure (includes tooling errors)."""
-
-
-class PlatformCapabilityError(LinuxAppImageError):
-    """
-    Valid snapshot cannot produce a Linux GUI package.
-
-    Not snapshot corruption. Not BUILD_GRAPH failure.
-    """
 
 
 AppImageBuildFn = Callable[[Path, Path], None]
@@ -64,61 +60,6 @@ def package_filename(product_version: str) -> str:
     if not version:
         raise LinuxAppImageError("product version missing from snapshot")
     return f"OraeAevara-{version}-x86_64.AppImage"
-
-
-def is_linux_runnable_binary(path: Path) -> bool:
-    """Return True if path looks like a Linux-runnable desktop shell."""
-    if not path.is_file():
-        return False
-    suffix = path.suffix.lower()
-    if suffix in _WINDOWS_SUFFIXES:
-        return False
-    with path.open("rb") as handle:
-        magic = handle.read(4)
-    if magic[:2] == b"MZ":
-        return False
-    if magic[:4] == b"\x7fELF":
-        return True
-    if magic[:2] == b"#!":
-        return True
-    return False
-
-
-def require_linux_desktop_shell(snapshot: SnapshotView) -> ArtifactRef:
-    """
-    Platform Capability Gate.
-
-    Snapshot may be fully valid while lacking a Linux GUI shell.
-    """
-    ref = snapshot.artifacts.get("desktop_shell")
-    if ref is None:
-        raise PlatformCapabilityError(
-            "Platform Capability Gate: this certified snapshot cannot currently "
-            "produce a Linux GUI package.\n"
-            "Missing core_artifacts.desktop_shell (Linux-runnable).\n"
-            "This is not snapshot corruption and not a BUILD_GRAPH failure.\n"
-            "When BUILD_GRAPH emits a Linux desktop shell, re-run packaging "
-            "against a new snapshot."
-        )
-
-    path = resolve_repo_path(ref.path)
-    if not path.is_file():
-        raise PlatformCapabilityError(
-            "Platform Capability Gate: desktop_shell path missing on disk:\n"
-            f"{path}\n"
-            "Snapshot may still be valid historically; this host cannot stage it."
-        )
-
-    if not is_linux_runnable_binary(path):
-        raise PlatformCapabilityError(
-            "Platform Capability Gate: this certified snapshot cannot currently "
-            "produce a Linux GUI package.\n"
-            f"desktop_shell is not a Linux-runnable binary: {path}\n"
-            "Refusing to wrap Windows PE / non-ELF shells as an AppImage.\n"
-            "This is not snapshot corruption and not a BUILD_GRAPH failure."
-        )
-
-    return ref
 
 
 def find_appimagetool(*, extra: Sequence[Path] | None = None) -> Path:
@@ -197,7 +138,7 @@ def create_appimage(
     build_fn: AppImageBuildFn | None = None,
 ) -> Path:
     """Stage snapshot artifacts into an AppDir and build an AppImage."""
-    require_linux_desktop_shell(snapshot)
+    shell = require_linux_desktop_shell(snapshot)
 
     out_dir = output_dir if output_dir is not None else packages_dir(PLATFORM)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -223,9 +164,8 @@ def create_appimage(
 
     with tempfile.TemporaryDirectory(prefix="orae-linux-appimage-") as tmp:
         work = Path(tmp)
-        # Reuse Windows portable staging layout (platform-neutral asset wrap).
-        # Capability gate already ensured desktop_shell is Linux-runnable.
-        app_root = stage_portable_tree(snapshot, work)
+        # Reuse portable staging layout (platform-neutral asset wrap).
+        app_root = stage_portable_tree(snapshot, work, desktop_shell=shell)
         appdir = work / "OraeAevara.AppDir"
         _assemble_appdir(snapshot, app_root, appdir)
         builder(appdir, image_path)

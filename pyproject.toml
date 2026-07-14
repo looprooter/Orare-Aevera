@@ -1,7 +1,7 @@
 [project]
 name = "oracle-llm"
-version = "0.1.0"
-description = "Aevara — Cosmology_v1 deterministic astronomical state simulator"
+version = "1.0.1"
+description = "Orae Aevara — deterministic Aevaran Observatory and Calendar (production WASM runtime)"
 authors = [
     {name = "Owen Archaea"}
 ]
@@ -11,6 +11,8 @@ dependencies = [
 
 [tool.poetry]
 authors = ["Owen Archaea"]
+description = "Orae Aevara — Source-available · Publisher: Alien-Archaean Compositor"
+version = "1.0.1"
 packages = [
     { include = "COSMOLOGY" },
     { include = "DATA" },

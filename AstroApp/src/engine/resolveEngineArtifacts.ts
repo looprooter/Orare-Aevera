@@ -103,9 +103,35 @@ function isResolvedFilesystemPath(location: string): boolean {
   return true;
 }
 
+async function loadNodeFsPromises(): Promise<{
+  readFile: (path: string, options?: BufferEncoding | null) => Promise<string | Buffer>;
+}> {
+  // Node-only path used by desktop/test hosts. Construct the require dynamically
+  // so Metro/Expo mobile bundling does not try to resolve `node:fs/promises`.
+  if (typeof process === "undefined" || !process.versions?.node) {
+    throw new Error("[Aevara] filesystem artifact paths require a Node host");
+  }
+  const req = (0, eval)("require") as NodeRequire;
+  return req("fs/promises") as {
+    readFile: (path: string, options?: BufferEncoding | null) => Promise<string | Buffer>;
+  };
+}
+
 async function loadBytesAtResolvedPath(location: string): Promise<ArrayBuffer> {
   if (isResolvedFilesystemPath(location)) {
     return loadWasmFromNodePath(location);
+  }
+
+  try {
+    const { isExpoRuntimeBundleLocation, readExpoResolvedLocationBytes } = await import(
+      "@/runtime/bootstrap/ExpoAssetBundleTransport"
+    );
+    if (isExpoRuntimeBundleLocation(location)) {
+      const bytes = await readExpoResolvedLocationBytes(location);
+      return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+    }
+  } catch {
+    // Non-Expo hosts continue with fetch.
   }
 
   const url =
@@ -122,8 +148,20 @@ async function loadBytesAtResolvedPath(location: string): Promise<ArrayBuffer> {
 
 async function loadTextAtResolvedPath(location: string): Promise<string> {
   if (isResolvedFilesystemPath(location)) {
-    const fs = await import("node:fs/promises");
-    return fs.readFile(location, "utf8");
+    const fs = await loadNodeFsPromises();
+    const text = await fs.readFile(location, "utf8");
+    return typeof text === "string" ? text : Buffer.from(text).toString("utf8");
+  }
+
+  try {
+    const { isExpoRuntimeBundleLocation, readExpoResolvedLocationText } = await import(
+      "@/runtime/bootstrap/ExpoAssetBundleTransport"
+    );
+    if (isExpoRuntimeBundleLocation(location)) {
+      return readExpoResolvedLocationText(location);
+    }
+  } catch {
+    // Non-Expo hosts continue with fetch.
   }
 
   const url =
@@ -282,21 +320,17 @@ async function loadWasmFromUaecBundle(): Promise<ArrayBuffer> {
     throw new Error("[Aevara] UAEC engine.wasm has no localUri — rebuild UAEC bundle");
   }
 
-  const { readAsStringAsync, EncodingType } = await import("expo-file-system/legacy");
-  const base64 = await readAsStringAsync(asset.localUri, {
-    encoding: EncodingType.Base64,
-  });
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i += 1) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return bytes.buffer;
+  const { File } = await import("expo-file-system");
+  const bytes = await new File(asset.localUri).bytes();
+  return bytes.buffer.slice(
+    bytes.byteOffset,
+    bytes.byteOffset + bytes.byteLength,
+  );
 }
 
 async function loadWasmFromNodePath(path: string): Promise<ArrayBuffer> {
-  const fs = await import("node:fs/promises");
-  const buf = await fs.readFile(path);
+  const fs = await loadNodeFsPromises();
+  const buf = (await fs.readFile(path)) as Buffer;
   return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
 }
 

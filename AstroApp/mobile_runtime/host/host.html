@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>Orae Aevara Pyodide Host</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+        color: #6cf;
+        font: 12px/1.4 monospace;
+      }
+      #status {
+        padding: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="status">Orae Pyodide Host</div>
+    <!--
+      R-2: Canonical mobile execution environment.
+      React Native owns UI. This document owns Pyodide + COSMOLOGY.
+    -->
+    <script src="./host.js"></script>
+  </body>
+</html>

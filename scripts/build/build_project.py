@@ -112,6 +112,33 @@ def build_project(
         assert_release_lock(lock_path, exe_path=exe, dist_dir=ARTIFACT_FRONTEND)
         print(f"  release.lock -> {lock_path.relative_to(ROOT)}")
 
+        # Platform Artifact Layer (Phase B/E/D) — host-gated adapters only.
+        from buildlib.platform_matrix import inspect_host_capabilities
+        from buildlib.platform_native import (
+            host_require_flags,
+            produce_native_platform_artifacts,
+        )
+
+        flags = host_require_flags()
+        platform_result = produce_native_platform_artifacts(
+            compile_host_desktop=False,  # Tauri already staged above
+            include_mobile=True,
+            stage_only=True,
+        )
+        matrix = inspect_host_capabilities()
+        print(
+            f"  platform artifacts -> {platform_result.emission.index_path.relative_to(ROOT)} "
+            f"({', '.join(platform_result.roles) or 'none'}) "
+            f"[host requires: {flags.as_kwargs()}]"
+        )
+        print(
+            "  host capability: "
+            f"available=[{', '.join(matrix.available_roles()) or 'none'}] "
+            f"unavailable=[{', '.join(matrix.unavailable_roles()) or 'none'}]"
+        )
+        for note in platform_result.notes:
+            print(f"  platform note: {note}")
+
     certify_enabled = os.environ.get("ORAE_SKIP_CERTIFY", "").strip() not in {
         "1",
         "true",

@@ -1,0 +1,103 @@
+# Phase F — Multi-platform Release Matrix (scaffolding)
+#
+# Consumes existing BUILD_GRAPH + REL contracts.
+# CI is NOT a science authority. Secrets never enter the repository.
+#
+# Jobs produce artifacts/packages per runner; a final aggregate job
+# assembles the Release Candidate + evidence. Store publish is out of scope.
+
+name: Release Matrix
+
+on:
+  workflow_dispatch:
+    inputs:
+      snapshot_id:
+        description: "Release Snapshot ID to package (must already exist)"
+        required: false
+        type: string
+      sign_fixture:
+        description: "Use ORAE_SIGN_FIXTURE=1 for detached fixture signatures"
+        required: false
+        default: true
+        type: boolean
+
+jobs:
+  matrix-meta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Print release matrix
+        run: python scripts/ci/release_matrix/print_matrix.py
+
+  # Platform jobs are stubs that document required runners.
+  # Enable compile/package steps when secrets and host toolchains are available.
+  windows:
+    runs-on: windows-latest
+    needs: matrix-meta
+    steps:
+      - uses: actions/checkout@v4
+      - name: Document Windows release path
+        shell: bash
+        run: |
+          echo "Produces: windows.desktop_shell -> ZIP/Installer"
+          echo "Signing: Authenticode via ORAE_WIN_* secrets (not in repo)"
+
+  linux:
+    runs-on: ubuntu-latest
+    needs: matrix-meta
+    steps:
+      - uses: actions/checkout@v4
+      - name: Document Linux release path
+        run: |
+          echo "Produces: linux.desktop_shell -> AppImage/Flatpak"
+          echo "Trust: optional GPG via ORAE_LINUX_GPG_*"
+
+  macos:
+    runs-on: macos-latest
+    needs: matrix-meta
+    steps:
+      - uses: actions/checkout@v4
+      - name: Document macOS release path
+        run: |
+          echo "Produces: macos.application_bundle -> DMG"
+          echo "Trust: codesign/notarization via ORAE_MACOS_*"
+
+  android:
+    runs-on: ubuntu-latest
+    needs: matrix-meta
+    steps:
+      - uses: actions/checkout@v4
+      - name: Document Android release path
+        run: |
+          echo "Produces: Expo/EAS APK/AAB -> BUILD_GRAPH register -> REL package"
+          echo "Signing: apksigner via ORAE_ANDROID_KEYSTORE (external)"
+
+  ios:
+    runs-on: macos-latest
+    needs: matrix-meta
+    steps:
+      - uses: actions/checkout@v4
+      - name: Document iOS release path
+        run: |
+          echo "Produces: EAS/Xcode IPA -> BUILD_GRAPH register -> REL package"
+          echo "Signing: codesign via ORAE_IOS_* (external)"
+
+  aggregate-candidate:
+    runs-on: ubuntu-latest
+    needs: [windows, linux, macos, android, ios]
+    if: ${{ inputs.snapshot_id != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Assemble release candidate (requires packages present)
+        env:
+          ORAE_SIGN_FIXTURE: ${{ inputs.sign_fixture && '1' || '0' }}
+        run: |
+          python scripts/build/assemble_release_candidate.py \
+            --snapshot-id "${{ inputs.snapshot_id }}" \
+            --sign

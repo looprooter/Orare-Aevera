@@ -149,7 +149,20 @@ export class RuntimeKernel {
     try {
       const initOpts = this.backendInitializeOptions(options?.wasmPath);
       await this.registry.get("calendar").initialize(initOpts);
-      await this.registry.get("cosmology").initialize(initOpts);
+      try {
+        await this.registry.get("cosmology").initialize(initOpts);
+      } catch (cosmoError) {
+        const message =
+          cosmoError instanceof Error ? cosmoError.message : String(cosmoError);
+        // R-1: Expo/Hermes cannot run the browser Pyodide loader. Calendar + UI
+        // must still boot; cosmology waits for native WebView host.
+        if (message.includes("Pyodide native host required")) {
+          console.error(`[Orae] Cosmology deferred on native shell: ${message}`);
+          this.lastError = message;
+        } else {
+          throw cosmoError;
+        }
+      }
       this.state = "ready";
       this.initializedAt = Date.now();
     } catch (error) {

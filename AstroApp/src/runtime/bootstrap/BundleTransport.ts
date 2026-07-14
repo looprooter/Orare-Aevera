@@ -58,6 +58,12 @@ function isNodeFilesystemRoot(bundleRoot: string): boolean {
 
 /** Select transport from bundle root shape. */
 export function createBundleTransport(bundleRoot: string): BundleTransport {
+  if (isExpoNativeBundleRoot(bundleRoot)) {
+    // Lazy require keeps Node-only test hosts free of Expo native deps at load time.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { ExpoAssetBundleTransport } = require("./ExpoAssetBundleTransport") as typeof import("./ExpoAssetBundleTransport");
+    return new ExpoAssetBundleTransport(bundleRoot);
+  }
   if (isUrlRoot(bundleRoot)) {
     return new UrlBundleTransport(bundleRoot);
   }
@@ -66,6 +72,19 @@ export function createBundleTransport(bundleRoot: string): BundleTransport {
   }
   // Browser absolute path without scheme — treat as URL-relative asset root.
   return new UrlBundleTransport(bundleRoot);
+}
+
+function isExpoNativeBundleRoot(bundleRoot: string): boolean {
+  if (!(bundleRoot.startsWith("@/") || bundleRoot.startsWith("/assets/"))) {
+    return false;
+  }
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { Platform } = require("react-native") as { Platform: { OS: string } };
+    return Platform.OS === "android" || Platform.OS === "ios";
+  } catch {
+    return false;
+  }
 }
 
 export function isFilesystemBundleRoot(bundleRoot: string): boolean {

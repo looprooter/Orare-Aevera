@@ -34,7 +34,10 @@ config.resolver.nodeModulesPaths = [path.resolve(projectRoot, "node_modules")];
 
 function resolveSourceFile(basePath, context, platform) {
   const sourceExts = context.sourceExts ?? ["ts", "tsx", "js", "jsx", "json"];
-  const platformSuffixes = platform ? [`.${platform}`, ""] : [""];
+  // Match Metro/React Native order: .<platform>, .native, then bare.
+  const platformSuffixes = platform
+    ? [`.${platform}`, ".native", ""]
+    : [""];
 
   for (const platformSuffix of platformSuffixes) {
     for (const ext of sourceExts) {
@@ -72,9 +75,51 @@ function resolveMonorepoWasmImport(context, moduleName, platform) {
 }
 
 config.resolver.assetExts.push("wasm");
+config.resolver.assetExts.push("zip");
+config.resolver.assetExts.push("sha256");
+config.resolver.assetExts.push("asset");
+config.resolver.assetExts.push("html");
 
 /** Present UAEC /assets/* contract on Metro dev server (parity with static export). */
 attachUaecHostMiddleware(config, __dirname);
+
+function resolveRuntimeBundleAsset(moduleName) {
+  // Force Runtime Bundle text/json/js through Metro's asset pipeline so Expo can
+  // read witness-exact bytes (parsed JSON require() would break digests; pyodide.js
+  // is not Hermes-executable source).
+  const normalized = moduleName.replace(/\\/g, "/");
+  let rel = null;
+
+  const markers = ["@/assets/runtime_bundle/", "assets/runtime_bundle/"];
+  for (const marker of markers) {
+    const idx = normalized.indexOf(marker);
+    if (idx >= 0) {
+      rel = normalized.slice(idx + marker.length);
+      break;
+    }
+  }
+
+  if (rel == null) {
+    // Absolute Windows/Unix paths into AstroApp/assets/runtime_bundle/...
+    const absMarker = "/assets/runtime_bundle/";
+    const idx = normalized.toLowerCase().indexOf(absMarker);
+    if (idx >= 0) {
+      rel = normalized.slice(idx + absMarker.length);
+    }
+  }
+
+  if (rel == null) {
+    return null;
+  }
+  if (!/\.(json|sha256|wasm|zip|asset)$/i.test(rel)) {
+    return null;
+  }
+  const abs = path.resolve(projectRoot, "assets", "runtime_bundle", rel);
+  if (!fs.existsSync(abs)) {
+    return null;
+  }
+  return { type: "assetFiles", filePaths: [abs] };
+}
 
 const expoResolveRequest = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
@@ -91,6 +136,72 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
         filePath: path.resolve(projectRoot, stubRel),
       };
     }
+  }
+
+  // Force Pyodide platform loaders away from Node (pathToFileURL dynamic import
+  // is illegal under Metro static transform). Applies to both AstroApp junction
+  // and bare wasm/ monorepo imports.
+  const mobilePlatform = platform === "android" || platform === "ios";
+  if (mobilePlatform) {
+    const normalized = moduleName.replace(/\\/g, "/");
+    if (
+      /(^|[./])loadPyodide(\.node)?$/.test(normalized) ||
+      normalized.endsWith("platform/loadPyodide") ||
+      normalized.endsWith("platform/loadPyodide.node")
+    ) {
+      return {
+        type: "sourceFile",
+        filePath: path.join(pyodideBridgeLink, "platform", "loadPyodide.native.ts"),
+      };
+    }
+    if (
+      /(^|[./])mountCosmology(\.node)?$/.test(normalized) ||
+      normalized.endsWith("mount/mountCosmology") ||
+      normalized.endsWith("mount/mountCosmology.node")
+    ) {
+      return {
+        type: "sourceFile",
+        filePath: path.join(pyodideBridgeLink, "mount", "mountCosmology.native.ts"),
+      };
+    }
+  }
+
+  const bundleAsset = resolveRuntimeBundleAsset(moduleName);
+  if (bundleAsset) {
+    return bundleAsset;
+  }
+
+  // R-2 host scripts must be assets (not Hermes-evaluated JS source).
+  if (mobilePlatform) {
+    const normalized = moduleName.replace(/\\/g, "/");
+    if (
+      normalized.includes("mobile_runtime/host/host.js") ||
+      normalized.endsWith("mobile_runtime/host/host.js")
+    ) {
+      const abs = path.resolve(projectRoot, "mobile_runtime/host/host.js");
+      if (fs.existsSync(abs)) {
+        return { type: "assetFiles", filePaths: [abs] };
+      }
+    }
+  }
+
+  // Stub only true Node builtins that Metro cannot provide on Hermes.
+  // Do NOT stub bare `buffer` / `path` / `crypto` / `util` — those collide
+  // with React Native / Expo polyfills and cause immediate process death.
+  if (
+    mobilePlatform &&
+    (moduleName.startsWith("node:") ||
+      moduleName === "fs" ||
+      moduleName === "fs/promises" ||
+      moduleName === "child_process")
+  ) {
+    return {
+      type: "sourceFile",
+      filePath: path.resolve(
+        projectRoot,
+        "src/runtime/bootstrap/nodeBuiltin.mobile.stub.js",
+      ),
+    };
   }
 
   if (expoResolveRequest) {

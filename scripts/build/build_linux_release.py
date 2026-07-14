@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""REL-2C.2 — Linux AppImage release builder (thin CLI).
+"""REL-2C — Linux release builder CLI (AppImage + Flatpak).
 
 Consumes a Release Snapshot. Never rebuilds science / BUILD_GRAPH.
+Default format remains AppImage (REL-2C.2). Flatpak via --format flatpak (REL-2C.4).
 """
 
 from __future__ import annotations
@@ -21,12 +22,16 @@ from releng.linux.appimage import (  # noqa: E402
     PlatformCapabilityError,
     build_linux_appimage,
 )
+from releng.linux.flatpak import (  # noqa: E402
+    LinuxFlatpakError,
+    build_linux_flatpak,
+)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "Build a Linux AppImage from a Release Snapshot. "
+            "Build a Linux package from a Release Snapshot. "
             "Does not call build_project.py or rebuild science."
         )
     )
@@ -38,6 +43,12 @@ def main(argv: list[str] | None = None) -> int:
         "--snapshot-path",
         type=Path,
         help="Path to snapshot_manifest.json (dev/test override)",
+    )
+    parser.add_argument(
+        "--format",
+        choices=("appimage", "flatpak"),
+        default="appimage",
+        help="Package format (default: appimage)",
     )
     parser.add_argument(
         "--force",
@@ -63,28 +74,43 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("could not determine snapshot id")
 
     try:
-        result = build_linux_appimage(
-            snapshot_id,
-            snapshot_manifest_path=snapshot_path,
-            require_certified=not args.allow_uncertified,
-            force=args.force,
-        )
+        if args.format == "flatpak":
+            result = build_linux_flatpak(
+                snapshot_id,
+                snapshot_manifest_path=snapshot_path,
+                require_certified=not args.allow_uncertified,
+                force=args.force,
+            )
+            ok_tag = "LINUX_FLATPAK_OK"
+            note = (
+                "NOTE: unsigned development package (REL-2C.4) — "
+                "not an official signed release"
+            )
+        else:
+            result = build_linux_appimage(
+                snapshot_id,
+                snapshot_manifest_path=snapshot_path,
+                require_certified=not args.allow_uncertified,
+                force=args.force,
+            )
+            ok_tag = "LINUX_APPIMAGE_OK"
+            note = (
+                "NOTE: unsigned development package (REL-2C.2) — "
+                "not an official signed release"
+            )
     except PlatformCapabilityError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
-    except (LinuxAppImageError, PackagingGateError, ValueError) as exc:
+    except (LinuxAppImageError, LinuxFlatpakError, PackagingGateError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 
-    print("LINUX_APPIMAGE_OK")
+    print(ok_tag)
     print(f"snapshot_id={result.snapshot.snapshot_id}")
     print(f"package={to_repo_relative(result.package_path)}")
     print(f"package_sha256={result.package_sha256}")
     print(f"manifest={to_repo_relative(result.manifest_path)}")
-    print(
-        "NOTE: unsigned development package (REL-2C.2) — "
-        "not an official signed release"
-    )
+    print(note)
     return 0
 
 

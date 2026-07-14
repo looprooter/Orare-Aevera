@@ -1,12 +1,18 @@
 import { Tabs } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { AstNowProvider } from "@/context/AstNowProvider";
 import { BackendProvider } from "@/context/BackendProvider";
 import { OBS_ACCENT_BG, OBS_ACCENT_BORDER } from "@/lib/observatoryTheme";
+import { STAGE, stagePass } from "@/runtime/stageLog";
 
 export default function RootLayout() {
+  useEffect(() => {
+    stagePass(STAGE.LAUNCH_APP, "RootLayout mounted");
+  }, []);
+
   return (
     <SafeAreaProvider>
       <BackendProvider>

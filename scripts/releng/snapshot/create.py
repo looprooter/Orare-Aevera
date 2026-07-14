@@ -57,6 +57,10 @@ class SnapshotterResult:
 
 def default_paths(*, root: Path | None = None) -> SnapshotterPaths:
     from buildlib.constants import ROOT
+    from buildlib.platform_artifacts import (
+        legacy_windows_desktop_shell,
+        windows_desktop_shell_path,
+    )
 
     base = root if root is not None else ROOT
     artifacts = base / "dist" / "artifacts"
@@ -64,6 +68,11 @@ def default_paths(*, root: Path | None = None) -> SnapshotterPaths:
     frontend = artifacts / "frontend"
     desktop = artifacts / "desktop"
     rb = base / "dist" / "runtime_bundle"
+
+    platform_exe = windows_desktop_shell_path(root=base)
+    legacy_exe = legacy_windows_desktop_shell(root=base)
+    desktop_exe = platform_exe if platform_exe.is_file() else legacy_exe
+
     return SnapshotterPaths(
         root=base,
         wasm_engine=artifacts / "wasm" / "engine.wasm",
@@ -76,7 +85,7 @@ def default_paths(*, root: Path | None = None) -> SnapshotterPaths:
         frontend_dir=frontend,
         frontend_provenance=frontend / FPR_FILENAME,
         desktop_dir=desktop,
-        desktop_exe=desktop / "tauri" / "OraeAevara.exe",
+        desktop_exe=desktop_exe,
         release_lock=desktop / RELEASE_LOCK_FILENAME,
         ter_path=base / "tauri" / "src-tauri" / "target" / "release" / TER_FILENAME,
         runtime_certification=(
@@ -203,14 +212,169 @@ def collect_artifacts(paths: SnapshotterPaths) -> dict[str, dict[str, Any]]:
             "optional": True,
         }
 
-    if paths.desktop_exe.is_file():
-        artifacts["desktop_shell"] = {
+    platform_artifacts = _collect_platform_artifacts(paths)
+    if platform_artifacts:
+        artifacts["platform_artifacts"] = platform_artifacts
+
+    # Legacy compatibility mirror (Windows only). Prefer platforms/windows path.
+    windows_shell = None
+    if platform_artifacts:
+        windows_shell = platform_artifacts.get("windows", {}).get("desktop_shell")
+    if (
+        windows_shell is None
+        and paths.desktop_exe.is_file()
+        and (
+            paths.desktop_exe.suffix.lower() == ".exe"
+            or _looks_like_windows_pe(paths.desktop_exe)
+        )
+    ):
+        windows_shell = {
             "path": _path_ref(paths.desktop_exe, root=root),
             "sha256": sha256_file(paths.desktop_exe),
+            "platform": "windows",
+            "architecture": "x86_64",
+            "kind": "desktop_shell",
+            "optional": True,
+        }
+    if windows_shell is not None:
+        artifacts["desktop_shell"] = {
+            "path": windows_shell["path"],
+            "sha256": windows_shell["sha256"],
             "optional": True,
         }
 
     return artifacts
+
+
+def _collect_platform_artifacts(paths: SnapshotterPaths) -> dict[str, dict[str, Any]]:
+    """Pin BUILD_GRAPH platform adapters when present on disk."""
+    root = paths.root
+    platforms_root = root / "dist" / "artifacts" / "platforms"
+    nested: dict[str, dict[str, Any]] = {}
+
+    windows_exe = platforms_root / "windows" / "desktop_shell" / "OraeAevara.exe"
+    legacy_exe = root / "dist" / "artifacts" / "desktop" / "tauri" / "OraeAevara.exe"
+    if not windows_exe.is_file() and legacy_exe.is_file():
+        windows_exe = legacy_exe
+    if (
+        not windows_exe.is_file()
+        and paths.desktop_exe.is_file()
+        and (
+            paths.desktop_exe.suffix.lower() == ".exe"
+            or _looks_like_windows_pe(paths.desktop_exe)
+        )
+    ):
+        windows_exe = paths.desktop_exe
+    if windows_exe.is_file():
+        nested.setdefault("windows", {})["desktop_shell"] = {
+            "path": _path_ref(windows_exe, root=root),
+            "sha256": sha256_file(windows_exe),
+            "platform": "windows",
+            "architecture": "x86_64",
+            "kind": "desktop_shell",
+            "builder": {
+                "name": "emit_platform_artifacts",
+                "module": "buildlib.platform_artifacts",
+            },
+            "provenance_ref": _path_ref(
+                windows_exe.parent / "platform_artifact_provenance.json",
+                root=root,
+            )
+            if (windows_exe.parent / "platform_artifact_provenance.json").is_file()
+            else _path_ref(paths.release_lock, root=root),
+            "optional": True,
+        }
+
+    linux_bin = platforms_root / "linux" / "desktop_shell" / "OraeAevara"
+    if not linux_bin.is_file() and paths.desktop_exe.is_file():
+        if (
+            paths.desktop_exe.suffix.lower() != ".exe"
+            and not _looks_like_windows_pe(paths.desktop_exe)
+            and _looks_like_linux_shell(paths.desktop_exe)
+        ):
+            linux_bin = paths.desktop_exe
+    if linux_bin.is_file():
+        linux_entry: dict[str, Any] = {
+            "path": _path_ref(linux_bin, root=root),
+            "sha256": sha256_file(linux_bin),
+            "platform": "linux",
+            "architecture": "x86_64",
+            "kind": "desktop_shell",
+            "builder": {
+                "name": "emit_platform_artifacts",
+                "module": "buildlib.platform_artifacts",
+            },
+            "optional": True,
+        }
+        linux_prov = (
+            platforms_root / "linux" / "desktop_shell" / "platform_artifact_provenance.json"
+        )
+        if linux_prov.is_file():
+            linux_entry["provenance_ref"] = _path_ref(linux_prov, root=root)
+        elif (linux_bin.parent / "platform_artifact_provenance.json").is_file():
+            linux_entry["provenance_ref"] = _path_ref(
+                linux_bin.parent / "platform_artifact_provenance.json",
+                root=root,
+            )
+        nested.setdefault("linux", {})["desktop_shell"] = linux_entry
+
+    macos_app = platforms_root / "macos" / "application_bundle" / "OraeAevara.app"
+    macos_manifest = (
+        platforms_root / "macos" / "application_bundle" / "bundle_manifest.json"
+    )
+    if macos_app.is_dir():
+        entry: dict[str, Any] = {
+            "path": _path_ref(macos_app, root=root).rstrip("/") + "/",
+            "platform": "macos",
+            "architecture": "universal",
+            "kind": "application_bundle",
+            "builder": {
+                "name": "emit_platform_artifacts",
+                "module": "buildlib.platform_artifacts",
+            },
+            "optional": True,
+        }
+        if macos_manifest.is_file():
+            entry["manifest_path"] = _path_ref(macos_manifest, root=root)
+            entry["manifest_sha256"] = sha256_file(macos_manifest)
+        else:
+            raise SnapshotterError(
+                f"macOS application_bundle present without bundle_manifest.json:\n"
+                f"{macos_manifest}"
+            )
+        prov = (
+            platforms_root
+            / "macos"
+            / "application_bundle"
+            / "platform_artifact_provenance.json"
+        )
+        if prov.is_file():
+            entry["provenance_ref"] = _path_ref(prov, root=root)
+        nested.setdefault("macos", {})["application_bundle"] = entry
+
+    from buildlib.platform_mobile import collect_mobile_platform_entries
+
+    for platform, kinds in collect_mobile_platform_entries(root=root).items():
+        nested.setdefault(platform, {}).update(kinds)
+
+    return nested
+
+
+def _looks_like_windows_pe(path: Path) -> bool:
+    try:
+        with path.open("rb") as handle:
+            return handle.read(2) == b"MZ"
+    except OSError:
+        return False
+
+
+def _looks_like_linux_shell(path: Path) -> bool:
+    try:
+        with path.open("rb") as handle:
+            magic = handle.read(4)
+    except OSError:
+        return False
+    return magic[:4] == b"\x7fELF" or magic[:2] == b"#!"
 
 
 def collect_witnesses(paths: SnapshotterPaths) -> dict[str, dict[str, Any]]:
@@ -442,6 +606,21 @@ def _digest_map_for_id(
 ) -> dict[str, str]:
     digests: dict[str, str] = {}
     for role, entry in core_artifacts.items():
+        if role == "platform_artifacts":
+            if not isinstance(entry, Mapping):
+                continue
+            for platform, kinds in entry.items():
+                if not isinstance(kinds, Mapping):
+                    continue
+                for kind, kind_entry in kinds.items():
+                    if not isinstance(kind_entry, Mapping):
+                        continue
+                    key = f"{platform}.{kind}"
+                    if kind_entry.get("sha256"):
+                        digests[key] = str(kind_entry["sha256"])
+                    elif kind_entry.get("manifest_sha256"):
+                        digests[key] = str(kind_entry["manifest_sha256"])
+            continue
         if entry.get("sha256"):
             digests[role] = str(entry["sha256"])
         elif entry.get("manifest_sha256"):

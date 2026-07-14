@@ -5,6 +5,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
+import { STAGE, stageBegin, stageFail, stagePass } from "@/runtime/stageLog";
 import {
   bootstrapAndInitializeRuntime,
   RUNTIME_BOOTSTRAP_FAILED,
@@ -26,9 +27,17 @@ export function RuntimeBootstrapProvider({ children }: RuntimeBootstrapProviderP
     let cancelled = false;
 
     void (async () => {
+      const started = Date.now();
+      stageBegin(STAGE.BOOTSTRAP);
+      console.log("[Orae] Android/Expo runtime bootstrap begin");
       try {
         await bootstrapAndInitializeRuntime();
         if (!cancelled) {
+          console.log(
+            `[Orae] Android/Expo runtime bootstrap OK in ${Date.now() - started}ms`,
+          );
+          stagePass(STAGE.BOOTSTRAP, `${Date.now() - started}ms`);
+          stagePass(STAGE.RENDER_UI, "bootstrap children unblocked");
           setReady(true);
           setError(null);
         }
@@ -38,6 +47,8 @@ export function RuntimeBootstrapProvider({ children }: RuntimeBootstrapProviderP
         }
         const message =
           bootstrapError instanceof Error ? bootstrapError.message : String(bootstrapError);
+        console.error("[Orae] Android/Expo runtime bootstrap FAILED", message);
+        stageFail(STAGE.BOOTSTRAP, message);
         if (requiresResolvedRuntimeBundle()) {
           setError(message);
           setReady(false);

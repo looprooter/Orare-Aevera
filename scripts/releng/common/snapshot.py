@@ -1,4 +1,4 @@
-"""Release Snapshot Reader (REL-2A).
+"""Release Snapshot Reader (REL-2A + Phase B/C platform_artifacts).
 
 Consumes dist/release/snapshots/<id>/snapshot_manifest.json.
 Never creates, repairs, or regenerates snapshots or artifacts.
@@ -16,6 +16,12 @@ from releng.common.paths import resolve_repo_path, snapshot_manifest_path
 
 SNAPSHOT_SCHEMA = "orae.release_snapshot/v1"
 
+ROLE_WINDOWS_DESKTOP_SHELL = "windows.desktop_shell"
+ROLE_LINUX_DESKTOP_SHELL = "linux.desktop_shell"
+ROLE_MACOS_APPLICATION_BUNDLE = "macos.application_bundle"
+ROLE_ANDROID_APPLICATION_PACKAGE = "android.application_package"
+ROLE_IOS_APPLICATION_PACKAGE = "ios.application_package"
+
 
 class SnapshotError(Exception):
     """Fail-closed snapshot load / validation error."""
@@ -29,6 +35,10 @@ class ArtifactRef:
     manifest_path: str | None = None
     manifest_sha256: str | None = None
     optional: bool = False
+    platform: str | None = None
+    architecture: str | None = None
+    kind: str | None = None
+    nested_artifacts: Mapping[str, Mapping[str, Any]] | None = None
 
 
 @dataclass(frozen=True)
@@ -56,6 +66,7 @@ class SnapshotView:
     architecture_calendar: str
     architecture_cosmology: str
     artifacts: Mapping[str, ArtifactRef]
+    platform_artifacts: Mapping[str, Mapping[str, ArtifactRef]]
     witnesses: Mapping[str, WitnessRef]
     runtime_certification: RuntimeCertificationRef
     source_commit: str | None
@@ -122,8 +133,19 @@ def load_snapshot(
         raise SnapshotError(f"core_artifacts object required in {path}")
 
     artifacts: dict[str, ArtifactRef] = {}
+    platform_artifacts: dict[str, dict[str, ArtifactRef]] = {}
+
     for role, entry in core_artifacts.items():
-        artifacts[str(role)] = _parse_artifact_ref(str(role), entry, path)
+        role_key = str(role)
+        if role_key == "platform_artifacts":
+            platform_artifacts = _parse_platform_artifacts(entry, path)
+            for plat, kinds in platform_artifacts.items():
+                for kind, pref in kinds.items():
+                    artifacts[pref.role] = pref
+            continue
+        artifacts[role_key] = _parse_artifact_ref(role_key, entry, path)
+
+    _reconcile_legacy_desktop_shell(artifacts, platform_artifacts, path)
 
     witnesses_raw = raw.get("witnesses")
     if not isinstance(witnesses_raw, dict):
@@ -156,6 +178,7 @@ def load_snapshot(
         architecture_calendar=arch_calendar,
         architecture_cosmology=arch_cosmology,
         artifacts=artifacts,
+        platform_artifacts=platform_artifacts,
         witnesses=witnesses,
         runtime_certification=runtime_cert,
         source_commit=_optional_str(raw.get("source_commit")),
@@ -163,6 +186,60 @@ def load_snapshot(
         manifest_path=path.resolve(),
         raw=raw,
     )
+
+
+def get_platform_artifact(
+    snapshot: SnapshotView,
+    platform: str,
+    kind: str,
+) -> ArtifactRef | None:
+    """Resolve platform_artifacts.<platform>.<kind> (no cross-platform fallback)."""
+    kinds = snapshot.platform_artifacts.get(platform)
+    if kinds is None:
+        return None
+    return kinds.get(kind)
+
+
+def resolve_windows_desktop_shell(snapshot: SnapshotView) -> ArtifactRef | None:
+    """Prefer nested windows.desktop_shell; legacy flat desktop_shell is Windows-only."""
+    nested = get_platform_artifact(snapshot, "windows", "desktop_shell")
+    if nested is not None:
+        return nested
+    flat = snapshot.artifacts.get("desktop_shell")
+    if flat is not None:
+        return flat
+    return snapshot.artifacts.get(ROLE_WINDOWS_DESKTOP_SHELL)
+
+
+def resolve_linux_desktop_shell_ref(snapshot: SnapshotView) -> ArtifactRef | None:
+    """Linux only — never falls back to Windows."""
+    nested = get_platform_artifact(snapshot, "linux", "desktop_shell")
+    if nested is not None:
+        return nested
+    return snapshot.artifacts.get(ROLE_LINUX_DESKTOP_SHELL)
+
+
+def resolve_macos_application_bundle(snapshot: SnapshotView) -> ArtifactRef | None:
+    nested = get_platform_artifact(snapshot, "macos", "application_bundle")
+    if nested is not None:
+        return nested
+    return snapshot.artifacts.get(ROLE_MACOS_APPLICATION_BUNDLE)
+
+
+def resolve_android_application_package(snapshot: SnapshotView) -> ArtifactRef | None:
+    """Android only — never falls back to desktop or iOS roles."""
+    nested = get_platform_artifact(snapshot, "android", "application_package")
+    if nested is not None:
+        return nested
+    return snapshot.artifacts.get(ROLE_ANDROID_APPLICATION_PACKAGE)
+
+
+def resolve_ios_application_package(snapshot: SnapshotView) -> ArtifactRef | None:
+    """iOS only — never falls back to desktop or Android roles."""
+    nested = get_platform_artifact(snapshot, "ios", "application_package")
+    if nested is not None:
+        return nested
+    return snapshot.artifacts.get(ROLE_IOS_APPLICATION_PACKAGE)
 
 
 def _optional_str(value: Any) -> str | None:
@@ -195,7 +272,130 @@ def _parse_artifact_ref(role: str, entry: Any, snapshot_path: Path) -> ArtifactR
         manifest_path=manifest_path,
         manifest_sha256=manifest_sha,
         optional=optional,
+        platform=_optional_str(entry.get("platform")),
+        architecture=_optional_str(entry.get("architecture")),
+        kind=_optional_str(entry.get("kind")),
+        nested_artifacts=_parse_nested_artifacts(entry.get("artifacts")),
     )
+
+
+def _parse_nested_artifacts(
+    entry: Any,
+) -> Mapping[str, Mapping[str, Any]] | None:
+    if entry is None:
+        return None
+    if not isinstance(entry, dict):
+        raise SnapshotError("artifacts nested object must be a mapping")
+    out: dict[str, Mapping[str, Any]] = {}
+    for key, value in entry.items():
+        if not isinstance(value, dict):
+            raise SnapshotError(f"artifacts.{key} must be an object")
+        out[str(key)] = dict(value)
+    return out or None
+
+
+def _parse_platform_artifacts(
+    entry: Any, snapshot_path: Path
+) -> dict[str, dict[str, ArtifactRef]]:
+    if not isinstance(entry, dict):
+        raise SnapshotError(
+            f"core_artifacts.platform_artifacts must be an object in {snapshot_path}"
+        )
+    nested: dict[str, dict[str, ArtifactRef]] = {}
+    for platform, kinds in entry.items():
+        platform_key = str(platform)
+        if not isinstance(kinds, dict):
+            raise SnapshotError(
+                f"core_artifacts.platform_artifacts.{platform_key} must be an object "
+                f"in {snapshot_path}"
+            )
+        nested[platform_key] = {}
+        for kind, kind_entry in kinds.items():
+            kind_key = str(kind)
+            role = f"{platform_key}.{kind_key}"
+            ref = _parse_artifact_ref(role, kind_entry, snapshot_path)
+            # Ensure platform/kind metadata even if omitted in older writers
+            if ref.platform is None or ref.kind is None:
+                ref = ArtifactRef(
+                    role=ref.role,
+                    path=ref.path,
+                    sha256=ref.sha256,
+                    manifest_path=ref.manifest_path,
+                    manifest_sha256=ref.manifest_sha256,
+                    optional=ref.optional,
+                    platform=ref.platform or platform_key,
+                    architecture=ref.architecture,
+                    kind=ref.kind or kind_key,
+                    nested_artifacts=ref.nested_artifacts,
+                )
+            nested[platform_key][kind_key] = ref
+    return nested
+
+
+def _reconcile_legacy_desktop_shell(
+    artifacts: dict[str, ArtifactRef],
+    platform_artifacts: dict[str, dict[str, ArtifactRef]],
+    snapshot_path: Path,
+) -> None:
+    """
+    Compatibility:
+      flat desktop_shell ↔ windows.desktop_shell
+
+    Conflict (hashes disagree) → fail closed.
+    """
+    flat = artifacts.get("desktop_shell")
+    windows_map = platform_artifacts.setdefault("windows", {})
+    nested = windows_map.get("desktop_shell") or artifacts.get(ROLE_WINDOWS_DESKTOP_SHELL)
+
+    if flat is not None and nested is not None:
+        flat_digest = (flat.sha256 or flat.manifest_sha256 or "").lower()
+        nested_digest = (nested.sha256 or nested.manifest_sha256 or "").lower()
+        if flat_digest and nested_digest and flat_digest != nested_digest:
+            raise SnapshotError(
+                "Snapshot conflict: core_artifacts.desktop_shell and "
+                "platform_artifacts.windows.desktop_shell disagree.\n"
+                f"desktop_shell: {flat_digest}\n"
+                f"windows.desktop_shell: {nested_digest}\n"
+                f"({snapshot_path})"
+            )
+        # Prefer nested path metadata; keep flat for legacy consumers
+        artifacts[ROLE_WINDOWS_DESKTOP_SHELL] = nested
+        windows_map["desktop_shell"] = nested
+        return
+
+    if nested is not None:
+        artifacts[ROLE_WINDOWS_DESKTOP_SHELL] = nested
+        windows_map["desktop_shell"] = nested
+        # Compatibility mirror for Windows packaging still reading desktop_shell
+        if "desktop_shell" not in artifacts:
+            artifacts["desktop_shell"] = ArtifactRef(
+                role="desktop_shell",
+                path=nested.path,
+                sha256=nested.sha256,
+                manifest_path=nested.manifest_path,
+                manifest_sha256=nested.manifest_sha256,
+                optional=True,
+                platform="windows",
+                architecture=nested.architecture,
+                kind="desktop_shell",
+            )
+        return
+
+    if flat is not None:
+        # Legacy snapshot: treat flat desktop_shell as Windows only
+        win_ref = ArtifactRef(
+            role=ROLE_WINDOWS_DESKTOP_SHELL,
+            path=flat.path,
+            sha256=flat.sha256,
+            manifest_path=flat.manifest_path,
+            manifest_sha256=flat.manifest_sha256,
+            optional=True,
+            platform="windows",
+            architecture=flat.architecture,
+            kind="desktop_shell",
+        )
+        artifacts[ROLE_WINDOWS_DESKTOP_SHELL] = win_ref
+        windows_map["desktop_shell"] = win_ref
 
 
 def _parse_witness_ref(role: str, entry: Any, snapshot_path: Path) -> WitnessRef:

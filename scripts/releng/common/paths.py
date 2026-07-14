@@ -26,6 +26,7 @@ MANIFESTS = RELEASE / "manifests"
 CERTIFICATES = RELEASE / "certificates"
 SIGNATURES = RELEASE / "signatures"
 AUDIT = RELEASE / "audit"
+CANDIDATES = RELEASE / "candidates"
 
 KNOWN_PLATFORMS = frozenset({"windows", "linux", "macos", "android", "ios"})
 
@@ -44,6 +45,20 @@ def platform_manifest_path(platform: str) -> Path:
     """Return dist/release/platforms/<platform>/package_manifest.json."""
     _require_platform(platform)
     return PLATFORM_EVIDENCE / platform / "package_manifest.json"
+
+
+def release_candidate_dir(release_id: str) -> Path:
+    """Return dist/release/candidates/<release_id>/."""
+    rid = _require_snapshot_id(release_id)  # same path-safety rules
+    return CANDIDATES / rid
+
+
+def release_candidate_manifest_path(release_id: str) -> Path:
+    return release_candidate_dir(release_id) / "release_candidate.json"
+
+
+def release_evidence_path(release_id: str) -> Path:
+    return release_candidate_dir(release_id) / "evidence" / "evidence_manifest.json"
 
 
 def snapshot_dir(snapshot_id: str) -> Path:

@@ -49,6 +49,12 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
+    "assetBundlePatterns": [
+      "assets/runtime_bundle/**/*",
+      "assets/wasm/**/*",
+      "assets/images/**/*",
+      "mobile_runtime/host/**/*"
+    ],
     "extra": {
       "eas": {
         "projectId": "83bd3c15-db8b-4f9f-8bf8-5797a24b4edd"
