@@ -1,6 +1,6 @@
 # Orae Aevara $VERSION Release
 
-**Publisher:** Alien-Archaean Compositor · **Author:** Owen Archaea
+**Publisher:** Rootlooper · **Author:** Owen Archaea
 
 ## Assets
 

@@ -2,7 +2,7 @@
 name = "orae-aevara"
 version = "1.0.1"
 description = "Orae Aevara native desktop shell"
-authors = ["Orae Aevara Project"]
+authors = ["Rootlooper"]
 edition = "2021"
 
 [lib]

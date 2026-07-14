@@ -11,7 +11,7 @@ dependencies = [
 
 [tool.poetry]
 authors = ["Owen Archaea"]
-description = "Orae Aevara — Source-available · Publisher: Alien-Archaean Compositor"
+description = "Orae Aevara — Source-available · Publisher: Rootlooper"
 version = "1.0.1"
 packages = [
     { include = "COSMOLOGY" },

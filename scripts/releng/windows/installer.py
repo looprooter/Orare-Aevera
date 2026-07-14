@@ -115,6 +115,7 @@ def build_windows_installer(
     force: bool = False,
     iscc_path: Path | None = None,
     compile_fn: CompileFn | None = None,
+    release_scope: str | None = None,
 ) -> PackagingResult:
     """Consume a Release Snapshot and emit a Windows installer + package manifest."""
 
@@ -134,6 +135,7 @@ def build_windows_installer(
         BUILDER_IDENTITY,
         require_certified=require_certified,
         snapshot_manifest_path=snapshot_manifest_path,
+        release_scope=release_scope,
     )
 
 
@@ -221,7 +223,7 @@ def render_inno_script(
         "AppName=Orae Aevara",
         f"AppVersion={version}",
         f"AppVerName=Orae Aevara v{version}",
-        "AppPublisher=Orae Aevara Project",
+        "AppPublisher=Rootlooper",
         r"DefaultDirName={autopf}\Orae Aevara",
         "DefaultGroupName=Orae Aevara",
         "DisableProgramGroupPage=yes",
@@ -239,10 +241,9 @@ def render_inno_script(
             "ArchitecturesAllowed=x64compatible",
             "ArchitecturesInstallIn64BitMode=x64compatible",
             r"UninstallDisplayIcon={app}\OraeAevara.exe",
-            f"VersionInfoVersion={version}.0",
+            f"VersionInfoVersion={version}",
             "VersionInfoProductName=Orae Aevara",
-            f"VersionInfoProductVersion={version}",
-            "VersionInfoDescription=Orae Aevara Windows installer (snapshot-bound, unsigned)",
+            "VersionInfoDescription=Orae Aevara",
             "",
             "[Languages]",
             'Name: "english"; MessagesFile: "compiler:Default.isl"',

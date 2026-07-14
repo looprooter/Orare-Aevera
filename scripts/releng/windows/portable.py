@@ -46,6 +46,7 @@ def build_windows_portable(
     require_certified: bool = True,
     output_dir: Path | None = None,
     force: bool = False,
+    release_scope: str | None = None,
 ) -> PackagingResult:
     def _package(snapshot: SnapshotView) -> Path:
         return create_portable_zip(
@@ -61,6 +62,7 @@ def build_windows_portable(
         BUILDER_IDENTITY,
         require_certified=require_certified,
         snapshot_manifest_path=snapshot_manifest_path,
+        release_scope=release_scope,
     )
 
 

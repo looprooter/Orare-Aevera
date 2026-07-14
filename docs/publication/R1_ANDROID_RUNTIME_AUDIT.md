@@ -1,7 +1,7 @@
 # R-1 — Android Runtime Stabilization & Bootstrap Audit
 
 **Date:** 2026-07-13  
-**Publisher:** Alien-Archaean Compositor · **Author:** Owen Archaea  
+**Publisher:** Rootlooper · **Author:** Owen Archaea  
 **Device context:** Samsung Galaxy S10 — APK installs, process dies / fails before usable UI  
 **Scope:** Android runtime/bootstrap only. No BUILD_GRAPH / REL / Snapshot / science changes.
 

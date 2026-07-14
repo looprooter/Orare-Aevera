@@ -1,7 +1,7 @@
 Orae Aevara — Source-Available License
 ========================================
 
-Copyright (c) 2026 Alien-Archaean Compositor. All rights reserved.
+Copyright (c) 2026 Rootlooper. All rights reserved.
 
 Author: Owen Archaea
 Product: Orae Aevara v1.0.1
@@ -30,4 +30,4 @@ from use of or inability to use this software.
 Third-party components bundled with Orae Aevara distributions retain their
 respective licenses. See docs/archive/ORAE_AEVARA_THIRD_PARTY_LICENSES.md.
 
-For licensing inquiries, contact Alien-Archaean Compositor / Owen Archaea.
+For licensing inquiries, contact Rootlooper / Owen Archaea.

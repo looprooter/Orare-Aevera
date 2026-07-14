@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-13  
 **Product:** Orae Aevara **1.0.1**  
-**Publisher:** Alien-Archaean Compositor · **Author:** Owen Archaea  
+**Publisher:** Rootlooper · **Author:** Owen Archaea  
 **Host:** Windows (`win32`)
 
 ---
@@ -53,7 +53,7 @@ These skips are expected on a Windows-only rehearsal host. Architecture paths re
 
 ## PUB-2 readiness
 
-- [ ] Finalize GPG identity (Alien-Archaean Compositor / Owen Archaea)
+- [ ] Finalize GPG identity (Rootlooper / Owen Archaea)
 - [ ] Configure Git commit/tag signing
 - [ ] Upload public key to GitHub
 - [ ] Arm platform signing credentials (Authenticode, Apple, Android, iOS)

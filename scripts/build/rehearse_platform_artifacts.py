@@ -4,7 +4,7 @@
 Attempts real platform artifacts where toolchains allow.
 Never production-signs. Never publishes. Never invents success.
 
-Publisher identity: Alien-Archaean Compositor
+Publisher identity: Rootlooper
 Author: Owen Archaea
 """
 
@@ -31,6 +31,7 @@ from buildlib.hash_utils import sha256_file  # noqa: E402
 from buildlib.platform_artifacts import emit_platform_artifacts, runtime_bundle_digest  # noqa: E402
 from buildlib.platform_matrix import inspect_host_capabilities  # noqa: E402
 from buildlib.platform_native import host_require_flags  # noqa: E402
+from releng.common.identity import AUTHOR, PUBLISHER
 from releng.release_candidate import (  # noqa: E402
     ReleaseCandidateError,
     assemble_release_candidate,
@@ -39,8 +40,6 @@ from releng.release_candidate import (  # noqa: E402
 )
 from releng.snapshot.create import SnapshotterError, create_snapshot  # noqa: E402
 
-PUBLISHER = "Alien-Archaean Compositor"
-AUTHOR = "Owen Archaea"
 RELEASE_ID = "OraeAevara-1.0.1"
 
 

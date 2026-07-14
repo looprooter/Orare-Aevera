@@ -2,7 +2,7 @@
 
 **Product release:** v1.0.1 · **Engine contract:** v1 · **WASM engine:** 1.0.0 · **Calendar artifact:** `calendar_v1-1-1`
 
-**Publisher:** Alien-Archaean Compositor · **Author:** Owen Archaea
+**Publisher:** Rootlooper · **Author:** Owen Archaea
 
 > **Publication notice.** Orae Aevara is **source-available, all-rights-reserved**. The repository is public for transparency and independent verification. Modification, redistribution, derivative works, and commercial use are **not** authorized without explicit written permission. See [LICENSE](LICENSE).
 >
@@ -133,7 +133,7 @@ Release candidates are named `OraeAevara-<product-version>`.
 | [LICENSE](LICENSE) | Source-available, all-rights-reserved |
 | [Third-party licenses](docs/archive/ORAE_AEVARA_THIRD_PARTY_LICENSES.md) | Bundled components |
 
-Copyright © 2026 **Alien-Archaean Compositor**. Author: **Owen Archaea**. All rights reserved.
+Copyright © 2026 **Rootlooper**. Author: **Owen Archaea**. All rights reserved.
 
 ---
 

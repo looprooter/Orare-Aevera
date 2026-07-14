@@ -4,7 +4,7 @@
 
 Orae Aevara publishes source-available builds with an evidence chain you can check independently. This guide is for Version **1.0.1** and later.
 
-Publisher: **Alien-Archaean Compositor**  
+Publisher: **Rootlooper**  
 Author: **Owen Archaea**
 
 ---

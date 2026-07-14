@@ -1,7 +1,7 @@
 # Changelog
 
 All notable **product** changes for Orae Aevara are recorded here.  
-Publisher: **Alien-Archaean Compositor** · Author: **Owen Archaea**
+Publisher: **Rootlooper** · Author: **Owen Archaea**
 
 The format follows a simple keep-a-changelog style. Versions align with the product release field (`1.0.1`, …).
 

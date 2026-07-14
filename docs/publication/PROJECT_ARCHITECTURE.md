@@ -2,7 +2,7 @@
 
 A human-oriented map of the system, not an implementation manual.
 
-Publisher: **Alien-Archaean Compositor** · Author: **Owen Archaea**
+Publisher: **Rootlooper** · Author: **Owen Archaea**
 
 ---
 

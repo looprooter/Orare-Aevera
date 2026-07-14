@@ -1,7 +1,7 @@
 # R-2 — Canonical Mobile Pyodide Host
 
 **Date:** 2026-07-14  
-**Publisher:** Alien-Archaean Compositor · **Author:** Owen Archaea  
+**Publisher:** Rootlooper · **Author:** Owen Archaea  
 **Phase:** R-2 — Embedded Pyodide Host  
 
 ## Objective

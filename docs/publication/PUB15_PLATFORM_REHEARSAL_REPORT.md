@@ -1,7 +1,7 @@
 # PUB-1.5 Platform Artifact Realization Report
 
 **Date:** 2026-07-13  
-**Publisher:** Alien-Archaean Compositor · **Author:** Owen Archaea  
+**Publisher:** Rootlooper · **Author:** Owen Archaea  
 **Release:** `OraeAevara-1.0.1`  
 **Snapshot:** `3c1b2dbcce93bc08104bcf813c507caf437a5ca14f6033eab000675e2812cd23`  
 **Candidate:** `dist/release/candidates/OraeAevara-1.0.1`

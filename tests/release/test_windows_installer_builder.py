@@ -244,6 +244,11 @@ class WindowsInstallerBuilderTests(unittest.TestCase):
                 icon_path=None,
             )
             self.assertIn("[Setup]", text)
+            self.assertIn("AppPublisher=Rootlooper", text)
+            self.assertIn("VersionInfoProductName=Orae Aevara", text)
+            self.assertIn("VersionInfoDescription=Orae Aevara", text)
+            self.assertIn(f"VersionInfoVersion={view.product_version}", text)
+            self.assertNotIn("VersionInfoCompanyName", text)
             self.assertIn(str(app_root.resolve()).replace("/", "\\"), text)
             self.assertIn(snap.snapshot_id, text)
 

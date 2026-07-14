@@ -13,6 +13,11 @@ from typing import Any, Mapping
 
 from releng.common.hashing import sha256_file
 from releng.common.paths import resolve_repo_path, snapshot_manifest_path
+from releng.common.release_scope import (
+    ReleaseScope,
+    artifact_role_in_scope,
+    parse_release_scope,
+)
 
 SNAPSHOT_SCHEMA = "orae.release_snapshot/v1"
 
@@ -73,6 +78,7 @@ class SnapshotView:
     created_at_utc: str | None
     manifest_path: Path
     raw: Mapping[str, Any]
+    release_scope: ReleaseScope | None = None
 
 
 def load_snapshot(
@@ -80,8 +86,15 @@ def load_snapshot(
     *,
     require_certified: bool = True,
     manifest_path: Path | None = None,
+    release_scope: str | ReleaseScope | None = None,
 ) -> SnapshotView:
-    """Load and validate a Release Snapshot. Fail closed on any defect."""
+    """Load and validate a Release Snapshot. Fail closed on any defect.
+
+    ``release_scope`` narrows *platform* Artifact Gate participation.
+    Science roles (Runtime Bundle / Calendar / COSMOLOGY / UAEC) always verify.
+    Default / ``all-platforms`` verifies every platform artifact (conservative).
+    """
+    scope = parse_release_scope(release_scope)
     path = manifest_path if manifest_path is not None else snapshot_manifest_path(snapshot_id)
     if not path.is_file():
         raise SnapshotError(f"Release snapshot missing: {path}")
@@ -161,7 +174,7 @@ def load_snapshot(
             f"got {runtime_cert.status!r} ({path})"
         )
 
-    _verify_artifacts(artifacts)
+    _verify_artifacts(artifacts, release_scope=scope)
     _verify_witness_paths(witnesses)
     if runtime_cert.path:
         cert_path = resolve_repo_path(runtime_cert.path)
@@ -185,6 +198,7 @@ def load_snapshot(
         created_at_utc=_optional_str(raw.get("created_at_utc")),
         manifest_path=path.resolve(),
         raw=raw,
+        release_scope=scope,
     )
 
 
@@ -422,8 +436,19 @@ def _parse_runtime_certification(entry: Any, snapshot_path: Path) -> RuntimeCert
     )
 
 
-def _verify_artifacts(artifacts: Mapping[str, ArtifactRef]) -> None:
+def _verify_artifacts(
+    artifacts: Mapping[str, ArtifactRef],
+    *,
+    release_scope: ReleaseScope,
+) -> None:
     for ref in artifacts.values():
+        if not artifact_role_in_scope(
+            ref.role,
+            release_scope,
+            explicit_platform=ref.platform,
+        ):
+            # Out-of-scope platform artifacts must not block this release.
+            continue
         target = resolve_repo_path(ref.path)
         if ref.optional and not target.exists():
             continue

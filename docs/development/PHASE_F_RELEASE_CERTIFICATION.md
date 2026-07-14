@@ -78,6 +78,10 @@ Binds:
 | Android | `ORAE_ANDROID_KEYSTORE`, `ORAE_ANDROID_KEY_ALIAS`, `ORAE_ANDROID_KEYSTORE_PASSWORD`, `ORAE_ANDROID_KEY_PASSWORD` |
 | iOS | `ORAE_IOS_SIGN_IDENTITY`, `ORAE_IOS_PROVISIONING_PROFILE`, `ORAE_IOS_ENTITLEMENTS` |
 
+**PUB-2 Windows:** Publisher **Rootlooper**. Arm with `scripts/releng/signing/arm_windows_signing.ps1`, set `ORAE_WIN_CERT_PASSWORD` in-process, then `scripts/build/pub2_finalize_windows_release.py --release-scope windows-only`. Authenticode signs the installer `.exe` only; portable `.zip` is checksum-only.
+
+**PUB-2.1 scopes:** Snapshot Artifact Gate may be narrowed via `release_scope` (`windows-only`, …, `all-platforms`). Science digests always verify; out-of-scope platform artifacts do not block the release. See `docs/publication/PUB21_RELEASE_SCOPE.md`.
+
 ---
 
 ## 4. Evidence chain

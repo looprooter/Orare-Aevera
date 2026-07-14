@@ -12,6 +12,7 @@ from typing import Any, Callable, Mapping
 from releng.common.hashing import sha256_file
 from releng.common.manifests import write_platform_package_manifest
 from releng.common.paths import platform_manifest_path, to_repo_relative
+from releng.common.release_scope import ReleaseScope, parse_release_scope
 from releng.common.snapshot import SnapshotView
 from releng.common.validation import PackagingGateError, postflight, preflight
 
@@ -34,17 +35,27 @@ def run_packaging(
     *,
     require_certified: bool = True,
     snapshot_manifest_path: Path | None = None,
+    release_scope: str | ReleaseScope | None = None,
 ) -> PackagingResult:
     """
     load → validate → package → hash → emit manifest → postflight.
 
     The callback must wrap existing snapshot artifacts only.
     It must not rebuild science or invoke BUILD_GRAPH.
+
+    ``release_scope`` narrows platform Artifact Gate checks (science always gated).
     """
+    scope = parse_release_scope(release_scope)
+    # Packaging a platform implies that platform is in-scope.
+    if not scope.includes_platform(platform):
+        raise PackagingGateError(
+            f"Platform {platform!r} is excluded by release scope {scope.name!r}"
+        )
     snapshot = preflight(
         snapshot_id,
         require_certified=require_certified,
         manifest_path=snapshot_manifest_path,
+        release_scope=scope,
     )
 
     package_path = package_callback(snapshot)

@@ -8,6 +8,7 @@ from pathlib import Path
 from releng.common.hashing import sha256_file
 from releng.common.manifests import PACKAGE_MANIFEST_SCHEMA
 from releng.common.paths import resolve_repo_path
+from releng.common.release_scope import ReleaseScope, parse_release_scope
 from releng.common.snapshot import SnapshotError, SnapshotView, load_snapshot
 
 
@@ -20,6 +21,7 @@ def preflight(
     *,
     require_certified: bool = True,
     manifest_path: Path | None = None,
+    release_scope: str | ReleaseScope | None = None,
 ) -> SnapshotView:
     """Load and validate snapshot before packaging. Fail closed."""
     try:
@@ -27,6 +29,7 @@ def preflight(
             snapshot_id,
             require_certified=require_certified,
             manifest_path=manifest_path,
+            release_scope=parse_release_scope(release_scope),
         )
     except SnapshotError as exc:
         raise PackagingGateError(str(exc)) from exc

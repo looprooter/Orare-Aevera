@@ -4,8 +4,22 @@ wasm/target/
 python-*.zip
 packaging/windows/OraeAevara.ico
 
+# Signing / secrets — never commit credentials
+*.pfx
+*.p12
+*.pem
+*.key
+*.keystore
+*.jks
+.env
+.env.*
+!.env.example
+
 # Root scratch — use legacy/scratch/ (Phase 21.2)
 /*.log
 /diag.txt
 /swas_hist.txt
 /.startup_verify.txt
+logs/
+**/__pycache__/
+*.py[cod]

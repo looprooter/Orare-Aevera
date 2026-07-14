@@ -1,6 +1,6 @@
 # Orae Aevara Release Process
 
-Publisher: **Alien-Archaean Compositor** · Author: **Owen Archaea**  
+Publisher: **Rootlooper** · Author: **Owen Archaea**  
 Product version documented here: **1.0.1**
 
 ---

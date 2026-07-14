@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from releng.common.hashing import sha256_file
+from releng.common.identity import AUTHOR, PUBLISHER
 from releng.common.paths import (
     KNOWN_PLATFORMS,
     platform_manifest_path,
@@ -21,6 +22,11 @@ from releng.common.paths import (
     release_evidence_path,
     resolve_repo_path,
     to_repo_relative,
+)
+from releng.common.release_scope import (
+    ReleaseScope,
+    filter_platforms,
+    parse_release_scope,
 )
 from releng.common.snapshot import SnapshotView, load_snapshot
 from releng.common.validation import PackagingGateError
@@ -71,9 +77,10 @@ class ReleaseCandidate:
     created_at_utc: str
     manifest_path: Path
     evidence_path: Path | None = None
+    release_scope: ReleaseScope | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "schema": RELEASE_CANDIDATE_SCHEMA,
             "release_candidate": self.release_id,
             "snapshot_id": self.snapshot_id,
@@ -81,6 +88,8 @@ class ReleaseCandidate:
                 "name": self.product_name,
                 "version": self.product_version,
             },
+            "publisher": PUBLISHER,
+            "author": AUTHOR,
             "science": {
                 "runtime_bundle_sha256": self.runtime_bundle_sha256,
                 "calendar_sha256": self.calendar_sha256,
@@ -92,6 +101,9 @@ class ReleaseCandidate:
             },
             "created_at_utc": self.created_at_utc,
         }
+        if self.release_scope is not None:
+            payload["release_scope"] = self.release_scope.to_evidence()
+        return payload
 
 
 def _artifact_digest(snapshot: SnapshotView, role: str) -> str | None:
@@ -239,6 +251,8 @@ def write_evidence_manifest(candidate: ReleaseCandidate) -> Path:
         "schema": EVIDENCE_MANIFEST_SCHEMA,
         "release": candidate.release_id,
         "snapshot_id": candidate.snapshot_id,
+        "publisher": PUBLISHER,
+        "author": AUTHOR,
         "science": {
             "runtime_bundle_sha256": candidate.runtime_bundle_sha256,
             "calendar_sha256": candidate.calendar_sha256,
@@ -252,6 +266,12 @@ def write_evidence_manifest(candidate: ReleaseCandidate) -> Path:
         },
         "created_at_utc": candidate.created_at_utc,
     }
+    if candidate.release_scope is not None:
+        scope_ev = candidate.release_scope.to_evidence()
+        payload["release_scope"] = scope_ev["name"]
+        payload["validated_platforms"] = scope_ev["validated_platforms"]
+        payload["excluded_platforms"] = scope_ev["excluded_platforms"]
+        payload["scoped_packages"] = scope_ev["packages"]
     out.write_text(
         json.dumps(payload, indent=2, sort_keys=False) + "\n", encoding="utf-8"
     )
@@ -322,8 +342,8 @@ def write_release_notes(candidate: ReleaseCandidate, candidate_dir: Path) -> Pat
         f"# Orae Aevara {candidate.product_version}\n\n"
         f"**Release candidate:** `{candidate.release_id}`  \n"
         f"**Snapshot:** `{candidate.snapshot_id}`  \n"
-        f"**Publisher:** Alien-Archaean Compositor  \n"
-        f"**Author:** Owen Archaea  \n"
+        f"**Publisher:** {PUBLISHER}  \n"
+        f"**Author:** {AUTHOR}  \n"
         f"**Created (UTC):** {candidate.created_at_utc}\n\n"
         "## Science identity\n\n"
         f"- Runtime Bundle: `{candidate.runtime_bundle_sha256}`\n"
@@ -335,9 +355,8 @@ def write_release_notes(candidate: ReleaseCandidate, candidate_dir: Path) -> Pat
         "## Verification\n\n"
         "Do not trust this release. Verify it.\n\n"
         "See `docs/publication/VERIFYING_ORAE_RELEASES.md`.\n\n"
-        "Unsigned rehearsal builds (PUB-1) include `checksums/SHA256SUMS` "
-        "but no production GPG / Authenticode / Apple / Android signatures. "
-        "PUB-2 adds cryptographic identity.\n"
+        "Signed Release Candidates include Authenticode (Windows installer) "
+        "verification evidence under `evidence/` and checksums under `checksums/`.\n"
     )
     out.write_text(body, encoding="utf-8")
     return out
@@ -380,6 +399,7 @@ def assemble_release_candidate(
     created_at_utc: str | None = None,
     sign: bool = False,
     require_signed: bool = False,
+    release_scope: str | ReleaseScope | None = None,
 ) -> ReleaseCandidate:
     """
     Assemble a Release Candidate from snapshot + REL packages.
@@ -388,11 +408,15 @@ def assemble_release_candidate(
     Layout (PUB-1 polish):
       packages/ checksums/ signatures/ evidence/
       release_candidate.json release_notes.md
+
+    ``release_scope`` narrows snapshot Artifact Gate + which platforms may assemble.
     """
+    scope = parse_release_scope(release_scope)
     snapshot = load_snapshot(
         snapshot_id,
         require_certified=True,
         manifest_path=snapshot_manifest_path,
+        release_scope=scope,
     )
     science = science_digests_from_snapshot(snapshot)
     if not science["runtime_bundle_sha256"]:
@@ -400,14 +424,21 @@ def assemble_release_candidate(
             "Release Candidate requires runtime_bundle digest in snapshot"
         )
 
+    wanted = platforms if platforms is not None else set(KNOWN_PLATFORMS)
+    wanted = filter_platforms(wanted, scope)
+    if require_platforms:
+        require_filtered = filter_platforms(set(require_platforms), scope)
+    else:
+        require_filtered = None
+
     packages = collect_platform_packages(
         snapshot,
-        platforms=platforms,
+        platforms=wanted,
         package_overrides=package_overrides,
         manifest_overrides=manifest_overrides,
     )
-    if require_platforms:
-        missing = sorted(set(require_platforms) - set(packages))
+    if require_filtered:
+        missing = sorted(set(require_filtered) - set(packages))
         if missing:
             raise ReleaseCandidateError(
                 f"Required platforms missing from candidate: {missing}"
@@ -461,14 +492,22 @@ def assemble_release_candidate(
             )
             sig_evidence = dict(result.evidence)
             if require_signed and not signed:
-                raise ReleaseCandidateError(
-                    f"Signing required for {platform} but result was unsigned"
-                )
+                # ZIP/portables are checksum-only on Windows — not an Authenticode miss.
+                if result.method != "authenticode_skipped_non_pe":
+                    raise ReleaseCandidateError(
+                        f"Signing required for {platform} but result was unsigned"
+                    )
+            # Authenticode mutates the PE — re-bind digest after sign.
+            package_digest = sha256_file(dest)
+            if signed and src.resolve() != dest.resolve():
+                shutil.copy2(dest, src)
+        else:
+            package_digest = entry.package_sha256
 
         staged_entries[platform] = PlatformPackageEntry(
             platform=platform,
             package_path=to_repo_relative(dest),
-            package_sha256=entry.package_sha256,
+            package_sha256=package_digest,
             package_manifest_path=entry.package_manifest_path,
             signed=signed,
             signature_method=sig_method,
@@ -489,6 +528,7 @@ def assemble_release_candidate(
         platforms=staged_entries,
         created_at_utc=timestamp,
         manifest_path=man_path,
+        release_scope=scope,
     )
     man_path.write_text(
         json.dumps(candidate.to_dict(), indent=2, sort_keys=False) + "\n",
@@ -512,6 +552,7 @@ def assemble_release_candidate(
         created_at_utc=candidate.created_at_utc,
         manifest_path=man_path,
         evidence_path=evidence_path,
+        release_scope=scope,
     )
 
 

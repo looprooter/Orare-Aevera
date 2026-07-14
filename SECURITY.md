@@ -1,6 +1,6 @@
 # Security Policy
 
-Publisher: **Alien-Archaean Compositor** · Author: **Owen Archaea**  
+Publisher: **Rootlooper** · Author: **Owen Archaea**  
 Product: **Orae Aevara**
 
 ## Supported versions

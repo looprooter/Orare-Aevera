@@ -59,6 +59,14 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Fail closed if any required platform is unsigned",
     )
+    parser.add_argument(
+        "--release-scope",
+        default="all-platforms",
+        help=(
+            "Artifact Gate participation: windows-only | android-only | ios-only | "
+            "linux-only | macos-only | all-platforms (default)"
+        ),
+    )
     args = parser.parse_args(argv)
 
     platforms = set(args.platforms) if args.platforms else None
@@ -73,6 +81,7 @@ def main(argv: list[str] | None = None) -> int:
             require_platforms=require,
             sign=args.sign or args.require_signed,
             require_signed=args.require_signed,
+            release_scope=args.release_scope,
         )
     except (ReleaseCandidateError, SigningError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
